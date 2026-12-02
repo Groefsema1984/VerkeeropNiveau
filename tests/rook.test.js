@@ -23,7 +23,7 @@ const foto = (p, naam, vol) => p.screenshot({ path: path.join(MAP, naam + '.png'
         let n = 0;
         while (await p.evaluate(() => SCHERM === 'spel')) {
           const goed = n % 4 !== 3; // af en toe bewust fout
-          await p.evaluate(g => { const q = VRAGEN[R.lijst[R.i]]; const k = g ? q.a : (q.a + 1) % q.o.length; document.querySelector('[data-k="' + k + '"]').click(); }, goed);
+          await p.evaluate(g => { const q = VRAGEN[R.lijst[R.i]]; R.kies(g ? goedeKeuze(q) : fouteKeuze(q)); }, goed);
           if (n === 3 && ld === '3V1') await foto(p, breed + '-5-uitleg-bij-fout', true);
           if (n === 0 && ld === '3B1') await foto(p, breed + '-6-bordvraag', true);
           await p.click('#verder'); n++; if (n > 20) throw new Error('ronde stopt niet');
@@ -31,17 +31,31 @@ const foto = (p, naam, vol) => p.screenshot({ path: path.join(MAP, naam + '.png'
         assert.ok(n >= 8, ld + ': te weinig vragen in de ronde (' + n + ')');
         await p.evaluate(() => document.querySelectorAll('.feest').forEach(f => f.remove()));
       }
+      // elke vraagsoort één keer echt bedienen, zoals een kind dat doet
+      for (const [id, soort] of [['1L2-x1', 'volg'], ['1L1-x2', 'mm'], ['5B1-x1', 'in'], ['3S1-x1', 'klik'], ['1L3-x1', 'wn']]) {
+        await p.evaluate(id => { R = { soort: 'oef', ld: LD[id.slice(0, 3)], lijst: [id], i: 0, antw: [], naam: 'Test' }; go('spel'); }, id);
+        await p.waitForTimeout(150);
+        if (soort === 'volg') { const v = await p.evaluate(() => R.volg[0]); for (let k = 0; k < v.length; k++) await p.click('[data-k="' + k + '"]'); await p.click('#check'); }
+        if (soort === 'mm') { for (const k of [0, 1, 2]) await p.click('[data-k="' + k + '"]'); await p.click('#check'); }
+        if (soort === 'in') { await p.fill('#invul', '50 km/u'); await p.keyboard.press('Enter'); }
+        if (soort === 'klik') await p.click('[data-wie="A"]');
+        if (soort === 'wn') await p.click('[data-k="1"]');
+        assert.ok(await p.evaluate(() => R.antw.length === 1 && R.antw[0].goed), soort + ': goed antwoord wordt niet goed gerekend');
+        if (breed === 1280 || soort === 'klik') await foto(p, breed + '-soort-' + soort, true);
+        await p.click('#verder'); await p.waitForTimeout(150);
+        await p.evaluate(() => document.querySelectorAll('.feest').forEach(f => f.remove()));
+      }
       await foto(p, breed + '-7-uitslag');
       assert.ok(await p.evaluate(() => Object.keys(S.w).length > 10), 'voortgang wordt niet bijgehouden');
       // toets met alles goed: stempel
       await p.click('#logo'); await p.click('[data-n="1"]'); await p.click('[data-ld="1L3"]'); await p.click('#toets'); await p.waitForTimeout(100);
-      while (await p.evaluate(() => SCHERM === 'spel')) { await p.evaluate(() => { const q = VRAGEN[R.lijst[R.i]]; document.querySelector('[data-k="' + q.a + '"]').click(); }); await p.waitForTimeout(300); }
+      while (await p.evaluate(() => SCHERM === 'spel')) { await p.evaluate(() => R.kies(goedeKeuze(VRAGEN[R.lijst[R.i]]))); await p.waitForTimeout(300); }
       assert.ok(await p.evaluate(() => !!S.stempel['1L3']), 'toets alles goed: geen stempel');
       await p.evaluate(() => document.querySelectorAll('.feest').forEach(f => f.remove()));
       // proefexamen met 10 fouten: niet geslaagd, foutenlijst
       await p.click('#logo'); await p.click('[data-ex="vvn"]'); await p.waitForTimeout(100);
       await foto(p, breed + '-8-examen', true);
-      let i = 0; while (await p.evaluate(() => SCHERM === 'spel')) { await p.evaluate(f => { const q = VRAGEN[R.lijst[R.i]]; document.querySelector('[data-k="' + (f ? (q.a + 1) % q.o.length : q.a) + '"]').click(); }, i < 10); i++; await p.waitForTimeout(280); }
+      let i = 0; while (await p.evaluate(() => SCHERM === 'spel')) { await p.evaluate(f => { const q = VRAGEN[R.lijst[R.i]]; R.kies(f ? fouteKeuze(q) : goedeKeuze(q)); }, i < 10); i++; await p.waitForTimeout(280); }
       assert.strictEqual(i, 25, 'examen heeft geen 25 vragen');
       assert.ok(await p.evaluate(() => R.gehaald === false && document.querySelectorAll('.fouten .kaart').length === 10), 'examen: uitslag klopt niet');
       await foto(p, breed + '-9-examenuitslag', true);

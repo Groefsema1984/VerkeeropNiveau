@@ -25,12 +25,16 @@ t('onverhard laat verhard voor', { soort: 'gelijk', onverhard: 'o', wie: [w('A',
 t('rotonde met haaientanden: wie erop rijdt gaat voor', { soort: 'rotonde', wie: [w('A', 'auto', 'z', 'rd'), w('B', 'auto', 'z', 'rd', { opRotonde: true })] }, 'BA');
 t('rotonde zonder haaientanden: rechts gaat voor', { soort: 'rotonde', haaientanden: false, wie: [w('A', 'auto', 'z', 'rd'), w('B', 'auto', 'z', 'rd', { opRotonde: true })] }, 'AB');
 // alle gemaakte vragen: volgorde nog een keer nagerekend en het goede antwoord staat in de opties
-let gecheckt = 0;
+let gecheckt = 0; const soorten = {};
 for (const q of Object.values(A.VRAGEN)) if (q.beeld && q.beeld.kruis && q.id.includes('-v')) {
   const r = A.voorrangVolgorde(q.beeld.kruis); assert.ok(r, q.id + ': geen volgorde');
-  const goed = q.beeld.kruis.soort === 'rotonde' ? r.volgorde[0].l : r.volgorde.map(w => w.l).join(' – ');
-  assert.strictEqual(q.o[q.a], goed, q.id + ': antwoord klopt niet'); gecheckt++;
+  const volgorde = r.volgorde.map(w => w.l).join(' – ');
+  if (q.t === 'volg') assert.strictEqual(q.o.map(x => x[0]).join(' – '), volgorde, q.id + ': volgorde klopt niet');
+  else if (q.t === 'klik') { assert.strictEqual(q.o[q.a], r.volgorde[0].l, q.id + ': wie eerst klopt niet'); for (const l of q.o) assert.ok(q.beeld.kruis.wie.some(w => w.l === l), q.id + ': ' + l + ' staat niet in de tekening'); }
+  else assert.strictEqual(q.o[q.a], q.beeld.kruis.soort === 'rotonde' ? r.volgorde[0].l : volgorde, q.id + ': antwoord klopt niet');
+  soorten[q.t] = (soorten[q.t] || 0) + 1; gecheckt++;
   assert.ok(q.u && q.u.length > 20, q.id + ': geen uitleg');
 }
 assert.ok(gecheckt >= 100, 'te weinig kruispuntvragen: ' + gecheckt);
-console.log('voorrang: ' + n + ' situaties goed, ' + gecheckt + ' kruispuntvragen nagerekend');
+assert.ok(soorten.mk >= 20 && soorten.klik >= 20 && soorten.volg >= 8, 'te weinig afwisseling: ' + JSON.stringify(soorten));
+console.log('voorrang: ' + n + ' situaties goed, ' + gecheckt + ' kruispuntvragen nagerekend ' + JSON.stringify(soorten));

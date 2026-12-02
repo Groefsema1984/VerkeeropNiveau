@@ -97,7 +97,7 @@ function voertuig(soort, kleur) {
   }
   return '';
 }
-function labelSvg(t, x, y) { return `<g class="lbl"><circle cx="${x}" cy="${y}" r="10" fill="#fff" stroke="#0C1D48" stroke-width="2"/><text x="${x}" y="${y + 4.5}" text-anchor="middle" font-family="Lexend,Arial,sans-serif" font-weight="700" font-size="13" fill="#0C1D48">${t}</text></g>`; }
+function labelSvg(t, x, y) { return `<g class="lbl"><circle class="raak" cx="${x}" cy="${y}" r="22" fill="transparent"/><circle cx="${x}" cy="${y}" r="10" fill="#fff" stroke="#0C1D48" stroke-width="2"/><text x="${x}" y="${y + 4.5}" text-anchor="middle" font-family="Lexend,Arial,sans-serif" font-weight="700" font-size="13" fill="#0C1D48">${t}</text></g>`; }
 
 // ---------- kruispunt van bovenaf ----------
 // spec: { soort:'gelijk'|'voorrang'|'rotonde', armen:['n','o','z','w'], hoofd:'nz'|'wo' (de voorrangsweg),
@@ -154,8 +154,8 @@ function kruispuntSvg(k) {
     if (w.opRotonde) { // rijdt al op de rotonde, net vóór de plek waar de ander de rotonde op wil
       const h0 = RICHTING[w.van], t = 128 * Math.PI / 180, R = B + 12;
       const [px, py] = draai(150 + R * Math.cos(t), 150 + R * Math.sin(t), h0);
-      dat.push(`<g transform="translate(${px} ${py}) rotate(${128 + h0})">${voertuig(w.soort, w.kleur)}</g>`);
-      const [lx, ly] = draai(150 + (R + 34) * Math.cos(t), 150 + (R + 34) * Math.sin(t), h0); if (w.l) dat.push(labelSvg(w.l, lx, ly));
+      const [lx, ly] = draai(150 + (R + 34) * Math.cos(t), 150 + (R + 34) * Math.sin(t), h0);
+      dat.push(`<g${w.l ? ` data-wie="${w.l}"` : ''}><g transform="translate(${px} ${py}) rotate(${128 + h0})">${voertuig(w.soort, w.kleur)}</g>${w.l ? labelSvg(w.l, lx, ly) : ''}</g>`);
       continue;
     }
     const h = RICHTING[w.van]; const fietser = w.soort === 'fiets' || w.soort === 'brommer' && w.fietspad; const voet = w.soort === 'voetganger';
@@ -177,8 +177,9 @@ function kruispuntSvg(k) {
       pijl = `<g transform="rotate(${h} 150 150)"><path d="${d}" fill="none" stroke="#0C1D48" stroke-width="3.2" stroke-dasharray="7 5" stroke-linecap="round" marker-end="url(#vp)" opacity=".85"/></g>`;
     }
     const rot = voet ? h - 90 : h;
-    dat.push(pijl + `<g transform="translate(${px} ${py}) rotate(${rot})">${voertuig(w.soort, w.kleur)}</g>`);
-    if (w.l) { const off = w.soort === 'fiets' || w.soort === 'brommer' || voet ? 18 : 26; const [lx, ly2] = draai(x + (fietser || voet ? off : -off - 4), y + 6, h); dat.push(labelSvg(w.l, lx, ly2)); }
+    let lbl = '';
+    if (w.l) { const off = w.soort === 'fiets' || w.soort === 'brommer' || voet ? 18 : 26; const [lx, ly2] = draai(x + (fietser || voet ? off : -off - 4), y + 6, h); lbl = labelSvg(w.l, lx, ly2); }
+    dat.push(pijl + `<g${w.l ? ` data-wie="${w.l}"` : ''}><g transform="translate(${px} ${py}) rotate(${rot})">${voertuig(w.soort, w.kleur)}</g>${lbl}</g>`);
   }
   // lichten
   if (k.lichten) for (const a of armen) s += arm(a, `<g transform="translate(${150 + B + (fp ? F + 12 : 14)} ${150 + B + 8})"><rect x="-5" y="-13" width="10" height="26" rx="3" fill="#1b1f2a"/><circle cx="0" cy="-7" r="3" fill="${(k.lichten[a] || '') === 'rood' ? '#E0322F' : '#4a2a2a'}"/><circle cx="0" cy="0" r="3" fill="${(k.lichten[a] || '') === 'oranje' ? '#F2B21B' : '#4a422a'}"/><circle cx="0" cy="7" r="3" fill="${(k.lichten[a] || '') === 'groen' ? '#2EA44F' : '#2a4a32'}"/></g>`);
@@ -216,10 +217,11 @@ function wegSvg(w) {
   for (const p of (w.wie || [])) {
     const laag = L[p.baan || 'rechts'] || L.rechts; const cy = laag.y + laag.h / 2 + (p.dy || 0);
     const rot = p.richting === 'w' ? 270 : p.richting === 'n' ? 0 : p.richting === 's' ? 180 : 90;
-    dat += `<g transform="translate(${p.x} ${cy}) rotate(${rot})">${voertuig(p.soort, p.kleur)}</g>`;
+    dat += `<g${p.l ? ` data-wie="${p.l}"` : ''}><g transform="translate(${p.x} ${cy}) rotate(${rot})">${voertuig(p.soort, p.kleur)}</g>`;
     if (p.deur) dat += `<path d="M${p.x - 6} ${cy - 11} l-12 -12" stroke="${p.kleur || '#2F6FB3'}" stroke-width="3.5" stroke-linecap="round"/>`;
     if (p.licht) dat += `<path d="M${p.x + 16} ${cy} l46 -12 v24 Z" fill="rgba(255,240,170,.35)"/>`;
     if (p.l) dat += labelSvg(p.l, p.x, cy - (p.soort === 'fiets' || p.soort === 'voetganger' || p.soort === 'brommer' ? 18 : 24));
+    dat += '</g>';
   }
   if (w.dodehoek) { const v = w.wie.find(x => x.soort === 'vrachtwagen'); if (v) { const cy = L.rechts.y + 22; dat = `<path d="M${v.x - 30} ${cy + 15} L${v.x + 44} ${cy + 15} L${v.x + 60} ${cy + 70} L${v.x - 40} ${cy + 70} Z" fill="rgba(224,50,47,.28)" stroke="#E0322F" stroke-dasharray="5 4"/><path d="M${v.x + 46} ${cy - 15} L${v.x + 80} ${cy - 22} L${v.x + 80} ${cy + 22} L${v.x + 46} ${cy + 15} Z" fill="rgba(224,50,47,.28)" stroke="#E0322F" stroke-dasharray="5 4"/>` + dat; } }
   return `<svg class="scene" viewBox="0 0 400 ${H}" role="img" aria-label="Weg van bovenaf">${s}${dat}</svg>`;
