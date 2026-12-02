@@ -149,7 +149,7 @@ const VARIA = {
   '5S3': [
     { k: 'x1', t: 'volg', v: 'Je ziet een ongeluk met een gewonde. Zet in de goede volgorde.', o: ['Zorg dat je zelf veilig bent', 'Bel 112', 'Stel de gewonde gerust en houd hem warm', 'Wissel namen en adressen uit'], u: 'Eerst je eigen veiligheid, dan hulp inschakelen, dan helpen. Gegevens uitwisselen komt later.' },
     { k: 'x2', t: 'in', v: 'Welk nummer bel je bij een ongeluk met gewonden?', a: ['112'], u: '112 is het alarmnummer voor ambulance, brandweer en politie.' },
-    { k: 'x3', t: 'mm', v: 'Wat doe je bij een gewonde?', o: ['Geruststellen', 'Warm houden', 'Niet onnodig verplaatsen', 'Snel overeind trekken'], a: [0, 1, 2], u: 'Gerust stellen, warm houden en niet verplaatsen als het niet nodig is.' },
+    { k: 'x3', t: 'mm', v: 'Wat doe je bij een gewonde?', o: ['Geruststellen', 'Warm houden', 'Niet onnodig verplaatsen', 'Snel overeind trekken'], a: [0, 1, 2], u: 'Geruststellen, warm houden en niet verplaatsen als het niet nodig is.' },
   ],
   '5S4': [
     { k: 'x1', t: 'mm', v: 'Wie zijn kwetsbaar in het verkeer?', o: ['Voetgangers', 'Fietsers', 'Ouderen en kinderen', 'Vrachtwagenchauffeurs'], a: [0, 1, 2], u: 'Wie geen kooi om zich heen heeft of minder snel reageert, raakt bij een botsing het snelst gewond.' },
