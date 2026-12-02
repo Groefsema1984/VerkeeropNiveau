@@ -1,0 +1,11 @@
+{
+  "name": "verkeer-op-niveau",
+  "private": true,
+  "description": "Verkeer op Niveau: verkeersregels, borden en voorrang oefenen",
+  "scripts": {
+    "bouw": "python3 src/build.py",
+    "test": "node tests/inhoud.test.js && node tests/voorrang.test.js",
+    "rook": "node tests/rook.test.js",
+    "gezin": "node tests/gezin.test.mjs"
+  }
+}

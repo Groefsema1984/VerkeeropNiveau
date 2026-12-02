@@ -1,0 +1,100 @@
+/* ===== Schermen ===== */
+let SCHERM = 'home', R = null, OUDER_OPEN = false, PIN_IN = '';
+const app = () => $('#app');
+function ster(vul) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.3 5.7 21l1.6-7.1L1.9 9.1l7.2-.7z" fill="' + (vul ? 'var(--goud)' : 'none') + '" stroke="' + (vul ? '#a8800f' : '#c8c4ba') + '" stroke-width="1.6" stroke-linejoin="round"/></svg>'; }
+function go(s, a, b) {
+  s = gezinBlok(s); SCHERM = s; try { speechSynthesis.cancel(); } catch (e) { } if (R && R.klok) clearInterval(R.klok);
+  window.scrollTo(0, 0); document.body.dataset.scherm = s; profiel(); band('');
+  ({ welkom: schWelkom, home: schHome, niveau: schNiveau, les: schLes, spel: schSpel, uitslag: schUitslag, ouder: schOuder, gezinKoppel: schGezinKoppel, gezinGesloten: schGezinGesloten })[s](a, b);
+}
+function profiel() {
+  const p = $('#profiel'); if (!p) return;
+  p.innerHTML = S.naam ? '<span class="chip" title="Sterren">' + ster(1) + ' ' + S.sterren + '</span><button class="chip knopje" id="stemknop" aria-pressed="' + S.stem + '" aria-label="Voorlezen aan of uit">' + (S.stem ? '🔊' : '🔇') + '</button><button class="chip knopje" id="ouderknop">Ouders</button>' : '';
+  const st = $('#stemknop'); if (st) st.onclick = () => { S.stem = !S.stem; bewaar(); profiel(); };
+  const ok = $('#ouderknop'); if (ok) ok.onclick = () => go('ouder');
+}
+function band(eyb, titel, tekst) { const b = $('#bandhero'); if (!b) return; b.innerHTML = titel ? '<div class="eyb">' + eyb + '</div><h1>' + titel + '</h1>' + (tekst ? '<p>' + tekst + '</p>' : '') : ''; }
+function nlDatum(d) { try { return new Date(d + 'T12:00').toLocaleDateString('nl-NL', { day: 'numeric', month: 'long' }); } catch (e) { return d; } }
+
+// ---------- welkom ----------
+const KLASSEN = [['Groep 3', 1], ['Groep 4', 1], ['Groep 5', 2], ['Groep 6', 2], ['Groep 7', 3], ['Groep 8', 4], ['Klas 1', 5], ['Klas 2', 5], ['Klas 3', 6], ['Klas 4', 6]];
+function schWelkom() {
+  band('Groep 3 tot en met klas 4', 'Veilig op weg', 'Leer de regels, de borden en de voorrang. Van oversteken tot het verkeersexamen en de brommer.');
+  app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Welkom</span><h1>Verkeer op Niveau</h1><p class="zacht">Hoe heet jij?</p><input class="invoer" id="nm" maxlength="20" autocomplete="off" spellcheck="false" style="text-align:center">' +
+    '<p class="zacht" style="margin:4px 0 0">In welke groep of klas zit je?</p><select class="invoer" id="kl" style="text-align:center">' + KLASSEN.map(([k, n]) => '<option value="' + n + '">' + k + '</option>').join('') + '</select>' +
+    '<button class="knop groot" id="ok">Start</button>' + (gezinAan() ? '<button class="terug" id="gzWelkom" style="margin-top:8px">Ik heb een koppelcode van mijn ouder</button>' : '') + '</div></div>';
+  $('#kl').value = '3';
+  const ok = () => { const v = $('#nm').value.trim(); if (!v) { $('#nm').focus(); return; } S.naam = v.slice(0, 20); S.niveau = +$('#kl').value || 1; bewaar(); zeg('Welkom, ' + S.naam + '!'); go('home'); };
+  $('#ok').onclick = ok; const gzw = $('#gzWelkom'); if (gzw) gzw.onclick = () => go('gezinKoppel'); $('#nm').addEventListener('keydown', e => { if (e.key === 'Enter') ok(); }); $('#nm').focus();
+}
+
+// ---------- dashboard ----------
+function schHome() {
+  if (!S.naam) { go('welkom'); return; }
+  const d = vandaag(), gedaan = Math.min(3, S.dag[d] || 0);
+  const aan = aanbevolen();
+  band(NIVEAUS[(S.niveau || 1) - 1].naam + ' · ' + NIVEAUS[(S.niveau || 1) - 1].titel, 'Hallo ' + esc(S.naam) + '!', 'Lees een korte les en oefen daarna. Zo word je stap voor stap een slimme verkeersdeelnemer.');
+  let h = '<div class="wrap"><div class="dash"><div>';
+  if (S.examendatum && !S.dicht.n3) {
+    const n = Math.round((new Date(S.examendatum + 'T12:00') - new Date(d + 'T12:00')) / DAG);
+    if (n >= 0) h += '<div class="kaart overhoring" style="margin-bottom:18px"><div class="rij"><div><span class="eyebrow">Verkeersexamen</span><h2 style="font-size:24px;margin-top:4px">Oefen voor je examen</h2><p class="zacht klein" style="margin:4px 0 0">Doe het proefexamen: 25 vragen, 16 goed is geslaagd.</p></div><span class="sp"></span><div class="aftel"><span class="n">' + n + '</span><span class="klein">' + (n === 0 ? 'vandaag is<br>het examen' : n === 1 ? 'dag tot<br>het examen' : 'dagen tot<br>het examen') + '</span></div><button class="knop" data-ex="vvn">Proefexamen</button></div></div>';
+  }
+  if (aan) h += '<div class="kaart" style="margin-bottom:18px"><span class="eyebrow">Hier ga je verder</span><div class="rij" style="margin-top:6px"><div><h2 style="font-size:24px">' + esc(aan.naam) + '</h2><p class="zacht klein" style="margin:4px 0 0">' + NIVEAUS[aan.n - 1].naam + ' · ' + DOMNAAM[aan.d] + ' · ' + pctGekend(aan.items) + '% gekend</p></div><span class="sp"></span>' + (S.gelezen[aan.id] ? '' : '<button class="knop zacht" data-les="' + aan.id + '">Eerst de les</button>') + '<button class="knop" data-oef="' + aan.id + '">Oefenen</button></div><div style="margin-top:12px">' + balk(aan.items) + '</div></div>';
+  h += '<div class="sectie">Niveaus <small>alles staat open, kies wat je wilt</small></div><div class="niveaus">';
+  for (const N of NIVEAUS) {
+    if (S.dicht['n' + N.nr]) continue; const ids = idsVanNiveau(N.nr);
+    h += '<button class="niv' + (N.nr === S.niveau ? ' eigen' : '') + '" data-n="' + N.nr + '"><span class="nr">' + N.nr + '</span><span class="gr">' + N.naam + '</span><h3>' + N.titel + '</h3><span class="zacht klein">' + N.sub + '</span>' + (N.nr === S.niveau ? '<span class="tip">Jouw niveau</span>' : '') + '<span class="pctrij"><b>' + pctGevuld(ids) + '%</b><span class="zacht">' + ldVanNiveau(N.nr).length + ' lessen · ' + ids.length + ' vragen</span></span>' + balk(ids) + '</button>';
+  }
+  h += '</div><div class="legenda" style="margin-top:12px"><span><i style="background:var(--s0)"></i>nog niet geoefend</span><span><i style="background:var(--s1)"></i>bezig</span><span><i style="background:var(--s2)"></i>gekend</span><span><i style="background:var(--s3)"></i>beheerst</span></div>';
+  const ex = Object.entries(EXAMENS).filter(([, e]) => !S.dicht['n' + e.niveau]);
+  if (ex.length) h += '<div class="sectie">Proefexamens</div><div class="examens">' + ex.map(([k, e]) => '<button class="ld" data-ex="' + k + '"><span class="dom">' + NIVEAUS[e.niveau - 1].naam + '</span><b>' + e.naam + '</b><small>' + e.aantal + ' vragen' + (e.minuten ? ' · ' + e.minuten + ' minuten' : '') + ' · geslaagd bij ' + e.goed + ' goed</small>' + (S.best['ex:' + k] != null ? '<small>Beste score: ' + S.best['ex:' + k] + ' goed</small>' : '') + (S.stempel['ex:' + k] ? '<span class="stempel">GESLAAGD</span>' : '') + '</button>').join('') + '</div>';
+  h += '</div><aside style="display:flex;flex-direction:column;gap:18px"><div class="kaart"><span class="eyebrow">Dagmissie</span><p style="margin:6px 0 10px">Doe vandaag drie oefenrondes. Dat is goed voor 30 extra punten.</p><div class="stip">' + [0, 1, 2].map(i => '<i class="' + (i < gedaan ? 'aan' : '') + '"></i>').join('') + '</div></div>' +
+    '<div class="kaart"><span class="eyebrow">Sterren</span><div class="sterren" style="margin:8px 0">' + Array.from({ length: 10 }, (_, i) => ster(i < S.sterren % 10 || (S.sterren && S.sterren % 10 === 0))).join('') + '</div><p class="klein zacht" style="margin:0">' + S.meter + ' van de ' + PER_STER + ' punten tot je volgende ster. Je hebt er ' + S.sterren + '.</p></div>' +
+    '<div class="kaart"><span class="eyebrow">Wat ken je al?</span><p class="klein zacht" style="margin:4px 0 0">Tot en met jouw niveau</p><div class="cats" style="margin-top:10px">' + DOMEINEN.map(([dm, n]) => { const ids = idsVanDomein(dm, Math.max(S.niveau || 1, 1)); return ids.length ? '<div class="cat"><b>' + n + '</b>' + balk(ids) + '<span>' + pctGekend(ids) + '%</span></div>' : ''; }).join('') + '</div></div></aside></div></div>';
+  app().innerHTML = h;
+  document.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { piep('tik'); go('niveau', +b.dataset.n); });
+  document.querySelectorAll('[data-les]').forEach(b => b.onclick = () => { piep('tik'); go('les', b.dataset.les); });
+  document.querySelectorAll('[data-oef]').forEach(b => b.onclick = () => { piep('tik'); startRonde(LD[b.dataset.oef], 'oef'); });
+  document.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => { piep('tik'); startExamen(b.dataset.ex); });
+}
+
+// ---------- niveau ----------
+function schNiveau(n) {
+  const N = NIVEAUS[n - 1]; if (S.dicht['n' + n]) { go('home'); return; }
+  const ids = idsVanNiveau(n);
+  band(N.naam, N.titel, N.sub);
+  let h = '<div class="wrap"><div class="rij" style="margin-bottom:14px"><button class="terug" data-terug>← Terug</button><span class="sp"></span><span class="chip">' + pctGevuld(ids) + '% gevuld</span></div>';
+  if (n !== S.niveau) h += '<div class="rij" style="margin-bottom:14px"><button class="knop klein zacht" id="mijn">Dit is mijn niveau</button></div>';
+  for (const [dm, dn] of DOMEINEN) {
+    const lds = ldVanNiveau(n).filter(l => l.d === dm && !ldDicht(l)); if (!lds.length) continue;
+    h += '<div class="sectie">' + dn + '</div><div class="lds">' + lds.map(l => '<button class="ld" data-ld="' + l.id + '"><b>' + esc(l.naam) + '</b><small>' + l.items.length + ' vragen · ' + pctGekend(l.items) + '% gekend' + (S.gelezen[l.id] ? ' · les gelezen' : '') + '</small>' + balk(l.items) + (S.stempel[l.id] ? '<span class="stempel">TOETS GEHAALD</span>' : '') + '</button>').join('') + '</div>';
+  }
+  const ex = Object.entries(EXAMENS).filter(([, e]) => e.niveau === n);
+  if (ex.length) h += '<div class="sectie">Proefexamen</div><div class="examens">' + ex.map(([k, e]) => '<button class="ld" data-ex="' + k + '"><b>' + e.naam + '</b><small>' + esc(e.uitleg) + '</small>' + (S.stempel['ex:' + k] ? '<span class="stempel">GESLAAGD</span>' : '') + '</button>').join('') + '</div>';
+  h += '<p class="kd" style="margin-top:24px">Past bij: ' + esc(N.kd) + '</p></div>';
+  app().innerHTML = h;
+  document.querySelector('[data-terug]').onclick = () => go('home');
+  const m = $('#mijn'); if (m) m.onclick = () => { S.niveau = n; bewaar(); toast('Je niveau is nu ' + N.naam); go('niveau', n); };
+  document.querySelectorAll('[data-ld]').forEach(b => b.onclick = () => { piep('tik'); go('les', b.dataset.ld); });
+  document.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => { piep('tik'); startExamen(b.dataset.ex); });
+}
+
+// ---------- les ----------
+function schLes(id) {
+  const ld = LD[id]; const N = NIVEAUS[ld.n - 1];
+  const voorbeeld = ld.items.map(i => VRAGEN[i]).find(q => q.beeld && !q.beeld.bord) || ld.items.map(i => VRAGEN[i]).find(q => q.beeld);
+  const borden = (ld.borden || []).slice(0, 8);
+  band(N.naam + ' · ' + DOMNAAM[ld.d], esc(ld.naam), '');
+  let h = '<div class="wrap"><div class="rij" style="margin-bottom:14px"><button class="terug" data-terug>← Terug</button><span class="sp"></span><span class="chip">' + pctGekend(ld.items) + '% gekend</span></div>' +
+    '<div class="lesblok"><div class="kaart les"><div class="rij" style="margin-bottom:10px"><span class="eyebrow">De les</span><span class="sp"></span><button class="voorlees" id="lees">🔊 Voorlezen</button></div><ol>' + ld.les.map(p => '<li>' + esc(p) + '</li>').join('') + '</ol>' +
+    (borden.length ? '<div class="beeld bordbeeld" style="justify-content:flex-start;margin-top:8px">' + borden.map(b => '<figure style="margin:0;width:110px;text-align:center">' + bordSvg(b, 76) + '<figcaption class="klein zacht" style="font-size:12px;line-height:1.25">' + esc(BORDEN[b][0]) + '</figcaption></figure>').join('') + '</div>' : '') + '</div>' +
+    '<div style="display:flex;flex-direction:column;gap:14px">' + (voorbeeld && voorbeeld.beeld && !voorbeeld.beeld.bord ? beeldSvg(voorbeeld.beeld) : '') +
+    '<div class="kaart"><span class="eyebrow">Oefenen</span><p class="klein" style="margin:6px 0 10px">' + ld.items.length + ' vragen. Wat je fout doet, komt vaker terug. Na een paar dagen vragen we het nog eens, zodat je het echt onthoudt.</p><div class="pctrij"><b>' + pctGekend(ld.items) + '%</b><span class="zacht">gekend</span></div>' + balk(ld.items) +
+    '<div class="rij" style="margin-top:12px"><button class="knop" id="oef">Slim oefenen</button><button class="knop zacht" id="toets">Toets</button></div><p class="klein zacht" style="margin:10px 0 0">' + (S.stempel[ld.id] ? 'Je hebt de toets gehaald. Je mag hem altijd opnieuw doen.' : 'Bij de toets krijg je pas aan het eind je uitslag. Met 80% goed haal je een stempel.') + '</p></div></div></div></div>';
+  app().innerHTML = h;
+  S.gelezen[id] = true; bewaar();
+  document.querySelector('[data-terug]').onclick = () => go('niveau', ld.n);
+  $('#lees').onclick = () => { const was = S.stem; S.stem = true; zeg(ld.les.join(' ')); S.stem = was; };
+  $('#oef').onclick = () => startRonde(ld, 'oef');
+  $('#toets').onclick = () => startRonde(ld, 'toets');
+}

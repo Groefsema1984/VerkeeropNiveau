@@ -1,0 +1,109 @@
+/* ===== Motor: vragen opbouwen, voortgang, beheersing en slim herhalen ===== */
+// ---------- alle vragen klaarzetten ----------
+const VRAGEN = {}; // id -> vraag
+const LD = {};     // id -> leerdoel (met .items = vraag-id's)
+function hashTekst(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function bordVragen(ld) {
+  const uit = [], lijst = ld.borden || [];
+  for (const b of lijst) {
+    const rnd = zaadRnd(hashTekst(ld.id + b));
+    const [naam, soort] = BORDEN[b];
+    const zelfde = lijst.filter(x => x !== b && BORDEN[x][1] === soort), rest = Object.keys(BORDEN).filter(x => x !== b && !zelfde.includes(x) && BORDEN[x][0] !== naam);
+    const pak = (pool, n) => { pool = pool.slice(); const u = []; while (u.length < n && pool.length) u.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]); return u; };
+    let fout = pak(zelfde, 2); if (fout.length < 2) fout = fout.concat(pak(rest.filter(x => BORDEN[x][1] === soort), 2 - fout.length)); if (fout.length < 2) fout = fout.concat(pak(rest, 2 - fout.length));
+    uit.push({ id: ld.id + '-b-' + b, ld: ld.id, t: 'mk', v: 'Wat betekent dit bord?', beeld: { bord: b }, o: [naam].concat(fout.map(x => BORDEN[x][0])), a: 0, u: 'Dit is een ' + BORDSOORT[soort].toLowerCase() + ': ' + naam.charAt(0).toLowerCase() + naam.slice(1) + '.', bordId: b });
+    uit.push({ id: ld.id + '-w-' + b, ld: ld.id, t: 'mk', v: 'Welk bord betekent: ' + naam.charAt(0).toLowerCase() + naam.slice(1) + '?', o: ['bord:' + b].concat(fout.map(x => 'bord:' + x)), a: 0, u: 'Dit is het goede bord: ' + naam.charAt(0).toLowerCase() + naam.slice(1) + '. Let op de vorm en de kleur.', bordId: b });
+  }
+  return uit;
+}
+function bouwVragen() {
+  for (const ld of LEERDOELEN) {
+    ld.items = []; LD[ld.id] = ld;
+    const lijst = [];
+    for (const [k, v, o, u, beeld] of (VRAGENLIJST[ld.id] || [])) lijst.push({ id: ld.id + '-' + k, ld: ld.id, t: 'mk', v, o, a: 0, u, beeld });
+    lijst.push(...bordVragen(ld));
+    if (ld.voorrang) lijst.push(...maakVoorrangVragen(Object.assign({ zaad: hashTekst(ld.id), ld: ld.id, prefix: ld.id + '-v' }, ld.voorrang)));
+    for (const q of lijst) { if (VRAGEN[q.id]) throw new Error('dubbele vraag ' + q.id); VRAGEN[q.id] = q; ld.items.push(q.id); }
+  }
+}
+bouwVragen();
+const ldVanNiveau = n => LEERDOELEN.filter(l => l.n === n);
+const idsVanNiveau = n => [].concat(...ldVanNiveau(n).map(l => l.items));
+const idsVanDomein = (d, tot) => [].concat(...LEERDOELEN.filter(l => l.d === d && (!tot || l.n <= tot)).map(l => l.items));
+
+// ---------- toestand ----------
+const SLEUTEL = 'verkeeropniveau-v1', DAG = 864e5;
+function nieuweToestand() { return { v: 1, naam: '', niveau: 0, pt: 0, meter: 0, sterren: 0, w: {}, best: {}, toetsen: [], stempel: {}, gelezen: {}, dag: {}, missie: {}, dicht: {}, examendatum: '', pin: '', stem: true }; }
+let S = nieuweToestand();
+function laadToestand() { try { const r = localStorage.getItem(SLEUTEL); if (r) { const o = JSON.parse(r); if (o && o.v) S = Object.assign(nieuweToestand(), o); } } catch (e) { } }
+function bewaar() { S.upd = Date.now(); gezinVuil(); try { localStorage.setItem(SLEUTEL, JSON.stringify(S)); } catch (e) { } }
+function vandaag(t) { const d = t ? new Date(t) : new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+
+// ---------- beheersing per vraag ----------
+// 0 nieuw · 1 bezig · 2 gekend (2x achter elkaar goed) · 3 beheerst (na een paar dagen nog goed, of goed in een toets)
+const HERHAAL = [2, 5, 12, 30];
+function wst(id) { return S.w[id] || (S.w[id] = { g: 0, f: 0, r: 0 }); }
+function stap(id) { const x = S.w[id]; if (!x || (!x.g && !x.f)) return 0; if (x.b) return 3; if (x.r >= 2) return 2; return 1; }
+function noteer(id, goed) {
+  const x = wst(id), nu = Date.now(); x.t = nu;
+  gezinEvent({ t: 'antw', id, goed: !!goed });
+  if (!goed) { x.f++; x.r = 0; x.b = false; x.k = 0; x.h = 0; x.due = 0; return; }
+  x.g++; x.r++;
+  if (x.r >= 2 && !x.k) { x.k = nu; x.h = 0; x.due = nu + HERHAAL[0] * DAG; }
+  else if (x.k && x.due && nu >= x.due) { x.h = (x.h || 0) + 1; x.b = true; x.due = nu + HERHAAL[Math.min(x.h, HERHAAL.length - 1)] * DAG; }
+}
+function toetsGoed(id) { gezinEvent({ t: 'toets', id, goed: true }); const x = wst(id); x.g++; x.r = Math.max(x.r, 2); x.b = true; x.k = x.k || Date.now(); x.h = Math.max(x.h || 0, 1); x.due = Date.now() + HERHAAL[1] * DAG; }
+function isDue(id) { const x = S.w[id]; return !!(x && x.k && x.due && Date.now() >= x.due); }
+function telling(ids) { const t = [0, 0, 0, 0]; for (const id of ids) t[stap(id)]++; t.n = ids.length; return t; }
+function pctGekend(ids) { const t = telling(ids); return t.n ? Math.round(100 * (t[2] + t[3]) / t.n) : 0; }
+function pctGevuld(ids) { const t = telling(ids); return t.n ? Math.round(100 * (t[3] + t[2] * 0.75 + t[1] * 0.25) / t.n) : 0; }
+function balk(ids) { const t = telling(ids), n = t.n || 1; return '<div class="balk"><i class="s3" style="width:' + (100 * t[3] / n) + '%"></i><i class="s2" style="width:' + (100 * t[2] / n) + '%"></i><i class="s1" style="width:' + (100 * t[1] / n) + '%"></i></div>'; }
+function ldDicht(ld) { return !!(S.dicht['n' + ld.n] || S.dicht[ld.id]); }
+function aanbevolen() {
+  const start = S.niveau || 1;
+  for (let n = start; n <= 6; n++) for (const ld of ldVanNiveau(n)) if (!ldDicht(ld) && pctGekend(ld.items) < 80) return ld;
+  for (let n = 1; n < start; n++) for (const ld of ldVanNiveau(n)) if (!ldDicht(ld) && pctGekend(ld.items) < 80) return ld;
+  return null;
+}
+
+// ---------- punten, sterren, dagmissie ----------
+const PER_STER = 100;
+let STERWACHT = 0;
+function punten(n) { if (n <= 0) return; S.pt += n; S.meter += n; while (S.meter >= PER_STER) { S.meter -= PER_STER; S.sterren++; STERWACHT++; } bewaar(); }
+function rondeKlaar() { const d = vandaag(); S.dag[d] = (S.dag[d] || 0) + 1; if (S.dag[d] >= 3 && !S.missie[d]) { S.missie[d] = true; punten(30); setTimeout(() => toast('Dagmissie volbracht: +30 punten!'), 300); } bewaar(); sync(); }
+
+// ---------- adaptief kiezen ----------
+function gewicht(id) { const s = stap(id); if (s === 0) return 3; if (s === 1) return S.w[id].r === 0 && S.w[id].f ? 7 : 5; if (s === 2) return isDue(id) ? 5 : 1.2; return isDue(id) ? 4 : 0.4; }
+function kiesRonde(ids, n) {
+  // hooguit 5 nieuwe vragen tegelijk; een vraag komt hooguit 2 keer in een ronde
+  const bezig = ids.filter(id => stap(id) === 1).length;
+  const nieuw = ids.filter(id => stap(id) === 0); const ruimte = Math.max(2, 5 - bezig);
+  const toegestaan = new Set(ids.filter(id => stap(id) !== 0).concat(schud(nieuw).slice(0, ruimte)));
+  const pool = ids.filter(id => toegestaan.has(id));
+  const uit = []; let vorige = null;
+  for (let i = 0; i < n; i++) {
+    let tot = 0; const w = pool.map(id => { let g = gewicht(id); if (id === vorige) g = 0; if (uit.filter(x => x === id).length >= 2) g = 0; tot += g; return g; });
+    if (!tot) break; let r = Math.random() * tot, k = 0; while (r > w[k] && k < pool.length - 1) { r -= w[k]; k++; }
+    uit.push(pool[k]); vorige = pool[k];
+  }
+  return uit;
+}
+// een proefexamen: vragen verdeeld over de leerdoelen van de gekozen niveaus
+function kiesExamen(ex) {
+  const lds = LEERDOELEN.filter(l => ex.uit.includes(l.n));
+  const per = lds.map(l => schud(l.items));
+  const uit = []; let i = 0;
+  while (uit.length < ex.aantal && per.some(p => p.length)) { const p = per[i % per.length]; if (p.length) uit.push(p.shift()); i++; }
+  return schud(uit);
+}
+
+// ---------- hulpjes ----------
+function schud(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+let STEM = null, AC = null;
+function kiesStem() { try { const v = speechSynthesis.getVoices(); STEM = v.find(x => /^nl[-_]NL/i.test(x.lang)) || v.find(x => /^nl/i.test(x.lang)) || null; } catch (e) { } }
+try { speechSynthesis.onvoiceschanged = kiesStem; kiesStem(); } catch (e) { }
+function zeg(t) { if (!S.stem) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'nl-NL'; if (STEM) u.voice = STEM; u.rate = .92; speechSynthesis.speak(u); } catch (e) { } }
+function piep(s) { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const t = AC.currentTime, n = s === 'goed' ? [660, 990] : s === 'ster' ? [523, 659, 784, 1047] : s === 'tik' ? [880] : [300, 220]; n.forEach((f, i) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = s === 'fout' ? 'triangle' : 'sine'; o.frequency.value = f; g.gain.setValueAtTime(.0001, t + i * .08); g.gain.exponentialRampToValueAtTime(.14, t + i * .08 + .02); g.gain.exponentialRampToValueAtTime(.0001, t + i * .08 + .2); o.connect(g); g.connect(AC.destination); o.start(t + i * .08); o.stop(t + i * .08 + .22); }); } catch (e) { } }
+function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2400); }
+const $ = s => document.querySelector(s);
