@@ -1,0 +1,131 @@
+/* ===== Oefenen, toetsen, proefexamens, uitslag en ouderhoek ===== */
+function startRonde(ld, soort) {
+  const lijst = soort === 'toets' ? schud(ld.items).slice(0, Math.min(12, ld.items.length)) : kiesRonde(ld.items, 10);
+  R = { soort, ld, lijst, i: 0, antw: [], naam: (soort === 'toets' ? 'Toets: ' : '') + ld.naam };
+  go('spel');
+}
+function startExamen(k) {
+  const ex = EXAMENS[k];
+  R = { soort: 'examen', ex, exk: k, lijst: kiesExamen(ex), i: 0, antw: [], naam: ex.naam, eind: ex.minuten ? Date.now() + ex.minuten * 60e3 : 0 };
+  go('spel');
+}
+function optieHtml(o) { return o.startsWith('bord:') ? bordSvg(o.slice(5)) : esc(o); }
+function schSpel() {
+  if (!R) { go('home'); return; }
+  const id = R.lijst[R.i], q = VRAGEN[id];
+  if (!R.volg) R.volg = {};
+  const volg = R.volg[R.i] || (R.volg[R.i] = schud(q.o.map((_, k) => k)));
+  const allesBord = q.o.every(o => o.startsWith('bord:'));
+  const metBeeld = !!q.beeld;
+  const stappen = R.lijst.map((_, k) => '<i class="' + (k < R.antw.length ? (R.soort === 'oef' ? (R.antw[k].goed ? 'ok' : 'x') : 'ok') : k === R.i ? 'nu' : '') + '"></i>').join('');
+  let h = '<div class="wrap"><div class="spelkop"><button class="terug" id="stop">✕ Stoppen</button><div class="voortgang">' + stappen + '</div>' + (R.eind ? '<span class="klok" id="klok"></span>' : '<span class="zacht klein">' + (R.i + 1) + ' / ' + R.lijst.length + '</span>') + '</div>' +
+    '<div class="vraagvak' + (metBeeld ? '' : ' zonder') + '">' + (metBeeld ? '<div>' + beeldSvg(q.beeld) + '</div>' : '') +
+    '<div style="display:flex;flex-direction:column;gap:14px"><div><div class="rij" style="margin-bottom:6px"><span class="eyebrow">' + esc(R.naam) + '</span><span class="sp"></span><button class="voorlees" id="lees">🔊</button></div><h2 class="vraag">' + esc(q.v) + '</h2>' + (q.sub ? '<p class="sub">' + esc(q.sub) + '</p>' : '') + '</div>' +
+    '<div class="opties' + (allesBord ? ' borden' : '') + '">' + volg.map((k, nr) => '<button class="optie" data-k="' + k + '" aria-label="Antwoord ' + (nr + 1) + '">' + optieHtml(q.o[k]) + '</button>').join('') + '</div><div id="na"></div></div></div></div>';
+  app().innerHTML = h;
+  $('#stop').onclick = () => { R = null; go('home'); };
+  $('#lees').onclick = () => { const was = S.stem; S.stem = true; zeg(q.v + ' ' + (q.sub || '') + ' ' + volg.map(k => q.o[k].startsWith('bord:') ? '' : q.o[k]).join('. ')); S.stem = was; };
+  if (R.eind) { const tik = () => { const s = Math.max(0, Math.round((R.eind - Date.now()) / 1000)); const k = $('#klok'); if (k) k.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); if (!s) { clearInterval(R.klok); klaar(); } }; R.klok = setInterval(tik, 1000); tik(); }
+  let beantwoord = false;
+  const kies = k => {
+    if (beantwoord) return; beantwoord = true;
+    const goed = k === q.a; R.antw.push({ id, goed, keuze: k });
+    document.querySelectorAll('[data-k]').forEach(b => { b.disabled = true; if (+b.dataset.k === k) b.classList.add('gekozen'); });
+    if (R.soort === 'oef') {
+      noteer(id, goed); if (goed) punten(10);
+      document.querySelectorAll('[data-k]').forEach(b => { if (+b.dataset.k === q.a) b.classList.add('goed'); else if (+b.dataset.k === k) b.classList.add('fout'); });
+      piep(goed ? 'goed' : 'fout');
+      $('#na').innerHTML = '<div class="uitleg ' + (goed ? 'goed' : 'fout') + '"><b>' + (goed ? 'Goed zo!' : 'Niet goed. Het goede antwoord is groen.') + '</b><br>' + esc(q.u || '') + '</div><div class="rij" style="margin-top:12px"><button class="knop" id="verder">' + (R.i + 1 < R.lijst.length ? 'Volgende' : 'Klaar') + '</button></div>';
+      bewaar(); $('#verder').focus(); $('#verder').onclick = volgende;
+    } else { setTimeout(volgende, 250); }
+  };
+  document.querySelectorAll('[data-k]').forEach(b => b.onclick = () => kies(+b.dataset.k));
+  document.onkeydown = e => {
+    if (SCHERM !== 'spel') return;
+    if (!beantwoord && /^[1-4]$/.test(e.key) && volg[+e.key - 1] != null) kies(volg[+e.key - 1]);
+    else if (beantwoord && e.key === 'Enter' && $('#verder')) { e.preventDefault(); volgende(); }
+  };
+  if (S.stem && R.soort === 'oef' && (S.niveau || 1) <= 2) zeg(q.v);
+}
+function volgende() { if (!R) return; R.i++; if (R.i >= R.lijst.length) klaar(); else go('spel'); }
+function klaar() {
+  if (!R || R.klaar) return; R.klaar = true; if (R.klok) clearInterval(R.klok);
+  const goed = R.antw.filter(a => a.goed).length, van = R.lijst.length;
+  if (R.soort !== 'oef') {
+    for (const a of R.antw) a.goed ? toetsGoed(a.id) : noteer(a.id, false);
+    const pct = goed / van; const naam = R.soort === 'examen' ? R.ex.naam : 'Toets ' + R.ld.naam;
+    R.gehaald = R.soort === 'examen' ? goed >= R.ex.goed : pct >= 0.8;
+    const sk = R.soort === 'examen' ? 'ex:' + R.exk : R.ld.id;
+    if (R.gehaald && !S.stempel[sk]) { S.stempel[sk] = vandaag(); punten(R.soort === 'examen' ? 100 : 50); }
+    S.best[sk] = Math.max(S.best[sk] || 0, R.soort === 'examen' ? goed : Math.round(100 * pct));
+    S.toetsen.push({ datum: vandaag(), naam, goed, van, gehaald: R.gehaald }); if (S.toetsen.length > 200) S.toetsen = S.toetsen.slice(-200);
+    gezinEvent({ t: 'uitslag', naam, goed, van });
+  }
+  rondeKlaar(); bewaar();
+  go('uitslag');
+}
+function schUitslag() {
+  if (!R) { go('home'); return; }
+  const goed = R.antw.filter(a => a.goed).length, van = R.lijst.length, fout = R.antw.filter(a => !a.goed);
+  const niet = van - R.antw.length; // niet beantwoord (tijd op)
+  let kop, tekst;
+  if (R.soort === 'oef') { kop = goed + ' van de ' + van + ' goed'; tekst = goed === van ? 'Alles goed! Knap gedaan.' : 'Wat fout ging, komt de volgende keer vaker terug.'; }
+  else if (R.soort === 'examen') { kop = R.gehaald ? 'Geslaagd!' : 'Nog niet geslaagd'; tekst = goed + ' van de ' + van + ' goed. Je had er ' + R.ex.goed + ' nodig.' + (niet ? ' ' + niet + ' vragen had je niet meer gemaakt.' : ''); }
+  else { kop = R.gehaald ? 'Toets gehaald!' : 'Toets nog niet gehaald'; tekst = goed + ' van de ' + van + ' goed. Met 80% goed haal je de stempel.'; }
+  let h = '<div class="wrap" style="max-width:980px"><div class="kaart" style="text-align:center"><span class="eyebrow">' + esc(R.naam) + '</span><h1 style="font-size:34px;margin:6px 0">' + kop + '</h1><p class="zacht" style="margin:0 0 14px">' + tekst + '</p><div class="rij" style="justify-content:center">' +
+    (R.ld ? '<button class="knop" id="nog">Nog een ronde</button><button class="knop zacht" id="les">Terug naar de les</button>' : '<button class="knop" id="nogex">Nog een keer</button>') + '<button class="knop zacht" id="thuis">Naar het begin</button></div></div>';
+  if (fout.length && R.soort !== 'oef') h += '<div class="sectie">Dit ging fout</div><div class="fouten">' + fout.map(a => { const q = VRAGEN[a.id]; return '<div class="kaart"><div class="rij" style="align-items:flex-start;gap:16px">' + (q.beeld ? '<div style="flex:0 0 min(300px,100%)">' + beeldSvg(q.beeld) + '</div>' : '') + '<div style="flex:1;min-width:220px"><b>' + esc(q.v) + '</b>' + (q.sub ? '<p class="sub" style="font-size:15px">' + esc(q.sub) + '</p>' : '') + '<p class="klein" style="margin:8px 0 4px">Jouw antwoord: ' + (q.o[a.keuze].startsWith('bord:') ? bordSvg(q.o[a.keuze].slice(5), 44) : esc(q.o[a.keuze])) + '</p><p class="klein" style="margin:0 0 8px">Goed antwoord: <b>' + (q.o[q.a].startsWith('bord:') ? bordSvg(q.o[q.a].slice(5), 44) : esc(q.o[q.a])) + '</b></p><div class="uitleg fout" style="font-size:15px">' + esc(q.u || '') + '</div></div></div></div>'; }).join('') + '</div>';
+  h += '</div>';
+  app().innerHTML = h;
+  if (STERWACHT) { const n = STERWACHT; STERWACHT = 0; setTimeout(() => { piep('ster'); toast(n > 1 ? n + ' nieuwe sterren!' : 'Je hebt een nieuwe ster!'); }, 200); }
+  if (R.gehaald) { piep('ster'); feest(R.soort === 'examen' ? 'Geslaagd voor het ' + R.ex.naam.toLowerCase() + '!' : 'Stempel verdiend voor ' + R.ld.naam + '!'); }
+  const r = R;
+  const nog = $('#nog'); if (nog) nog.onclick = () => startRonde(r.ld, r.soort);
+  const ls = $('#les'); if (ls) ls.onclick = () => go('les', r.ld.id);
+  const ne = $('#nogex'); if (ne) ne.onclick = () => startExamen(r.exk);
+  $('#thuis').onclick = () => { R = null; go('home'); };
+}
+function feest(t) {
+  const d = document.createElement('div'); d.className = 'feest';
+  d.innerHTML = '<div class="kaart"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="#E3F4EA" stroke="#2E9C6A" stroke-width="6"/><path d="M36 62 L53 78 L86 44" fill="none" stroke="#2E9C6A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>' + esc(t) + '</h2><button class="knop">Top!</button></div>';
+  document.body.appendChild(d); d.querySelector('button').onclick = () => d.remove(); d.onclick = e => { if (e.target === d) d.remove(); };
+}
+
+// ---------- ouderhoek ----------
+function schOuder() {
+  if (!OUDER_OPEN) return pinScherm();
+  let h = '<div class="wrap" style="max-width:980px"><div class="rij" style="margin-bottom:14px"><button class="terug" id="tr">← Terug</button><h1 style="font-size:30px">Ouderhoek</h1></div>';
+  h += '<div class="kaart"><span class="eyebrow">Voortgang van ' + esc(S.naam) + '</span><table style="margin-top:8px"><tr><th>Niveau</th><th>Lessen gelezen</th><th>Gekend</th><th></th></tr>' + NIVEAUS.map(N => { const lds = ldVanNiveau(N.nr), ids = idsVanNiveau(N.nr); return '<tr><td><b>' + N.naam + '</b> · ' + N.titel + '</td><td>' + lds.filter(l => S.gelezen[l.id]).length + ' / ' + lds.length + '</td><td>' + pctGekend(ids) + '%</td><td style="min-width:120px">' + balk(ids) + '</td></tr>'; }).join('') + '</table>' +
+    '<div class="rij" style="margin-top:12px"><label class="klein">Niveau van uw kind <select class="invoer" id="niv" style="width:auto;font-size:16px;padding:6px">' + NIVEAUS.map(N => '<option value="' + N.nr + '"' + (N.nr === S.niveau ? ' selected' : '') + '>' + N.naam + '</option>').join('') + '</select></label></div></div>';
+  h += '<div class="kaart" style="margin-top:16px"><span class="eyebrow">Verkeersexamen groep 7</span><p class="klein">Weet u de datum van het verkeersexamen? Dan ziet uw kind een aftelling en een knop naar het proefexamen.</p><div class="rij"><input type="date" id="exd" class="invoer" style="width:auto;font-size:16px;padding:8px" value="' + esc(S.examendatum || '') + '"><button class="knop klein" id="exok">Bewaren</button>' + (S.examendatum ? '<button class="knop klein zacht" id="exweg">Weghalen</button>' : '') + '</div></div>';
+  h += '<div class="kaart" style="margin-top:16px"><span class="eyebrow">Onderdelen dichtzetten</span><p class="klein">Alles staat open. Zet hier dicht wat uw kind (nog) niet moet zien.</p>' + NIVEAUS.map(N => '<details style="margin:8px 0"><summary><label><input type="checkbox" data-dicht="n' + N.nr + '" ' + (S.dicht['n' + N.nr] ? '' : 'checked') + '> <b>' + N.naam + '</b> · ' + N.titel + '</label></summary><div class="vinkjes" style="max-height:none">' + ldVanNiveau(N.nr).map(l => '<label><input type="checkbox" data-dicht="' + l.id + '" ' + (S.dicht[l.id] ? '' : 'checked') + '> ' + esc(l.naam) + '</label>').join('') + '</div></details>').join('') + '</div>';
+  h += '<div class="kaart" style="margin-top:16px"><span class="eyebrow">Toetsen en proefexamens</span>' + (S.toetsen.length ? '<table style="margin-top:8px"><tr><th>Datum</th><th>Onderdeel</th><th>Goed</th><th></th></tr>' + S.toetsen.slice().reverse().map(t => '<tr><td>' + nlDatum(t.datum) + '</td><td>' + esc(t.naam) + '</td><td>' + t.goed + ' / ' + t.van + '</td><td>' + (t.gehaald ? '<b style="color:var(--goed)">gehaald</b>' : 'nog niet') + '</td></tr>').join('') + '</table>' : '<p class="zacht klein">Nog geen toetsen gemaakt.</p>') + '</div>';
+  h += '<div class="kaart" style="margin-top:16px"><span class="eyebrow">Waar het op gebaseerd is</span><p class="klein">De lessen volgen de kerndoelen voor verkeer: in de basisschool kerndoel 35 (en het nieuwe kerndoel 28E: "neemt op een veilige en verantwoorde wijze deel aan het verkeer"), in de onderbouw van het voortgezet onderwijs kerndoel 35 en 42. Niveau 3 bereidt voor op het theoretisch verkeersexamen van groep 7, niveau 6 op het theorie-examen voor de bromfiets (rijbewijs AM). De regels komen uit het Reglement verkeersregels en verkeerstekens (RVV 1990). Alle tekeningen zijn zelf gemaakt.</p></div>';
+  h += gezinOuderKaart();
+  h += '<div class="kaart" style="margin-top:16px"><span class="eyebrow">Alles wissen</span><p class="klein zacht">Wist alle voortgang op dit apparaat.</p><div id="rs"><button class="knop klein zacht" id="r1">Reset…</button></div></div></div>';
+  app().innerHTML = h; gezinOuderKnoppen();
+  $('#tr').onclick = () => { OUDER_OPEN = false; go('home'); };
+  $('#niv').onchange = function () { S.niveau = +this.value; bewaar(); toast('Niveau bewaard'); };
+  $('#exok').onclick = () => { S.examendatum = $('#exd').value || ''; bewaar(); toast(S.examendatum ? 'Examendatum bewaard' : 'Geen datum gekozen'); schOuder(); };
+  const exw = $('#exweg'); if (exw) exw.onclick = () => { S.examendatum = ''; bewaar(); schOuder(); };
+  document.querySelectorAll('[data-dicht]').forEach(c => c.onchange = () => { if (c.checked) delete S.dicht[c.dataset.dicht]; else S.dicht[c.dataset.dicht] = true; bewaar(); });
+  $('#r1').onclick = () => { $('#rs').innerHTML = '<p><b>Weet u het zeker?</b> Dit kan niet ongedaan worden.</p><div class="rij"><button class="knop klein" id="r2">Ja, alles wissen</button><button class="knop klein zacht" id="r0">Nee</button></div>'; $('#r0').onclick = () => schOuder(); $('#r2').onclick = () => { const pin = S.pin, gz = S.gezin, tg = S.toegang; S = nieuweToestand(); S.pin = pin; if (gz) { S.gezin = gz; S.toegang = tg; } bewaar(); OUDER_OPEN = false; go('welkom'); }; };
+}
+function pinScherm() {
+  const nieuw = !S.pin;
+  app().innerHTML = '<div class="wrap"><div class="kaart" style="max-width:420px;margin:0 auto;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center"><h2>Ouderhoek</h2><p class="zacht">' + (nieuw ? 'Kies een pincode van 4 cijfers. Die heeft u nodig om hier terug te komen.' : 'Typ de pincode.') + '</p><div class="stipjes">' + [0, 1, 2, 3].map(i => '<i class="' + (i < PIN_IN.length ? 'aan' : '') + '"></i>').join('') + '</div><div class="pin">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '', 0, '⌫'].map(k => k === '' ? '<span></span>' : '<button data-p="' + k + '">' + k + '</button>').join('') + '</div><p id="pm" class="zacht"></p><button class="terug" id="tr">← Terug</button></div></div>';
+  $('#tr').onclick = () => go('home');
+  document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => {
+    const k = b.dataset.p; if (k === '⌫') PIN_IN = PIN_IN.slice(0, -1); else if (PIN_IN.length < 4) PIN_IN += k;
+    if (PIN_IN.length === 4) { if (nieuw) { S.pin = PIN_IN; bewaar(); OUDER_OPEN = true; } else if (PIN_IN === S.pin) OUDER_OPEN = true; const fout = !OUDER_OPEN; PIN_IN = ''; schOuder(); if (fout) $('#pm').textContent = 'Die code klopt niet.'; return; }
+    pinScherm();
+  });
+}
+
+// ---------- start ----------
+function start() {
+  laadToestand();
+  $('#logo').onclick = () => { if (S.naam) { if (R && R.klok) clearInterval(R.klok); R = null; go('home'); } };
+  const gz = gezinStart();
+  go(gz || (S.naam ? 'home' : 'welkom'));
+}

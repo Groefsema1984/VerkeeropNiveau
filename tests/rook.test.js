@@ -1,0 +1,61 @@
+// Rooktest in een echte browser: welkom, dashboard, niveau, les, een ronde oefenen, een toets, een proefexamen en de ouderhoek.
+// Op computer- en telefoonbreedte. Faalt bij elke JavaScript-fout. Gebruik: node tests/rook.test.js  (schermafbeeldingen in $VERKEER_SCHERM of /tmp)
+const { chromium } = require('playwright'); const { spawn } = require('child_process'); const path = require('path'); const assert = require('assert');
+const POORT = 8789, root = path.join(__dirname, '..'), MAP = process.env.VERKEER_SCHERM || '/tmp';
+const foto = (p, naam, vol) => p.screenshot({ path: path.join(MAP, naam + '.png'), fullPage: !!vol });
+(async () => {
+  const srv = spawn('python3', ['-m', 'http.server', String(POORT)], { cwd: root, stdio: 'ignore' });
+  await new Promise(r => setTimeout(r, 800));
+  const b = await chromium.launch(); const fouten = [];
+  try {
+    for (const breed of [1280, 390]) {
+      const p = await b.newPage({ viewport: { width: breed, height: 900 } });
+      p.on('pageerror', e => fouten.push(breed + ': ' + e.message)); p.on('console', m => { if (m.type() === 'error') fouten.push(breed + ': ' + m.text()); });
+      await p.goto('http://localhost:' + POORT + '/'); await p.waitForSelector('#nm');
+      await foto(p, breed + '-1-welkom');
+      await p.fill('#nm', 'Test'); await p.selectOption('#kl', '3'); await p.click('#ok'); await p.waitForTimeout(300);
+      await foto(p, breed + '-2-dashboard', true);
+      await p.click('[data-n="3"]'); await p.waitForTimeout(200); await foto(p, breed + '-3-niveau', true);
+      for (const ld of ['3V1', '1L2', '3B1']) {
+        await p.click('#logo'); await p.click('[data-n="' + ld[0] + '"]'); await p.click('[data-ld="' + ld + '"]'); await p.waitForTimeout(200);
+        if (ld === '3V1') await foto(p, breed + '-4-les', true);
+        await p.click('#oef'); await p.waitForTimeout(150);
+        let n = 0;
+        while (await p.evaluate(() => SCHERM === 'spel')) {
+          const goed = n % 4 !== 3; // af en toe bewust fout
+          await p.evaluate(g => { const q = VRAGEN[R.lijst[R.i]]; const k = g ? q.a : (q.a + 1) % q.o.length; document.querySelector('[data-k="' + k + '"]').click(); }, goed);
+          if (n === 3 && ld === '3V1') await foto(p, breed + '-5-uitleg-bij-fout', true);
+          if (n === 0 && ld === '3B1') await foto(p, breed + '-6-bordvraag', true);
+          await p.click('#verder'); n++; if (n > 20) throw new Error('ronde stopt niet');
+        }
+        assert.ok(n >= 8, ld + ': te weinig vragen in de ronde (' + n + ')');
+        await p.evaluate(() => document.querySelectorAll('.feest').forEach(f => f.remove()));
+      }
+      await foto(p, breed + '-7-uitslag');
+      assert.ok(await p.evaluate(() => Object.keys(S.w).length > 10), 'voortgang wordt niet bijgehouden');
+      // toets met alles goed: stempel
+      await p.click('#logo'); await p.click('[data-n="1"]'); await p.click('[data-ld="1L3"]'); await p.click('#toets'); await p.waitForTimeout(100);
+      while (await p.evaluate(() => SCHERM === 'spel')) { await p.evaluate(() => { const q = VRAGEN[R.lijst[R.i]]; document.querySelector('[data-k="' + q.a + '"]').click(); }); await p.waitForTimeout(300); }
+      assert.ok(await p.evaluate(() => !!S.stempel['1L3']), 'toets alles goed: geen stempel');
+      await p.evaluate(() => document.querySelectorAll('.feest').forEach(f => f.remove()));
+      // proefexamen met 10 fouten: niet geslaagd, foutenlijst
+      await p.click('#logo'); await p.click('[data-ex="vvn"]'); await p.waitForTimeout(100);
+      await foto(p, breed + '-8-examen', true);
+      let i = 0; while (await p.evaluate(() => SCHERM === 'spel')) { await p.evaluate(f => { const q = VRAGEN[R.lijst[R.i]]; document.querySelector('[data-k="' + (f ? (q.a + 1) % q.o.length : q.a) + '"]').click(); }, i < 10); i++; await p.waitForTimeout(280); }
+      assert.strictEqual(i, 25, 'examen heeft geen 25 vragen');
+      assert.ok(await p.evaluate(() => R.gehaald === false && document.querySelectorAll('.fouten .kaart').length === 10), 'examen: uitslag klopt niet');
+      await foto(p, breed + '-9-examenuitslag', true);
+      // ouderhoek
+      await p.click('#thuis'); await p.click('#ouderknop'); for (const k of '1234') await p.click('[data-p="' + k + '"]');
+      await p.waitForTimeout(200); await p.fill('#exd', '2027-04-08'); await p.click('#exok'); await p.waitForTimeout(150);
+      await foto(p, breed + '-10-ouders', true);
+      await p.click('#tr'); await p.waitForTimeout(200);
+      assert.ok(await p.$('.overhoring'), 'examendatum: geen aftelling op het dashboard');
+      const breder = await p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+      assert.ok(!breder, breed + ': pagina is breder dan het scherm');
+      await p.close();
+    }
+  } finally { await b.close(); srv.kill(); }
+  if (fouten.length) { console.error(fouten.join('\n')); process.exit(1); }
+  console.log('rooktest geslaagd (computer en telefoon), schermen in ' + MAP);
+})().catch(e => { console.error(e); process.exit(1); });
