@@ -1,4 +1,4 @@
-const BOUW = '951190e664';
+const BOUW = 'f7d098a717';
 /* ===== Tekeningen: verkeersborden, weggebruikers en verkeerssituaties (alles zelf getekend als SVG) ===== */
 // Borden zijn getekend naar de vormen en kleuren uit het Reglement verkeersregels en verkeerstekens (RVV 1990, bijlage 1).
 // Geen afbeeldingen van anderen: alle lijnen hieronder zijn eigen werk.
@@ -615,7 +615,7 @@ const VRAGENLIJST = {
   ],
   '3F1': [
     ['a', 'Aan welke kant haal je een andere fietser in?', ['Links', 'Rechts', 'Maakt niet uit'], 'Inhalen doe je links. Kijk eerst achterom en houd ruimte.'],
-    ['b', 'Wat doe je voordat je inhaalt?', ['Achterom kijken', 'Je ogen dichtdoen', 'Stoppen'], 'Misschien wordt jij zelf al ingehaald. Kijk dus eerst achterom.'],
+    ['b', 'Wat doe je voordat je inhaalt?', ['Achterom kijken', 'Je ogen dichtdoen', 'Stoppen'], 'Misschien word jij zelf al ingehaald. Kijk dus eerst achterom.'],
     ['c', 'Waar haal je NIET in?', ['Vlak voor een oversteekplaats', 'Op een recht, breed fietspad', 'Als er niemand aankomt'], 'Bij een oversteekplaats kan iemand oversteken die jij achter de ander niet ziet.'],
     ['d', 'Je fietst weg van de stoep, waar je even stond. Wie gaat voor?', ['Al het andere verkeer', 'Jij', 'Wie van rechts komt'], 'Wegrijden van de kant is een bijzondere beweging. Dan laat je iedereen voorgaan.'],
     ['e', 'Je komt uit een uitrit van een parkeerplaats. Er fietst iemand van links op het fietspad. Wie gaat eerst?', ['De fietser op het fietspad', 'Jij, want je komt van rechts', 'Wie het hardst gaat'], 'Uit een uitrit komen is een bijzondere beweging. Ook verkeer van links gaat dan voor.', { kruis: { soort: 'gelijk', armen: ['w', 'o', 'z'], uitrit: 'z', fietspaden: true, wie: [{ l: 'A', soort: 'fiets', van: 'z', naar: 'r' }, { l: 'B', soort: 'fiets', van: 'w', naar: 'rd' }] } }],
@@ -648,7 +648,7 @@ const VRAGENLIJST = {
     ['b', 'Je krijgt een berichtje terwijl je fietst. Wat doe je?', ['Stoppen op een veilige plek als je het wilt lezen', 'Meteen lezen onder het fietsen', 'Terugtypen met één hand'], 'Een berichtje kan wachten. Stop op een veilige plek als het echt moet.'],
     ['c', 'Wat is het gevaar van muziek in allebei je oren?', ['Je hoort het verkeer slecht', 'Geen gevaar', 'Je fiets gaat langzamer'], 'Je hoort dan geen bel, toeter of sirene. Houd het zacht of laat één oor vrij.'],
     ['d', 'Hoelang kijk je niet naar de weg als je een berichtje leest?', ['Langer dan je denkt; je rijdt al snel tientallen meters blind', 'Bijna niets', 'Geen enkele seconde'], 'Bij 18 km per uur fiets je 5 meter per seconde. Drie seconden lezen is 15 meter zonder kijken.'],
-    ['e', 'Mag je route-uitleg op je telefoon gebruiken als die vastzit aan je stuur?', ['Ja, in een houder mag kijken, maar niet vasthouden', 'Nee, nooit', 'Ja, en ook typen'], 'In een houder op je stuur mag je even kijken. Vasthouden mag niet. Let vooral op de weg.'],
+    ['e', 'Mag je route-uitleg op je telefoon gebruiken als die vastzit aan je stuur?', ['Ja, in een houder mag je kijken, maar niet vasthouden', 'Nee, nooit', 'Ja, en ook typen'], 'In een houder op je stuur mag je even kijken. Vasthouden mag niet. Let vooral op de weg.'],
   ],
   '4S2': [
     ['a', 'Waar wacht je op het perron?', ['Achter de lijn, op afstand van het spoor', 'Op de rand', 'Op het spoor'], 'Een trein komt hard langs en zuigt lucht mee. Blijf achter de lijn.'],
@@ -663,7 +663,7 @@ const VRAGENLIJST = {
     ['c', 'Er staat een bus bij de halte. Jij fietst erlangs. Waar let je op?', ['Mensen die voor de bus oversteken en de bus die gaat wegrijden', 'Nergens op', 'Alleen op de chauffeur'], 'Rond een bus kunnen mensen plotseling tevoorschijn komen. En de bus wil misschien wegrijden.'],
     ['d', 'Binnen de bebouwde kom wil een bus wegrijden bij de halte. Wat doe je?', ['De bus de ruimte geven om weg te rijden', 'Snel erlangs fietsen', 'Toeteren'], 'Binnen de bebouwde kom geef je een bus die wil wegrijden bij de halte ruimte.'],
     ['e', 'Een vrachtwagen rijdt achteruit een inrit in en piept. Wat doe je?', ['Ruim afstand houden en wachten', 'Er snel achterlangs fietsen', 'Ernaast gaan staan om te kijken'], 'Een chauffeur die achteruitrijdt ziet bijna niets achter zich. Het piepen waarschuwt jou: blijf weg.'],
-    ['f', 'Waar fiets je het veiligst achter een vrachtwagen bij een rood licht?', ['Een flink stuk erachter, waar je de chauffeur in zijn spiegel ziet', 'Vlak tegen de achterkant', 'Rechts naast de cabine'], 'Met afstand erachter ben je uit de dode hoek en kun je zien wat de vrachtwagen doet.'],
+    ['f', 'Waar wacht je het veiligst achter een vrachtwagen bij een rood licht?', ['Een flink stuk erachter, waar je de chauffeur in zijn spiegel ziet', 'Vlak tegen de achterkant', 'Rechts naast de cabine'], 'Met afstand erachter ben je uit de dode hoek en kun je zien wat de vrachtwagen doet.'],
   ],
 };
 
@@ -914,7 +914,7 @@ const VARIA = {
   '5S3': [
     { k: 'x1', t: 'volg', v: 'Je ziet een ongeluk met een gewonde. Zet in de goede volgorde.', o: ['Zorg dat je zelf veilig bent', 'Bel 112', 'Stel de gewonde gerust en houd hem warm', 'Wissel namen en adressen uit'], u: 'Eerst je eigen veiligheid, dan hulp inschakelen, dan helpen. Gegevens uitwisselen komt later.' },
     { k: 'x2', t: 'in', v: 'Welk nummer bel je bij een ongeluk met gewonden?', a: ['112'], u: '112 is het alarmnummer voor ambulance, brandweer en politie.' },
-    { k: 'x3', t: 'mm', v: 'Wat doe je bij een gewonde?', o: ['Geruststellen', 'Warm houden', 'Niet onnodig verplaatsen', 'Snel overeind trekken'], a: [0, 1, 2], u: 'Gerust stellen, warm houden en niet verplaatsen als het niet nodig is.' },
+    { k: 'x3', t: 'mm', v: 'Wat doe je bij een gewonde?', o: ['Geruststellen', 'Warm houden', 'Niet onnodig verplaatsen', 'Snel overeind trekken'], a: [0, 1, 2], u: 'Geruststellen, warm houden en niet verplaatsen als het niet nodig is.' },
   ],
   '5S4': [
     { k: 'x1', t: 'mm', v: 'Wie zijn kwetsbaar in het verkeer?', o: ['Voetgangers', 'Fietsers', 'Ouderen en kinderen', 'Vrachtwagenchauffeurs'], a: [0, 1, 2], u: 'Wie geen kooi om zich heen heeft of minder snel reageert, raakt bij een botsing het snelst gewond.' },
