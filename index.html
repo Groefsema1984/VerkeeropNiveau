@@ -255,6 +255,36 @@ th{color:var(--zacht);font-weight:600}
 .fouten .beeld .scene{max-width:300px}
 .fouten .beeld.bordbeeld .bord{width:90px;height:90px}
 .kd{font-size:13px;color:var(--zacht)}
+/* vraagsoorten */
+.soortuitleg{margin:8px 0 0;font:700 14px var(--kop);color:var(--knop)}
+.opties.wn{flex-direction:row}
+.opties.wn .optie{flex:1;justify-content:center;font-family:var(--kop);font-weight:800}
+.optie.aan{border-color:var(--navy);background:#eef2fa}
+.optie.gemist{border-color:var(--goed);border-style:dashed;background:#e3f4ea}
+.optie .vink{flex:none;width:26px;height:26px;border-radius:6px;border:2px solid var(--lijn);background:#fff;display:grid;place-items:center}
+.optie.aan .vink::after{content:'✓';font:900 17px var(--kop);color:var(--navy)}
+.optie.goed .vink,.optie.fout .vink{border-color:rgba(255,255,255,.6);background:transparent}
+.optie.goed.aan .vink::after,.optie.fout .vink::after{color:#fff}
+.optie.aan .lt{background:var(--navy);color:#fff}
+.invul{display:flex;align-items:center;gap:10px}
+.invul input{font:700 24px var(--kop);padding:10px 14px;border:2px solid var(--lijn);border-radius:10px;width:min(240px,100%);background:#fff;color:var(--ink)}
+.invul input:focus{outline:3px solid var(--ring);border-color:var(--navy)}
+.invul input.goed{border-color:var(--goed);background:#e3f4ea}
+.invul input.fout{border-color:var(--fout);background:#fbe6e2}
+.invul .eenheid{font:700 20px var(--kop);color:var(--zacht)}
+.knop:disabled{opacity:.45;cursor:default}
+[data-wie].klikbaar{cursor:pointer}
+[data-wie].klikbaar:hover .lbl circle:not(.raak),[data-wie].klikbaar:focus .lbl circle:not(.raak){fill:#FFE27A}
+[data-wie].klikbaar:focus{outline:none}
+[data-wie].klikbaar:focus .lbl circle:not(.raak){stroke-width:3.5}
+[data-wie].gekozen .lbl circle:not(.raak){fill:#cfd9ee}
+[data-wie].isgoed .lbl circle:not(.raak){fill:#2E9C6A;stroke:#1d6b47}
+[data-wie].isgoed .lbl text{fill:#fff}
+[data-wie].isfout .lbl circle:not(.raak){fill:#E0322F;stroke:#9b1f1d}
+[data-wie].isfout .lbl text{fill:#fff}
+.klikvak .lbl circle:not(.raak){r:13}
+.optie.vinkt .vink::after{content:'✓';font:900 17px var(--kop);color:#fff}
+.optie.gemist.vinkt .vink::after,.optie.gemist .vink{color:var(--goed)}
 
 </style>
 </head>
@@ -278,7 +308,7 @@ th{color:var(--zacht);font-weight:600}
 </header>
 <div id="app"></div>
 <footer class="onder"><svg class="draad" aria-hidden="true"><use href="#draad"/></svg><div class="in"><span class="wm"><img src="huisstijl/logo/woordmerk-algemeen-licht.svg" alt="Op Niveau"></span><span>© 2026 Op Niveau · Verkeer op Niveau</span><span style="margin-left:auto">Alle tekeningen: eigen werk · regels: RVV 1990</span></div></footer>
-<script src="app.5dab6fdd2a.js"></script>
+<script src="app.951190e664.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

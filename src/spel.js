@@ -12,37 +12,86 @@ function startExamen(k) {
 function optieHtml(o) { return o.startsWith('bord:') ? bordSvg(o.slice(5)) : esc(o); }
 function schSpel() {
   if (!R) { go('home'); return; }
-  const id = R.lijst[R.i], q = VRAGEN[id];
+  const id = R.lijst[R.i], q = VRAGEN[id], t = q.t || 'mk';
   if (!R.volg) R.volg = {};
-  const volg = R.volg[R.i] || (R.volg[R.i] = schud(q.o.map((_, k) => k)));
-  const allesBord = q.o.every(o => o.startsWith('bord:'));
+  let volg = R.volg[R.i];
+  if (!volg) {
+    volg = t === 'wn' ? [0, 1] : schud(q.o ? q.o.map((_, k) => k) : []);
+    if (t === 'volg' && volg.length > 1 && volg.every((k, i) => k === i)) volg.push(volg.shift());
+    R.volg[R.i] = volg;
+  }
+  const allesBord = q.o && q.o.every(o => o.startsWith('bord:'));
   const metBeeld = !!q.beeld;
   const stappen = R.lijst.map((_, k) => '<i class="' + (k < R.antw.length ? (R.soort === 'oef' ? (R.antw[k].goed ? 'ok' : 'x') : 'ok') : k === R.i ? 'nu' : '') + '"></i>').join('');
+  let vak;
+  if (t === 'in') vak = '<div class="invul"><input id="invul" inputmode="' + (q.getal === false ? 'text' : 'decimal') + '" autocomplete="off" aria-label="Jouw antwoord" placeholder="Jouw antwoord">' + (q.eenheid ? '<span class="eenheid">' + esc(q.eenheid) + '</span>' : '') + '</div><div class="rij"><button class="knop" id="check">Controleer</button></div>';
+  else if (t === 'klik') vak = /tik/i.test(q.v) ? '' : '<p class="zacht klein" style="margin:0">Tik op ' + (q.wat || 'de goede weggebruiker') + ' in de tekening.</p>';
+  else {
+    vak = '<div class="opties' + (allesBord ? ' borden' : '') + (t === 'wn' ? ' wn' : '') + '">' + volg.map((k, nr) => '<button class="optie" data-k="' + k + '" aria-label="Antwoord ' + (nr + 1) + '"' + (t === 'mm' ? ' aria-pressed="false"' : '') + '>' + (t === 'mm' ? '<span class="vink" aria-hidden="true"></span>' : t === 'volg' ? '<span class="lt" aria-hidden="true"></span>' : '') + '<span>' + optieHtml(q.o[k]) + '</span></button>').join('') + '</div>';
+    if (t === 'mm' || t === 'volg') vak += '<div class="rij">' + (t === 'volg' ? '<button class="knop zacht" id="opnieuw">Opnieuw</button>' : '') + '<button class="knop" id="check" disabled>Controleer</button></div>';
+  }
+  const uitleg = SOORTUITLEG[t] && t !== 'klik' && t !== 'in' ? '<p class="soortuitleg">' + SOORTUITLEG[t] + '</p>' : '';
   let h = '<div class="wrap"><div class="spelkop"><button class="terug" id="stop">✕ Stoppen</button><div class="voortgang">' + stappen + '</div>' + (R.eind ? '<span class="klok" id="klok"></span>' : '<span class="zacht klein">' + (R.i + 1) + ' / ' + R.lijst.length + '</span>') + '</div>' +
-    '<div class="vraagvak' + (metBeeld ? '' : ' zonder') + '">' + (metBeeld ? '<div>' + beeldSvg(q.beeld) + '</div>' : '') +
-    '<div style="display:flex;flex-direction:column;gap:14px"><div><div class="rij" style="margin-bottom:6px"><span class="eyebrow">' + esc(R.naam) + '</span><span class="sp"></span><button class="voorlees" id="lees">🔊</button></div><h2 class="vraag">' + esc(q.v) + '</h2>' + (q.sub ? '<p class="sub">' + esc(q.sub) + '</p>' : '') + '</div>' +
-    '<div class="opties' + (allesBord ? ' borden' : '') + '">' + volg.map((k, nr) => '<button class="optie" data-k="' + k + '" aria-label="Antwoord ' + (nr + 1) + '">' + optieHtml(q.o[k]) + '</button>').join('') + '</div><div id="na"></div></div></div></div>';
+    '<div class="vraagvak' + (metBeeld ? '' : ' zonder') + (t === 'klik' ? ' klikvak' : '') + '">' + (metBeeld ? '<div id="beeld">' + beeldSvg(q.beeld) + '</div>' : '') +
+    '<div style="display:flex;flex-direction:column;gap:14px"><div><div class="rij" style="margin-bottom:6px"><span class="eyebrow">' + esc(R.naam) + '</span><span class="sp"></span><button class="voorlees" id="lees">🔊</button></div><h2 class="vraag">' + esc(q.v) + '</h2>' + (q.sub ? '<p class="sub">' + esc(q.sub) + '</p>' : '') + uitleg + '</div>' +
+    vak + '<div id="na"></div></div></div></div>';
   app().innerHTML = h;
   $('#stop').onclick = () => { R = null; go('home'); };
-  $('#lees').onclick = () => { const was = S.stem; S.stem = true; zeg(q.v + ' ' + (q.sub || '') + ' ' + volg.map(k => q.o[k].startsWith('bord:') ? '' : q.o[k]).join('. ')); S.stem = was; };
+  $('#lees').onclick = () => { const was = S.stem; S.stem = true; zeg(q.v + ' ' + (q.sub || '') + ' ' + (SOORTUITLEG[t] || '') + ' ' + (t === 'in' || t === 'klik' ? '' : volg.map(k => q.o[k].startsWith('bord:') ? '' : q.o[k]).join('. '))); S.stem = was; };
   if (R.eind) { const tik = () => { const s = Math.max(0, Math.round((R.eind - Date.now()) / 1000)); const k = $('#klok'); if (k) k.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); if (!s) { clearInterval(R.klok); klaar(); } }; R.klok = setInterval(tik, 1000); tik(); }
   let beantwoord = false;
-  const kies = k => {
-    if (beantwoord) return; beantwoord = true;
-    const goed = k === q.a; R.antw.push({ id, goed, keuze: k });
-    document.querySelectorAll('[data-k]').forEach(b => { b.disabled = true; if (+b.dataset.k === k) b.classList.add('gekozen'); });
+  const knoppen = () => document.querySelectorAll('[data-k]');
+  const kies = keuze => {
+    if (beantwoord || !R) return; beantwoord = true;
+    const goed = controleer(q, keuze); R.antw.push({ id, goed, keuze });
+    knoppen().forEach(b => { b.disabled = true; if (R.soort === 'oef') b.classList.remove('aan'); });
+    document.querySelectorAll('#check,#opnieuw,#invul').forEach(b => b.disabled = true);
+    document.querySelectorAll('[data-wie]').forEach(g => { g.classList.remove('klikbaar'); g.removeAttribute('tabindex'); g.onclick = null; });
+    if (t === 'mk' || t === 'wn') knoppen().forEach(b => { if (+b.dataset.k === keuze) b.classList.add('gekozen'); });
+    if (t === 'klik') { const g = document.querySelector('[data-wie="' + q.o[keuze] + '"]'); if (g) g.classList.add('gekozen'); }
     if (R.soort === 'oef') {
       noteer(id, goed); if (goed) punten(10);
-      document.querySelectorAll('[data-k]').forEach(b => { if (+b.dataset.k === q.a) b.classList.add('goed'); else if (+b.dataset.k === k) b.classList.add('fout'); });
+      if (t === 'mk' || t === 'wn') knoppen().forEach(b => { if (+b.dataset.k === q.a) b.classList.add('goed'); else if (+b.dataset.k === keuze) b.classList.add('fout'); });
+      if (t === 'mm') knoppen().forEach(b => { const k = +b.dataset.k, isGoed = q.a.includes(k), gekozen = keuze.includes(k); if (gekozen) b.classList.add('vinkt'); if (isGoed) b.classList.add(gekozen ? 'goed' : 'gemist'); else if (gekozen) b.classList.add('fout'); });
+      if (t === 'volg') knoppen().forEach(b => { const k = +b.dataset.k; b.classList.add(keuze[k] === k ? 'goed' : 'fout'); b.querySelector('.lt').textContent = k + 1; });
+      if (t === 'klik') { const g = document.querySelector('[data-wie="' + q.o[q.a] + '"]'); if (g) g.classList.add('isgoed'); if (!goed) { const f = document.querySelector('[data-wie="' + q.o[keuze] + '"]'); if (f) f.classList.add('isfout'); } }
+      if (t === 'in') $('#invul').classList.add(goed ? 'goed' : 'fout');
       piep(goed ? 'goed' : 'fout');
-      $('#na').innerHTML = '<div class="uitleg ' + (goed ? 'goed' : 'fout') + '"><b>' + (goed ? 'Goed zo!' : 'Niet goed. Het goede antwoord is groen.') + '</b><br>' + esc(q.u || '') + '</div><div class="rij" style="margin-top:12px"><button class="knop" id="verder">' + (R.i + 1 < R.lijst.length ? 'Volgende' : 'Klaar') + '</button></div>';
+      const wat = goed ? 'Goed zo!' : t === 'mk' || t === 'wn' ? 'Niet goed. Het goede antwoord is groen.' : t === 'volg' ? 'Niet goed. De goede volgorde is: ' + goedTekst(q) + '.' : t === 'mm' ? 'Niet helemaal. Goed is: ' + goedTekst(q) + '.' : t === 'in' ? 'Niet goed. Het goede antwoord is ' + goedTekst(q) + '.' : 'Niet goed. Het goede antwoord is ' + esc(q.o[q.a]) + '.';
+      $('#na').innerHTML = '<div class="uitleg ' + (goed ? 'goed' : 'fout') + '"><b>' + wat + '</b><br>' + esc(q.u || '') + '</div><div class="rij" style="margin-top:12px"><button class="knop" id="verder">' + (R.i + 1 < R.lijst.length ? 'Volgende' : 'Klaar') + '</button></div>';
       bewaar(); $('#verder').focus(); $('#verder').onclick = volgende;
     } else { setTimeout(volgende, 250); }
   };
-  document.querySelectorAll('[data-k]').forEach(b => b.onclick = () => kies(+b.dataset.k));
+  R.kies = kies; // ook voor de rooktest
+  if (t === 'mk' || t === 'wn') knoppen().forEach(b => b.onclick = () => kies(+b.dataset.k));
+  if (t === 'mm') {
+    const gekozen = new Set();
+    knoppen().forEach(b => b.onclick = () => { const k = +b.dataset.k; gekozen.has(k) ? gekozen.delete(k) : gekozen.add(k); b.classList.toggle('aan', gekozen.has(k)); b.setAttribute('aria-pressed', gekozen.has(k)); $('#check').disabled = !gekozen.size; });
+    $('#check').onclick = () => kies([...gekozen].sort());
+  }
+  if (t === 'volg') {
+    let rij = [];
+    const toon = () => { knoppen().forEach(b => { const p = rij.indexOf(+b.dataset.k); b.classList.toggle('aan', p >= 0); b.querySelector('.lt').textContent = p >= 0 ? p + 1 : ''; }); $('#check').disabled = rij.length < q.o.length; };
+    knoppen().forEach(b => b.onclick = () => { const k = +b.dataset.k; if (rij.includes(k)) rij = rij.slice(0, rij.indexOf(k)); else rij.push(k); toon(); if (rij.length === q.o.length) $('#check').focus(); });
+    $('#opnieuw').onclick = () => { rij = []; toon(); };
+    $('#check').onclick = () => kies(rij.slice());
+    toon();
+  }
+  if (t === 'in') {
+    const inv = $('#invul'); const stuur = () => { if (inv.value.trim()) kies(inv.value.trim()); };
+    $('#check').onclick = stuur; inv.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); stuur(); } };
+    setTimeout(() => inv.focus(), 50);
+  }
+  if (t === 'klik') document.querySelectorAll('#beeld [data-wie]').forEach(g => {
+    const k = q.o.indexOf(g.dataset.wie); if (k < 0) return;
+    g.classList.add('klikbaar'); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', 'Weggebruiker ' + g.dataset.wie);
+    g.onclick = () => kies(k); g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); kies(k); } };
+  });
   document.onkeydown = e => {
     if (SCHERM !== 'spel') return;
-    if (!beantwoord && /^[1-4]$/.test(e.key) && volg[+e.key - 1] != null) kies(volg[+e.key - 1]);
+    if (!beantwoord && (t === 'mk' || t === 'wn') && /^[1-4]$/.test(e.key) && volg[+e.key - 1] != null) kies(volg[+e.key - 1]);
+    else if (!beantwoord && t === 'wn' && /^[wWnN]$/.test(e.key)) kies(/w/i.test(e.key) ? 0 : 1);
+    else if (!beantwoord && t === 'klik' && /^[a-dA-D]$/.test(e.key) && q.o.includes(e.key.toUpperCase())) kies(q.o.indexOf(e.key.toUpperCase()));
     else if (beantwoord && e.key === 'Enter' && $('#verder')) { e.preventDefault(); volgende(); }
   };
   if (S.stem && R.soort === 'oef' && (S.niveau || 1) <= 2) zeg(q.v);
@@ -74,7 +123,7 @@ function schUitslag() {
   else { kop = R.gehaald ? 'Toets gehaald!' : 'Toets nog niet gehaald'; tekst = goed + ' van de ' + van + ' goed. Met 80% goed haal je de stempel.'; }
   let h = '<div class="wrap" style="max-width:980px"><div class="kaart" style="text-align:center"><span class="eyebrow">' + esc(R.naam) + '</span><h1 style="font-size:34px;margin:6px 0">' + kop + '</h1><p class="zacht" style="margin:0 0 14px">' + tekst + '</p><div class="rij" style="justify-content:center">' +
     (R.ld ? '<button class="knop" id="nog">Nog een ronde</button><button class="knop zacht" id="les">Terug naar de les</button>' : '<button class="knop" id="nogex">Nog een keer</button>') + '<button class="knop zacht" id="thuis">Naar het begin</button></div></div>';
-  if (fout.length && R.soort !== 'oef') h += '<div class="sectie">Dit ging fout</div><div class="fouten">' + fout.map(a => { const q = VRAGEN[a.id]; return '<div class="kaart"><div class="rij" style="align-items:flex-start;gap:16px">' + (q.beeld ? '<div style="flex:0 0 min(300px,100%)">' + beeldSvg(q.beeld) + '</div>' : '') + '<div style="flex:1;min-width:220px"><b>' + esc(q.v) + '</b>' + (q.sub ? '<p class="sub" style="font-size:15px">' + esc(q.sub) + '</p>' : '') + '<p class="klein" style="margin:8px 0 4px">Jouw antwoord: ' + (q.o[a.keuze].startsWith('bord:') ? bordSvg(q.o[a.keuze].slice(5), 44) : esc(q.o[a.keuze])) + '</p><p class="klein" style="margin:0 0 8px">Goed antwoord: <b>' + (q.o[q.a].startsWith('bord:') ? bordSvg(q.o[q.a].slice(5), 44) : esc(q.o[q.a])) + '</b></p><div class="uitleg fout" style="font-size:15px">' + esc(q.u || '') + '</div></div></div></div>'; }).join('') + '</div>';
+  if (fout.length && R.soort !== 'oef') h += '<div class="sectie">Dit ging fout</div><div class="fouten">' + fout.map(a => { const q = VRAGEN[a.id]; return '<div class="kaart"><div class="rij" style="align-items:flex-start;gap:16px">' + (q.beeld ? '<div style="flex:0 0 min(300px,100%)">' + beeldSvg(q.beeld) + '</div>' : '') + '<div style="flex:1;min-width:220px"><b>' + esc(q.v) + '</b>' + (q.sub ? '<p class="sub" style="font-size:15px">' + esc(q.sub) + '</p>' : '') + '<p class="klein" style="margin:8px 0 4px">Jouw antwoord: ' + antwTekst(q, a.keuze) + '</p><p class="klein" style="margin:0 0 8px">Goed antwoord: <b>' + goedTekst(q) + '</b></p><div class="uitleg fout" style="font-size:15px">' + esc(q.u || '') + '</div></div></div></div>'; }).join('') + '</div>';
   h += '</div>';
   app().innerHTML = h;
   if (STERWACHT) { const n = STERWACHT; STERWACHT = 0; setTimeout(() => { piep('ster'); toast(n > 1 ? n + ' nieuwe sterren!' : 'Je hebt een nieuwe ster!'); }, 200); }

@@ -16,11 +16,21 @@ function bordVragen(ld) {
   }
   return uit;
 }
+// vragen van andere soorten: { k, t, v, sub?, o?, a, u, beeld?, eenheid? }
+function maakVaria(ldId, x) {
+  const q = Object.assign({}, x, { id: ldId + '-' + x.k, ld: ldId }); delete q.k;
+  if (q.t === 'wn') { q.o = ['Waar', 'Niet waar']; q.a = x.a ? 0 : 1; }
+  if (q.t === 'in' && !Array.isArray(q.a)) q.a = [String(q.a)];
+  if (q.t === 'klik' && !q.o) { const b = q.beeld.weg || q.beeld.kruis; q.o = b.wie.filter(w => w.l).map(w => w.l).sort(); }
+  if (q.t === 'klik' && typeof q.a === 'string') q.a = q.o.indexOf(q.a);
+  return q;
+}
 function bouwVragen() {
   for (const ld of LEERDOELEN) {
     ld.items = []; LD[ld.id] = ld;
     const lijst = [];
     for (const [k, v, o, u, beeld] of (VRAGENLIJST[ld.id] || [])) lijst.push({ id: ld.id + '-' + k, ld: ld.id, t: 'mk', v, o, a: 0, u, beeld });
+    for (const x of (VARIA[ld.id] || [])) lijst.push(maakVaria(ld.id, x));
     lijst.push(...bordVragen(ld));
     if (ld.voorrang) lijst.push(...maakVoorrangVragen(Object.assign({ zaad: hashTekst(ld.id), ld: ld.id, prefix: ld.id + '-v' }, ld.voorrang)));
     for (const q of lijst) { if (VRAGEN[q.id]) throw new Error('dubbele vraag ' + q.id); VRAGEN[q.id] = q; ld.items.push(q.id); }
@@ -96,6 +106,34 @@ function kiesExamen(ex) {
   while (uit.length < ex.aantal && per.some(p => p.length)) { const p = per[i % per.length]; if (p.length) uit.push(p.shift()); i++; }
   return schud(uit);
 }
+
+// ---------- vraagsoorten ----------
+// mk meerkeuze · wn waar/niet waar · mm meer goede antwoorden · in invullen · volg goede volgorde · klik tik op de tekening
+const SOORTUITLEG = { mk: '', wn: 'Waar of niet waar?', mm: 'Er zijn meer goede antwoorden. Kies ze allemaal.', in: 'Typ het antwoord.', volg: 'Tik ze aan in de goede volgorde.', klik: 'Tik in de tekening.' };
+function normInvul(s) { return String(s).toLowerCase().replace(/km\/u|\bkm\b|promille|jaar|meter|\bm\b|%/g, '').replace(/,/g, '.').replace(/\s+/g, ' ').trim(); }
+function controleer(q, keuze) {
+  const t = q.t || 'mk';
+  if (t === 'mm') return Array.isArray(keuze) && keuze.slice().sort().join() === q.a.slice().sort().join();
+  if (t === 'in') return q.a.some(x => normInvul(x) === normInvul(keuze));
+  if (t === 'volg') return Array.isArray(keuze) && keuze.join() === q.o.map((_, k) => k).join();
+  return keuze === q.a;
+}
+function goedeKeuze(q) { const t = q.t || 'mk'; return t === 'in' ? q.a[0] : t === 'volg' ? q.o.map((_, k) => k) : q.a; }
+function fouteKeuze(q) {
+  const t = q.t || 'mk';
+  if (t === 'in') return 'weet ik niet';
+  if (t === 'mm') return [q.o.findIndex((_, k) => !q.a.includes(k))];
+  if (t === 'volg') return q.o.map((_, k) => k).reverse();
+  return (q.a + 1) % q.o.length;
+}
+function antwTekst(q, keuze) {
+  const t = q.t || 'mk', o = k => q.o[k].startsWith('bord:') ? bordSvg(q.o[k].slice(5), 44) : esc(q.o[k]);
+  if (keuze == null) return '<i>geen antwoord</i>';
+  if (t === 'in') return esc(keuze) + (q.eenheid ? ' ' + esc(q.eenheid) : '');
+  if (t === 'mm' || t === 'volg') return keuze.length ? keuze.map(o).join(t === 'volg' ? ' → ' : ', ') : '<i>niets gekozen</i>';
+  return o(keuze);
+}
+function goedTekst(q) { return antwTekst(q, goedeKeuze(q)); }
 
 // ---------- hulpjes ----------
 function schud(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }

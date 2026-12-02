@@ -138,11 +138,16 @@ function maakVoorrangVragen(opties) {
     const id = prefix + '-' + (uit.length + 1);
     const vraag = k.soort === 'rotonde' ? 'Wie mag als eerste?' : 'In welke volgorde mogen ze gaan?';
     const wieTekst = k.wie.map(w => w.l + ' ' + (SOORTNAAM[w.soort] || w.soort).replace(/^de /, '') + (w.opRotonde ? ' rijdt al op de rotonde' : ' gaat ' + NAARNAAM[w.naar])).join(', ');
+    // afwisseling: meerkeuze, tik op wie eerst mag, of zet ze in de goede volgorde
+    const variant = uit.length % 3, labels = k.wie.map(w => w.l).sort(), eerste = res.volgorde[0];
+    const uitleg = voorrangUitleg(k, res) || (k.soort === 'rotonde' ? eerste.l + ' gaat voor: ' + REDEN[k.haaientanden === false ? 'rotonde-rechts' : 'rotonde'] + '.' : '');
+    const basis = { id, ld, sub: wieTekst + '.', beeld: { kruis: k }, u: uitleg };
     if (k.soort === 'rotonde') {
-      const eerste = res.volgorde[0];
-      const o2 = k.wie.map(w => w.l).sort();
-      uit.push({ id, ld, t: 'mk', v: vraag, sub: wieTekst + '.', beeld: { kruis: k }, o: o2, a: o2.indexOf(eerste.l), u: voorrangUitleg(k, res) || (eerste.l + ' gaat voor: ' + REDEN[k.haaientanden === false ? 'rotonde-rechts' : 'rotonde'] + '.') });
-    } else uit.push({ id, ld, t: 'mk', v: vraag, sub: wieTekst + '.', beeld: { kruis: k }, o: opties2, a: opties2.indexOf(goed), u: voorrangUitleg(k, res) });
+      if (variant === 1) uit.push(Object.assign(basis, { t: 'klik', v: 'Wie mag als eerste? Tik erop.', wat: 'wie als eerste mag', o: labels, a: labels.indexOf(eerste.l) }));
+      else uit.push(Object.assign(basis, { t: 'mk', v: vraag, o: labels, a: labels.indexOf(eerste.l) }));
+    } else if (variant === 1 || (variant === 2 && k.wie.length < 3)) uit.push(Object.assign(basis, { t: 'klik', v: 'Wie mag als eerste? Tik erop.', wat: 'wie als eerste mag', o: labels, a: labels.indexOf(eerste.l) }));
+    else if (variant === 2) uit.push(Object.assign(basis, { t: 'volg', v: 'Zet ze in de goede volgorde: wie eerst, wie daarna?', o: res.volgorde.map(w => w.l + ': ' + (SOORTNAAM[w.soort] || w.soort)) }));
+    else uit.push(Object.assign(basis, { t: 'mk', v: vraag, o: opties2, a: opties2.indexOf(goed) }));
   }
   return uit;
 }
