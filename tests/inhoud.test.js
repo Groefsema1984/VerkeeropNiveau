@@ -33,5 +33,12 @@ for (const [k, e] of Object.entries(A.EXAMENS)) { const l = A.kiesExamen(e); ass
 // genoeg afwisseling in de soorten vragen, op elk niveau
 for (const s of ['wn', 'mm', 'in', 'volg', 'klik']) assert.ok(soort[s] >= 20, 'te weinig vragen van soort ' + s + ': ' + (soort[s] || 0));
 for (const N of A.NIVEAUS) { const ss = new Set(A.idsVanNiveau(N.nr).map(id => A.VRAGEN[id].t || 'mk')); assert.ok(ss.size >= 4, 'niveau ' + N.nr + ': te weinig soorten vragen (' + [...ss] + ')'); }
+// afwisselregel: in een oefenronde nooit drie meerkeuzevragen achter elkaar als er genoeg andere vragen in de ronde zitten
+let rondes = 0;
+for (const ld of A.LEERDOELEN) { if (!ld.items.some(id => (A.VRAGEN[id].t || 'mk') !== 'mk')) continue;
+  for (let k = 0; k < 30; k++) { const ids = A.kiesRonde(ld.items, 10), r = ids.map(id => A.VRAGEN[id].t || 'mk').join(','); rondes++;
+    assert.ok(ids.every((id, i) => !i || id !== ids[i - 1]), ld.id + ': dezelfde vraag twee keer direct na elkaar');
+    const nMk = r.split(',').filter(t => t === 'mk').length, nAnder = r.split(',').length - nMk;
+    if (nMk <= 2 * (nAnder + 1)) assert.ok(!/(^|,)mk,mk,mk(,|$)/.test(r), ld.id + ': drie meerkeuzevragen achter elkaar of dubbel (' + r + ')'); } }
 for (const b in A.BORDEN) assert.ok(!/undefined|NaN/.test(A.BORDEN[b][2]), 'bord ' + b);
 console.log('inhoud: ' + V.length + ' vragen, ' + A.LEERDOELEN.length + ' lessen, ' + Object.keys(A.BORDEN).length + ' borden in orde; soorten ' + JSON.stringify(soort));

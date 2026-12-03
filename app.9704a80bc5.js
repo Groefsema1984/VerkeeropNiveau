@@ -1,4 +1,4 @@
-const BOUW = 'ad22390a80';
+const BOUW = '9704a80bc5';
 /* ===== Tekeningen: verkeersborden, weggebruikers en verkeerssituaties (alles zelf getekend als SVG) ===== */
 // Borden zijn getekend naar de vormen en kleuren uit het Reglement verkeersregels en verkeerstekens (RVV 1990, bijlage 1).
 // Geen afbeeldingen van anderen: alle lijnen hieronder zijn eigen werk.
@@ -1057,7 +1057,22 @@ function kiesRonde(ids, n) {
     if (!tot) break; let r = Math.random() * tot, k = 0; while (r > w[k] && k < pool.length - 1) { r -= w[k]; k++; }
     uit.push(pool[k]); vorige = pool[k];
   }
-  return uit;
+  return spreidVormen(uit);
+}
+// zet de gekozen vragen zo neer dat er nooit drie meerkeuzevragen achter elkaar komen en dezelfde vraag niet direct
+// herhaald wordt (afwisselregel, standaardroutine vraagvormen). Zoekt zo dicht mogelijk bij de gekozen volgorde; lukt
+// het niet (te weinig andere vragen), dan zo min mogelijk meerkeuze achter elkaar.
+function spreidVormen(uit) {
+  const mk = id => (VRAGEN[id].t || 'mk') === 'mk';
+  const zoek = (maxMk) => { const r = [], over = uit.slice(); let stappen = 0;
+    const stap = () => { if (!over.length) return true; if (++stappen > 5000) return false;
+      const n = r.length, rij = n >= maxMk && r.slice(-maxMk).every(mk);
+      for (let k = 0; k < over.length; k++) { const id = over[k];
+        if (id === r[n - 1] || (rij && mk(id)) || over.indexOf(id) !== k) continue;
+        r.push(id); over.splice(k, 1); if (stap()) return true; over.splice(k, 0, id); r.pop(); }
+      return false; };
+    return stap() ? r : null; };
+  return zoek(2) || zoek(3) || zoek(99) || uit;
 }
 // een proefexamen: vragen verdeeld over de leerdoelen van de gekozen niveaus
 function kiesExamen(ex) {
