@@ -1,4 +1,4 @@
-const BOUW = 'f7d098a717';
+const BOUW = 'ad22390a80';
 /* ===== Tekeningen: verkeersborden, weggebruikers en verkeerssituaties (alles zelf getekend als SVG) ===== */
 // Borden zijn getekend naar de vormen en kleuren uit het Reglement verkeersregels en verkeerstekens (RVV 1990, bijlage 1).
 // Geen afbeeldingen van anderen: alle lijnen hieronder zijn eigen werk.
@@ -441,7 +441,7 @@ function maakVoorrangVragen(opties) {
 
 /* ===== Inhoud: niveaus, domeinen, leerdoelen (met les) en vragen =====
    Gebaseerd op:
-   - PO kerndoel 35 (2006): "zich redzaam gedragen ... als verkeersdeelnemer"; SLO TULE-uitwerking (lopen, fietsen, passagier per groep)
+   - PO-kerndoel 35 (2006): "zich redzaam gedragen ... als verkeersdeelnemer"; SLO TULE-uitwerking (lopen, fietsen, passagier per groep)
    - PO nieuw kerndoel 28E (SLO 2026, in te voeren 1-8-2027): "neemt op een veilige en verantwoorde wijze deel aan het verkeer"
    - VO onderbouw kerndoel 35 (veiligheid, ook in het verkeer) en 42 (keuzes rond verkeer); nieuw VO: gevaren en noodsituaties
    - VVN Theoretisch Verkeersexamen groep 7 (25 vragen, geslaagd bij 16 goed) en CBR-theorie bromfiets AM (vanaf 15,5 jaar)
@@ -449,11 +449,11 @@ function maakVoorrangVragen(opties) {
    Alle teksten en vragen zijn eigen werk. Het goede antwoord staat in de lijst altijd eerst; de app schudt de volgorde. */
 
 const NIVEAUS = [
-  { nr: 1, naam: 'Groep 3 en 4', titel: 'Veilig lopen en meerijden', kd: 'PO kerndoel 35 · nieuw 28E', sub: 'Stoep, oversteken, zebrapad, zien en gezien worden, meerijden en een veilige fiets' },
-  { nr: 2, naam: 'Groep 5 en 6', titel: 'Op de fiets', kd: 'PO kerndoel 35 · nieuw 28E', sub: 'Waar fiets je, richting aangeven, borden, verkeerslichten en de eerste voorrangsregels' },
-  { nr: 3, naam: 'Groep 7', titel: 'Klaar voor het verkeersexamen', kd: 'PO kerndoel 35 · nieuw 28E · VVN-examen', sub: 'Alle borden, kruispunten, rotondes, dode hoek en een proefexamen van 25 vragen' },
-  { nr: 4, naam: 'Groep 8', titel: 'Op weg naar de middelbare school', kd: 'PO kerndoel 35 · nieuw 28E', sub: 'Je nieuwe schoolroute, donker en slecht weer, afleiding, openbaar vervoer' },
-  { nr: 5, naam: 'Klas 1 en 2', titel: 'Zelfstandig in het verkeer', kd: 'VO onderbouw kerndoel 35 en 42', sub: 'E-bike en speed pedelec, groepsdruk, alcohol, een ongeluk, wegen en snelheden' },
+  { nr: 1, naam: 'Groep 3 en 4', titel: 'Veilig lopen en meerijden', kd: 'PO-kerndoel 35 · nieuw 28E', sub: 'Stoep, oversteken, zebrapad, zien en gezien worden, meerijden en een veilige fiets' },
+  { nr: 2, naam: 'Groep 5 en 6', titel: 'Op de fiets', kd: 'PO-kerndoel 35 · nieuw 28E', sub: 'Waar fiets je, richting aangeven, borden, verkeerslichten en de eerste voorrangsregels' },
+  { nr: 3, naam: 'Groep 7', titel: 'Klaar voor het verkeersexamen', kd: 'PO-kerndoel 35 · nieuw 28E · VVN-examen', sub: 'Alle borden, kruispunten, rotondes, dode hoek en een proefexamen van 25 vragen' },
+  { nr: 4, naam: 'Groep 8', titel: 'Op weg naar de middelbare school', kd: 'PO-kerndoel 35 · nieuw 28E', sub: 'Je nieuwe schoolroute, donker en slecht weer, afleiding, openbaar vervoer' },
+  { nr: 5, naam: 'Klas 1 en 2', titel: 'Zelfstandig in het verkeer', kd: 'VO onderbouw kerndoel 35 en 42', sub: 'E-bike en speedpedelec, groepsdruk, alcohol, een ongeluk, wegen en snelheden' },
   { nr: 6, naam: 'Klas 3 en 4', titel: 'Op weg naar de brommer', kd: 'VO onderbouw kerndoel 35 en 42 · CBR-theorie AM', sub: 'Snorfiets en bromfiets, plaats op de weg, voorrang voor gevorderden en een proefexamen' },
 ];
 const DOMEINEN = [
@@ -500,7 +500,7 @@ const LEERDOELEN = [
   { id: '4V1', n: 4, d: 'V', naam: 'Voorrang: alles door elkaar', les: ['Elke situatie begin je met dezelfde vragen: welk soort kruispunt is dit? Zijn er haaientanden, een tram, een uitrit?', 'Daarna kijk je per paar: wie komt van rechts, wie gaat rechtdoor?', 'Twijfel je in het echt? Ga dan niet. Oogcontact helpt.'], voorrang: { vormen: ['gelijk', 'voorrang', 'voorrang-t', 't', 'tram', 'rotonde', 'uitrit'], soorten: ['auto', 'fiets', 'brommer', 'vrachtwagen', 'bus'], n: [2, 3], aantal: 18 } },
 
   // ---------- Niveau 5: klas 1 en 2 ----------
-  { id: '5F1', n: 5, d: 'F', naam: 'E-bike, speed pedelec en fatbike', les: ['Een e-bike helpt je trappen tot 25 km per uur. Voor de wet is dat een gewone fiets.', 'Een speed pedelec helpt tot 45 km per uur. Dat is een bromfiets: je moet 16 zijn, een rijbewijs AM hebben, een helm dragen en hij heeft een geel kenteken.', 'Kan een fiets ook rijden zonder dat je trapt, bijvoorbeeld met een gashendel? Dan is het geen fiets maar een brommer, en zonder kenteken en rijbewijs mag je er niet mee de weg op. Opvoeren mag ook niet.'] },
+  { id: '5F1', n: 5, d: 'F', naam: 'E-bike, speedpedelec en fatbike', les: ['Een e-bike helpt je trappen tot 25 km per uur. Voor de wet is dat een gewone fiets.', 'Een speedpedelec helpt tot 45 km per uur. Dat is een bromfiets: je moet 16 zijn, een rijbewijs AM hebben, een helm dragen en hij heeft een geel kenteken.', 'Kan een fiets ook rijden zonder dat je trapt, bijvoorbeeld met een gashendel? Dan is het geen fiets maar een brommer, en zonder kenteken en rijbewijs mag je er niet mee de weg op. Opvoeren mag ook niet.'] },
   { id: '5S1', n: 5, d: 'S', naam: 'Groepsdruk en keuzes', les: ['In een groep doe je sneller dingen die je alleen niet zou doen, zoals door rood fietsen of met vieren naast elkaar.', 'Jongeren tussen 12 en 17 jaar hebben vaker een ongeluk op de fiets dan kinderen op de basisschool. Ze fietsen verder, sneller en vaker in groepen.', 'Je mag altijd je eigen keuze maken. Een echte vriend wacht wel even bij het rode licht.'] },
   { id: '5S2', n: 5, d: 'S', naam: 'Alcohol, drugs en verkeer', les: ['Alcohol en drugs maken je trager en je ziet gevaar slechter. Ook op de fiets.', 'Op de fiets mag je niet meer dan 0,5 promille alcohol in je bloed hebben. Met drugs mag je helemaal niet aan het verkeer deelnemen als bestuurder.', 'Onder de 18 mag je geen alcohol kopen. Stap niet achterop bij iemand die gedronken heeft.'] },
   { id: '5S3', n: 5, d: 'S', naam: 'Bij een ongeluk', les: ['Ben je bij een ongeluk betrokken? Dan mag je niet doorrijden. Blijf staan en help.', 'Zorg eerst dat je zelf veilig bent. Bel 112 als iemand gewond is of als het gevaarlijk is.', 'Stel een gewonde gerust, beweeg hem niet als het niet nodig is en houd hem warm. Wissel daarna namen en adressen uit.'] },
@@ -534,7 +534,7 @@ const VRAGENLIJST = {
     ['d', 'Hoe steek je over als de weg vrij is?', ['Recht over, lopend, en blijf kijken', 'Schuin over, zo kom je sneller', 'Rennend, zonder nog te kijken'], 'Recht oversteken is de kortste weg. Lopen is veiliger dan rennen: dan struikel je niet.'],
     ['e', 'Je wilt oversteken vlak na een bocht. Is dat een goede plek?', ['Nee, auto\'s uit de bocht zien jou te laat', 'Ja, daar rijden auto\'s langzaam', 'Ja, als je snel bent'], 'Zoek een plek waar je goed kunt kijken en waar anderen jou goed zien. Na een bocht kan dat niet.'],
     ['f', 'Er staat een ijscowagen aan de overkant. Wat doe je?', ['Eerst stoppen en kijken, ook al wil je snel', 'Snel oversteken voor hij wegrijdt', 'Achter de ijscowagen langs rennen'], 'Als je iets leuks ziet, vergeet je snel te kijken. Juist dan stop je eerst.'],
-    ['g', 'Je hoort een auto, maar je ziet hem niet. Wat doe je?', ['Wachten tot je hem ziet en hij voorbij is', 'Snel oversteken', 'Niets, alleen zien telt'], 'Luisteren hoort bij oversteken. Hoor je iets maar zie je het niet? Wacht dan even.'],
+    ['g', 'Je hoort een auto, maar je ziet hem niet. Wat doe je?', ['Wachten tot je hem ziet en hij voorbij is', 'Snel oversteken', 'Niets, alleen zien telt'], 'Luisteren hoort bij oversteken. Hoor je iets, maar zie je het niet? Wacht dan even.'],
   ],
   '1L3': [
     ['a', 'Je staat bij een zebrapad. Wie moet stoppen?', ['De auto\'s en fietsers', 'Jij', 'Niemand'], 'Bij een zebrapad laten auto\'s, brommers en fietsers voetgangers oversteken. Maar kijk wel of ze echt stoppen.', { weg: { zebra: 200, wie: [{ l: 'A', soort: 'voetganger', x: 200, baan: 'stoep', richting: 'n' }, { soort: 'auto', x: 90, baan: 'rechts' }] } }],
@@ -671,7 +671,7 @@ const VRAGENLIJST = {
 Object.assign(VRAGENLIJST, {
   '5F1': [
     ['a', 'Een e-bike helpt je trappen tot 25 km per uur. Wat is dat voor de wet?', ['Een gewone fiets', 'Een bromfiets', 'Een snorfiets'], 'Een fiets met trapondersteuning tot 25 km per uur is voor de wet gewoon een fiets.'],
-    ['b', 'Wat heb je nodig voor een speed pedelec (hulp tot 45 km per uur)?', ['Rijbewijs AM, helm en een geel kenteken', 'Niets, het is een fiets', 'Alleen een bel'], 'Een speed pedelec is een bromfiets. Je moet minstens 16 zijn en een rijbewijs AM hebben.'],
+    ['b', 'Wat heb je nodig voor een speedpedelec (hulp tot 45 km per uur)?', ['Rijbewijs AM, helm en een geel kenteken', 'Niets, het is een fiets', 'Alleen een bel'], 'Een speedpedelec is een bromfiets. Je moet minstens 16 zijn en een rijbewijs AM hebben.'],
     ['c', 'Een fatbike kan met een gashendel rijden zonder dat je trapt. Wat is het dan?', ['Een brommer: zonder kenteken en rijbewijs mag je er niet mee de weg op', 'Een gewone fiets', 'Een speelgoedfiets'], 'Een fiets moet je zelf aandrijven, met hooguit hulp tijdens het trappen. Rijdt hij zonder trappen, dan is het een brommer.'],
     ['d', 'Mag je een e-bike opvoeren zodat hij harder helpt dan 25 km per uur?', ['Nee, dan is het geen fiets meer en ben je niet goed verzekerd', 'Ja, als je goed kunt fietsen', 'Ja, buiten de bebouwde kom'], 'Een opgevoerde e-bike is wettelijk geen fiets meer. Je rijdt dan zonder kenteken, rijbewijs en verzekering.'],
     ['e', 'Waarom heb je met een e-bike meer kans op een ongeluk dan met een gewone fiets?', ['Anderen schatten je snelheid te laag in', 'E-bikes hebben geen remmen', 'Dat is niet zo'], 'Andere weggebruikers verwachten een fiets en denken dat je langzamer gaat. Houd daar rekening mee.'],
@@ -716,7 +716,7 @@ Object.assign(VRAGENLIJST, {
     ['b', 'Welke kleur kenteken heeft een bromfiets?', ['Geel', 'Blauw', 'Wit'], 'Een bromfiets (tot 45 km per uur) heeft een geel kenteken, een snorfiets een blauw.'],
     ['c', 'Vanaf welke leeftijd mag je op een brommer of snorfiets rijden?', ['16 jaar, met rijbewijs AM', '12 jaar', '18 jaar'], 'Theorie-examen vanaf 15,5 jaar, praktijkexamen en rijden vanaf 16.'],
     ['d', 'Wat moet je voor je brommer altijd regelen?', ['Een WA-verzekering', 'Een parkeervergunning', 'Een APK-keuring'], 'Elke brommer en snorfiets moet verzekerd zijn, zodat schade bij anderen betaald kan worden.'],
-    ['e', 'Is een helm verplicht op een bromfiets?', ['Ja', 'Nee', 'Alleen buiten de bebouwde kom'], 'Op een bromfiets (geel kenteken) en een speed pedelec is een helm verplicht.'],
+    ['e', 'Is een helm verplicht op een bromfiets?', ['Ja', 'Nee', 'Alleen buiten de bebouwde kom'], 'Op een bromfiets (geel kenteken) en een speedpedelec is een helm verplicht.'],
     ['g', 'Moet je op een snorfiets (blauw kenteken) een helm dragen?', ['Ja, dat is sinds 1 januari 2023 verplicht', 'Nee, alleen op een bromfiets', 'Alleen buiten de bebouwde kom'], 'Sinds 1 januari 2023 geldt de helmplicht ook voor snorfietsers.'],
     ['f', 'Vanaf welke leeftijd mag je het theorie-examen voor rijbewijs AM doen?', ['15,5 jaar', '16 jaar', '14 jaar'], 'Je kunt het theorie-examen al een half jaar voor je zestiende doen.'],
   ],
@@ -741,7 +741,7 @@ Object.assign(VRAGENLIJST, {
     ['a', 'Hoeveel alcohol mag een beginnende bestuurder (eerste vijf jaar) in zijn bloed hebben?', ['Niet meer dan 0,2 promille', 'Niet meer dan 0,5 promille', 'Niet meer dan 1 promille'], 'Voor beginnende bestuurders geldt 0,2 promille. Dat is in de praktijk: niet drinken als je rijdt.'],
     ['b', 'Mag je je snorfiets opvoeren?', ['Nee, dat is verboden en je bent dan niet goed verzekerd', 'Ja, tot 30 km per uur', 'Ja, buiten de bebouwde kom'], 'Een opgevoerde snorfiets past niet meer bij zijn kenteken. Je bent strafbaar en de verzekering kan weigeren te betalen.'],
     ['c', 'Mag je iemand achterop meenemen op je brommer?', ['Alleen als de brommer daarvoor is ingericht met zitplaats en voetsteunen', 'Altijd', 'Nooit'], 'Alleen met een duozitting en voetsteunen, en de passagier draagt ook een helm op een bromfiets.'],
-    ['d', 'Je hebt geen rijbewijs AM maar rijdt toch op een snorfiets. Wat is het gevolg?', ['Je bent strafbaar en schade wordt misschien niet vergoed', 'Niets, een snorfiets is een fiets', 'Je krijgt een compliment'], 'Zonder rijbewijs rijden is strafbaar. Bij een ongeluk kan het heel duur worden.'],
+    ['d', 'Je hebt geen rijbewijs AM, maar rijdt toch op een snorfiets. Wat is het gevolg?', ['Je bent strafbaar en schade wordt misschien niet vergoed', 'Niets, een snorfiets is een fiets', 'Je krijgt een compliment'], 'Zonder rijbewijs rijden is strafbaar. Bij een ongeluk kan het heel duur worden.'],
     ['e', 'Mag je op je brommer met je telefoon in de hand bellen?', ['Nee', 'Ja, als je langzaam rijdt', 'Ja, met één oortje'], 'Ook op de brommer is een telefoon vasthouden verboden.'],
   ],
   '3V2': [
@@ -898,8 +898,8 @@ const VARIA = {
   // ---------- niveau 5 ----------
   '5F1': [
     { k: 'x1', t: 'in', v: 'Tot welke snelheid helpt de motor van een e-bike je trappen?', eenheid: 'km per uur', a: ['25'], u: 'Een e-bike helpt tot 25 km per uur. Voor de wet is het dan een gewone fiets.' },
-    { k: 'x2', t: 'in', v: 'Hoe oud moet je zijn om op een speed pedelec te rijden?', eenheid: 'jaar', a: ['16'], u: 'Een speed pedelec is een bromfiets: je moet 16 zijn en een rijbewijs AM hebben.' },
-    { k: 'x3', t: 'mm', v: 'Wat heb je nodig voor een speed pedelec?', o: ['Rijbewijs AM', 'Een helm', 'Een geel kenteken', 'Rijbewijs B'], a: [0, 1, 2], u: 'Rijbewijs AM, een helm en een geel kenteken. Een autorijbewijs (B) is niet nodig.' },
+    { k: 'x2', t: 'in', v: 'Hoe oud moet je zijn om op een speedpedelec te rijden?', eenheid: 'jaar', a: ['16'], u: 'Een speedpedelec is een bromfiets: je moet 16 zijn en een rijbewijs AM hebben.' },
+    { k: 'x3', t: 'mm', v: 'Wat heb je nodig voor een speedpedelec?', o: ['Rijbewijs AM', 'Een helm', 'Een geel kenteken', 'Rijbewijs B'], a: [0, 1, 2], u: 'Rijbewijs AM, een helm en een geel kenteken. Een autorijbewijs (B) is niet nodig.' },
     { k: 'x4', t: 'wn', v: 'Een fatbike met gashendel, waarmee je zonder trappen kunt rijden, is voor de wet een gewone fiets.', a: false, u: 'Rijdt hij zonder trappen, dan is het een brommer. Zonder kenteken en rijbewijs mag je er niet mee de weg op.' },
   ],
   '5S1': [

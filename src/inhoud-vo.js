@@ -2,7 +2,7 @@
 Object.assign(VRAGENLIJST, {
   '5F1': [
     ['a', 'Een e-bike helpt je trappen tot 25 km per uur. Wat is dat voor de wet?', ['Een gewone fiets', 'Een bromfiets', 'Een snorfiets'], 'Een fiets met trapondersteuning tot 25 km per uur is voor de wet gewoon een fiets.'],
-    ['b', 'Wat heb je nodig voor een speed pedelec (hulp tot 45 km per uur)?', ['Rijbewijs AM, helm en een geel kenteken', 'Niets, het is een fiets', 'Alleen een bel'], 'Een speed pedelec is een bromfiets. Je moet minstens 16 zijn en een rijbewijs AM hebben.'],
+    ['b', 'Wat heb je nodig voor een speedpedelec (hulp tot 45 km per uur)?', ['Rijbewijs AM, helm en een geel kenteken', 'Niets, het is een fiets', 'Alleen een bel'], 'Een speedpedelec is een bromfiets. Je moet minstens 16 zijn en een rijbewijs AM hebben.'],
     ['c', 'Een fatbike kan met een gashendel rijden zonder dat je trapt. Wat is het dan?', ['Een brommer: zonder kenteken en rijbewijs mag je er niet mee de weg op', 'Een gewone fiets', 'Een speelgoedfiets'], 'Een fiets moet je zelf aandrijven, met hooguit hulp tijdens het trappen. Rijdt hij zonder trappen, dan is het een brommer.'],
     ['d', 'Mag je een e-bike opvoeren zodat hij harder helpt dan 25 km per uur?', ['Nee, dan is het geen fiets meer en ben je niet goed verzekerd', 'Ja, als je goed kunt fietsen', 'Ja, buiten de bebouwde kom'], 'Een opgevoerde e-bike is wettelijk geen fiets meer. Je rijdt dan zonder kenteken, rijbewijs en verzekering.'],
     ['e', 'Waarom heb je met een e-bike meer kans op een ongeluk dan met een gewone fiets?', ['Anderen schatten je snelheid te laag in', 'E-bikes hebben geen remmen', 'Dat is niet zo'], 'Andere weggebruikers verwachten een fiets en denken dat je langzamer gaat. Houd daar rekening mee.'],
@@ -47,7 +47,7 @@ Object.assign(VRAGENLIJST, {
     ['b', 'Welke kleur kenteken heeft een bromfiets?', ['Geel', 'Blauw', 'Wit'], 'Een bromfiets (tot 45 km per uur) heeft een geel kenteken, een snorfiets een blauw.'],
     ['c', 'Vanaf welke leeftijd mag je op een brommer of snorfiets rijden?', ['16 jaar, met rijbewijs AM', '12 jaar', '18 jaar'], 'Theorie-examen vanaf 15,5 jaar, praktijkexamen en rijden vanaf 16.'],
     ['d', 'Wat moet je voor je brommer altijd regelen?', ['Een WA-verzekering', 'Een parkeervergunning', 'Een APK-keuring'], 'Elke brommer en snorfiets moet verzekerd zijn, zodat schade bij anderen betaald kan worden.'],
-    ['e', 'Is een helm verplicht op een bromfiets?', ['Ja', 'Nee', 'Alleen buiten de bebouwde kom'], 'Op een bromfiets (geel kenteken) en een speed pedelec is een helm verplicht.'],
+    ['e', 'Is een helm verplicht op een bromfiets?', ['Ja', 'Nee', 'Alleen buiten de bebouwde kom'], 'Op een bromfiets (geel kenteken) en een speedpedelec is een helm verplicht.'],
     ['g', 'Moet je op een snorfiets (blauw kenteken) een helm dragen?', ['Ja, dat is sinds 1 januari 2023 verplicht', 'Nee, alleen op een bromfiets', 'Alleen buiten de bebouwde kom'], 'Sinds 1 januari 2023 geldt de helmplicht ook voor snorfietsers.'],
     ['f', 'Vanaf welke leeftijd mag je het theorie-examen voor rijbewijs AM doen?', ['15,5 jaar', '16 jaar', '14 jaar'], 'Je kunt het theorie-examen al een half jaar voor je zestiende doen.'],
   ],
@@ -72,7 +72,7 @@ Object.assign(VRAGENLIJST, {
     ['a', 'Hoeveel alcohol mag een beginnende bestuurder (eerste vijf jaar) in zijn bloed hebben?', ['Niet meer dan 0,2 promille', 'Niet meer dan 0,5 promille', 'Niet meer dan 1 promille'], 'Voor beginnende bestuurders geldt 0,2 promille. Dat is in de praktijk: niet drinken als je rijdt.'],
     ['b', 'Mag je je snorfiets opvoeren?', ['Nee, dat is verboden en je bent dan niet goed verzekerd', 'Ja, tot 30 km per uur', 'Ja, buiten de bebouwde kom'], 'Een opgevoerde snorfiets past niet meer bij zijn kenteken. Je bent strafbaar en de verzekering kan weigeren te betalen.'],
     ['c', 'Mag je iemand achterop meenemen op je brommer?', ['Alleen als de brommer daarvoor is ingericht met zitplaats en voetsteunen', 'Altijd', 'Nooit'], 'Alleen met een duozitting en voetsteunen, en de passagier draagt ook een helm op een bromfiets.'],
-    ['d', 'Je hebt geen rijbewijs AM maar rijdt toch op een snorfiets. Wat is het gevolg?', ['Je bent strafbaar en schade wordt misschien niet vergoed', 'Niets, een snorfiets is een fiets', 'Je krijgt een compliment'], 'Zonder rijbewijs rijden is strafbaar. Bij een ongeluk kan het heel duur worden.'],
+    ['d', 'Je hebt geen rijbewijs AM, maar rijdt toch op een snorfiets. Wat is het gevolg?', ['Je bent strafbaar en schade wordt misschien niet vergoed', 'Niets, een snorfiets is een fiets', 'Je krijgt een compliment'], 'Zonder rijbewijs rijden is strafbaar. Bij een ongeluk kan het heel duur worden.'],
     ['e', 'Mag je op je brommer met je telefoon in de hand bellen?', ['Nee', 'Ja, als je langzaam rijdt', 'Ja, met één oortje'], 'Ook op de brommer is een telefoon vasthouden verboden.'],
   ],
   '3V2': [
