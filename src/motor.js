@@ -14,6 +14,23 @@ function bordVragen(ld) {
     uit.push({ id: ld.id + '-b-' + b, ld: ld.id, t: 'mk', v: 'Wat betekent dit bord?', beeld: { bord: b }, o: [naam].concat(fout.map(x => BORDEN[x][0])), a: 0, u: 'Dit is een ' + BORDSOORT[soort].toLowerCase() + ': ' + naam.charAt(0).toLowerCase() + naam.slice(1) + '.', bordId: b });
     uit.push({ id: ld.id + '-w-' + b, ld: ld.id, t: 'mk', v: 'Welk bord betekent: ' + naam.charAt(0).toLowerCase() + naam.slice(1) + '?', o: ['bord:' + b].concat(fout.map(x => 'bord:' + x)), a: 0, u: 'Dit is het goede bord: ' + naam.charAt(0).toLowerCase() + naam.slice(1) + '. Let op de vorm en de kleur.', bordId: b });
   }
+  // soorten borden herkennen aan vorm en kleur: "Welke borden …? Kies ze allemaal." (meer goede antwoorden)
+  // Alleen soorten met een duidelijke vorm en kleur; snelheids- en parkeerborden en het voetpadbord doen niet mee.
+  const SOORTVRAAG = {
+    verbod: ['Welke borden zeggen wat niet mag? Kies ze allemaal.', 'Een verbodsbord is rond en heeft rood. Het zegt wat niet mag.'],
+    gebod: ['Welke borden zeggen wat je moet doen? Kies ze allemaal.', 'Een gebodsbord is rond en blauw. Het zegt wat je moet doen.'],
+    waarschuwing: ['Welke borden waarschuwen je? Kies ze allemaal.', 'Een waarschuwingsbord is een driehoek met een rode rand. Het zegt: let op!'],
+  };
+  const mee = b => BORDEN[b] && SOORTVRAAG[BORDEN[b][1]] && b !== 'voetpad';
+  for (const soort of Object.keys(SOORTVRAAG)) {
+    const goed = lijst.filter(b => mee(b) && BORDEN[b][1] === soort).slice(0, 3); if (goed.length < 2) continue;
+    const rnd = zaadRnd(hashTekst(ld.id + soort));
+    const anders = Object.keys(BORDEN).filter(b => mee(b) && BORDEN[b][1] !== soort);
+    const eigen = anders.filter(b => lijst.includes(b)), fout = [];
+    for (const pool of [eigen, anders]) { const p = pool.filter(b => !fout.includes(b)); while (fout.length < 2 && p.length) fout.push(p.splice(Math.floor(rnd() * p.length), 1)[0]); }
+    const alle = goed.concat(fout).map((b, i) => [b, rnd() + i * 0]).sort((x, y) => x[1] - y[1]).map(x => x[0]);
+    uit.push({ id: ld.id + '-s-' + soort, ld: ld.id, t: 'mm', v: SOORTVRAAG[soort][0], o: alle.map(b => 'bord:' + b), a: alle.map((b, i) => goed.includes(b) ? i : -1).filter(i => i >= 0), u: SOORTVRAAG[soort][1] });
+  }
   return uit;
 }
 // vragen van andere soorten: { k, t, v, sub?, o?, a, u, beeld?, eenheid? }
@@ -25,11 +42,24 @@ function maakVaria(ldId, x) {
   if (q.t === 'klik' && typeof q.a === 'string') q.a = q.o.indexOf(q.a);
   return q;
 }
+// Meerkeuzevragen met een kort, eenduidig antwoord die het kind beter zelf typt (standaardroutine vraagvormen).
+// De vraagtekst en uitleg blijven gelijk; het goede antwoord uit de meerkeuze is het eerste antwoord hier.
+const INVUL = {
+  '2F1-c': { a: ['twee', '2'] },
+  '2F1-f': { a: ['rechts', 'aan de rechterkant', 'rechterkant'] },
+  '3F1-a': { a: ['links', 'aan de linkerkant', 'linkerkant'] },
+  '5B1-b': { a: ['stapvoets', '15'], sub: 'Typ een woord of een getal.' },
+  '5S2-e': { a: ['18'], eenheid: 'jaar', getal: true },
+  '6M1-b': { a: ['geel'] },
+  '6M1-f': { a: ['15,5', '15.5', 'vijftien en een half'], eenheid: 'jaar', getal: true },
+  '6M3-g': { a: ['langer'] },
+};
 function bouwVragen() {
   for (const ld of LEERDOELEN) {
     ld.items = []; LD[ld.id] = ld;
     const lijst = [];
-    for (const [k, v, o, u, beeld] of (VRAGENLIJST[ld.id] || [])) lijst.push({ id: ld.id + '-' + k, ld: ld.id, t: 'mk', v, o, a: 0, u, beeld });
+    for (const [k, v, o, u, beeld] of (VRAGENLIJST[ld.id] || [])) { const id = ld.id + '-' + k, inv = INVUL[id];
+      lijst.push(inv ? Object.assign({ id, ld: ld.id, t: 'in', v, u, beeld, getal: !!inv.getal }, inv) : { id, ld: ld.id, t: 'mk', v, o, a: 0, u, beeld }); }
     for (const x of (VARIA[ld.id] || [])) lijst.push(maakVaria(ld.id, x));
     lijst.push(...bordVragen(ld));
     if (ld.voorrang) lijst.push(...maakVoorrangVragen(Object.assign({ zaad: hashTekst(ld.id), ld: ld.id, prefix: ld.id + '-v' }, ld.voorrang)));
