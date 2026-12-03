@@ -2,7 +2,7 @@
 import os, glob, hashlib, re, base64
 d = os.path.dirname(os.path.abspath(__file__)); root = os.path.join(d, '..')
 r = lambda f: open(os.path.join(d, f), encoding='utf-8').read()
-delen = ['teken.js', 'voorrang.js', 'inhoud.js', 'inhoud-vo.js', 'inhoud-varia.js', 'motor.js', 'schermen.js', 'spel.js', 'gezin.js']
+delen = ['sociaal.js', 'teken.js', 'voorrang.js', 'inhoud.js', 'inhoud-vo.js', 'inhoud-varia.js', 'motor.js', 'schermen.js', 'spel.js', 'gezin.js']
 js = "const BOUW = '/*BOUW*/';\n" + '\n'.join(r(f) for f in delen)
 shell = r('shell.html').replace('/*CSS*/', r('app.css'))
 bouw = hashlib.sha1((shell + js).encode('utf-8')).hexdigest()[:10]
