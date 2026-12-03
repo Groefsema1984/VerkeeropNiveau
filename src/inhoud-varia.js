@@ -133,8 +133,8 @@ const VARIA = {
   // ---------- niveau 5 ----------
   '5F1': [
     { k: 'x1', t: 'in', v: 'Tot welke snelheid helpt de motor van een e-bike je trappen?', eenheid: 'km per uur', a: ['25'], u: 'Een e-bike helpt tot 25 km per uur. Voor de wet is het dan een gewone fiets.' },
-    { k: 'x2', t: 'in', v: 'Hoe oud moet je zijn om op een speed pedelec te rijden?', eenheid: 'jaar', a: ['16'], u: 'Een speed pedelec is een bromfiets: je moet 16 zijn en een rijbewijs AM hebben.' },
-    { k: 'x3', t: 'mm', v: 'Wat heb je nodig voor een speed pedelec?', o: ['Rijbewijs AM', 'Een helm', 'Een geel kenteken', 'Rijbewijs B'], a: [0, 1, 2], u: 'Rijbewijs AM, een helm en een geel kenteken. Een autorijbewijs (B) is niet nodig.' },
+    { k: 'x2', t: 'in', v: 'Hoe oud moet je zijn om op een speedpedelec te rijden?', eenheid: 'jaar', a: ['16'], u: 'Een speedpedelec is een bromfiets: je moet 16 zijn en een rijbewijs AM hebben.' },
+    { k: 'x3', t: 'mm', v: 'Wat heb je nodig voor een speedpedelec?', o: ['Rijbewijs AM', 'Een helm', 'Een geel kenteken', 'Rijbewijs B'], a: [0, 1, 2], u: 'Rijbewijs AM, een helm en een geel kenteken. Een autorijbewijs (B) is niet nodig.' },
     { k: 'x4', t: 'wn', v: 'Een fatbike met gashendel, waarmee je zonder trappen kunt rijden, is voor de wet een gewone fiets.', a: false, u: 'Rijdt hij zonder trappen, dan is het een brommer. Zonder kenteken en rijbewijs mag je er niet mee de weg op.' },
   ],
   '5S1': [
