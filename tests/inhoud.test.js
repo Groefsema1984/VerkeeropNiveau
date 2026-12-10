@@ -4,7 +4,7 @@ const V = Object.values(A.VRAGEN); const soort = {};
 for (const q of V) {
   assert.ok(q.v && q.v.length > 5, q.id + ': geen vraag');
   const t = q.t || 'mk'; soort[t] = (soort[t] || 0) + 1;
-  assert.ok(['mk', 'wn', 'mm', 'in', 'volg', 'klik'].includes(t), q.id + ': onbekende soort ' + t);
+  assert.ok(['mk', 'wn', 'mm', 'in', 'volg', 'klik', 'film'].includes(t), q.id + ': onbekende soort ' + t);
   assert.ok(q.u && q.u.length > 15, q.id + ': geen uitleg');
   if (t === 'in') {
     assert.ok(Array.isArray(q.a) && q.a.length && q.a.every(x => typeof x === 'string' && A.normInvul(x)), q.id + ': invulantwoord');
@@ -42,3 +42,21 @@ for (const ld of A.LEERDOELEN) { if (!ld.items.some(id => (A.VRAGEN[id].t || 'mk
     if (nMk <= 2 * (nAnder + 1)) assert.ok(!/(^|,)mk,mk,mk(,|$)/.test(r), ld.id + ': drie meerkeuzevragen achter elkaar of dubbel (' + r + ')'); } }
 for (const b in A.BORDEN) assert.ok(!/undefined|NaN/.test(A.BORDEN[b][2]), 'bord ' + b);
 console.log('inhoud: ' + V.length + ' vragen, ' + A.LEERDOELEN.length + ' lessen, ' + Object.keys(A.BORDEN).length + ' borden in orde; soorten ' + JSON.stringify(soort));
+// filmpjes: elke filmvraag klopt met de voorrangsmotor, heeft 3 vragen erna (laatste geen meerkeuze) en komt nooit los in toets of examen
+const films = V.filter(q => q.t === 'film');
+assert.ok(films.length >= 6, 'te weinig filmvragen: ' + films.length);
+for (const q of films) {
+  const F = A.FILMS[q.film], r = A.voorrangVolgorde(Object.assign({}, F.kruis, { wie: F.wie }));
+  assert.strictEqual(F.opties[q.a][0], r.volgorde[0].l, q.id + ': antwoord klopt niet met de voorrangsmotor');
+  assert.ok(F.antwoord.includes(F.opties[q.a][1].toLowerCase().replace(/^de /, '')) || F.antwoord.toLowerCase().includes(F.opties[q.a][1].toLowerCase()), q.id + ': antwoordtekst noemt de verkeerde');
+  assert.strictEqual(q.na.length, 3, q.id + ': geen 3 vragen erna');
+  assert.ok((A.VRAGEN[q.na[2]].t || 'mk') !== 'mk', q.id + ': laatste vraag erna is meerkeuze');
+  assert.ok(q.stop > 5 && q.stop < q.door && q.door < q.tot, q.id + ': tijden filmpje');
+  for (const id of q.na) { const n = A.VRAGEN[id]; const k = n.beeld && n.beeld.kruis;
+    if (k && n.t === 'klik') { const v = A.voorrangVolgorde(k).volgorde.map(w => w.l); const zoek = /laatste/.test(n.v) ? v[v.length - 1] : v[0]; assert.strictEqual(n.o[n.a], zoek, id + ': tikvraag klopt niet met de voorrangsmotor'); }
+    if (k && n.t === 'volg') { const v = A.voorrangVolgorde(k).volgorde.map(w => w.l); assert.deepStrictEqual(n.o.map(o => o.slice(-1)), v, id + ': volgorde klopt niet met de voorrangsmotor'); } }
+}
+for (const [k, e] of Object.entries(A.EXAMENS)) assert.ok(A.kiesExamen(e).every(A.losseVraag), k + ': filmvraag in examen');
+for (const ld of A.LEERDOELEN) for (let i = 0; i < 20; i++) { const r = A.kiesRonde(ld.items, 10);
+  r.forEach((id, j) => { if (A.VRAGEN[id].t === 'film') assert.deepStrictEqual(r.slice(j + 1, j + 4), A.VRAGEN[id].na, ld.id + ': vragen bij filmpje niet direct erna'); if (A.VRAGEN[id].bij) assert.ok(r.slice(Math.max(0, j - 3), j).some(x => A.VRAGEN[x].t === 'film'), ld.id + ': filmvraag los in ronde'); }); }
+console.log('filmpjes: ' + films.length + ' filmvragen in orde');

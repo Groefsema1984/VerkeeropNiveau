@@ -10,10 +10,15 @@ NL_SIMPLE_REPLACE_JE_NIET | je NIET | Iemand ligt gewond op straat. Wat doe je N
 NL_SIMPLE_REPLACE_JE_NIET | je NIET | Waar haal je NIET in?
 NL_SIMPLE_REPLACE_JE_NIET | je NIET | Waar steek je NIET over?
 NL_SIMPLE_REPLACE_JE_NIET | je NIET | Wanneer haal je NIET in?
+STRAAT_HL | voorrangsweg | B rijdt op de voorrangsweg. A heeft haaientanden en wacht, ook al komt A van rechts.
 STRAAT_HL | voorrangsweg | Bij haaientanden: eerst het verkeer op de voorrangsweg, daarna de rest.
+STRAAT_HL | voorrangsweg | De auto laat iedereen op de voorrangsweg voorgaan, ook van links.
+STRAAT_HL | voorrangsweg | De punten wijzen naar de auto. De auto laat iedereen op de voorrangsweg voorgaan, ook van links.
 STRAAT_HL | voorrangsweg | De weg zonder haaientanden is de voorrangsweg. Wie daar rijdt, gaat voor. Ook als hij van links komt.
 STRAAT_HL | voorrangsweg | Einde voorrangsweg
 STRAAT_HL | voorrangsweg | Haaientanden en voorrangsweg
+STRAAT_HL | voorrangsweg | Je laat het verkeer op de voorrangsweg gaan
+STRAAT_HL | voorrangsweg | Klopt. Met haaientanden laat je iedereen op de voorrangsweg voorgaan, van links en van rechts.
 ZN | z'n | Je mag met z'n tweeën naast elkaar fietsen, als je anderen niet hindert. Met drie naast elkaar mag niet.
 ZN | z'n | Je vrienden willen met z'n vieren naast elkaar fietsen. Wat kun je doen?
 ZN | z'n | Met z'n drieën naast elkaar fietsen

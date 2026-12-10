@@ -40,13 +40,11 @@
 <script src="../src/teken.js"></script><script src="../src/voorrang.js"></script><script src="films.js"></script><script src="stem/stem.js"></script>
 <script>
 // ---------- tijdlijn (seconden) ----------
-const T = { titel: 3.2, nadert: 7.6, vraag: 13.2, antwoord: 17.4, rijden: 22.6, eind: 26.5 };
-const DUUR = T.eind;
 const ease = x => x < 0 ? 0 : x > 1 ? 1 : x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
 const uitrol = x => x < 0 ? 0 : x > 1 ? 1 : 1 - Math.pow(1 - x, 3);
 const tussen = (t, a, b) => (t - a) / (b - a);
 const F = FILMS[new URLSearchParams(location.search).get('film') || 'rechts-gaat-voor'];
-if (F.tijden) Object.assign(T, F.tijden); window.DUUR = T.eind;
+const TL = filmTijdlijn(F, z => (typeof STEMDUUR !== 'undefined' && STEMDUUR[z] || {}).duur || 0), T = TL.T; window.DUUR = T.eind; window.TL = TL;
 document.getElementById('les').textContent = 'Les: ' + F.les; document.getElementById('groep').textContent = F.groep;
 // achtergrond: kruispunt + strak tekenfilmdecor in de hoeken
 const decor = (() => {
@@ -61,28 +59,48 @@ const basis = kruispuntSvg(F.kruis).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$
 const defs = basis.match(/<defs>.*?<\/defs>/)[0], grond = basis.replace(defs, '');
 const XLOK = { auto: 168, fiets: 180, brommer: 176, vrachtwagen: 166, bus: 166 };
 const volgorde = voorrangVolgorde({ ...F.kruis, wie: F.wie.map(w => ({ ...w })) }).volgorde.map(w => w.l);
-function wie(w, y, gloed) {
-  const x = XLOK[w.soort] || 168, rot = RICHTING[w.van];
-  let s = `<g transform="rotate(${rot} 150 150)"><g transform="translate(${x} ${y})">`;
+// route in het eigen assenstelsel (van 'z' naar boven): rechtdoor, of een bocht naar links/rechts
+function pad(w, p) {
+  const x0 = XLOK[w.soort] || 168, y0 = w.stop;
+  if (w.naar !== 'l' && w.naar !== 'r') return [x0, y0 - p * 420, 0];
+  const ty = w.naar === 'l' ? 300 - x0 : x0, ex = w.naar === 'l' ? 150 - 30 : x0 + 30, uit = w.naar === 'l' ? -1 : 1;
+  const P = [[x0, y0], [x0, ty], [ex, ty]], q = 0.5; // eerste helft van de rit is de bocht
+  if (p < q) { const u = p / q, a = (1 - u) * (1 - u), b = 2 * u * (1 - u), c = u * u;
+    const x = a * P[0][0] + b * P[1][0] + c * P[2][0], y = a * P[0][1] + b * P[1][1] + c * P[2][1];
+    const dx = 2 * (1 - u) * (P[1][0] - P[0][0]) + 2 * u * (P[2][0] - P[1][0]), dy = 2 * (1 - u) * (P[1][1] - P[0][1]) + 2 * u * (P[2][1] - P[1][1]);
+    return [x, y, Math.atan2(dx, -dy) * 180 / Math.PI]; }
+  return [ex + uit * (p - q) / (1 - q) * 300, ty, uit * 90];
+}
+function bochtPijl(w, o) {
+  if ((w.naar !== 'l' && w.naar !== 'r') || o <= 0) return '';
+  const x0 = XLOK[w.soort] || 168, ty = w.naar === 'l' ? 300 - x0 : x0, ex = w.naar === 'l' ? 150 - 40 : x0 + 40, y1 = w.stop - 26, d = w.naar === 'l' ? -1 : 1;
+  return `<g transform="rotate(${RICHTING[w.van]} 150 150)" opacity="${o}"><path d="M${x0} ${y1} Q${x0} ${ty} ${ex} ${ty}" fill="none" stroke="#fff" stroke-width="3.5" stroke-dasharray="6 5" stroke-linecap="round"/><path d="M${ex} ${ty - 7} L${ex + d * 11} ${ty} L${ex} ${ty + 7} Z" fill="#fff"/></g>`;
+}
+function wie(w, y, gloed, p) {
+  const rot = RICHTING[w.van], [x, yy, hoek] = p > 0 ? pad(w, p) : [XLOK[w.soort] || 168, y, 0];
+  let s = `<g transform="rotate(${rot} 150 150)"><g transform="translate(${x} ${yy}) rotate(${hoek})">`;
   if (gloed) s += `<circle r="${w.soort === 'fiets' ? 26 : 34}" fill="rgba(46,156,106,${.25 * gloed})" stroke="#2E9C6A" stroke-width="${2.5 * gloed}"/>`;
   s += `<g filter="url(#schaduw)" transform="scale(${w.soort === 'fiets' ? 1.5 : 1.1})">${voertuig(w.soort, w.kleur)}</g></g></g>`;
-  const [lx, ly] = draai(x + (w.soort === 'fiets' ? 20 : -26), y + 4, rot);
+  const [lx, ly] = draai(x + (w.soort === 'fiets' ? 20 : -26), yy + 4, rot);
   return s + `<g transform="translate(${lx} ${ly}) scale(1.15) translate(${-lx} ${-ly})">${labelSvg(w.l, lx, ly)}</g>`;
 }
 function hint(o) {
-  if (F.hint.soort === 'rechts') return `<g opacity="${o}"><path d="M184 200 H222" stroke="#2E9C6A" stroke-width="4" stroke-linecap="round"/><path d="M220 192 L232 200 L220 208 Z" fill="#2E9C6A"/><rect x="186" y="208" width="44" height="17" rx="8.5" fill="#2E9C6A"/><text x="208" y="220.5" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="10.5" fill="#fff">rechts</text></g>`;
-  if (F.hint.soort === 'haaientanden') return `<g opacity="${o}" transform="rotate(${RICHTING[F.hint.arm]} 150 150)"><rect x="149" y="192" width="44" height="15" rx="7" fill="rgba(46,156,106,.25)" stroke="#2E9C6A" stroke-width="2.5"/><rect x="200" y="190" width="86" height="19" rx="9.5" fill="#2E9C6A"/><text x="243" y="203.5" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="10.5" fill="#fff">haaientanden</text></g>`;
+  if (F.hint.soort === 'rechts') { const w = F.wie.find(x => x.l === F.hint.van), r = RICHTING[w.van], [lx, ly] = draai(262, 200, r);
+    return `<g opacity="${o}"><g transform="rotate(${r} 150 150)"><path d="M184 200 H222" stroke="#2E9C6A" stroke-width="4" stroke-linecap="round"/><path d="M220 192 L232 200 L220 208 Z" fill="#2E9C6A"/></g><rect x="${lx - 22}" y="${ly - 8.5}" width="44" height="17" rx="8.5" fill="#2E9C6A"/><text x="${lx}" y="${ly + 4}" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="10.5" fill="#fff">rechts</text></g>`; }
+  if (F.hint.soort === 'haaientanden') { const r = RICHTING[F.hint.arm], [lx, ly] = draai(250, 200, r);
+    return `<g opacity="${o}"><g transform="rotate(${r} 150 150)"><rect x="149" y="192" width="44" height="15" rx="7" fill="rgba(46,156,106,.25)" stroke="#2E9C6A" stroke-width="2.5"/></g><rect x="${lx - 43}" y="${ly - 9.5}" width="86" height="19" rx="9.5" fill="#2E9C6A"/><text x="${lx}" y="${ly + 4}" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="10.5" fill="#fff">haaientanden</text></g>`; }
   return '';
 }
 function scene(t) {
   const aan = uitrol(tussen(t, 0.4, T.nadert));
-  const weg = l => { const i = volgorde.indexOf(l); return i === 0 ? ease(tussen(t, T.antwoord + .2, T.antwoord + 3.2)) : ease(tussen(t, T.antwoord + 2.6, T.rijden + .4)); };
+  const weg = l => { const i = volgorde.indexOf(l), b = T.antwoord + .2 + i * 2.4; return ease(tussen(t, b, b + 3.0)); };
   let s = `<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">${defs.replace('</defs>', '<filter id="schaduw" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="1.2" dy="1.8" stdDeviation="1.2" flood-color="#0C1D48" flood-opacity=".35"/></filter></defs>')}${grond}${decor}`;
   if (t > T.vraag && t < T.antwoord + 1.6) s += hint(Math.max(0, Math.min(1, tussen(t, T.vraag + .3, T.vraag + 1), tussen(T.antwoord + 1.6, T.antwoord + 1.1, T.antwoord + 1.6))));
   for (const w of F.wie.slice().reverse()) {
-    const y = 335 - aan * (335 - w.stop) - weg(w.l) * 420;
-    const g = w.l === F.goed && t > T.vraag && t < T.rijden ? Math.min(1, tussen(t, T.vraag, T.vraag + .5)) * (1 - Math.min(1, weg(w.l) * 3)) : 0;
-    s += wie(w, y, g);
+    const y = 335 - aan * (335 - w.stop), p = weg(w.l);
+    const g = w.l === F.goed && t > T.vraag && t < T.rijden ? Math.min(1, tussen(t, T.vraag, T.vraag + .5)) * (1 - Math.min(1, p * 3)) : 0;
+    s += bochtPijl(w, Math.min(1, tussen(t, T.nadert - 1.5, T.nadert - .5)) * (1 - Math.min(1, p * 4)));
+    s += wie(w, y, g, p);
   }
   return s + '</svg>';
 }
@@ -100,9 +118,9 @@ function kaart(t) {
   return [0, ''];
 }
 function meeloop(t) {
-  const b = document.getElementById('luister'); if (!F.stem) { b.style.opacity = 0; return; }
+  const b = document.getElementById('luister'); 
   let actief = null;
-  for (const [s, z] of F.stem) { const d = (STEMDUUR[z] || {}).duur || 0; if (t >= s && t <= s + d) actief = [s, d]; }
+  for (const [s, z] of TL.stem) { const d = (typeof STEMDUUR !== 'undefined' && STEMDUUR[z] || {}).duur || 0; if (t >= s && t <= s + d) actief = [s, d]; }
   b.style.opacity = actief ? 1 : 0; if (actief) b.firstChild.style.width = (100 * (t - actief[0]) / actief[1]).toFixed(1) + '%';
   const k = document.getElementById('kaart'); b.style.top = k.style.display === 'flex' ? '960px' : '132px'; b.style.left = k.style.display === 'flex' ? '545px' : '1020px'; b.style.background = k.style.display === 'flex' ? 'rgba(255,255,255,.18)' : 'rgba(12,29,72,.08)';
 }
@@ -112,5 +130,5 @@ function zet(t) {
   const [o, h] = kaart(t), k = document.getElementById('kaart'); k.style.opacity = o; k.style.display = o > 0 ? 'flex' : 'none'; if (k.dataset.h !== h) { k.innerHTML = h; k.dataset.h = h; }
   meeloop(t);
 }
-window.DUUR = T.eind; window.zet = zet; zet(Number(location.hash.slice(1)) || 0);
+window.zet = zet; zet(Number(location.hash.slice(1)) || 0);
 </script></body></html>

@@ -54,6 +54,23 @@ const INVUL = {
   '6M1-f': { a: ['15,5', '15.5', 'vijftien en een half'], eenheid: 'jaar', getal: true },
   '6M3-g': { a: ['langer'] },
 };
+// Filmvragen: het filmpje stopt bij de vraag, het kind kiest, daarna speelt het antwoord. Daarna volgen direct 3 vragen
+// over hetzelfde filmpje (q.na); die komen alleen samen met het filmpje en nooit los in een ronde, toets of examen.
+const FILMMAP = 'media/film/';
+function filmVragen(ld) {
+  const uit = [];
+  for (const [fid, F] of Object.entries(typeof FILMS === 'undefined' ? {} : FILMS)) {
+    if (F.ld !== ld.id) continue;
+    const r = voorrangVolgorde(Object.assign({}, F.kruis, { wie: F.wie.map(w => Object.assign({}, w)) }));
+    if (!r) throw new Error('filmpje ' + fid + ': geen eenduidige volgorde');
+    const TL = filmTijdlijn(F, z => (typeof STEMDUUR !== 'undefined' && STEMDUUR[z] || {}).duur || 0);
+    const na = F.na.map((x, i) => Object.assign(maakVaria(ld.id, Object.assign({}, x, { k: 'film-' + fid + '-n' + (i + 1) })), { bij: fid }));
+    uit.push({ id: ld.id + '-film-' + fid, ld: ld.id, t: 'film', film: fid, bron: FILMMAP + fid + '.mp4', v: F.vraag, o: F.opties.map(o => o[1]),
+      a: F.opties.findIndex(o => o[0] === r.volgorde[0].l), u: F.regel.join(' '), stop: TL.stop, door: TL.door, tot: TL.tot, na: na.map(q => q.id) }, ...na);
+  }
+  return uit;
+}
+const losseVraag = id => !VRAGEN[id].bij && VRAGEN[id].t !== 'film'; // voor toetsen en examens
 function bouwVragen() {
   for (const ld of LEERDOELEN) {
     ld.items = []; LD[ld.id] = ld;
@@ -61,6 +78,7 @@ function bouwVragen() {
     for (const [k, v, o, u, beeld] of (VRAGENLIJST[ld.id] || [])) { const id = ld.id + '-' + k, inv = INVUL[id];
       lijst.push(inv ? Object.assign({ id, ld: ld.id, t: 'in', v, u, beeld, getal: !!inv.getal }, inv) : { id, ld: ld.id, t: 'mk', v, o, a: 0, u, beeld }); }
     for (const x of (VARIA[ld.id] || [])) lijst.push(maakVaria(ld.id, x));
+    lijst.push(...filmVragen(ld));
     lijst.push(...bordVragen(ld));
     if (ld.voorrang) lijst.push(...maakVoorrangVragen(Object.assign({ zaad: hashTekst(ld.id), ld: ld.id, prefix: ld.id + '-v' }, ld.voorrang)));
     for (const q of lijst) { if (VRAGEN[q.id]) throw new Error('dubbele vraag ' + q.id); VRAGEN[q.id] = q; ld.items.push(q.id); }
@@ -81,7 +99,7 @@ function vandaag(t) { const d = t ? new Date(t) : new Date(); return d.getFullYe
 
 // ---------- beheersing per vraag ----------
 // 0 nieuw · 1 bezig · 2 gekend (2x achter elkaar goed) · 3 beheerst (na een paar dagen nog goed, of goed in een toets)
-const HERHAAL = [2, 5, 12, 30];
+const HERHAAL = [2, 7, 14, 30, 60]; // dagen: 2d, 1w, 2w, 1m, 2m (zelfde schema als de andere Op Niveau-apps)
 function wst(id) { return S.w[id] || (S.w[id] = { g: 0, f: 0, r: 0 }); }
 function stap(id) { const x = S.w[id]; if (!x || (!x.g && !x.f)) return 0; if (x.b) return 3; if (x.r >= 2) return 2; return 1; }
 function noteer(id, goed) {
@@ -115,18 +133,19 @@ function rondeKlaar() { const d = vandaag(); S.dag[d] = (S.dag[d] || 0) + 1; if 
 // ---------- adaptief kiezen ----------
 function gewicht(id) { const s = stap(id); if (s === 0) return 3; if (s === 1) return S.w[id].r === 0 && S.w[id].f ? 7 : 5; if (s === 2) return isDue(id) ? 5 : 1.2; return isDue(id) ? 4 : 0.4; }
 function kiesRonde(ids, n) {
-  // hooguit 5 nieuwe vragen tegelijk; een vraag komt hooguit 2 keer in een ronde
+  // hooguit 5 nieuwe vragen tegelijk; een vraag komt hooguit 2 keer in een ronde (een filmpje 1 keer, met zijn 3 vragen erna)
+  ids = ids.filter(id => !VRAGEN[id].bij);
   const bezig = ids.filter(id => stap(id) === 1).length;
   const nieuw = ids.filter(id => stap(id) === 0); const ruimte = Math.max(2, 5 - bezig);
   const toegestaan = new Set(ids.filter(id => stap(id) !== 0).concat(schud(nieuw).slice(0, ruimte)));
   const pool = ids.filter(id => toegestaan.has(id));
   const uit = []; let vorige = null;
   for (let i = 0; i < n; i++) {
-    let tot = 0; const w = pool.map(id => { let g = gewicht(id); if (id === vorige) g = 0; if (uit.filter(x => x === id).length >= 2) g = 0; tot += g; return g; });
+    let tot = 0; const w = pool.map(id => { let g = gewicht(id); if (id === vorige) g = 0; if (uit.filter(x => x === id).length >= (VRAGEN[id].t === 'film' ? 1 : 2)) g = 0; tot += g; return g; });
     if (!tot) break; let r = Math.random() * tot, k = 0; while (r > w[k] && k < pool.length - 1) { r -= w[k]; k++; }
     uit.push(pool[k]); vorige = pool[k];
   }
-  return spreidVormen(uit);
+  return [].concat(...spreidVormen(uit).map(id => [id].concat(VRAGEN[id].na || [])));
 }
 // zet de gekozen vragen zo neer dat er nooit drie meerkeuzevragen achter elkaar komen en dezelfde vraag niet direct
 // herhaald wordt (afwisselregel, standaardroutine vraagvormen). Zoekt zo dicht mogelijk bij de gekozen volgorde; lukt
@@ -146,7 +165,7 @@ function spreidVormen(uit) {
 // een proefexamen: vragen verdeeld over de leerdoelen van de gekozen niveaus
 function kiesExamen(ex) {
   const lds = LEERDOELEN.filter(l => ex.uit.includes(l.n));
-  const per = lds.map(l => schud(l.items));
+  const per = lds.map(l => schud(l.items.filter(losseVraag)));
   const uit = []; let i = 0;
   while (uit.length < ex.aantal && per.some(p => p.length)) { const p = per[i % per.length]; if (p.length) uit.push(p.shift()); i++; }
   return schud(uit);
