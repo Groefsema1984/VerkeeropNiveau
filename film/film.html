@@ -30,13 +30,14 @@
 .kaart h1{font:800 110px/1.05 Montserrat;margin:0}
 .kaart p{font:500 40px Lexend;margin:0;opacity:.9}
 .kaart .golf{width:420px;opacity:.95}
+.luister{position:absolute;z-index:50;left:1020px;top:132px;width:830px;height:8px;border-radius:99px;background:rgba(12,29,72,.08);overflow:hidden;opacity:0}.luister i{display:block;height:100%;background:#F2836B}
 .knop{display:inline-block;background:#F2836B;color:var(--navy);font:800 36px Montserrat;border-radius:16px;padding:22px 44px}
 </style></head><body>
 <div class="kop"><img src="../huisstijl/logo/woordmerk-verkeer-licht.svg" alt="Verkeer Op Niveau"><div class="badge"><span class="ld" id="les"></span><span class="nv" id="groep"></span></div></div>
 <div class="scene" id="scene"></div>
-<div class="paneel" id="paneel"></div>
+<div class="paneel" id="paneel"></div><div class="luister" id="luister"><i></i></div>
 <div class="kaart" id="kaart"></div>
-<script src="../src/teken.js"></script><script src="../src/voorrang.js"></script><script src="films.js"></script>
+<script src="../src/teken.js"></script><script src="../src/voorrang.js"></script><script src="films.js"></script><script src="stem/stem.js"></script>
 <script>
 // ---------- tijdlijn (seconden) ----------
 const T = { titel: 3.2, nadert: 7.6, vraag: 13.2, antwoord: 17.4, rijden: 22.6, eind: 26.5 };
@@ -45,6 +46,7 @@ const ease = x => x < 0 ? 0 : x > 1 ? 1 : x < .5 ? 2 * x * x : 1 - Math.pow(-2 *
 const uitrol = x => x < 0 ? 0 : x > 1 ? 1 : 1 - Math.pow(1 - x, 3);
 const tussen = (t, a, b) => (t - a) / (b - a);
 const F = FILMS[new URLSearchParams(location.search).get('film') || 'rechts-gaat-voor'];
+if (F.tijden) Object.assign(T, F.tijden); window.DUUR = T.eind;
 document.getElementById('les').textContent = 'Les: ' + F.les; document.getElementById('groep').textContent = F.groep;
 // achtergrond: kruispunt + strak tekenfilmdecor in de hoeken
 const decor = (() => {
@@ -97,10 +99,18 @@ function kaart(t) {
   if (t > T.rijden) return [Math.min(1, tussen(t, T.rijden, T.rijden + .5)), `<img class="golf" src="../huisstijl/logo/golfpijl.svg" alt=""><h1>Nu jij!</h1><p>Drie vragen over dit filmpje</p><span class="knop">Start de vragen</span>`];
   return [0, ''];
 }
+function meeloop(t) {
+  const b = document.getElementById('luister'); if (!F.stem) { b.style.opacity = 0; return; }
+  let actief = null;
+  for (const [s, z] of F.stem) { const d = (STEMDUUR[z] || {}).duur || 0; if (t >= s && t <= s + d) actief = [s, d]; }
+  b.style.opacity = actief ? 1 : 0; if (actief) b.firstChild.style.width = (100 * (t - actief[0]) / actief[1]).toFixed(1) + '%';
+  const k = document.getElementById('kaart'); b.style.top = k.style.display === 'flex' ? '960px' : '132px'; b.style.left = k.style.display === 'flex' ? '545px' : '1020px'; b.style.background = k.style.display === 'flex' ? 'rgba(255,255,255,.18)' : 'rgba(12,29,72,.08)';
+}
 function zet(t) {
   document.getElementById('scene').innerHTML = scene(t);
   document.getElementById('paneel').innerHTML = paneel(t);
   const [o, h] = kaart(t), k = document.getElementById('kaart'); k.style.opacity = o; k.style.display = o > 0 ? 'flex' : 'none'; if (k.dataset.h !== h) { k.innerHTML = h; k.dataset.h = h; }
+  meeloop(t);
 }
-window.DUUR = DUUR; window.zet = zet; zet(Number(location.hash.slice(1)) || 0);
+window.DUUR = T.eind; window.zet = zet; zet(Number(location.hash.slice(1)) || 0);
 </script></body></html>
