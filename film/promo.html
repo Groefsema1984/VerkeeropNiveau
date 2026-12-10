@@ -1,0 +1,102 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Promo verkeersfilmpje</title>
+<style>
+@font-face{font-family:Montserrat;src:url(../huisstijl/fonts/montserrat-latin.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Lexend;src:url(../huisstijl/fonts/lexend-latin.woff2) format('woff2');font-weight:100 900}
+:root{--navy:#0C1D48;--acc:#B73A3A;--goed:#2E9C6A;--ink:#17213C;--zacht:#5B6478;--lijn:#E2E5EC;--bg:#F5F6F9}
+*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Lexend,sans-serif;color:var(--ink)}
+.kop{position:absolute;inset:0 0 auto 0;height:104px;background:var(--navy);display:flex;align-items:center;justify-content:space-between;padding:0 48px;
+ background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 48px),repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 48px)}
+.kop img{height:64px}
+.badge{display:flex;align-items:center;gap:14px;color:#fff;font:700 24px Montserrat}
+.badge .nv{background:#F2836B;color:var(--navy);border-radius:999px;padding:8px 20px;font-weight:800}
+.badge .ld{opacity:.9;font-weight:600}
+.scene{position:absolute;left:72px;top:150px;width:880px;height:880px;border-radius:28px;overflow:hidden;box-shadow:0 18px 50px rgba(12,29,72,.18)}
+.scene svg{width:100%;height:100%;display:block}
+.paneel{position:absolute;left:1020px;top:150px;width:830px;height:880px;display:flex;flex-direction:column;justify-content:center;gap:28px}
+.stap{font:800 22px Montserrat;color:var(--acc);letter-spacing:.06em;text-transform:uppercase}
+.paneel h1{font:800 64px/1.1 Montserrat;margin:0;color:var(--navy)}
+.paneel p{font-size:34px;line-height:1.45;margin:0;color:var(--ink)}
+.opties{display:flex;flex-direction:column;gap:18px}
+.optie{display:flex;align-items:center;gap:22px;background:#fff;border:3px solid var(--lijn);border-radius:18px;padding:22px 28px;font:700 36px Lexend;transition:none}
+.optie .lt{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#fff;border:3px solid var(--navy);font:800 28px Montserrat;color:var(--navy);flex:none}
+.optie.goed{background:var(--goed);border-color:var(--goed);color:#fff}.optie.goed .lt{border-color:#fff;color:var(--goed)}
+.optie.dim{opacity:.45}
+.balk{height:12px;border-radius:99px;background:var(--lijn);overflow:hidden}.balk i{display:block;height:100%;background:var(--navy)}
+.denk{font:600 26px Lexend;color:var(--zacht);display:flex;justify-content:space-between}
+.regel{background:#fff;border-left:10px solid var(--goed);border-radius:14px;padding:24px 28px;font:600 32px/1.4 Lexend}
+.regel b{font-family:Montserrat;color:var(--goed)}
+.kaart{position:absolute;inset:104px 0 0 0;background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;color:#fff;text-align:center}
+.kaart .eb{font:800 28px Montserrat;color:#F2836B;letter-spacing:.08em;text-transform:uppercase}
+.kaart h1{font:800 110px/1.05 Montserrat;margin:0}
+.kaart p{font:500 40px Lexend;margin:0;opacity:.9}
+.kaart .golf{width:420px;opacity:.95}
+.knop{display:inline-block;background:#F2836B;color:var(--navy);font:800 36px Montserrat;border-radius:16px;padding:22px 44px}
+</style></head><body>
+<div class="kop"><img src="../huisstijl/logo/woordmerk-verkeer-licht.svg" alt="Verkeer Op Niveau"><div class="badge"><span class="ld">Les: Rechts gaat voor</span><span class="nv">Groep 5 – 6</span></div></div>
+<div class="scene" id="scene"></div>
+<div class="paneel" id="paneel"></div>
+<div class="kaart" id="kaart"></div>
+<script src="../src/teken.js"></script>
+<script>
+// ---------- tijdlijn (seconden) ----------
+const T = { titel: 3.2, nadert: 7.6, vraag: 13.2, antwoord: 17.4, rijden: 22.6, eind: 26.5 };
+const DUUR = T.eind;
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+const uitrol = x => x < 0 ? 0 : x > 1 ? 1 : 1 - Math.pow(1 - x, 3);
+const tussen = (t, a, b) => (t - a) / (b - a);
+// achtergrond: kruispunt + wat strakke tekenfilmdecor in de hoeken
+const decor = (() => {
+  const huis = (x, y, w, h, dak) => `<g><rect x="${x + 3}" y="${y + 4}" width="${w}" height="${h}" rx="3" fill="rgba(12,29,72,.12)"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${dak}"/><path d="M${x} ${y + h / 2} H${x + w}" stroke="rgba(0,0,0,.12)" stroke-width="2"/></g>`;
+  const boom = (x, y, r) => `<g><circle cx="${x + 2}" cy="${y + 3}" r="${r}" fill="rgba(12,29,72,.12)"/><circle cx="${x}" cy="${y}" r="${r}" fill="#6FA868"/><circle cx="${x - r * .3}" cy="${y - r * .3}" r="${r * .45}" fill="#86BC7C"/></g>`;
+  return huis(18, 20, 62, 46, '#E8B4A0') + huis(30, 74, 46, 34, '#C9D3E6') + boom(92, 40, 12) +
+    huis(222, 18, 58, 50, '#C9D3E6') + boom(205, 88, 11) + boom(270, 92, 9) +
+    huis(20, 226, 54, 50, '#F1D79A') + boom(88, 262, 12) + boom(40, 210, 8) +
+    huis(226, 228, 52, 48, '#E8B4A0');
+})();
+const basis = kruispuntSvg({ soort: 'gelijk' });
+const basisZonderSvg = basis.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+const defs = basisZonderSvg.match(/<defs>.*?<\/defs>/)[0];
+const grond = basisZonderSvg.replace(defs, '');
+// weggebruikers: positie in het eigen assenstelsel (zoals 'van z') en daarna gedraaid
+function wie(soort, kleur, x, y, rot, l, gloed) {
+  let s = `<g transform="rotate(${rot} 150 150)"><g transform="translate(${x} ${y})">`;
+  if (gloed) s += `<circle r="${soort === 'fiets' ? 26 : 34}" fill="rgba(46,156,106,${.25 * gloed})" stroke="#2E9C6A" stroke-width="${2.5 * gloed}"/>`;
+  s += `<g filter="url(#schaduw)" transform="scale(${soort === 'fiets' ? 1.5 : 1.1})">${voertuig(soort, kleur)}</g></g></g>`;
+  const [lx, ly] = draai(x + (soort === 'fiets' ? 20 : -26), y + 4, rot);
+  return s + (l ? `<g transform="translate(${lx} ${ly}) scale(1.15) translate(${-lx} ${-ly})">${labelSvg(l, lx, ly)}</g>` : '');
+}
+function scene(t) {
+  // auto uit het zuiden rechtdoor, fietser uit het oosten rechtdoor (rechts van de auto)
+  const aan = uitrol(tussen(t, 0.4, T.nadert));
+  let ay = 335 - aan * (335 - 214), fy = 330 - aan * (330 - 206);
+  const fWeg = ease(tussen(t, T.antwoord + .2, T.antwoord + 3.2)); fy -= fWeg * 260;
+  const aWeg = ease(tussen(t, T.antwoord + 2.6, T.rijden + .4)); ay -= aWeg * 400;
+  const gloed = t > T.vraag && t < T.rijden ? Math.min(1, tussen(t, T.vraag, T.vraag + .5)) * (1 - Math.min(1, fWeg * 3)) : 0;
+  let s = `<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">${defs.replace('</defs>', '<filter id="schaduw" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="1.2" dy="1.8" stdDeviation="1.2" flood-color="#0C1D48" flood-opacity=".35"/></filter></defs>')}${grond}${decor}`;
+  // hulp bij het antwoord: pijl "rechts" vanuit de auto
+  if (t > T.vraag && t < T.antwoord + 1.6) {
+    const o = Math.min(1, tussen(t, T.vraag + .3, T.vraag + 1)) * Math.min(1, tussen(T.antwoord + 1.6, T.antwoord + 1.1, T.antwoord + 1.6) + 0);
+    s += `<g opacity="${Math.max(0, o)}"><path d="M184 200 H222" stroke="#2E9C6A" stroke-width="4" stroke-linecap="round"/><path d="M220 192 L232 200 L220 208 Z" fill="#2E9C6A"/><rect x="186" y="208" width="44" height="17" rx="8.5" fill="#2E9C6A"/><text x="208" y="220.5" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="10.5" fill="#fff">rechts</text></g>`;
+  }
+  s += wie('fiets', '#E0322F', 180, fy, 270, 'B', gloed);
+  s += wie('auto', '#2F6FB3', 168, ay, 0, 'A', 0);
+  return s + '</svg>';
+}
+function paneel(t) {
+  if (t < T.nadert) return `<div class="stap">Kijk goed</div><h1>Een kruispunt zonder borden</h1><p>Auto A en fietser B komen tegelijk aan. Er staan geen borden, geen haaientanden en geen verkeerslichten.</p>`;
+  const opties = k => `<div class="opties">${[['A', 'De auto'], ['B', 'De fietser']].map(([l, n]) => `<div class="optie ${k && l === 'B' ? 'goed' : k ? 'dim' : ''}"><span class="lt">${k && l === 'B' ? '✓' : l}</span>${n}</div>`).join('')}</div>`;
+  if (t < T.vraag) { const p = Math.min(1, tussen(t, T.nadert + .4, T.vraag)); return `<div class="stap">Vraag</div><h1>Wie mag als eerste?</h1>${opties(false)}<div><div class="denk"><span>Denk even na…</span><span>${Math.max(0, Math.ceil((1 - p) * 5))}</span></div><div class="balk"><i style="width:${p * 100}%"></i></div></div>`; }
+  return `<div class="stap">Antwoord</div><h1>De fietser gaat eerst</h1>${opties(true)}<div class="regel"><b>Rechts gaat voor.</b> Op een kruispunt zonder borden of haaientanden mag verkeer van rechts eerst. Ook een fietser.</div>`;
+}
+function kaart(t) {
+  if (t < T.titel) return [1 - Math.max(0, tussen(t, T.titel - .5, T.titel)), `<div class="eb">Verkeer · Groep 5 – 6</div><h1>Rechts gaat voor</h1><p>Kijk goed naar het filmpje. Wie mag als eerste?</p>`];
+  if (t > T.rijden) return [Math.min(1, tussen(t, T.rijden, T.rijden + .5)), `<img class="golf" src="../huisstijl/logo/golfpijl.svg" alt=""><h1>Nu jij!</h1><p>Drie vragen over dit filmpje</p><span class="knop">Start de vragen</span>`];
+  return [0, ''];
+}
+function zet(t) {
+  document.getElementById('scene').innerHTML = scene(t);
+  document.getElementById('paneel').innerHTML = paneel(t);
+  const [o, h] = kaart(t), k = document.getElementById('kaart'); k.style.opacity = o; k.style.display = o > 0 ? 'flex' : 'none'; if (k.dataset.h !== h) { k.innerHTML = h; k.dataset.h = h; }
+}
+window.DUUR = DUUR; window.zet = zet; zet(Number(location.hash.slice(1)) || 0);
+</script></body></html>
