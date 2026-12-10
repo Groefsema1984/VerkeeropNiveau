@@ -1,4 +1,4 @@
-const BOUW = '15ec6a16c3';
+const BOUW = '4a97acb837';
 /* Socialemediaknoppen Op Niveau: in de voettekst van elke site en app, in deze vaste volgorde.
    DIT IS DE ENIGE PLEK MET DE PROFIELLINKS. Dit bestand is in elke Op Niveau-repo precies hetzelfde:
    pas je een link aan, kopieer het bestand dan naar alle repo's (zie de README van op-niveau.nl).
@@ -749,6 +749,50 @@ const FILMS = {
       { t: 'mk', v: 'Auto B kwam van rechts. Waarom moest auto B toch wachten?', o: ['Auto B had rood licht', 'Fietsers gaan altijd voor', 'Auto B reed te hard'], a: 0, u: 'Verkeerslichten gaan voor de regel rechts gaat voor.' },
       { t: 'wn', v: 'Doen de verkeerslichten het niet? Dan kijk je naar de borden en de haaientanden.', a: true, u: 'Klopt. Zijn er ook geen borden of haaientanden, dan gaat verkeer van rechts voor.' },
       { t: 'volg', v: 'Wat gaat voor? Zet ze van belangrijkst naar minst belangrijk.', o: ['Een agent die het verkeer regelt', 'Verkeerslichten', 'Borden en haaientanden', 'Rechts gaat voor'], u: 'Eerst de agent, dan de lichten, dan borden en haaientanden. Is er niets van dat alles? Dan gaat rechts voor.' },
+    ],
+  },
+  'linksaf-hand': {
+    ld: '2F2', les: 'Richting aangeven', groep: 'Groep 5 – 6',
+    titel: 'Linksaf met je hand uit', ondertitel: 'Kijk goed. Wie mag als eerste?',
+    kruis: { soort: 'gelijk' },
+    wie: [{ l: 'A', soort: 'fiets', kleur: '#E0322F', van: 'z', naar: 'l', stop: 206, arm: 'l', x: 162 }, { l: 'B', soort: 'fiets', kleur: '#6544B8', van: 'n', naar: 'rd', stop: 206 }],
+    intro: ['Fietser A gaat linksaf', 'Fietser A steekt de linkerhand uit. Fietser B komt van de andere kant en gaat rechtdoor.'],
+    vraag: 'Wie mag als eerste?', opties: [['A', 'Fietser A'], ['B', 'Fietser B']],
+    antwoord: 'Fietser B gaat eerst', regel: ['Linksaf? Laat tegemoetkomend verkeer eerst gaan.', 'Steek op tijd je hand uit. Wacht tot de weg vrij is.'],
+    hint: { soort: 'arm', van: 'A' },
+    zeg: {
+      titel: ['Linksaf met je hand uit.', 'Kijk goed. Wie mag als eerste?'],
+      kijk: ['Fietser A wil linksaf en steekt de linkerhand uit.', 'Fietser B komt van de andere kant en gaat rechtdoor.'],
+      vraag: VRAAG_AB('fietser A', 'fietser B'),
+      antwoord: ['Fietser B gaat eerst.', 'Ga je linksaf? Dan laat je tegemoetkomend verkeer eerst gaan.', 'Fietser A wacht en gaat daarna.'],
+      eind: ['Nu jij! Drie vragen over dit filmpje.'],
+    },
+    na: [
+      { t: 'mk', v: 'Welke hand steek je uit als je linksaf gaat?', o: ['Je linkerhand', 'Je rechterhand', 'Allebei je handen'], a: 0, u: 'Ga je linksaf? Steek dan je linkerhand uit, op tijd voor de bocht.' },
+      { t: 'wn', v: 'Tijdens het afslaan houd je je hand uitgestoken.', a: false, u: 'Pak je stuur weer met twee handen voordat je afslaat. Zo houd je je fiets goed in bedwang.' },
+      { t: 'klik', v: 'Weer iemand die linksaf gaat. Tik op wie als eerste mag.', wat: 'wie als eerste mag', beeld: { kruis: { soort: 'gelijk', wie: [{ l: 'A', soort: 'fiets', van: 'z', naar: 'l', kleur: '#E0322F' }, { l: 'B', soort: 'auto', van: 'n', naar: 'rd', kleur: '#2F6FB3' }] } }, a: 'B', u: 'Fietser A gaat linksaf. Auto B komt van de andere kant en gaat rechtdoor. Dus B mag eerst.' },
+    ],
+  },
+  'rechtsaf-hand': {
+    ld: '2F2', les: 'Richting aangeven', groep: 'Groep 5 – 6',
+    titel: 'Rechtsaf met je hand uit', ondertitel: 'Kijk goed. Wie mag als eerste?',
+    kruis: { soort: 'gelijk' },
+    wie: [{ l: 'A', soort: 'fiets', kleur: '#E0322F', van: 'z', naar: 'r', stop: 206, arm: 'r' }, { l: 'B', soort: 'auto', kleur: '#2F6FB3', van: 'w', naar: 'rd', stop: 214 }],
+    intro: ['Fietser A gaat rechtsaf', 'Fietser A steekt de rechterhand uit. Auto B komt van links en gaat rechtdoor.'],
+    vraag: 'Wie mag als eerste?', opties: [['A', 'Fietser A'], ['B', 'Auto B']],
+    antwoord: 'Fietser A gaat eerst', regel: ['Rechts gaat voor.', 'Heb je voorrang? Steek toch je hand uit. Dan weet iedereen wat je doet.'],
+    hint: { soort: 'arm', van: 'A' },
+    zeg: {
+      titel: ['Rechtsaf met je hand uit.', 'Kijk goed. Wie mag als eerste?'],
+      kijk: ['Fietser A wil rechtsaf en steekt de rechterhand uit.', 'Auto B komt van links en gaat rechtdoor.'],
+      vraag: VRAAG_AB('fietser A', 'auto B'),
+      antwoord: ['Fietser A gaat eerst.', 'Voor auto B komt de fietser van rechts.', 'Toch steekt de fietser de hand uit. Zo weet de auto waar de fietser heen gaat.'],
+      eind: ['Nu jij! Drie vragen over dit filmpje.'],
+    },
+    na: [
+      { t: 'wn', v: 'Heb je voorrang? Dan hoef je geen richting aan te geven.', a: false, u: 'Je geeft altijd richting aan, ook als je voorrang hebt. Dan weet iedereen wat je gaat doen.' },
+      { t: 'mk', v: 'Waarom steek je je hand uit als je afslaat?', o: ['Zodat anderen weten waar je heen gaat', 'Zodat je altijd voorrang krijgt', 'Zodat je harder mag fietsen'], a: 0, u: 'Met je hand laat je zien waar je heen gaat. Voorrang krijg je er niet door.' },
+      { t: 'in', v: 'Je gaat rechtsaf. Welke hand steek je uit? Typ links of rechts.', a: ['rechts', 'rechter', 'rechterhand', 'je rechterhand', 'mijn rechterhand'], getal: false, u: 'Rechtsaf? Dan steek je je rechterhand uit.' },
     ],
   },
   'dode-hoek': {
@@ -1743,12 +1787,14 @@ function filmVragen(ld) {
   const uit = [];
   for (const [fid, F] of Object.entries(typeof FILMS === 'undefined' ? {} : FILMS)) {
     if (F.ld !== ld.id) continue;
+    // een filmpje komt pas in de app als alle zinnen met Aoede zijn opgenomen (anders is er nog geen mp4)
+    if (typeof STEMDUUR !== 'undefined' && Object.values(F.zeg || {}).some(l => l.some(z => !STEMDUUR[z]))) continue;
     const r = F.volgorde ? null : voorrangVolgorde(Object.assign({}, F.kruis, { wie: F.wie.map(w => Object.assign({}, w)) }));
     if (!F.volgorde && !r) throw new Error('filmpje ' + fid + ': geen eenduidige volgorde');
     const goed = F.goed || (F.volgorde ? F.volgorde[0] : r.volgorde[0].l);
     const TL = filmTijdlijn(F, z => (typeof STEMDUUR !== 'undefined' && STEMDUUR[z] || {}).duur || 0);
     const na = F.na.map((x, i) => Object.assign(maakVaria(ld.id, Object.assign({}, x, { k: 'film-' + fid + '-n' + (i + 1) })), { bij: fid }));
-    uit.push({ id: ld.id + '-film-' + fid, ld: ld.id, t: 'film', film: fid, bron: FILMMAP + fid + '.mp4', bronStaand: FILMMAP + fid + '-staand.mp4', v: F.vraag, o: F.opties.map(o => o[1]),
+    uit.push({ id: ld.id + '-film-' + fid, ld: ld.id, t: 'film', film: fid, bron: FILMMAP + fid + '.mp4', bronStaand: FILMMAP + fid + '-staand.mp4', poster: FILMMAP + fid + '.jpg', posterStaand: FILMMAP + fid + '-staand.jpg', v: F.vraag, o: F.opties.map(o => o[1]),
       a: F.opties.findIndex(o => o[0] === goed), u: F.regel.join(' '), stop: TL.stop, door: TL.door, tot: TL.tot, na: na.map(q => q.id) }, ...na);
   }
   return uit;
@@ -2033,7 +2079,7 @@ function schSpel() {
   if (t === 'film') vak = '<p class="soortuitleg" id="filmtip">Kijk goed. Het filmpje stopt bij de vraag. Daarna kies je.</p>' + vak.replace('<div class="opties', '<div class="opties wacht');
   const uitleg = SOORTUITLEG[t] && t !== 'klik' && t !== 'in' ? '<p class="soortuitleg">' + SOORTUITLEG[t] + '</p>' : '';
   let h = '<div class="wrap"><div class="spelkop"><button class="terug" id="stop">✕ Stoppen</button><div class="voortgang">' + stappen + '</div>' + (R.eind ? '<span class="klok" id="klok"></span>' : '<span class="zacht klein">' + (R.i + 1) + ' / ' + R.lijst.length + '</span>') + '</div>' +
-    (t === 'film' ? '<div class="filmvak' + (filmStaand() ? ' staand' : '') + '"><video id="film" src="' + (filmStaand() ? q.bronStaand : q.bron) + '" playsinline controls preload="auto" aria-label="Filmpje: ' + esc(FILMS[q.film].les) + '"></video></div>' : '') +
+    (t === 'film' ? '<div class="filmvak' + (filmStaand() ? ' staand' : '') + '"><video id="film" src="' + (filmStaand() ? q.bronStaand : q.bron) + '" poster="' + (filmStaand() ? q.posterStaand : q.poster) + '" playsinline controls preload="auto" aria-label="Filmpje: ' + esc(FILMS[q.film].les) + '"></video></div>' : '') +
     '<div class="vraagvak' + (metBeeld ? '' : ' zonder') + (t === 'klik' ? ' klikvak' : '') + '">' + (metBeeld ? '<div id="beeld">' + beeldSvg(q.beeld) + '</div>' : '') +
     '<div style="display:flex;flex-direction:column;gap:14px"><div><div class="rij" style="margin-bottom:6px"><span class="eyebrow">' + esc(R.naam) + '</span><span class="sp"></span>' + (t === 'film' ? '' : '<button class="voorlees" id="lees">🔊</button>') + '</div><h2 class="vraag">' + esc(q.v) + '</h2>' + (q.sub ? '<p class="sub">' + esc(q.sub) + '</p>' : '') + uitleg + '</div>' +
     vak + '<div id="na"></div></div></div></div>';

@@ -63,4 +63,5 @@ for (const q of films) {
 for (const [k, e] of Object.entries(A.EXAMENS)) assert.ok(A.kiesExamen(e).every(A.losseVraag), k + ': filmvraag in examen');
 for (const ld of A.LEERDOELEN) for (let i = 0; i < 20; i++) { const r = A.kiesRonde(ld.items, 10);
   r.forEach((id, j) => { if (A.VRAGEN[id].t === 'film') assert.deepStrictEqual(r.slice(j + 1, j + 4), A.VRAGEN[id].na, ld.id + ': vragen bij filmpje niet direct erna'); if (A.VRAGEN[id].bij) assert.ok(r.slice(Math.max(0, j - 3), j).some(x => A.VRAGEN[x].t === 'film'), ld.id + ': filmvraag los in ronde'); }); }
+for (const q of films) for (const f of [q.bron, q.bronStaand, q.poster, q.posterStaand]) assert.ok(require('fs').existsSync(require('path').join(__dirname, '..', f)), q.id + ': bestand ontbreekt ' + f);
 console.log('filmpjes: ' + films.length + ' filmvragen in orde');
