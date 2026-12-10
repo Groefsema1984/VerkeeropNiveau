@@ -61,12 +61,13 @@ function filmVragen(ld) {
   const uit = [];
   for (const [fid, F] of Object.entries(typeof FILMS === 'undefined' ? {} : FILMS)) {
     if (F.ld !== ld.id) continue;
-    const r = voorrangVolgorde(Object.assign({}, F.kruis, { wie: F.wie.map(w => Object.assign({}, w)) }));
-    if (!r) throw new Error('filmpje ' + fid + ': geen eenduidige volgorde');
+    const r = F.volgorde ? null : voorrangVolgorde(Object.assign({}, F.kruis, { wie: F.wie.map(w => Object.assign({}, w)) }));
+    if (!F.volgorde && !r) throw new Error('filmpje ' + fid + ': geen eenduidige volgorde');
+    const goed = F.goed || (F.volgorde ? F.volgorde[0] : r.volgorde[0].l);
     const TL = filmTijdlijn(F, z => (typeof STEMDUUR !== 'undefined' && STEMDUUR[z] || {}).duur || 0);
     const na = F.na.map((x, i) => Object.assign(maakVaria(ld.id, Object.assign({}, x, { k: 'film-' + fid + '-n' + (i + 1) })), { bij: fid }));
-    uit.push({ id: ld.id + '-film-' + fid, ld: ld.id, t: 'film', film: fid, bron: FILMMAP + fid + '.mp4', v: F.vraag, o: F.opties.map(o => o[1]),
-      a: F.opties.findIndex(o => o[0] === r.volgorde[0].l), u: F.regel.join(' '), stop: TL.stop, door: TL.door, tot: TL.tot, na: na.map(q => q.id) }, ...na);
+    uit.push({ id: ld.id + '-film-' + fid, ld: ld.id, t: 'film', film: fid, bron: FILMMAP + fid + '.mp4', bronStaand: FILMMAP + fid + '-staand.mp4', v: F.vraag, o: F.opties.map(o => o[1]),
+      a: F.opties.findIndex(o => o[0] === goed), u: F.regel.join(' '), stop: TL.stop, door: TL.door, tot: TL.tot, na: na.map(q => q.id) }, ...na);
   }
   return uit;
 }

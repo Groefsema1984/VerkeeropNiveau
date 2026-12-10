@@ -277,3 +277,4 @@ th{color:var(--zacht);font-weight:600}
 .luisterbalk.vast{position:fixed;left:0;right:0;top:0;max-width:none;height:6px;margin:0;border-radius:0;z-index:9999;opacity:0;pointer-events:none}
 .luisterbalk.vast.aan{opacity:1}
 @media (prefers-reduced-motion:reduce){.luisterbalk{transition:none}}
+.filmvak.staand video{aspect-ratio:1080/1240;max-width:440px}

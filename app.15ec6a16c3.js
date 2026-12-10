@@ -1,4 +1,4 @@
-const BOUW = '375b3c09c3';
+const BOUW = '15ec6a16c3';
 /* Socialemediaknoppen Op Niveau: in de voettekst van elke site en app, in deze vaste volgorde.
    DIT IS DE ENIGE PLEK MET DE PROFIELLINKS. Dit bestand is in elke Op Niveau-repo precies hetzelfde:
    pas je een link aan, kopieer het bestand dan naar alle repo's (zie de README van op-niveau.nl).
@@ -705,6 +705,142 @@ const FILMS = {
       { t: 'in', v: 'Op hoeveel weggebruikers moest fietser A wachten?', a: ['2', 'twee'], u: 'Eerst ging fietser C, daarna auto B. Fietser A wachtte dus op twee weggebruikers.' },
     ],
   },
+  'verkeerslicht': {
+    ld: '2B2', les: 'Verkeerslichten', groep: 'Groep 5 – 6',
+    titel: 'Verkeerslichten', ondertitel: 'Kijk goed naar de lichten. Wie mag als eerste?',
+    kruis: { soort: 'gelijk', lichten: { z: 'rood', n: 'rood', w: 'groen', o: 'groen' } },
+    wie: [{ l: 'A', soort: 'auto', kleur: '#2F6FB3', van: 'z', naar: 'rd', stop: 214 }, { l: 'B', soort: 'fiets', kleur: '#E0322F', van: 'w', naar: 'rd', stop: 206 }],
+    volgorde: ['B', 'A'], // de lichten bepalen het, niet rechts gaat voor
+    intro: ['Een kruispunt met lichten', 'Auto A en fietser B komen tegelijk aan. Kijk naar de lichten.'],
+    vraag: 'Wie mag als eerste?', opties: [['A', 'De auto'], ['B', 'De fietser']],
+    antwoord: 'De fietser gaat eerst', regel: ['Groen is gaan.', 'De fietser heeft groen. De auto heeft rood en wacht.'],
+    hint: { soort: 'licht', arm: 'w' },
+    zeg: {
+      titel: ['Verkeerslichten.', 'Kijk goed naar de lichten. Wie mag als eerste?'],
+      kijk: ['Auto A en fietser B komen tegelijk aan.', 'Kijk naar de lichten.'],
+      vraag: VRAAG_AB('de auto', 'de fietser'),
+      antwoord: ['De fietser gaat eerst.', 'De fietser heeft groen licht.', 'De auto heeft rood. Die wacht, ook al komt hij van rechts.'],
+      eind: ['Nu jij! Drie vragen over dit filmpje.'],
+    },
+    na: [
+      { t: 'wn', v: 'Heb je groen licht? Dan hoef je niet meer te kijken.', a: false, u: 'Ook bij groen kijk je goed om je heen. Niet iedereen stopt bij rood.' },
+      { t: 'klik', v: 'Kijk naar de lichten. Tik op wie nu mag rijden.', wat: 'wie mag rijden', beeld: { kruis: { soort: 'gelijk', lichten: { z: 'groen', n: 'groen', w: 'rood', o: 'rood' }, wie: [{ l: 'A', soort: 'fiets', van: 'w', naar: 'rd', kleur: '#E0322F' }, { l: 'B', soort: 'auto', van: 'z', naar: 'rd', kleur: '#2F6FB3' }] } }, a: 'B', u: 'B heeft groen licht. A heeft rood en wacht voor de streep.' },
+      { t: 'in', v: 'Het licht springt van groen naar oranje. Welke kleur komt daarna?', a: ['rood'], getal: false, u: 'Na oranje komt rood. Bij oranje stop je, als dat nog veilig kan.' },
+    ],
+  },
+  'licht-rechts': {
+    ld: '2B2', les: 'Verkeerslichten', groep: 'Groep 5 – 6',
+    titel: 'Licht of rechts?', ondertitel: 'Kijk goed naar de lichten. Wie mag als eerste?',
+    kruis: { soort: 'gelijk', lichten: { z: 'groen', n: 'groen', w: 'rood', o: 'rood' } },
+    wie: [{ l: 'A', soort: 'fiets', kleur: '#E0322F', van: 'z', naar: 'rd', stop: 206 }, { l: 'B', soort: 'auto', kleur: '#2F6FB3', van: 'o', naar: 'rd', stop: 214 }],
+    volgorde: ['A', 'B'],
+    intro: ['Lichten en rechts', 'Fietser A en auto B komen tegelijk aan. Auto B komt van rechts.'],
+    vraag: 'Wie mag als eerste?', opties: [['A', 'De fietser'], ['B', 'De auto']],
+    antwoord: 'De fietser gaat eerst', regel: ['Het licht gaat voor.', 'Doen de lichten het? Dan geldt rechts gaat voor niet.'],
+    hint: { soort: 'licht', arm: 'z' },
+    zeg: {
+      titel: ['Licht of rechts?', 'Kijk goed naar de lichten. Wie mag als eerste?'],
+      kijk: ['Fietser A en auto B komen tegelijk aan.', 'Auto B komt van rechts.'],
+      vraag: VRAAG_AB('de fietser', 'de auto'),
+      antwoord: ['De fietser gaat eerst.', 'Het licht gaat voor op rechts.', 'Auto B heeft rood en wacht.'],
+      eind: ['Nu jij! Drie vragen over dit filmpje.'],
+    },
+    na: [
+      { t: 'mk', v: 'Auto B kwam van rechts. Waarom moest auto B toch wachten?', o: ['Auto B had rood licht', 'Fietsers gaan altijd voor', 'Auto B reed te hard'], a: 0, u: 'Verkeerslichten gaan voor de regel rechts gaat voor.' },
+      { t: 'wn', v: 'Doen de verkeerslichten het niet? Dan kijk je naar de borden en de haaientanden.', a: true, u: 'Klopt. Zijn er ook geen borden of haaientanden, dan gaat verkeer van rechts voor.' },
+      { t: 'volg', v: 'Wat gaat voor? Zet ze van belangrijkst naar minst belangrijk.', o: ['Een agent die het verkeer regelt', 'Verkeerslichten', 'Borden en haaientanden', 'Rechts gaat voor'], u: 'Eerst de agent, dan de lichten, dan borden en haaientanden. Is er niets van dat alles? Dan gaat rechts voor.' },
+    ],
+  },
+  'dode-hoek': {
+    ld: '3S1', les: 'De dode hoek', groep: 'Groep 7',
+    titel: 'De dode hoek', ondertitel: 'Waar wacht je het veiligst?',
+    kruis: { soort: 'gelijk', fietspaden: true },
+    wie: [{ l: 'V', soort: 'vrachtwagen', kleur: '#B73A3A', van: 'z', naar: 'r', stop: 234, geenLabel: true }, { l: 'A', soort: 'fiets', kleur: '#E0322F', van: 'z', naar: 'rd', stop: 206, x: 200 }, { l: 'B', soort: 'fiets', kleur: '#6544B8', van: 'z', naar: 'rd', stop: 272, x: 200 }],
+    volgorde: ['A', 'B', 'V'], goed: 'B', // fietsers rechtdoor gaan voor; de vrachtwagen slaat daarna af
+    intro: ['De vrachtwagen slaat rechtsaf', 'Fietser A staat naast de cabine. Fietser B staat achter de vrachtwagen.'],
+    vraag: 'Waar wacht je het veiligst?', opties: [['A', 'Naast de cabine'], ['B', 'Achter de vrachtwagen']],
+    antwoord: 'Achter de vrachtwagen is het veiligst', regel: ['Blijf uit de dode hoek.', 'Naast de cabine ziet de chauffeur je niet. Wacht achter de vrachtwagen.'],
+    hint: { soort: 'dodehoek' },
+    zeg: {
+      titel: ['De dode hoek.', 'Waar wacht je het veiligst?'],
+      kijk: ['De vrachtwagen wil rechtsaf slaan.', 'Fietser A staat naast de cabine. Fietser B staat erachter.'],
+      vraag: ['Waar wacht je het veiligst?', 'A: naast de cabine. Of B: achter de vrachtwagen?', 'Denk even na.'],
+      antwoord: ['Achter de vrachtwagen is het veiligst.', 'Naast de cabine zit de dode hoek.', 'Daar kan de chauffeur je niet zien.'],
+      eind: ['Nu jij! Drie vragen over dit filmpje.'],
+    },
+    na: [
+      { t: 'mk', v: 'Waarom is wachten naast de cabine gevaarlijk?', o: ['De chauffeur kan je daar niet zien', 'Daar is het fietspad te smal', 'Daar mag je niet fietsen'], a: 0, u: 'Naast de cabine zit de dode hoek. Slaat de vrachtwagen rechtsaf, dan ziet de chauffeur je niet.' },
+      { t: 'wn', v: 'Een vrachtwagen die rechtsaf slaat, kan in de bocht over het fietspad gaan.', a: true, u: 'Een lange vrachtwagen maakt een grote bocht. De achterkant gaat soms over het fietspad.' },
+      { t: 'in', v: 'Een vrachtwagen wil rechtsaf. Waar wacht je: voor, naast of achter de vrachtwagen?', a: ['achter', 'erachter', 'achter de vrachtwagen'], getal: false, u: 'Achter de vrachtwagen. Daar ben je uit de dode hoek en uit de bocht.' },
+    ],
+  },
+  'dode-hoek-2': {
+    ld: '3S1', les: 'De dode hoek', groep: 'Groep 7',
+    titel: 'Zie jij de chauffeur?', ondertitel: 'Welke fietser ziet de chauffeur niet?',
+    kruis: { soort: 'gelijk', fietspaden: true },
+    wie: [{ l: 'V', soort: 'vrachtwagen', kleur: '#127F76', van: 'z', naar: 'r', stop: 234, geenLabel: true }, { l: 'B', soort: 'fiets', kleur: '#E0322F', van: 'z', naar: 'rd', stop: 206, x: 200 }, { l: 'A', soort: 'fiets', kleur: '#6544B8', van: 'z', naar: 'rd', stop: 272, x: 200 }],
+    volgorde: ['B', 'A', 'V'], goed: 'B',
+    intro: ['De vrachtwagen slaat rechtsaf', 'Fietser A wacht erachter. Fietser B staat naast de cabine.'],
+    vraag: 'Welke fietser ziet de chauffeur niet?', opties: [['A', 'Fietser A'], ['B', 'Fietser B']],
+    antwoord: 'Fietser B ziet hij niet', regel: ['B staat in de dode hoek.', 'Zie je de chauffeur niet in zijn spiegel? Dan ziet hij jou ook niet.'],
+    hint: { soort: 'dodehoek' },
+    zeg: {
+      titel: ['Zie jij de chauffeur?', 'Welke fietser ziet de chauffeur niet?'],
+      kijk: ['De vrachtwagen wil rechtsaf slaan.', 'Fietser A wacht erachter. Fietser B staat naast de cabine.'],
+      vraag: ['Welke fietser ziet de chauffeur niet?', 'A: achter de vrachtwagen. Of B: naast de cabine?', 'Denk even na.'],
+      antwoord: ['Fietser B ziet hij niet.', 'B staat in de dode hoek, naast de cabine.', 'Zie je de chauffeur niet in zijn spiegel? Dan ziet hij jou ook niet.'],
+      eind: ['Nu jij! Drie vragen over dit filmpje.'],
+    },
+    na: [
+      { t: 'klik', v: 'Tik op de fietser die veilig wacht.', wat: 'de fietser die veilig wacht', beeld: { weg: { fietspad: true, dodehoek: true, wie: [{ soort: 'vrachtwagen', x: 160, baan: 'rechts' }, { l: 'B', soort: 'fiets', x: 205, baan: 'fietspad' }, { l: 'A', soort: 'fiets', x: 50, baan: 'fietspad' }] } }, a: 'A', u: 'A wacht achter de vrachtwagen. B staat in de dode hoek, naast de cabine.' },
+      { t: 'mm', v: 'Wat doe je bij een vrachtwagen die rechtsaf wil? Kies alles wat goed is.', o: ['Achter de vrachtwagen wachten', 'Oogcontact zoeken met de chauffeur', 'Snel nog rechts langs de vrachtwagen rijden', 'Naast de cabine gaan staan'], a: [0, 1], u: 'Wacht erachter en zoek oogcontact. Rijd nooit rechts langs een vrachtwagen die afslaat.' },
+      { t: 'wn', v: 'Ook een bus heeft een dode hoek.', a: true, u: 'Bussen, vrachtwagens en grote bestelbussen hebben allemaal een dode hoek.' },
+    ],
+  },
+  'rotonde': {
+    ld: '3V2', les: 'De rotonde', groep: 'Groep 7',
+    titel: 'De rotonde', ondertitel: 'Kijk goed naar de weg. Wie mag als eerste?',
+    kruis: { soort: 'rotonde' },
+    wie: [{ l: 'A', soort: 'auto', kleur: '#2F6FB3', van: 'z', naar: 'r', stop: 262 }, { l: 'B', soort: 'fiets', kleur: '#E0322F', van: 'z', naar: 'r', opRotonde: true }],
+    intro: ['Een rotonde met haaientanden', 'Auto A wil de rotonde op. Fietser B rijdt al op de rotonde.'],
+    vraag: 'Wie mag als eerste?', opties: [['A', 'De auto'], ['B', 'De fietser']],
+    antwoord: 'De fietser gaat eerst', regel: ['Wie op de rotonde rijdt, gaat voor.', 'Voor de rotonde liggen haaientanden. De auto wacht.'],
+    hint: { soort: 'haaientanden', arm: 'z', dy: 44 },
+    zeg: {
+      titel: ['De rotonde.', 'Kijk goed naar de weg. Wie mag als eerste?'],
+      kijk: ['Auto A wil de rotonde op.', 'Fietser B rijdt al op de rotonde.'],
+      vraag: VRAAG_AB('de auto', 'de fietser'),
+      antwoord: ['De fietser gaat eerst.', 'Voor de rotonde liggen haaientanden.', 'Wie al op de rotonde rijdt, gaat voor.'],
+      eind: ['Nu jij! Drie vragen over dit filmpje.'],
+    },
+    na: [
+      { t: 'wn', v: 'Liggen er haaientanden bij de rotonde? Dan gaat verkeer op de rotonde voor.', a: true, u: 'Klopt. Wie de rotonde op wil, laat het verkeer op de rotonde eerst gaan.' },
+      { t: 'mk', v: 'Hoe rijd je over een rotonde?', o: ['Tegen de klok in', 'Met de klok mee', 'Dat mag je zelf kiezen'], a: 0, u: 'In Nederland rijd je op een rotonde tegen de klok in.' },
+      { t: 'klik', v: 'Kijk naar de haaientanden. Tik op wie als eerste mag.', wat: 'wie als eerste mag', beeld: { kruis: { soort: 'rotonde', wie: [{ l: 'A', soort: 'auto', van: 'z', naar: 'rd', kleur: '#127F76' }, { l: 'B', soort: 'auto', van: 'z', naar: 'rd', opRotonde: true, kleur: '#2F6FB3' }] } }, a: 'B', u: 'B rijdt al op de rotonde. A heeft haaientanden en wacht.' },
+    ],
+  },
+  'rotonde-zonder': {
+    ld: '3V2', les: 'De rotonde', groep: 'Groep 7',
+    titel: 'Rotonde zonder haaientanden', ondertitel: 'Kijk goed naar de weg. Wie mag als eerste?',
+    kruis: { soort: 'rotonde', haaientanden: false },
+    wie: [{ l: 'A', soort: 'auto', kleur: '#2F6FB3', van: 'z', naar: 'r', stop: 262 }, { l: 'B', soort: 'fiets', kleur: '#E0322F', van: 'z', naar: 'r', opRotonde: true, hoek: 142 }],
+    intro: ['Een rotonde zonder haaientanden', 'Auto A wil de rotonde op. Fietser B rijdt al op de rotonde.'],
+    vraag: 'Wie mag als eerste?', opties: [['A', 'De auto'], ['B', 'De fietser']],
+    antwoord: 'De auto gaat eerst', regel: ['Geen haaientanden? Dan gaat rechts voor.', 'Voor de fietser op de rotonde komt de auto van rechts.'],
+    hint: { soort: 'geen' },
+    zeg: {
+      titel: ['Rotonde zonder haaientanden.', 'Kijk goed naar de weg. Wie mag als eerste?'],
+      kijk: ['Auto A wil de rotonde op.', 'Fietser B rijdt al op de rotonde.', 'Er liggen geen haaientanden.'],
+      vraag: VRAAG_AB('de auto', 'de fietser'),
+      antwoord: ['De auto gaat eerst.', 'Zonder haaientanden geldt rechts gaat voor.', 'Voor de fietser komt de auto van rechts.'],
+      eind: ['Nu jij! Drie vragen over dit filmpje.'],
+    },
+    na: [
+      { t: 'mk', v: 'Waarom mocht de auto in dit filmpje eerst?', o: ['Er lagen geen haaientanden, dus rechts gaat voor', 'Auto\'s gaan altijd voor', 'De auto was het snelst'], a: 0, u: 'Zonder haaientanden is de rotonde een gewoon kruispunt. Voor de fietser kwam de auto van rechts.' },
+      { t: 'wn', v: 'Op elke rotonde gaat het verkeer op de rotonde voor.', a: false, u: 'Alleen als er haaientanden liggen. Zonder haaientanden gaat verkeer van rechts voor.' },
+      { t: 'in', v: 'Liggen er geen haaientanden bij een rotonde? Dan gaat verkeer van … voor.', a: ['rechts'], getal: false, u: 'Dan is de rotonde een gewoon kruispunt: rechts gaat voor.' },
+    ],
+  },
 };
 // Tijdlijn van een filmpje. duur(zin) geeft de lengte van de opname in seconden (0 als er geen is).
 // Geeft de tijden van de delen (T), wanneer elke zin begint (stem) en de stop- en hervatpunten voor de app.
@@ -897,6 +1033,130 @@ const STEMDUUR = {
  "Fietser A gaat linksaf. Er staan geen borden.": {
   "bestand": "z41.mp3",
   "duur": 4.18
+ },
+ "Verkeerslichten.": {
+  "bestand": "z42.mp3",
+  "duur": 1.85
+ },
+ "Kijk goed naar de lichten. Wie mag als eerste?": {
+  "bestand": "z43.mp3",
+  "duur": 3.29
+ },
+ "Kijk naar de lichten.": {
+  "bestand": "z44.mp3",
+  "duur": 1.66
+ },
+ "De fietser heeft groen licht.": {
+  "bestand": "z45.mp3",
+  "duur": 1.9
+ },
+ "De auto heeft rood. Die wacht, ook al komt hij van rechts.": {
+  "bestand": "z46.mp3",
+  "duur": 4.7
+ },
+ "Licht of rechts?": {
+  "bestand": "z47.mp3",
+  "duur": 1.25
+ },
+ "Het licht gaat voor op rechts.": {
+  "bestand": "z48.mp3",
+  "duur": 2.06
+ },
+ "Auto B heeft rood en wacht.": {
+  "bestand": "z49.mp3",
+  "duur": 2.26
+ },
+ "De dode hoek.": {
+  "bestand": "z50.mp3",
+  "duur": 1.73
+ },
+ "Waar wacht je het veiligst?": {
+  "bestand": "z51.mp3",
+  "duur": 1.97
+ },
+ "De vrachtwagen wil rechtsaf slaan.": {
+  "bestand": "z52.mp3",
+  "duur": 2.45
+ },
+ "Fietser A staat naast de cabine. Fietser B staat erachter.": {
+  "bestand": "z53.mp3",
+  "duur": 5.3
+ },
+ "A: naast de cabine. Of B: achter de vrachtwagen?": {
+  "bestand": "z54.mp3",
+  "duur": 4.78
+ },
+ "Achter de vrachtwagen is het veiligst.": {
+  "bestand": "z55.mp3",
+  "duur": 2.5
+ },
+ "Naast de cabine zit de dode hoek.": {
+  "bestand": "z56.mp3",
+  "duur": 2.69
+ },
+ "Daar kan de chauffeur je niet zien.": {
+  "bestand": "z57.mp3",
+  "duur": 2.06
+ },
+ "Zie jij de chauffeur?": {
+  "bestand": "z58.mp3",
+  "duur": 1.54
+ },
+ "Welke fietser ziet de chauffeur niet?": {
+  "bestand": "z59.mp3",
+  "duur": 2.33
+ },
+ "Fietser A wacht erachter. Fietser B staat naast de cabine.": {
+  "bestand": "z60.mp3",
+  "duur": 4.82
+ },
+ "A: achter de vrachtwagen. Of B: naast de cabine?": {
+  "bestand": "z61.mp3",
+  "duur": 4.9
+ },
+ "Fietser B ziet hij niet.": {
+  "bestand": "z62.mp3",
+  "duur": 1.66
+ },
+ "B staat in de dode hoek, naast de cabine.": {
+  "bestand": "z63.mp3",
+  "duur": 3.14
+ },
+ "Zie je de chauffeur niet in zijn spiegel? Dan ziet hij jou ook niet.": {
+  "bestand": "z64.mp3",
+  "duur": 4.37
+ },
+ "De rotonde.": {
+  "bestand": "z65.mp3",
+  "duur": 1.97
+ },
+ "Auto A wil de rotonde op.": {
+  "bestand": "z66.mp3",
+  "duur": 2.26
+ },
+ "Fietser B rijdt al op de rotonde.": {
+  "bestand": "z67.mp3",
+  "duur": 2.66
+ },
+ "Voor de rotonde liggen haaientanden.": {
+  "bestand": "z68.mp3",
+  "duur": 2.26
+ },
+ "Wie al op de rotonde rijdt, gaat voor.": {
+  "bestand": "z69.mp3",
+  "duur": 2.57
+ },
+ "Rotonde zonder haaientanden.": {
+  "bestand": "z70.mp3",
+  "duur": 2.3
+ },
+ "Er liggen geen haaientanden.": {
+  "bestand": "z71.mp3",
+  "duur": 1.97
+ },
+ "Zonder haaientanden geldt rechts gaat voor.": {
+  "bestand": "z72.mp3",
+  "duur": 2.66
  }
 };
 
@@ -1483,12 +1743,13 @@ function filmVragen(ld) {
   const uit = [];
   for (const [fid, F] of Object.entries(typeof FILMS === 'undefined' ? {} : FILMS)) {
     if (F.ld !== ld.id) continue;
-    const r = voorrangVolgorde(Object.assign({}, F.kruis, { wie: F.wie.map(w => Object.assign({}, w)) }));
-    if (!r) throw new Error('filmpje ' + fid + ': geen eenduidige volgorde');
+    const r = F.volgorde ? null : voorrangVolgorde(Object.assign({}, F.kruis, { wie: F.wie.map(w => Object.assign({}, w)) }));
+    if (!F.volgorde && !r) throw new Error('filmpje ' + fid + ': geen eenduidige volgorde');
+    const goed = F.goed || (F.volgorde ? F.volgorde[0] : r.volgorde[0].l);
     const TL = filmTijdlijn(F, z => (typeof STEMDUUR !== 'undefined' && STEMDUUR[z] || {}).duur || 0);
     const na = F.na.map((x, i) => Object.assign(maakVaria(ld.id, Object.assign({}, x, { k: 'film-' + fid + '-n' + (i + 1) })), { bij: fid }));
-    uit.push({ id: ld.id + '-film-' + fid, ld: ld.id, t: 'film', film: fid, bron: FILMMAP + fid + '.mp4', v: F.vraag, o: F.opties.map(o => o[1]),
-      a: F.opties.findIndex(o => o[0] === r.volgorde[0].l), u: F.regel.join(' '), stop: TL.stop, door: TL.door, tot: TL.tot, na: na.map(q => q.id) }, ...na);
+    uit.push({ id: ld.id + '-film-' + fid, ld: ld.id, t: 'film', film: fid, bron: FILMMAP + fid + '.mp4', bronStaand: FILMMAP + fid + '-staand.mp4', v: F.vraag, o: F.opties.map(o => o[1]),
+      a: F.opties.findIndex(o => o[0] === goed), u: F.regel.join(' '), stop: TL.stop, door: TL.door, tot: TL.tot, na: na.map(q => q.id) }, ...na);
   }
   return uit;
 }
@@ -1772,7 +2033,7 @@ function schSpel() {
   if (t === 'film') vak = '<p class="soortuitleg" id="filmtip">Kijk goed. Het filmpje stopt bij de vraag. Daarna kies je.</p>' + vak.replace('<div class="opties', '<div class="opties wacht');
   const uitleg = SOORTUITLEG[t] && t !== 'klik' && t !== 'in' ? '<p class="soortuitleg">' + SOORTUITLEG[t] + '</p>' : '';
   let h = '<div class="wrap"><div class="spelkop"><button class="terug" id="stop">✕ Stoppen</button><div class="voortgang">' + stappen + '</div>' + (R.eind ? '<span class="klok" id="klok"></span>' : '<span class="zacht klein">' + (R.i + 1) + ' / ' + R.lijst.length + '</span>') + '</div>' +
-    (t === 'film' ? '<div class="filmvak"><video id="film" src="' + q.bron + '" playsinline controls preload="auto" aria-label="Filmpje: ' + esc(FILMS[q.film].les) + '"></video></div>' : '') +
+    (t === 'film' ? '<div class="filmvak' + (filmStaand() ? ' staand' : '') + '"><video id="film" src="' + (filmStaand() ? q.bronStaand : q.bron) + '" playsinline controls preload="auto" aria-label="Filmpje: ' + esc(FILMS[q.film].les) + '"></video></div>' : '') +
     '<div class="vraagvak' + (metBeeld ? '' : ' zonder') + (t === 'klik' ? ' klikvak' : '') + '">' + (metBeeld ? '<div id="beeld">' + beeldSvg(q.beeld) + '</div>' : '') +
     '<div style="display:flex;flex-direction:column;gap:14px"><div><div class="rij" style="margin-bottom:6px"><span class="eyebrow">' + esc(R.naam) + '</span><span class="sp"></span>' + (t === 'film' ? '' : '<button class="voorlees" id="lees">🔊</button>') + '</div><h2 class="vraag">' + esc(q.v) + '</h2>' + (q.sub ? '<p class="sub">' + esc(q.sub) + '</p>' : '') + uitleg + '</div>' +
     vak + '<div id="na"></div></div></div></div>';
@@ -1841,6 +2102,8 @@ function schSpel() {
 }
 // Filmvraag: het filmpje speelt tot de vraag en stopt dan; pas dan kun je kiezen. Na je keuze speelt het antwoord, tot vlak
 // voor de eindkaart. Pauzeren en terugspoelen mag altijd; vooruitspoelen voorbij de vraag kan pas na je antwoord.
+// smal, staand scherm (telefoon): de staande versie met alleen de tekening groot
+function filmStaand() { try { return matchMedia('(max-width: 640px) and (orientation: portrait)').matches; } catch (e) { return false; } }
 function filmSpeler(q, klaar) {
   const v = $('#film'), opties = document.querySelector('.opties'); if (!v) return;
   const open = () => { if (!opties.classList.contains('wacht')) return; opties.classList.remove('wacht'); const tip = $('#filmtip'); if (tip) tip.textContent = 'Het filmpje staat stil. Kies je antwoord.'; };
