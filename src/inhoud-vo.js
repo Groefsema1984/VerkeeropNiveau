@@ -90,6 +90,9 @@ const GEVAAR_OPTIES = ['Remmen', 'Gas loslaten', 'Niets'];
 
 // ---------- proefexamens ----------
 const EXAMENS = {
-  vvn: { naam: 'Proefexamen verkeersexamen', niveau: 3, aantal: 25, goed: 16, uitleg: 'Zoals het theoretisch verkeersexamen van groep 7: 25 vragen over lopen, fietsen en meerijden. Met 16 of meer goed ben je geslaagd.', uit: [1, 2, 3] },
-  am: { naam: 'Proefexamen brommer (AM)', niveau: 6, aantal: 50, goed: 44, minuten: 30, uitleg: 'Oefenen voor het theorie-examen bromfiets: 50 vragen in 30 minuten. Wij rekenen het geslaagd bij 44 goed. Kijk voor de echte regels van het examen bij het CBR.', uit: [3, 4, 5, 6] },
+  vvn: { naam: 'Proefexamen verkeersexamen', niveau: 3, aantal: 25, goed: 16, uitleg: 'Zoals het theoretisch verkeersexamen van groep 7: 25 vragen over lopen, fietsen en meerijden. Met 16 of meer goed ben je geslaagd.', uit: [1, 2, 3],
+    // toetsmatrijs: zoals het echte examen vooral voorrang, borden en fietssituaties (verbeterronde 5)
+    matrijs: { '2V1': 3, '2V2': 3, '3V1': 3, '3V2': 2, '1B1': 1, '2B1': 2, '3B1': 2, '2B2': 1, '3S1': 1, '2F1': 1, '2F2': 1, '3F1': 1, '3S2': 1, '3L1': 1, '1L2': 1, '1S1': 1 } },
+  am: { naam: 'Proefexamen brommer (AM)', niveau: 6, aantal: 50, goed: 44, minuten: 30, uitleg: 'Oefenen voor het theorie-examen bromfiets: 50 vragen in 30 minuten. Wij rekenen het geslaagd bij 44 goed. Kijk voor de echte regels van het examen bij het CBR.', uit: [3, 4, 5, 6],
+    matrijs: { '6V1': 6, '4V1': 4, '3V1': 2, '3V2': 2, '6B1': 6, '3B1': 2, '5B1': 4, '6M2': 5, '6M1': 3, '6M3': 5, '6S1': 3, '4S3': 2, '3S1': 1, '4F2': 2, '4S1': 2, '5S2': 1 } },
 };

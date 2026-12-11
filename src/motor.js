@@ -167,6 +167,7 @@ function spreidVormen(uit) {
 }
 // een proefexamen: vragen verdeeld over de leerdoelen van de gekozen niveaus
 function kiesExamen(ex) {
+  if (ex.matrijs) return schud([].concat(...Object.entries(ex.matrijs).map(([ld, n]) => schud(LD[ld].items.filter(losseVraag)).slice(0, n))));
   const lds = LEERDOELEN.filter(l => ex.uit.includes(l.n));
   const per = lds.map(l => schud(l.items.filter(losseVraag)));
   const uit = []; let i = 0;
