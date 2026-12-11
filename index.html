@@ -7,7 +7,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="author" content="Op Niveau">
-<meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Verkeer op Niveau">
@@ -308,6 +307,19 @@ th{color:var(--zacht);font-weight:600}
 @media (prefers-reduced-motion:reduce){.luisterbalk{transition:none}}
 .filmvak.staand video{aspect-ratio:1080/1240;max-width:440px}
 
+/* vakkenlijst boven de voettekst (alle vakken van Op Niveau behalve Verkeer) */
+.vakkenlijst{max-width:1180px;margin:40px auto 0;padding:0 20px 8px}
+.vakkenlijst h2{font-size:20px;margin:0 0 12px}
+.vakkenlijst ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.vakkenlijst li{background:var(--kaart);border:1px solid var(--lijn);border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.vakkenlijst li a{font-weight:800;color:var(--ink);text-decoration:none}
+.vakkenlijst li a:hover{text-decoration:underline}
+.vakkenlijst small{color:var(--zacht);font-size:14px}
+.vakkenlijst span{font-size:15px}
+.vakkenlijst p{margin:12px 0 0;font-size:15px}
+.vakkenlijst p a{color:var(--ink);font-weight:700}
+body[data-scherm="spel"] .vakkenlijst{display:none}
+
 </style>
 </head>
 <body>
@@ -329,8 +341,9 @@ th{color:var(--zacht);font-weight:600}
  <div class="bandhero" id="bandhero"></div>
 </header>
 <div id="app"></div>
+<section class="vakkenlijst" aria-label="Meer vakken van Op Niveau"><h2>Meer vakken van Op Niveau</h2><ul><li><a href="https://rekenenopniveau.nl/">Rekenen op Niveau</a><small>Groep 3 tot en met 6 vwo</small><span>Getallen, verhoudingen, meten en meetkunde, verbanden.</span></li><li><a href="https://taal-op-niveau.nl/">Taal op Niveau</a><small>Groep 3 tot en met 6 vwo</small><span>Lezen, woordenschat, spelling en grammatica, met voorleesknop.</span></li><li><a href="https://topoopniveau.nl/">Topo op Niveau</a><small>Groep 4 tot en met de brugklas</small><span>Nederland, Europa en de wereld op een echte kaart.</span></li><li><a href="https://engelsopniveau.nl/">Engels op Niveau</a><small>Groep 3 tot en met 6 vwo</small><span>Woorden, grammatica, lezen en luisteren, met een Britse voorleesstem.</span></li><li><a href="https://op-niveau.nl/begrijpend-lezen/uitleg/">Begrijpend Lezen op Niveau</a><small>Groep 3 tot en met 6 vwo</small><span>Teksten begrijpen met vaste leesstrategieën, stap voor stap.</span></li><li><a href="https://natuurentechniekopniveau.nl/">Natuur &amp; Techniek op Niveau</a><small>Groep 3 tot en met klas 3</small><span>Planten, dieren, het lichaam, techniek en proefjes om zelf te doen.</span></li><li><a href="https://burgerschapopniveau.nl/">Burgerschap op Niveau</a><small>Groep 3 tot en met 6 vwo</small><span>Samenleven, democratie, rechten en mediawijsheid.</span></li><li><a href="https://geschiedenisopniveau.nl/">Geschiedenis op Niveau</a><small>Groep 5 tot en met klas 3</small><span>De tien tijdvakken en de canon, met tijdlijnen en bronnen.</span></li><li><a href="https://typenopniveau.nl/">Typen op Niveau</a><small>Groep 5 tot volwassen</small><span>Blind typen met tien vingers, tot het typdiploma.</span></li></ul><p><a href="https://op-niveau.nl/scholen.html">Voor scholen</a> · <a href="https://op-niveau.nl/">Alle vakken in één account</a></p></section>
 <footer class="onder"><svg class="draad" aria-hidden="true"><use href="#draad"/></svg><div class="in"><span class="wm"><img src="huisstijl/logo/woordmerk-algemeen-licht.svg" alt="Op Niveau"></span><span>© 2026 Op Niveau · Verkeer op Niveau</span><span style="margin-left:auto">Alle tekeningen: eigen werk · regels: RVV 1990</span><span data-sociaal></span></div></footer>
-<script src="app.a0316de9f7.js"></script>
+<script src="app.07aa958e58.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

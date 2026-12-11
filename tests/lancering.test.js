@@ -10,7 +10,7 @@ const STAAT = { v: 1, naam: 'Test', niveau: 3, pt: 0, meter: 0, sterren: 0, w: {
   const b = await chromium.launch(); const fouten = [];
   const pagina = async (init, url = URL) => {
     const c = await b.newContext({ viewport: { width: 1100, height: 900 } });
-    await c.addInitScript(([s, g]) => { if (s && !localStorage.getItem('verkeeropniveau-v1')) localStorage.setItem('verkeeropniveau-v1', JSON.stringify(s)); if (g) window.GEZIN_URL = g; }, init);
+    await c.addInitScript(([s, g]) => { if (s && !localStorage.getItem('verkeeropniveau-v1')) localStorage.setItem('verkeeropniveau-v1', JSON.stringify(s)); window.GEZIN_URL = g || ''; }, init);
     const p = await c.newPage(); p.on('pageerror', e => fouten.push(e.message));
     await p.route('**/functions/v1/**', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":false}' }));
     await p.goto(url); await p.waitForTimeout(300); return p;
@@ -19,19 +19,19 @@ const STAAT = { v: 1, naam: 'Test', niveau: 3, pt: 0, meter: 0, sterren: 0, w: {
     // 1. noodrem: 3x fout in een oefenronde -> leerdoel 2 dagen opzij, rest van de ronde = vragen die je al kunt
     let p = await pagina([STAAT]);
     const r = await p.evaluate(() => {
-      const ld = LD['3V1']; const kan = LD['2B1'].items.filter(losseVraag); kan.forEach(id => S.w[id] = { g: 3, f: 0, r: 2, k: Date.now(), due: Date.now() + 9e9 });
+      const ld = LEERDOELEN.find(l => l.n === 3 && !l.items.some(id => VRAGEN[id].t === 'film' || VRAGEN[id].bij)); // geen filmpjes: vaste 3 vragen const kan = LD['2B1'].items.filter(losseVraag); kan.forEach(id => S.w[id] = { g: 3, f: 0, r: 2, k: Date.now(), due: Date.now() + 9e9 });
       startRonde(ld, 'oef'); const voor = R.lijst.length;
       for (let i = 0; i < 3; i++) { R.antw.push({ id: R.lijst[R.i], goed: false }); noteer(R.lijst[R.i], false); volgende(); }
       const rest = R.lijst.slice(R.i);
-      return { rem: R.rem, park: (S.park['3V1'] - Date.now()) / 864e5, rest: rest.length, eigen: rest.filter(id => VRAGEN[id].ld === '3V1').length, voor, aanbevolen: aanbevolen() && aanbevolen().id };
+      return { rem: R.rem, rest: rest.length, eigen: rest.filter(id => VRAGEN[id].ld === ld.id).length, voor, park: (S.park[ld.id] - Date.now()) / 864e5, aanbevolen: aanbevolen() && aanbevolen().id, ld: ld.id };
     });
     ok(r.rem && r.park > 1.9 && r.park <= 2, 'noodrem: na 3x fout gaat het leerdoel 2 dagen opzij');
     ok(r.rest >= 1 && r.rest <= 3 && r.eigen === 0, 'noodrem: daarna alleen vragen uit andere lessen (' + r.rest + ')');
-    ok(r.aanbevolen !== '3V1', 'noodrem: leerdoel niet bij "Hier ga je verder"');
+    ok(r.aanbevolen !== r.ld, 'noodrem: leerdoel niet bij "Hier ga je verder"');
     // 2. leer van je fouten: kaart op het beginscherm en een ronde met de foute vragen
     await p.evaluate(() => { R = null; go('home'); });
     ok(await p.$('#fouten') !== null, 'beginscherm: kaart om fouten te oefenen');
-    await p.click('#fouten'); ok(await p.evaluate(() => SCHERM === 'spel' && R.fouten && R.lijst.every(id => VRAGEN[id].ld === '3V1')), 'leer van je fouten: ronde met de foute vragen');
+    await p.click('#fouten'); ok(await p.evaluate(() => SCHERM === 'spel' && R.fouten && R.lijst.every(id => S.w[id] && S.w[id].f > 0)), 'leer van je fouten: ronde met de foute vragen');
     // 3. toets met fouten -> knop "Oefen je fouten"
     await p.evaluate(() => { startRonde(LD['2B1'], 'toets'); R.lijst.forEach((id, i) => R.antw.push({ id, goed: i > 2 })); R.i = R.lijst.length - 1; klaar(); });
     ok(await p.$('#oeffout') !== null, 'uitslag toets: knop "Oefen je fouten"');

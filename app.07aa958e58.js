@@ -1,4 +1,4 @@
-const BOUW = 'a0316de9f7';
+const BOUW = '07aa958e58';
 /* Socialemediaknoppen Op Niveau: in de voettekst van elke site en app, in deze vaste volgorde.
    DIT IS DE ENIGE PLEK MET DE PROFIELLINKS. Dit bestand is in elke Op Niveau-repo precies hetzelfde:
    pas je een link aan, kopieer het bestand dan naar alle repo's (zie de README van op-niveau.nl).
@@ -2565,7 +2565,7 @@ function opnDossierVak() {
    - koppelt een kind de app met de koppelcode uit het ouderportaal (link ...?koppel=ABCD-EFGH),
    - gaat de voortgang naar de ouderomgeving (functie app?app=verkeer) en terug naar andere apparaten,
    - stopt het oefenen netjes als het abonnement afloopt; niets gaat verloren. */
-const GEZIN = { url: (typeof window !== 'undefined' && window.GEZIN_URL) || '', portaal: 'https://op-niveau.nl/account.html', app: 'verkeer' };
+const GEZIN = { url: (typeof window !== 'undefined' && 'GEZIN_URL' in window) ? window.GEZIN_URL : 'https://pgdnappzbdlukhtjpkhk.supabase.co', portaal: 'https://op-niveau.nl/account.html', app: 'verkeer' };
 const GEZIN_SLEUTEL_OUTBOX = 'verkeeropniveau-outbox';
 const GEZIN_KOPPEL = (() => { try { return (new URLSearchParams(location.search).get('koppel') || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 12); } catch (e) { return ''; } })();
 let syncStatus = '', syncFout = '', _syncBezig = null, _vuil = false;

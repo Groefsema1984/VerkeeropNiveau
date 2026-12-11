@@ -9,7 +9,7 @@ const foto = (p, naam, vol) => p.screenshot({ path: path.join(MAP, naam + '.png'
   const b = await chromium.launch(); const fouten = [];
   try {
     for (const breed of [1280, 390]) {
-      const p = await b.newPage({ viewport: { width: breed, height: 900 } });
+      const p = await b.newPage({ viewport: { width: breed, height: 900 } }); await p.addInitScript(() => { window.GEZIN_URL = ''; }); // ouderomgeving uit: oefenen zonder koppeling
       await p.route('**/functions/v1/stem', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":false}' })); // stemserver niet echt aanroepen
       p.on('pageerror', e => fouten.push(breed + ': ' + e.message)); p.on('console', m => { if (m.type() === 'error') fouten.push(breed + ': ' + m.text()); });
       await p.goto('http://localhost:' + POORT + '/'); await p.waitForSelector('#nm');
