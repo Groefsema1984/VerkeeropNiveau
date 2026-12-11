@@ -59,6 +59,15 @@ const STAAT = { v: 1, naam: 'Test', niveau: 3, pt: 0, meter: 0, sterren: 0, w: {
     ok(await p.evaluate(() => SCHERM) === 'instapKlas', 'gratis niveautest: eerst groep of klas kiezen');
     await p.click('#ok'); ok(await p.evaluate(() => SCHERM === 'spel' && R.soort === 'instap'), 'gratis niveautest start');
     await p.context().close();
+    // 6b. knop Instaptoets op op-niveau.nl (?test=1, zonder app-schil): groep kiezen en de niveautest, geen naam
+    p = await pagina([null], URL + '?test=1');
+    ok(await p.evaluate(() => SCHERM === 'instapKlas' && S.naam === 'Gast') && await p.$('#nm') === null, '?test=1: meteen groep kiezen, geen naam vragen');
+    await p.click('#ok'); ok(await p.evaluate(() => SCHERM === 'spel' && R.soort === 'instap'), '?test=1: daarna de niveautest');
+    await p.context().close();
+    p = await pagina([Object.assign({}, STAAT, { pt: 77 })], URL + '?test=1');
+    ok(await p.evaluate(() => SCHERM === 'instapKlas' && S.naam === 'Test' && S.pt === 77), '?test=1 met eigen voortgang: niveautest zonder iets te wissen');
+    ok(await p.evaluate(() => document.documentElement.dataset.thema === 'licht' && getComputedStyle(document.body).colorScheme !== 'dark'), 'altijd licht thema');
+    await p.context().close();
     // 7. startscherm-app: ?schil=1&test=1 -> anonieme niveautest, daarna dicht met de uitslag
     p = await pagina([null, 'http://127.0.0.1:9'], URL + '?schil=1&test=1');
     await p.waitForTimeout(200);

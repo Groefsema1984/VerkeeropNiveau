@@ -1,4 +1,4 @@
-const BOUW = 'e28bbfa1cd';
+const BOUW = 'a0316de9f7';
 /* Socialemediaknoppen Op Niveau: in de voettekst van elke site en app, in deze vaste volgorde.
    DIT IS DE ENIGE PLEK MET DE PROFIELLINKS. Dit bestand is in elke Op Niveau-repo precies hetzelfde:
    pas je een link aan, kopieer het bestand dan naar alle repo's (zie de README van op-niveau.nl).
@@ -2426,6 +2426,9 @@ function start() {
   laadToestand();
   $('#logo').onclick = () => { if (S.naam) { if (R && R.klok) clearInterval(R.klok); R = null; go('home'); } };
   const gz = gezinStart();
+  // ?test=1 (knop "Instaptoets" op op-niveau.nl): meteen groep kiezen en de niveautest, anoniem en zonder naam.
+  // In de app-schil (?schil=1) regelt opnapp.js dit. Een kind met eigen voortgang verliest niets: dan alleen de test.
+  if (!gz && !OPN_SCHIL && /[?&]test=1/.test(location.search) && !S.gezin) { if (S.naam && !S.opnTest) go('instapKlas'); else OPN_VAK.test.start(); return; }
   go(gz || (S.naam ? 'home' : 'welkom'));
 }
 

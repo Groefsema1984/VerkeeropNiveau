@@ -199,5 +199,8 @@ function start() {
   laadToestand();
   $('#logo').onclick = () => { if (S.naam) { if (R && R.klok) clearInterval(R.klok); R = null; go('home'); } };
   const gz = gezinStart();
+  // ?test=1 (knop "Instaptoets" op op-niveau.nl): meteen groep kiezen en de niveautest, anoniem en zonder naam.
+  // In de app-schil (?schil=1) regelt opnapp.js dit. Een kind met eigen voortgang verliest niets: dan alleen de test.
+  if (!gz && !OPN_SCHIL && /[?&]test=1/.test(location.search) && !S.gezin) { if (S.naam && !S.opnTest) go('instapKlas'); else OPN_VAK.test.start(); return; }
   go(gz || (S.naam ? 'home' : 'welkom'));
 }
