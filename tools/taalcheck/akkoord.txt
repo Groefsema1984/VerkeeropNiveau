@@ -1,6 +1,7 @@
 # Goedgekeurde taalcheck-meldingen: nagekeken, geen fout (bijv. eigennaam, vakterm of bewust foute zin in een oefening).
 # Elke regel: regel | gemarkeerd woord | tekst
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Een blauw bord met een fiets
+DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Je ziet een rond blauw bord met een witte fiets. Wat betekent het?
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Waar rijdt een bromfiets binnen de bebouwde kom als er alleen een fietspad is (rond blauw bord met alleen een fiets)?
 MORFOLOGIK_RULE_NL_NL | Terugtypen | Terugtypen met één hand
 MORFOLOGIK_RULE_NL_NL | controls | " playsinline controls
@@ -9,6 +10,7 @@ MORFOLOGIK_RULE_NL_NL | playsinline | " playsinline controls
 MORFOLOGIK_RULE_NL_NL | remklaar | Je hebt voorrang, maar weet niet zeker of hij jou ziet. Gas los en remklaar.
 MORFOLOGIK_RULE_NL_NL | wegverf | Bladeren, rails, putdeksels en wegverf worden spekglad als ze nat zijn.
 NL_SIMPLE_REPLACE_JE_NIET | je NIET | Iemand ligt gewond op straat. Wat doe je NIET als het niet nodig is?
+NL_SIMPLE_REPLACE_JE_NIET | je NIET | Waar fiets je NIET? Kies alles wat klopt.
 NL_SIMPLE_REPLACE_JE_NIET | je NIET | Waar haal je NIET in?
 NL_SIMPLE_REPLACE_JE_NIET | je NIET | Waar steek je NIET over?
 NL_SIMPLE_REPLACE_JE_NIET | je NIET | Wanneer haal je NIET in?
