@@ -278,3 +278,16 @@ th{color:var(--zacht);font-weight:600}
 .luisterbalk.vast.aan{opacity:1}
 @media (prefers-reduced-motion:reduce){.luisterbalk{transition:none}}
 .filmvak.staand video{aspect-ratio:1080/1240;max-width:440px}
+
+/* vakkenlijst boven de voettekst (alle vakken van Op Niveau behalve Verkeer) */
+.vakkenlijst{max-width:1180px;margin:40px auto 0;padding:0 20px 8px}
+.vakkenlijst h2{font-size:20px;margin:0 0 12px}
+.vakkenlijst ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.vakkenlijst li{background:var(--kaart);border:1px solid var(--lijn);border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.vakkenlijst li a{font-weight:800;color:var(--ink);text-decoration:none}
+.vakkenlijst li a:hover{text-decoration:underline}
+.vakkenlijst small{color:var(--zacht);font-size:14px}
+.vakkenlijst span{font-size:15px}
+.vakkenlijst p{margin:12px 0 0;font-size:15px}
+.vakkenlijst p a{color:var(--ink);font-weight:700}
+body[data-scherm="spel"] .vakkenlijst{display:none}
