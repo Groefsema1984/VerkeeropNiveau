@@ -81,4 +81,6 @@ console.log('lessen: elke les minstens 12 vragen');
 for (const [k, ex] of Object.entries(A.EXAMENS)) { if (!ex.matrijs) continue; const som = Object.values(ex.matrijs).reduce((a, b) => a + b, 0); assert.strictEqual(som, ex.aantal, k + ': matrijs telt ' + som);
   for (const [ld, n] of Object.entries(ex.matrijs)) assert.ok(A.LD[ld] && A.LD[ld].items.filter(A.losseVraag).length >= n * 2, k + ': te weinig vragen in ' + ld);
   const e = A.kiesExamen(ex); assert.strictEqual(new Set(e).size, ex.aantal, k + ': examen niet compleet'); }
+// CBR (cbr.nl, gecontroleerd 11-12-2026): bromfiets 50 vragen, 43 goed, 30 minuten
+assert.ok(A.EXAMENS.am.aantal === 50 && A.EXAMENS.am.goed === 43 && A.EXAMENS.am.minuten === 30, 'AM-examen volgt CBR-eisen');
 console.log('examens: toetsmatrijs in orde');
