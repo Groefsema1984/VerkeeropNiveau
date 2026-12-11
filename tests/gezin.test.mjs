@@ -35,8 +35,8 @@ await new Promise(r => setTimeout(r, 800));
 
 const browser = await chromium.launch();
 try {
-  // zonder ouderomgeving (zoals nu): niets van te zien
-  let page = await browser.newPage();
+  // zonder ouderomgeving (GEZIN_URL leeg): niets van te zien
+  let page = await browser.newPage(); await page.addInitScript(() => { window.GEZIN_URL = ''; });
   await page.goto('http://127.0.0.1:' + APP_POORT + '/?koppel=ABCD-EFGH'); await page.waitForSelector('#nm');
   ok(!(await page.$('#gzCode')) && !(await page.$('#gzWelkom')), 'ouderomgeving staat uit: koppel-link doet niets');
   await page.close();

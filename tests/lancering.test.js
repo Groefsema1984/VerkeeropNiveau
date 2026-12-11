@@ -10,7 +10,7 @@ const STAAT = { v: 1, naam: 'Test', niveau: 3, pt: 0, meter: 0, sterren: 0, w: {
   const b = await chromium.launch(); const fouten = [];
   const pagina = async (init, url = URL) => {
     const c = await b.newContext({ viewport: { width: 1100, height: 900 } });
-    await c.addInitScript(([s, g]) => { if (s && !localStorage.getItem('verkeeropniveau-v1')) localStorage.setItem('verkeeropniveau-v1', JSON.stringify(s)); if (g) window.GEZIN_URL = g; }, init);
+    await c.addInitScript(([s, g]) => { if (s && !localStorage.getItem('verkeeropniveau-v1')) localStorage.setItem('verkeeropniveau-v1', JSON.stringify(s)); window.GEZIN_URL = g || ''; }, init);
     const p = await c.newPage(); p.on('pageerror', e => fouten.push(e.message));
     await p.route('**/functions/v1/**', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":false}' }));
     await p.goto(url); await p.waitForTimeout(300); return p;
