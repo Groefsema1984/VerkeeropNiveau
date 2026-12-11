@@ -65,3 +65,9 @@ for (const ld of A.LEERDOELEN) for (let i = 0; i < 20; i++) { const r = A.kiesRo
   r.forEach((id, j) => { if (A.VRAGEN[id].t === 'film') assert.deepStrictEqual(r.slice(j + 1, j + 4), A.VRAGEN[id].na, ld.id + ': vragen bij filmpje niet direct erna'); if (A.VRAGEN[id].bij) assert.ok(r.slice(Math.max(0, j - 3), j).some(x => A.VRAGEN[x].t === 'film'), ld.id + ': filmvraag los in ronde'); }); }
 for (const q of films) for (const f of [q.bron, q.bronStaand, q.poster, q.posterStaand]) assert.ok(require('fs').existsSync(require('path').join(__dirname, '..', f)), q.id + ': bestand ontbreekt ' + f);
 console.log('filmpjes: ' + films.length + ' filmvragen in orde');
+
+// meerkeuze: het goede antwoord mag niet vaak het (enige) langste zijn, anders kun je het raden (Haladyna e.a. 2002)
+{ let n = 0, langst = 0;
+  for (const lijst of Object.values(A.VRAGENLIJST)) for (const [, , o] of lijst) { if (!Array.isArray(o) || o.length < 3) continue; n++; const L = o.map(x => x.length); if (L[0] > Math.max(...L.slice(1))) langst++; }
+  assert.ok(langst / n <= 0.35, 'meerkeuze: bij ' + langst + ' van ' + n + ' vragen is het goede antwoord het langste (max 35%)');
+  console.log('meerkeuze: goede antwoord is het langste bij ' + langst + ' van ' + n + ' (' + Math.round(100 * langst / n) + '%, max 35%)'); }
