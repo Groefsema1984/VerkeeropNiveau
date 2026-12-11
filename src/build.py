@@ -2,7 +2,7 @@
 import os, glob, hashlib, re, base64
 d = os.path.dirname(os.path.abspath(__file__)); root = os.path.join(d, '..')
 r = lambda f: open(os.path.join(d, f), encoding='utf-8').read()
-delen = ['sociaal.js', 'teken.js', 'voorrang.js', 'inhoud.js', 'inhoud-vo.js', 'inhoud-varia.js', 'motor.js', 'schermen.js', 'spel.js', 'gezin.js']
+delen = ['sociaal.js', 'aoede.js', 'teken.js', 'voorrang.js', '../film/films.js', '../film/stem/stem.js', 'inhoud.js', 'inhoud-vo.js', 'inhoud-varia.js', 'motor.js', 'schermen.js', 'spel.js', 'gezin.js']
 js = "const BOUW = '/*BOUW*/';\n" + '\n'.join(r(f) for f in delen)
 shell = r('shell.html').replace('/*CSS*/', r('app.css'))
 bouw = hashlib.sha1((shell + js).encode('utf-8')).hexdigest()[:10]
@@ -14,7 +14,7 @@ assert naam in out
 m = re.search(r'<script>(.*?)</script>', out, re.S)
 h = base64.b64encode(hashlib.sha256(m.group(1).encode('utf-8')).digest()).decode()
 csp = ("default-src 'self'; script-src 'self' 'sha256-%s'; connect-src 'self' https://pgdnappzbdlukhtjpkhk.supabase.co; "
-       "img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob:; "
+       "img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: data: https://pgdnappzbdlukhtjpkhk.supabase.co; "
        "manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'") % h
 out = out.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="%s">' % csp, 1)
 assert 'Content-Security-Policy' in out

@@ -1,6 +1,6 @@
 /* ===== Oefenen, toetsen, proefexamens, uitslag en ouderhoek ===== */
 function startRonde(ld, soort) {
-  const lijst = soort === 'toets' ? schud(ld.items).slice(0, Math.min(12, ld.items.length)) : kiesRonde(ld.items, 10);
+  const lijst = soort === 'toets' ? schud(ld.items.filter(losseVraag)).slice(0, 12) : kiesRonde(ld.items, 10);
   R = { soort, ld, lijst, i: 0, antw: [], naam: (soort === 'toets' ? 'Toets: ' : '') + ld.naam };
   go('spel');
 }
@@ -16,7 +16,7 @@ function schSpel() {
   if (!R.volg) R.volg = {};
   let volg = R.volg[R.i];
   if (!volg) {
-    volg = t === 'wn' ? [0, 1] : schud(q.o ? q.o.map((_, k) => k) : []);
+    volg = t === 'wn' || t === 'film' ? q.o.map((_, k) => k) : schud(q.o ? q.o.map((_, k) => k) : []);
     if (t === 'volg' && volg.length > 1 && volg.every((k, i) => k === i)) volg.push(volg.shift());
     R.volg[R.i] = volg;
   }
@@ -27,17 +27,19 @@ function schSpel() {
   if (t === 'in') vak = '<div class="invul"><input id="invul" inputmode="' + (q.getal === false ? 'text' : 'decimal') + '" autocomplete="off" aria-label="Jouw antwoord" placeholder="Jouw antwoord">' + (q.eenheid ? '<span class="eenheid">' + esc(q.eenheid) + '</span>' : '') + '</div><div class="rij"><button class="knop" id="check">Controleer</button></div>';
   else if (t === 'klik') vak = /tik/i.test(q.v) ? '' : '<p class="zacht klein" style="margin:0">Tik op ' + (q.wat || 'de goede weggebruiker') + ' in de tekening.</p>';
   else {
-    vak = '<div class="opties' + (allesBord ? ' borden' : '') + (t === 'wn' ? ' wn' : '') + '">' + volg.map((k, nr) => '<button class="optie" data-k="' + k + '" aria-label="Antwoord ' + (nr + 1) + '"' + (t === 'mm' ? ' aria-pressed="false"' : '') + '>' + (t === 'mm' ? '<span class="vink" aria-hidden="true"></span>' : t === 'volg' ? '<span class="lt" aria-hidden="true"></span>' : '') + '<span>' + optieHtml(q.o[k]) + '</span></button>').join('') + '</div>';
+    vak = '<div class="opties' + (allesBord ? ' borden' : '') + (t === 'wn' ? ' wn' : '') + '">' + volg.map((k, nr) => '<button class="optie" data-k="' + k + '" aria-label="Antwoord ' + (nr + 1) + '"' + (t === 'mm' ? ' aria-pressed="false"' : '') + '>' + (t === 'mm' ? '<span class="vink" aria-hidden="true"></span>' : t === 'volg' ? '<span class="lt" aria-hidden="true"></span>' : '') + '<span>' + (t === 'film' ? '<b class="filmlt">' + FILMS[q.film].opties[k][0] + '</b> ' : '') + optieHtml(q.o[k]) + '</span></button>').join('') + '</div>';
     if (t === 'mm' || t === 'volg') vak += '<div class="rij">' + (t === 'volg' ? '<button class="knop zacht" id="opnieuw">Opnieuw</button>' : '') + '<button class="knop" id="check" disabled>Controleer</button></div>';
   }
+  if (t === 'film') vak = '<p class="soortuitleg" id="filmtip">Kijk goed. Het filmpje stopt bij de vraag. Daarna kies je.</p>' + vak.replace('<div class="opties', '<div class="opties wacht');
   const uitleg = SOORTUITLEG[t] && t !== 'klik' && t !== 'in' ? '<p class="soortuitleg">' + SOORTUITLEG[t] + '</p>' : '';
   let h = '<div class="wrap"><div class="spelkop"><button class="terug" id="stop">✕ Stoppen</button><div class="voortgang">' + stappen + '</div>' + (R.eind ? '<span class="klok" id="klok"></span>' : '<span class="zacht klein">' + (R.i + 1) + ' / ' + R.lijst.length + '</span>') + '</div>' +
+    (t === 'film' ? '<div class="filmvak' + (filmStaand() ? ' staand' : '') + '"><video id="film" src="' + (filmStaand() ? q.bronStaand : q.bron) + '" poster="' + (filmStaand() ? q.posterStaand : q.poster) + '" playsinline controls preload="auto" aria-label="Filmpje: ' + esc(FILMS[q.film].les) + '"></video></div>' : '') +
     '<div class="vraagvak' + (metBeeld ? '' : ' zonder') + (t === 'klik' ? ' klikvak' : '') + '">' + (metBeeld ? '<div id="beeld">' + beeldSvg(q.beeld) + '</div>' : '') +
-    '<div style="display:flex;flex-direction:column;gap:14px"><div><div class="rij" style="margin-bottom:6px"><span class="eyebrow">' + esc(R.naam) + '</span><span class="sp"></span><button class="voorlees" id="lees">🔊</button></div><h2 class="vraag">' + esc(q.v) + '</h2>' + (q.sub ? '<p class="sub">' + esc(q.sub) + '</p>' : '') + uitleg + '</div>' +
+    '<div style="display:flex;flex-direction:column;gap:14px"><div><div class="rij" style="margin-bottom:6px"><span class="eyebrow">' + esc(R.naam) + '</span><span class="sp"></span>' + (t === 'film' ? '' : '<button class="voorlees" id="lees">🔊</button>') + '</div><h2 class="vraag">' + esc(q.v) + '</h2>' + (q.sub ? '<p class="sub">' + esc(q.sub) + '</p>' : '') + uitleg + '</div>' +
     vak + '<div id="na"></div></div></div></div>';
   app().innerHTML = h;
   $('#stop').onclick = () => { R = null; go('home'); };
-  $('#lees').onclick = () => { const was = S.stem; S.stem = true; zeg(q.v + ' ' + (q.sub || '') + ' ' + (SOORTUITLEG[t] || '') + ' ' + (t === 'in' || t === 'klik' ? '' : volg.map(k => q.o[k].startsWith('bord:') ? '' : q.o[k]).join('. '))); S.stem = was; };
+  if ($('#lees')) $('#lees').onclick = () => { const was = S.stem; S.stem = true; zeg(q.v + ' ' + (q.sub || '') + ' ' + (SOORTUITLEG[t] || '') + ' ' + (t === 'in' || t === 'klik' ? '' : volg.map(k => q.o[k].startsWith('bord:') ? '' : q.o[k]).join('. '))); S.stem = was; };
   if (R.eind) { const tik = () => { const s = Math.max(0, Math.round((R.eind - Date.now()) / 1000)); const k = $('#klok'); if (k) k.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); if (!s) { clearInterval(R.klok); klaar(); } }; R.klok = setInterval(tik, 1000); tik(); }
   let beantwoord = false;
   const knoppen = () => document.querySelectorAll('[data-k]');
@@ -47,23 +49,25 @@ function schSpel() {
     knoppen().forEach(b => { b.disabled = true; if (R.soort === 'oef') b.classList.remove('aan'); });
     document.querySelectorAll('#check,#opnieuw,#invul').forEach(b => b.disabled = true);
     document.querySelectorAll('[data-wie]').forEach(g => { g.classList.remove('klikbaar'); g.removeAttribute('tabindex'); g.onclick = null; });
-    if (t === 'mk' || t === 'wn') knoppen().forEach(b => { if (+b.dataset.k === keuze) b.classList.add('gekozen'); });
+    if (t === 'mk' || t === 'wn' || t === 'film') knoppen().forEach(b => { if (+b.dataset.k === keuze) b.classList.add('gekozen'); });
+    if (t === 'film') filmVerder(q);
     if (t === 'klik') { const g = document.querySelector('[data-wie="' + q.o[keuze] + '"]'); if (g) g.classList.add('gekozen'); }
     if (R.soort === 'oef') {
       noteer(id, goed); if (goed) punten(10);
-      if (t === 'mk' || t === 'wn') knoppen().forEach(b => { if (+b.dataset.k === q.a) b.classList.add('goed'); else if (+b.dataset.k === keuze) b.classList.add('fout'); });
+      if (t === 'mk' || t === 'wn' || t === 'film') knoppen().forEach(b => { if (+b.dataset.k === q.a) b.classList.add('goed'); else if (+b.dataset.k === keuze) b.classList.add('fout'); });
       if (t === 'mm') knoppen().forEach(b => { const k = +b.dataset.k, isGoed = q.a.includes(k), gekozen = keuze.includes(k); if (gekozen) b.classList.add('vinkt'); if (isGoed) b.classList.add(gekozen ? 'goed' : 'gemist'); else if (gekozen) b.classList.add('fout'); });
       if (t === 'volg') knoppen().forEach(b => { const k = +b.dataset.k; b.classList.add(keuze[k] === k ? 'goed' : 'fout'); b.querySelector('.lt').textContent = k + 1; });
       if (t === 'klik') { const g = document.querySelector('[data-wie="' + q.o[q.a] + '"]'); if (g) g.classList.add('isgoed'); if (!goed) { const f = document.querySelector('[data-wie="' + q.o[keuze] + '"]'); if (f) f.classList.add('isfout'); } }
       if (t === 'in') $('#invul').classList.add(goed ? 'goed' : 'fout');
       piep(goed ? 'goed' : 'fout');
-      const wat = goed ? 'Goed zo!' : t === 'mk' || t === 'wn' ? 'Niet goed. Het goede antwoord is groen.' : t === 'volg' ? 'Niet goed. De goede volgorde is: ' + goedTekst(q) + '.' : t === 'mm' ? 'Niet helemaal. Goed is: ' + goedTekst(q) + '.' : t === 'in' ? 'Niet goed. Het goede antwoord is ' + goedTekst(q) + '.' : 'Niet goed. Het goede antwoord is ' + esc(q.o[q.a]) + '.';
+      const wat = goed ? (t === 'film' ? 'Goed zo! Kijk hoe het verder gaat.' : 'Goed zo!') : t === 'film' ? 'Niet goed. Kijk in het filmpje hoe het zit.' : t === 'mk' || t === 'wn' ? 'Niet goed. Het goede antwoord is groen.' : t === 'volg' ? 'Niet goed. De goede volgorde is: ' + goedTekst(q) + '.' : t === 'mm' ? 'Niet helemaal. Goed is: ' + goedTekst(q) + '.' : t === 'in' ? 'Niet goed. Het goede antwoord is ' + goedTekst(q) + '.' : 'Niet goed. Het goede antwoord is ' + esc(q.o[q.a]) + '.';
       $('#na').innerHTML = '<div class="uitleg ' + (goed ? 'goed' : 'fout') + '"><b>' + wat + '</b><br>' + esc(q.u || '') + '</div><div class="rij" style="margin-top:12px"><button class="knop" id="verder">' + (R.i + 1 < R.lijst.length ? 'Volgende' : 'Klaar') + '</button></div>';
-      bewaar(); $('#verder').focus(); $('#verder').onclick = volgende;
+      bewaar(); $('#verder').focus(t === 'film' ? { preventScroll: true } : undefined); $('#verder').onclick = volgende;
     } else { setTimeout(volgende, 250); }
   };
   R.kies = kies; // ook voor de rooktest
-  if (t === 'mk' || t === 'wn') knoppen().forEach(b => b.onclick = () => kies(+b.dataset.k));
+  if (t === 'film') filmSpeler(q, () => beantwoord);
+  if (t === 'mk' || t === 'wn' || t === 'film') knoppen().forEach(b => b.onclick = () => kies(+b.dataset.k));
   if (t === 'mm') {
     const gekozen = new Set();
     knoppen().forEach(b => b.onclick = () => { const k = +b.dataset.k; gekozen.has(k) ? gekozen.delete(k) : gekozen.add(k); b.classList.toggle('aan', gekozen.has(k)); b.setAttribute('aria-pressed', gekozen.has(k)); $('#check').disabled = !gekozen.size; });
@@ -89,13 +93,29 @@ function schSpel() {
   });
   document.onkeydown = e => {
     if (SCHERM !== 'spel') return;
-    if (!beantwoord && (t === 'mk' || t === 'wn') && /^[1-4]$/.test(e.key) && volg[+e.key - 1] != null) kies(volg[+e.key - 1]);
+    if (!beantwoord && (t === 'mk' || t === 'wn' || t === 'film') && !document.querySelector('.opties.wacht') && /^[1-4]$/.test(e.key) && volg[+e.key - 1] != null) kies(volg[+e.key - 1]);
     else if (!beantwoord && t === 'wn' && /^[wWnN]$/.test(e.key)) kies(/w/i.test(e.key) ? 0 : 1);
     else if (!beantwoord && t === 'klik' && /^[a-dA-D]$/.test(e.key) && q.o.includes(e.key.toUpperCase())) kies(q.o.indexOf(e.key.toUpperCase()));
     else if (beantwoord && e.key === 'Enter' && $('#verder')) { e.preventDefault(); volgende(); }
   };
-  if (S.stem && R.soort === 'oef' && (S.niveau || 1) <= 2) zeg(q.v);
+  if (S.stem && R.soort === 'oef' && (S.niveau || 1) <= 2 && t !== 'film') zeg(q.v);
 }
+// Filmvraag: het filmpje speelt tot de vraag en stopt dan; pas dan kun je kiezen. Na je keuze speelt het antwoord, tot vlak
+// voor de eindkaart. Pauzeren en terugspoelen mag altijd; vooruitspoelen voorbij de vraag kan pas na je antwoord.
+// smal, staand scherm (telefoon): de staande versie met alleen de tekening groot
+function filmStaand() { try { return matchMedia('(max-width: 640px) and (orientation: portrait)').matches; } catch (e) { return false; } }
+function filmSpeler(q, klaar) {
+  const v = $('#film'), opties = document.querySelector('.opties'); if (!v) return;
+  const open = () => { if (!opties.classList.contains('wacht')) return; opties.classList.remove('wacht'); const tip = $('#filmtip'); if (tip) tip.textContent = 'Het filmpje staat stil. Kies je antwoord.'; };
+  v.addEventListener('timeupdate', () => {
+    if (!klaar() && v.currentTime >= q.stop) { v.pause(); if (v.currentTime > q.stop + .5) v.currentTime = q.stop; open(); }
+    if (klaar() && v.dataset.door && v.currentTime >= q.tot) { v.pause(); delete v.dataset.door; }
+  });
+  v.addEventListener('error', open); // filmpje laadt niet (offline): dan toch kunnen kiezen
+  setTimeout(() => { if (v.readyState < 2) open(); }, 15000);
+  const p = v.play(); if (p && p.catch) p.catch(() => { const tip = $('#filmtip'); if (tip) tip.textContent = 'Tik op het filmpje om te starten. Het stopt bij de vraag.'; });
+}
+function filmVerder(q) { const v = $('#film'); if (!v) return; try { v.currentTime = q.door; v.dataset.door = '1'; const p = v.play(); if (p && p.catch) p.catch(() => { }); } catch (e) { } }
 function volgende() { if (!R) return; R.i++; if (R.i >= R.lijst.length) klaar(); else go('spel'); }
 function klaar() {
   if (!R || R.klaar) return; R.klaar = true; if (R.klok) clearInterval(R.klok);

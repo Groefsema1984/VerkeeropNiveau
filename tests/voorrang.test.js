@@ -26,7 +26,7 @@ t('rotonde met haaientanden: wie erop rijdt gaat voor', { soort: 'rotonde', wie:
 t('rotonde zonder haaientanden: rechts gaat voor', { soort: 'rotonde', haaientanden: false, wie: [w('A', 'auto', 'z', 'rd'), w('B', 'auto', 'z', 'rd', { opRotonde: true })] }, 'AB');
 // alle gemaakte vragen: volgorde nog een keer nagerekend en het goede antwoord staat in de opties
 let gecheckt = 0; const soorten = {};
-for (const q of Object.values(A.VRAGEN)) if (q.beeld && q.beeld.kruis && q.id.includes('-v')) {
+for (const q of Object.values(A.VRAGEN)) if (q.beeld && q.beeld.kruis && q.id.includes('-v') && !q.bij) { // vragen bij filmpjes: zie inhoud.test.js
   const r = A.voorrangVolgorde(q.beeld.kruis); assert.ok(r, q.id + ': geen volgorde');
   const volgorde = r.volgorde.map(w => w.l).join(' – ');
   if (q.t === 'volg') assert.strictEqual(q.o.map(x => x[0]).join(' – '), volgorde, q.id + ': volgorde klopt niet');

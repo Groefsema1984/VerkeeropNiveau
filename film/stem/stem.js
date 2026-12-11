@@ -1,0 +1,295 @@
+// Aoede-opnames (stemserver Op Niveau): tekst -> bestand + duur in seconden
+const STEMDUUR = {
+ "Haaientanden.": {
+  "bestand": "z00.mp3",
+  "duur": 1.18
+ },
+ "Kijk goed naar de weg. Wie mag als eerste?": {
+  "bestand": "z01.mp3",
+  "duur": 4.54
+ },
+ "Auto A en fietser B komen tegelijk aan.": {
+  "bestand": "z02.mp3",
+  "duur": 3.29
+ },
+ "Fietser B komt van links.": {
+  "bestand": "z03.mp3",
+  "duur": 2.14
+ },
+ "Wie mag als eerste?": {
+  "bestand": "z04.mp3",
+  "duur": 1.97
+ },
+ "A: de auto. Of B: de fietser?": {
+  "bestand": "z05.mp3",
+  "duur": 4.54
+ },
+ "Denk even na.": {
+  "bestand": "z06.mp3",
+  "duur": 1.42
+ },
+ "De fietser gaat eerst.": {
+  "bestand": "z07.mp3",
+  "duur": 1.7
+ },
+ "Bij haaientanden geef je voorrang.": {
+  "bestand": "z08.mp3",
+  "duur": 2.33
+ },
+ "De punten wijzen naar de auto.": {
+  "bestand": "z09.mp3",
+  "duur": 1.97
+ },
+ "De auto laat iedereen op de voorrangsweg voorgaan, ook van links.": {
+  "bestand": "z10.mp3",
+  "duur": 3.74
+ },
+ "Nu jij! Drie vragen over dit filmpje.": {
+  "bestand": "z11.mp3",
+  "duur": 3.7
+ },
+ "Rechts gaat voor.": {
+  "bestand": "z12.mp3",
+  "duur": 1.54
+ },
+ "Kijk goed naar het kruispunt. Wie mag als eerste?": {
+  "bestand": "z13.mp3",
+  "duur": 4.54
+ },
+ "Er staan geen borden en geen haaientanden.": {
+  "bestand": "z14.mp3",
+  "duur": 3.02
+ },
+ "De fietser komt van rechts. Dus de auto wacht.": {
+  "bestand": "z15.mp3",
+  "duur": 3.89
+ },
+ "Van rechts komt een auto.": {
+  "bestand": "z16.mp3",
+  "duur": 1.78
+ },
+ "Fietser B en auto A komen tegelijk aan.": {
+  "bestand": "z17.mp3",
+  "duur": 3.05
+ },
+ "De auto gaat eerst.": {
+  "bestand": "z18.mp3",
+  "duur": 2.18
+ },
+ "Rechts gaat voor, ook voor een auto.": {
+  "bestand": "z19.mp3",
+  "duur": 2.54
+ },
+ "Voor de fietser komt de auto van rechts.": {
+  "bestand": "z20.mp3",
+  "duur": 2.42
+ },
+ "Haaientanden en rechts.": {
+  "bestand": "z21.mp3",
+  "duur": 1.82
+ },
+ "Fietser A en auto B komen tegelijk aan.": {
+  "bestand": "z22.mp3",
+  "duur": 3.05
+ },
+ "Auto B komt van rechts.": {
+  "bestand": "z23.mp3",
+  "duur": 1.94
+ },
+ "A: de fietser. Of B: de auto?": {
+  "bestand": "z24.mp3",
+  "duur": 3.58
+ },
+ "Voor auto B liggen haaientanden.": {
+  "bestand": "z25.mp3",
+  "duur": 2.3
+ },
+ "Dan geldt rechts gaat voor niet. De auto wacht.": {
+  "bestand": "z26.mp3",
+  "duur": 3.86
+ },
+ "Drie weggebruikers.": {
+  "bestand": "z27.mp3",
+  "duur": 2.18
+ },
+ "Een kruispunt zonder borden. Wie mag als eerste?": {
+  "bestand": "z28.mp3",
+  "duur": 4.22
+ },
+ "Auto A, fietser B en auto C komen tegelijk aan.": {
+  "bestand": "z29.mp3",
+  "duur": 3.62
+ },
+ "Auto A, fietser B of auto C?": {
+  "bestand": "z30.mp3",
+  "duur": 3.17
+ },
+ "Fietser B gaat eerst.": {
+  "bestand": "z31.mp3",
+  "duur": 1.85
+ },
+ "Rechts van fietser B komt niemand.": {
+  "bestand": "z32.mp3",
+  "duur": 2.57
+ },
+ "Daarna rijdt auto A. Auto C gaat als laatste.": {
+  "bestand": "z33.mp3",
+  "duur": 4.34
+ },
+ "Wie is er het laatst?": {
+  "bestand": "z34.mp3",
+  "duur": 2.06
+ },
+ "Fietser A, auto B en fietser C komen tegelijk aan.": {
+  "bestand": "z35.mp3",
+  "duur": 3.89
+ },
+ "Fietser A, auto B of fietser C?": {
+  "bestand": "z36.mp3",
+  "duur": 3.17
+ },
+ "Fietser C gaat eerst.": {
+  "bestand": "z37.mp3",
+  "duur": 2.5
+ },
+ "Rechts van fietser C komt niemand.": {
+  "bestand": "z38.mp3",
+  "duur": 2.5
+ },
+ "Daarna rijdt auto B. Fietser A gaat als laatste.": {
+  "bestand": "z39.mp3",
+  "duur": 4.3
+ },
+ "Auto C gaat linksaf. Er staan geen borden.": {
+  "bestand": "z40.mp3",
+  "duur": 3.1
+ },
+ "Fietser A gaat linksaf. Er staan geen borden.": {
+  "bestand": "z41.mp3",
+  "duur": 4.18
+ },
+ "Verkeerslichten.": {
+  "bestand": "z42.mp3",
+  "duur": 1.85
+ },
+ "Kijk goed naar de lichten. Wie mag als eerste?": {
+  "bestand": "z43.mp3",
+  "duur": 3.29
+ },
+ "Kijk naar de lichten.": {
+  "bestand": "z44.mp3",
+  "duur": 1.66
+ },
+ "De fietser heeft groen licht.": {
+  "bestand": "z45.mp3",
+  "duur": 1.9
+ },
+ "De auto heeft rood. Die wacht, ook al komt hij van rechts.": {
+  "bestand": "z46.mp3",
+  "duur": 4.7
+ },
+ "Licht of rechts?": {
+  "bestand": "z47.mp3",
+  "duur": 1.25
+ },
+ "Het licht gaat voor op rechts.": {
+  "bestand": "z48.mp3",
+  "duur": 2.06
+ },
+ "Auto B heeft rood en wacht.": {
+  "bestand": "z49.mp3",
+  "duur": 2.26
+ },
+ "De dode hoek.": {
+  "bestand": "z50.mp3",
+  "duur": 1.73
+ },
+ "Waar wacht je het veiligst?": {
+  "bestand": "z51.mp3",
+  "duur": 1.97
+ },
+ "De vrachtwagen wil rechtsaf slaan.": {
+  "bestand": "z52.mp3",
+  "duur": 2.45
+ },
+ "Fietser A staat naast de cabine. Fietser B staat erachter.": {
+  "bestand": "z53.mp3",
+  "duur": 5.3
+ },
+ "A: naast de cabine. Of B: achter de vrachtwagen?": {
+  "bestand": "z54.mp3",
+  "duur": 4.78
+ },
+ "Achter de vrachtwagen is het veiligst.": {
+  "bestand": "z55.mp3",
+  "duur": 2.5
+ },
+ "Naast de cabine zit de dode hoek.": {
+  "bestand": "z56.mp3",
+  "duur": 2.69
+ },
+ "Daar kan de chauffeur je niet zien.": {
+  "bestand": "z57.mp3",
+  "duur": 2.06
+ },
+ "Zie jij de chauffeur?": {
+  "bestand": "z58.mp3",
+  "duur": 1.54
+ },
+ "Welke fietser ziet de chauffeur niet?": {
+  "bestand": "z59.mp3",
+  "duur": 2.33
+ },
+ "Fietser A wacht erachter. Fietser B staat naast de cabine.": {
+  "bestand": "z60.mp3",
+  "duur": 4.82
+ },
+ "A: achter de vrachtwagen. Of B: naast de cabine?": {
+  "bestand": "z61.mp3",
+  "duur": 4.9
+ },
+ "Fietser B ziet hij niet.": {
+  "bestand": "z62.mp3",
+  "duur": 1.66
+ },
+ "B staat in de dode hoek, naast de cabine.": {
+  "bestand": "z63.mp3",
+  "duur": 3.14
+ },
+ "Zie je de chauffeur niet in zijn spiegel? Dan ziet hij jou ook niet.": {
+  "bestand": "z64.mp3",
+  "duur": 4.37
+ },
+ "De rotonde.": {
+  "bestand": "z65.mp3",
+  "duur": 1.97
+ },
+ "Auto A wil de rotonde op.": {
+  "bestand": "z66.mp3",
+  "duur": 2.26
+ },
+ "Fietser B rijdt al op de rotonde.": {
+  "bestand": "z67.mp3",
+  "duur": 2.66
+ },
+ "Voor de rotonde liggen haaientanden.": {
+  "bestand": "z68.mp3",
+  "duur": 2.26
+ },
+ "Wie al op de rotonde rijdt, gaat voor.": {
+  "bestand": "z69.mp3",
+  "duur": 2.57
+ },
+ "Rotonde zonder haaientanden.": {
+  "bestand": "z70.mp3",
+  "duur": 2.3
+ },
+ "Er liggen geen haaientanden.": {
+  "bestand": "z71.mp3",
+  "duur": 1.97
+ },
+ "Zonder haaientanden geldt rechts gaat voor.": {
+  "bestand": "z72.mp3",
+  "duur": 2.66
+ }
+};
