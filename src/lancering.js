@@ -1,0 +1,126 @@
+/* ===== Klaar voor de lancering: noodrem, fouten oefenen, niveautest, startscherm-app en dossier · © 2026 Op Niveau =====
+   Eigen motor van Verkeer (de gedeelde motor van de andere vakken verandert niet). Afspraken met thread 20 (motor, dossier)
+   en thread 12 (app): zie /mnt/project-files/onderwijskwaliteit/voorstellen/09-verkeer.md. */
+
+// ---------- frustratie-noodrem ----------
+// Drie keer achter elkaar fout in een oefenronde (bij elke vraag stond de uitleg erbij): dan zet de app dit leerdoel 2 dagen
+// opzij (niet bij "Hier ga je verder") en wordt de rest van de ronde vragen die het kind al kan, zodat de ronde goed eindigt.
+const NOODREM_RIJ = 3, NOODREM_DAGEN = 2, NOODREM_VRAGEN = 3;
+function geparkeerd(ld) { return !!(S.park && S.park[ld.id] && Date.now() < S.park[ld.id]); }
+function kanAl(ld, uitgesloten) {
+  const kies = lds => schud([].concat(...lds.map(l => l.items))).filter(id => losseVraag(id) && !uitgesloten.has(id));
+  const lager = LEERDOELEN.filter(l => l.id !== ld.id && l.n <= ld.n && !ldDicht(l));
+  let pool = kies(lager).filter(id => stap(id) >= 2);                         // al gekend
+  if (pool.length < NOODREM_VRAGEN) pool = pool.concat(kies(lager.filter(l => l.d === ld.d && l.n < ld.n)));   // makkelijker, zelfde soort
+  if (pool.length < NOODREM_VRAGEN) pool = pool.concat(kies(lager.filter(l => l.n < ld.n || l.n === 1)));
+  return [...new Set(pool)].slice(0, NOODREM_VRAGEN);
+}
+function noodrem() {
+  if (!R || R.soort !== 'oef' || R.rem || !R.ld) return false;
+  const tel = R.antw.filter(a => !VRAGEN[a.id].bij).slice(-NOODREM_RIJ);
+  if (tel.length < NOODREM_RIJ || tel.some(a => a.goed)) return false;
+  R.rem = true; S.park = S.park || {}; S.park[R.ld.id] = Date.now() + NOODREM_DAGEN * DAG; bewaar();
+  const rest = kanAl(R.ld, new Set(R.lijst));
+  R.lijst = R.lijst.slice(0, R.i + 1).concat(spreidVormen(rest));
+  toast('Even iets anders. Dit oefenen we over een paar dagen weer.');
+  return true;
+}
+
+// ---------- leer van je fouten ----------
+// Wat bij een toets, proefexamen of niveautest fout ging, en wat bij het oefenen nog niet lukt (fout en daarna nog niet goed).
+function foutenNu() { return Object.keys(S.w).filter(id => VRAGEN[id] && losseVraag(id) && S.w[id].f > 0 && stap(id) === 1 && S.w[id].r === 0 && !ldDicht(LD[VRAGEN[id].ld])); }
+function teHerhalen() { return Object.keys(S.w).filter(id => VRAGEN[id] && !VRAGEN[id].bij && isDue(id) && !ldDicht(LD[VRAGEN[id].ld])); }
+function startFouten(ids) {
+  ids = spreidVormen(schud(ids.filter(id => VRAGEN[id] && losseVraag(id))).slice(0, 10));
+  if (!ids.length) { toast('Er staan geen fouten klaar. Goed bezig!'); return; }
+  R = { soort: 'oef', fouten: true, ld: null, lijst: ids, i: 0, antw: [], naam: 'Leer van je fouten' };
+  go('spel');
+}
+function startHerhaal() {
+  const ids = spreidVormen(schud(teHerhalen()).slice(0, 10));
+  if (!ids.length) { startFouten(foutenNu()); return; }
+  R = { soort: 'oef', fouten: true, ld: null, lijst: ids, i: 0, antw: [], naam: 'Herhalen' };
+  go('spel');
+}
+
+// ---------- niveautest (gratis instaptoets) ----------
+// 12 vragen in 3 blokken van 4. Begin op het niveau van de groep of klas. 3 of 4 goed: het volgende blok een niveau hoger;
+// 0 of 1 goed: een niveau lager. Uitslag: het hoogste niveau waar het kind 3 van de 4 goed had (anders een niveau onder de start).
+const INSTAP_BLOK = 4, INSTAP_BLOKKEN = 3;
+function instapBlok(n, al) {
+  const per = DOMEINEN.map(([dm]) => schud([].concat(...ldVanNiveau(n).filter(l => l.d === dm).map(l => l.items)).filter(id => losseVraag(id) && !al.has(id)))).filter(p => p.length);
+  const uit = []; let i = 0;
+  while (uit.length < INSTAP_BLOK && per.some(p => p.length)) { const p = per[i % per.length]; if (p.length) uit.push(p.shift()); i++; }
+  return spreidVormen(uit);
+}
+function startInstap() {
+  const n = Math.min(6, Math.max(1, S.niveau || 1));
+  R = { soort: 'instap', instap: { start: n, n, blok: 0, uitslag: [] }, lijst: instapBlok(n, new Set()), i: 0, antw: [], naam: 'Niveautest' };
+  go('spel');
+}
+// na elk blok van 4: het volgende blok kiezen. Geeft true als de ronde verder gaat.
+function instapVerder() {
+  if (!R || R.soort !== 'instap' || (R.i + 1) % INSTAP_BLOK) return false;
+  const I = R.instap, blok = R.antw.slice(-INSTAP_BLOK), goed = blok.filter(a => a.goed).length;
+  I.uitslag.push({ n: I.n, goed }); I.blok++;
+  if (I.blok >= INSTAP_BLOKKEN) return false;
+  const volgend = goed >= 3 ? Math.min(6, I.n + 1) : goed <= 1 ? Math.max(1, I.n - 1) : I.n;
+  const al = new Set(R.lijst); let nieuw = instapBlok(volgend, al);
+  if (!nieuw.length) nieuw = instapBlok(I.n, al);
+  I.n = volgend; R.lijst = R.lijst.concat(nieuw);
+  return true;
+}
+function instapKlaar() {
+  const I = R.instap, gehaald = I.uitslag.filter(b => b.goed >= 3).map(b => b.n);
+  const n = gehaald.length ? Math.max(...gehaald) : Math.max(1, I.start - 1);
+  const d = DOMEINEN.map(([dm]) => { const a = R.antw.filter(x => VRAGEN[x.id].ld && LD[VRAGEN[x.id].ld].d === dm); return a.length ? Math.round(100 * a.filter(x => x.goed).length / a.length) : null; });
+  S.instap = { n, d, t: Date.now() }; S.niveau = n; R.instapN = n;
+}
+
+// ---------- startscherm van de Op Niveau-app (zie opnapp.js) ----------
+// Verkeer heeft 6 eigen niveaus. Op de gezamenlijke schaal (groep 3 = 1, groep 8 = 6, klas 1 = 7) telt de laagste groep
+// van het niveau (afgesproken met thread 20): 1 groep 3-4 -> 1, 2 groep 5-6 -> 3, 3 groep 7 -> 5, 4 groep 8 -> 6, 5 klas 1-2 -> 7, 6 klas 3-4 -> 9.
+const OPN_SCHAAL = [0, 1, 3, 5, 6, 7, 9];
+const OPN_VAK = {
+  id: 'verkeer', naam: 'Verkeer',
+  // onderdelen voor de cirkels op het startscherm, vaste volgorde L, F, B, V, S, M
+  delen: DOMEINEN.map(([, n]) => n),
+  voortgang() {
+    if (typeof S === 'undefined' || !S || !S.niveau) return null;
+    const n = S.niveau, d = DOMEINEN.map(([dm]) => { const ids = idsVanDomein(dm, n); return ids.length ? pctGekend(ids) : 0; });
+    return { n: OPN_SCHAAL[n] || 0, p: pctGekend(idsVanNiveau(n)), d, h: this.teHerhalen() };
+  },
+  teHerhalen() { return teHerhalen().length + foutenNu().length; },
+  slim() { const ld = aanbevolen(); if (ld) startRonde(ld, 'oef'); },
+  herhaal() { if (teHerhalen().length) startHerhaal(); else if (foutenNu().length) startFouten(foutenNu()); else this.slim(); },
+  test: {
+    uitslagScherm: 'uitslag', wat: 'niveautest',
+    heeftAccount() { return !!(S && !S.opnTest && (S.gezin || (!gezinAan() && S.naam))); },
+    isTest() { return !!(S && S.opnTest); },
+    start() { S = nieuweToestand(); Object.assign(S, { naam: 'Gast', opnTest: true }); bewaar(); go('instapKlas'); },
+    klaar() { return !!(S && S.opnTest && S.instap); },
+    mag(scherm) { return ['instapKlas', 'spel', 'uitslag'].includes(scherm); },
+    uitslag() { const I = S.instap || {}; return { n: OPN_SCHAAL[I.n] || 0, delen: DOMEINEN.map(([, naam], k) => [naam, I.d && I.d[k] != null ? I.d[k] + '% goed' : '–']).filter(x => x[1] !== '–') }; }
+  }
+};
+// groep of klas kiezen voor de niveautest (zonder naam: de gratis test is anoniem)
+function schInstapKlas() {
+  band('Gratis niveautest', 'Hoe goed ken jij het verkeer?', '12 vragen. Daarna weet je op welk niveau je zit.');
+  app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Niveautest</span><h2>In welke groep of klas zit je?</h2><select class="invoer" id="kl" style="text-align:center">' + KLASSEN.map(([k, n]) => '<option value="' + n + '">' + k + '</option>').join('') + '</select>' +
+    '<button class="knop groot" id="ok">Start de niveautest</button></div></div>';
+  $('#kl').value = String(S.niveau || 1);
+  $('#ok').onclick = () => { S.niveau = +$('#kl').value || 1; bewaar(); startInstap(); };
+}
+
+// ---------- leerlingdossier (bij sync2, vorm thread 20) ----------
+// Alleen getallen: n gezamenlijke schaal, p procent gekend op het eigen niveau, d per onderdeel (L, F, B, V, S, M),
+// h klaarstaande herhalingen en fouten, od dagen met minstens één oefenronde (ongeveer 5 minuten),
+// x.niv eigen niveau (1-6), x.ex aantal gehaalde proefexamens.
+function opnDossierVak() {
+  try {
+    const v = OPN_VAK.voortgang(); if (!v || !v.n) return null;
+    return { n: v.n, p: Math.round(v.p || 0), d: v.d.map(x => Math.round(x || 0)), h: Math.min(999, v.h || 0),
+      od: Math.min(999, Object.values(S.dag || {}).filter(x => x >= 1).length),
+      x: { niv: S.niveau, ex: Object.keys(EXAMENS).filter(k => S.stempel['ex:' + k]).length } };
+  } catch (e) { return null; }
+}

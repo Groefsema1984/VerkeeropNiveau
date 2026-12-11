@@ -1,4 +1,4 @@
-const BOUW = 'c48269f043';
+const BOUW = 'e28bbfa1cd';
 /* Socialemediaknoppen Op Niveau: in de voettekst van elke site en app, in deze vaste volgorde.
    DIT IS DE ENIGE PLEK MET DE PROFIELLINKS. Dit bestand is in elke Op Niveau-repo precies hetzelfde:
    pas je een link aan, kopieer het bestand dan naar alle repo's (zie de README van op-niveau.nl).
@@ -1977,7 +1977,7 @@ const idsVanDomein = (d, tot) => [].concat(...LEERDOELEN.filter(l => l.d === d &
 
 // ---------- toestand ----------
 const SLEUTEL = 'verkeeropniveau-v1', DAG = 864e5;
-function nieuweToestand() { return { v: 1, naam: '', niveau: 0, pt: 0, meter: 0, sterren: 0, w: {}, best: {}, toetsen: [], stempel: {}, gelezen: {}, dag: {}, missie: {}, dicht: {}, examendatum: '', pin: '', stem: true }; }
+function nieuweToestand() { return { v: 1, naam: '', niveau: 0, pt: 0, meter: 0, sterren: 0, w: {}, best: {}, toetsen: [], stempel: {}, gelezen: {}, dag: {}, missie: {}, dicht: {}, park: {}, instap: null, examendatum: '', pin: '', stem: true }; }
 let S = nieuweToestand();
 function laadToestand() { try { const r = localStorage.getItem(SLEUTEL); if (r) { const o = JSON.parse(r); if (o && o.v) S = Object.assign(nieuweToestand(), o); } } catch (e) { } }
 function bewaar() { S.upd = Date.now(); gezinVuil(); try { localStorage.setItem(SLEUTEL, JSON.stringify(S)); } catch (e) { } }
@@ -2005,8 +2005,8 @@ function balk(ids) { const t = telling(ids), n = t.n || 1; return '<div class="b
 function ldDicht(ld) { return !!(S.dicht['n' + ld.n] || S.dicht[ld.id]); }
 function aanbevolen() {
   const start = S.niveau || 1;
-  for (let n = start; n <= 6; n++) for (const ld of ldVanNiveau(n)) if (!ldDicht(ld) && pctGekend(ld.items) < 80) return ld;
-  for (let n = 1; n < start; n++) for (const ld of ldVanNiveau(n)) if (!ldDicht(ld) && pctGekend(ld.items) < 80) return ld;
+  for (let n = start; n <= 6; n++) for (const ld of ldVanNiveau(n)) if (!ldDicht(ld) && !geparkeerd(ld) && pctGekend(ld.items) < 80) return ld;
+  for (let n = 1; n < start; n++) for (const ld of ldVanNiveau(n)) if (!ldDicht(ld) && !geparkeerd(ld) && pctGekend(ld.items) < 80) return ld;
   return null;
 }
 
@@ -2105,10 +2105,14 @@ const $ = s => document.querySelector(s);
 let SCHERM = 'home', R = null, OUDER_OPEN = false, PIN_IN = '';
 const app = () => $('#app');
 function ster(vul) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.3 5.7 21l1.6-7.1L1.9 9.1l7.2-.7z" fill="' + (vul ? 'var(--goud)' : 'none') + '" stroke="' + (vul ? '#a8800f' : '#c8c4ba') + '" stroke-width="1.6" stroke-linejoin="round"/></svg>'; }
+// Met de ouderomgeving aan kan je zonder koppeling alleen de gratis niveautest doen (zoals in de andere vakken).
+const ZONDER_ACCOUNT = ['welkom', 'gezinKoppel', 'gezinGesloten', 'instapKlas', 'uitslag', 'ouder'];
 function go(s, a, b) {
-  s = gezinBlok(s); SCHERM = s; try { aoedeStop(); } catch (e) { } try { speechSynthesis.cancel(); } catch (e) { } if (R && R.klok) clearInterval(R.klok);
+  s = gezinBlok(s);
+  if (gezinAan() && !S.gezin && !ZONDER_ACCOUNT.includes(s) && !(s === 'spel' && R && R.soort === 'instap')) s = 'welkom'; SCHERM = s; try { aoedeStop(); } catch (e) { } try { speechSynthesis.cancel(); } catch (e) { } if (R && R.klok) clearInterval(R.klok);
   window.scrollTo(0, 0); document.body.dataset.scherm = s; profiel(); band('');
-  ({ welkom: schWelkom, home: schHome, niveau: schNiveau, les: schLes, spel: schSpel, uitslag: schUitslag, ouder: schOuder, gezinKoppel: schGezinKoppel, gezinGesloten: schGezinGesloten })[s](a, b);
+  ({ welkom: schWelkom, home: schHome, niveau: schNiveau, les: schLes, spel: schSpel, uitslag: schUitslag, ouder: schOuder, gezinKoppel: schGezinKoppel, gezinGesloten: schGezinGesloten, instapKlas: schInstapKlas })[s](a, b);
+  try { opnKnop(s); } catch (e) { }
 }
 function profiel() {
   const p = $('#profiel'); if (!p) return;
@@ -2122,6 +2126,7 @@ function nlDatum(d) { try { return new Date(d + 'T12:00').toLocaleDateString('nl
 // ---------- welkom ----------
 const KLASSEN = [['Groep 3', 1], ['Groep 4', 1], ['Groep 5', 2], ['Groep 6', 2], ['Groep 7', 3], ['Groep 8', 4], ['Klas 1', 5], ['Klas 2', 5], ['Klas 3', 6], ['Klas 4', 6]];
 function schWelkom() {
+  if (gezinAan() && !S.gezin) { schWelkomAccount(); return; }
   band('Groep 3 tot en met klas 4', 'Veilig op weg', 'Leer de regels, de borden en de voorrang. Van oversteken tot het verkeersexamen en de brommer.');
   app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Welkom</span><h1>Verkeer op Niveau</h1><p class="zacht">Hoe heet jij?</p><input class="invoer" id="nm" maxlength="20" autocomplete="off" spellcheck="false" style="text-align:center">' +
     '<p class="zacht" style="margin:4px 0 0">In welke groep of klas zit je?</p><select class="invoer" id="kl" style="text-align:center">' + KLASSEN.map(([k, n]) => '<option value="' + n + '">' + k + '</option>').join('') + '</select>' +
@@ -2129,6 +2134,19 @@ function schWelkom() {
   $('#kl').value = '3';
   const ok = () => { const v = $('#nm').value.trim(); if (!v) { $('#nm').focus(); return; } S.naam = v.slice(0, 20); S.niveau = +$('#kl').value || 1; bewaar(); zeg('Welkom!'); go('home'); };
   $('#ok').onclick = ok; const gzw = $('#gzWelkom'); if (gzw) gzw.onclick = () => go('gezinKoppel'); $('#nm').addEventListener('keydown', e => { if (e.key === 'Enter') ok(); }); $('#nm').focus();
+}
+
+// met de ouderomgeving aan: koppelen met de code van je ouder, of eerst de gratis niveautest
+function schWelkomAccount() {
+  band('Groep 3 tot en met klas 4', 'Veilig op weg', 'Leer de regels, de borden en de voorrang. Van oversteken tot het verkeersexamen en de brommer.');
+  const I = S.instap;
+  app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Welkom</span><h1>Verkeer op Niveau</h1>' +
+    (I ? '<p>Je deed de niveautest. Jij zit op <b>niveau ' + I.n + '</b>: ' + esc(NIVEAUS[I.n - 1].naam) + ', ' + esc(NIVEAUS[I.n - 1].titel.toLowerCase()) + '.</p><p class="zacht">Wil je verder oefenen? Vraag je ouder of verzorger om Verkeer te koppelen.</p>'
+      : '<p class="zacht">Heb je een koppelcode van je ouder? Of doe eerst de gratis niveautest.</p>') +
+    '<button class="knop groot" id="gzWelkom">Ik heb een koppelcode</button>' + (I ? '' : '<button class="knop zacht" id="instap" style="margin-top:10px">Gratis niveautest</button>') +
+    (OPN_APP ? '' : '<p class="klein zacht" style="margin-top:14px">Voor ouders: op <a href="https://op-niveau.nl/">op-niveau.nl</a> kunt u alle vakken 7 dagen gratis proberen.</p>') + '</div></div>';
+  $('#gzWelkom').onclick = () => go('gezinKoppel');
+  const t = $('#instap'); if (t) t.onclick = () => OPN_VAK.test.start();
 }
 
 // ---------- dashboard ----------
@@ -2142,6 +2160,9 @@ function schHome() {
     const n = Math.round((new Date(S.examendatum + 'T12:00') - new Date(d + 'T12:00')) / DAG);
     if (n >= 0) h += '<div class="kaart overhoring" style="margin-bottom:18px"><div class="rij"><div><span class="eyebrow">Verkeersexamen</span><h2 style="font-size:24px;margin-top:4px">Oefen voor je examen</h2><p class="zacht klein" style="margin:4px 0 0">Doe het proefexamen: 25 vragen, 16 goed is geslaagd.</p></div><span class="sp"></span><div class="aftel"><span class="n">' + n + '</span><span class="klein">' + (n === 0 ? 'vandaag is<br>het examen' : n === 1 ? 'dag tot<br>het examen' : 'dagen tot<br>het examen') + '</span></div><button class="knop" data-ex="vvn">Proefexamen</button></div></div>';
   }
+  const nh = teHerhalen().length, nf = foutenNu().length;
+  if (nh || nf) h += '<div class="kaart" style="margin-bottom:18px"><span class="eyebrow">' + (nh ? 'Herhalen' : 'Leer van je fouten') + '</span><div class="rij" style="margin-top:6px"><div><h2 style="font-size:24px">' + (nh ? nh + (nh === 1 ? ' vraag' : ' vragen') + ' om te herhalen' : nf + (nf === 1 ? ' vraag' : ' vragen') + ' die nog niet lukten') + '</h2><p class="zacht klein" style="margin:4px 0 0">' + (nh ? 'Zo onthoud je het echt.' : 'Oefen ze nog een keer, met uitleg.') + '</p></div><span class="sp"></span><button class="knop" id="fouten">Oefen nu</button></div></div>';
+  if (!S.instap) h += '<div class="kaart" style="margin-bottom:18px"><span class="eyebrow">Niveautest</span><div class="rij" style="margin-top:6px"><div><h2 style="font-size:24px">Op welk niveau zit jij?</h2><p class="zacht klein" style="margin:4px 0 0">12 vragen. Daarna weet je waar je kunt beginnen.</p></div><span class="sp"></span><button class="knop zacht" id="instap">Doe de test</button></div></div>';
   if (aan) h += '<div class="kaart" style="margin-bottom:18px"><span class="eyebrow">Hier ga je verder</span><div class="rij" style="margin-top:6px"><div><h2 style="font-size:24px">' + esc(aan.naam) + '</h2><p class="zacht klein" style="margin:4px 0 0">' + NIVEAUS[aan.n - 1].naam + ' · ' + DOMNAAM[aan.d] + ' · ' + pctGekend(aan.items) + '% gekend</p></div><span class="sp"></span>' + (S.gelezen[aan.id] ? '' : '<button class="knop zacht" data-les="' + aan.id + '">Eerst de les</button>') + '<button class="knop" data-oef="' + aan.id + '">Oefenen</button></div><div style="margin-top:12px">' + balk(aan.items) + '</div></div>';
   h += '<div class="sectie">Niveaus <small>alles staat open, kies wat je wilt</small></div><div class="niveaus">';
   for (const N of NIVEAUS) {
@@ -2159,6 +2180,8 @@ function schHome() {
   document.querySelectorAll('[data-les]').forEach(b => b.onclick = () => { piep('tik'); go('les', b.dataset.les); });
   document.querySelectorAll('[data-oef]').forEach(b => b.onclick = () => { piep('tik'); startRonde(LD[b.dataset.oef], 'oef'); });
   document.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => { piep('tik'); startExamen(b.dataset.ex); });
+  const fo = $('#fouten'); if (fo) fo.onclick = () => { piep('tik'); OPN_VAK.herhaal(); };
+  const ins = $('#instap'); if (ins) ins.onclick = () => { piep('tik'); startInstap(); };
 }
 
 // ---------- niveau ----------
@@ -2226,7 +2249,7 @@ function schSpel() {
   }
   const allesBord = q.o && q.o.every(o => o.startsWith('bord:'));
   const metBeeld = !!q.beeld;
-  const stappen = R.lijst.map((_, k) => '<i class="' + (k < R.antw.length ? (R.soort === 'oef' ? (R.antw[k].goed ? 'ok' : 'x') : 'ok') : k === R.i ? 'nu' : '') + '"></i>').join('');
+  const stappen = Array.from({ length: R.soort === 'instap' ? INSTAP_BLOK * INSTAP_BLOKKEN : R.lijst.length }, (_, k) => '<i class="' + (k < R.antw.length ? (R.soort === 'oef' ? (R.antw[k].goed ? 'ok' : 'x') : 'ok') : k === R.i ? 'nu' : '') + '"></i>').join('');
   let vak;
   if (t === 'in') vak = '<div class="invul"><input id="invul" inputmode="' + (q.getal === false ? 'text' : 'decimal') + '" autocomplete="off" aria-label="Jouw antwoord" placeholder="Jouw antwoord">' + (q.eenheid ? '<span class="eenheid">' + esc(q.eenheid) + '</span>' : '') + '</div><div class="rij"><button class="knop" id="check">Controleer</button></div>';
   else if (t === 'klik') vak = /tik/i.test(q.v) ? '' : '<p class="zacht klein" style="margin:0">Tik op ' + (q.wat || 'de goede weggebruiker') + ' in de tekening.</p>';
@@ -2320,10 +2343,11 @@ function filmSpeler(q, klaar) {
   const p = v.play(); if (p && p.catch) p.catch(() => { const tip = $('#filmtip'); if (tip) tip.textContent = 'Tik op het filmpje om te starten. Het stopt bij de vraag.'; });
 }
 function filmVerder(q) { const v = $('#film'); if (!v) return; try { v.currentTime = q.door; v.dataset.door = '1'; const p = v.play(); if (p && p.catch) p.catch(() => { }); } catch (e) { } }
-function volgende() { if (!R) return; R.i++; if (R.i >= R.lijst.length) klaar(); else go('spel'); }
+function volgende() { if (!R) return; noodrem(); instapVerder(); R.i++; if (R.i >= R.lijst.length) klaar(); else go('spel'); }
 function klaar() {
   if (!R || R.klaar) return; R.klaar = true; if (R.klok) clearInterval(R.klok);
   const goed = R.antw.filter(a => a.goed).length, van = R.lijst.length;
+  if (R.soort === 'instap') { for (const a of R.antw) if (!a.goed) noteer(a.id, false); instapKlaar(); bewaar(); sync(); go('uitslag'); return; }
   if (R.soort !== 'oef') {
     for (const a of R.antw) a.goed ? toetsGoed(a.id) : noteer(a.id, false);
     const pct = goed / van; const naam = R.soort === 'examen' ? R.ex.naam : 'Toets ' + R.ld.naam;
@@ -2342,11 +2366,12 @@ function schUitslag() {
   const goed = R.antw.filter(a => a.goed).length, van = R.lijst.length, fout = R.antw.filter(a => !a.goed);
   const niet = van - R.antw.length; // niet beantwoord (tijd op)
   let kop, tekst;
-  if (R.soort === 'oef') { kop = goed + ' van de ' + van + ' goed'; tekst = goed === van ? 'Alles goed! Knap gedaan.' : 'Wat fout ging, komt de volgende keer vaker terug.'; }
+  if (R.soort === 'instap') { const N = NIVEAUS[R.instapN - 1]; kop = 'Jij zit op niveau ' + R.instapN; tekst = goed + ' van de ' + van + ' goed. Begin bij ' + N.naam + ': ' + N.titel.toLowerCase() + '.' + (fout.length ? ' Wat fout ging, zie je hieronder.' : ''); }
+  else if (R.soort === 'oef') { kop = goed + ' van de ' + van + ' goed'; tekst = goed === van ? 'Alles goed! Knap gedaan.' : 'Wat fout ging, komt de volgende keer vaker terug.'; }
   else if (R.soort === 'examen') { kop = R.gehaald ? 'Geslaagd!' : 'Nog niet geslaagd'; tekst = goed + ' van de ' + van + ' goed. Je had er ' + R.ex.goed + ' nodig.' + (niet ? ' ' + niet + ' vragen had je niet meer gemaakt.' : ''); }
   else { kop = R.gehaald ? 'Toets gehaald!' : 'Toets nog niet gehaald'; tekst = goed + ' van de ' + van + ' goed. Met 80% goed haal je de stempel.'; }
   let h = '<div class="wrap" style="max-width:980px"><div class="kaart" style="text-align:center"><span class="eyebrow">' + esc(R.naam) + '</span><h1 style="font-size:34px;margin:6px 0">' + kop + '</h1><p class="zacht" style="margin:0 0 14px">' + tekst + '</p><div class="rij" style="justify-content:center">' +
-    (R.ld ? '<button class="knop" id="nog">Nog een ronde</button><button class="knop zacht" id="les">Terug naar de les</button>' : '<button class="knop" id="nogex">Nog een keer</button>') + '<button class="knop zacht" id="thuis">Naar het begin</button></div></div>';
+    (R.soort === 'instap' ? '' : R.ld ? '<button class="knop" id="nog">Nog een ronde</button><button class="knop zacht" id="les">Terug naar de les</button>' : R.exk ? '<button class="knop" id="nogex">Nog een keer</button>' : '') + (fout.length && R.soort !== 'oef' && (!gezinAan() || S.gezin) ? '<button class="knop" id="oeffout">Oefen je fouten</button>' : '') + '<button class="knop zacht" id="thuis">Naar het begin</button></div></div>';
   if (fout.length && R.soort !== 'oef') h += '<div class="sectie">Dit ging fout</div><div class="fouten">' + fout.map(a => { const q = VRAGEN[a.id]; return '<div class="kaart"><div class="rij" style="align-items:flex-start;gap:16px">' + (q.beeld ? '<div style="flex:0 0 min(300px,100%)">' + beeldSvg(q.beeld) + '</div>' : '') + '<div style="flex:1;min-width:220px"><b>' + esc(q.v) + '</b>' + (q.sub ? '<p class="sub" style="font-size:15px">' + esc(q.sub) + '</p>' : '') + '<p class="klein" style="margin:8px 0 4px">Jouw antwoord: ' + antwTekst(q, a.keuze) + '</p><p class="klein" style="margin:0 0 8px">Goed antwoord: <b>' + goedTekst(q) + '</b></p><div class="uitleg fout" style="font-size:15px">' + esc(q.u || '') + '</div></div></div></div>'; }).join('') + '</div>';
   h += '</div>';
   app().innerHTML = h;
@@ -2356,6 +2381,7 @@ function schUitslag() {
   const nog = $('#nog'); if (nog) nog.onclick = () => startRonde(r.ld, r.soort);
   const ls = $('#les'); if (ls) ls.onclick = () => go('les', r.ld.id);
   const ne = $('#nogex'); if (ne) ne.onclick = () => startExamen(r.exk);
+  const of = $('#oeffout'); if (of) of.onclick = () => startFouten(fout.map(a => a.id));
   $('#thuis').onclick = () => { R = null; go('home'); };
 }
 function feest(t) {
@@ -2401,6 +2427,133 @@ function start() {
   $('#logo').onclick = () => { if (S.naam) { if (R && R.klok) clearInterval(R.klok); R = null; go('home'); } };
   const gz = gezinStart();
   go(gz || (S.naam ? 'home' : 'welkom'));
+}
+
+/* ===== Klaar voor de lancering: noodrem, fouten oefenen, niveautest, startscherm-app en dossier · © 2026 Op Niveau =====
+   Eigen motor van Verkeer (de gedeelde motor van de andere vakken verandert niet). Afspraken met thread 20 (motor, dossier)
+   en thread 12 (app): zie /mnt/project-files/onderwijskwaliteit/voorstellen/09-verkeer.md. */
+
+// ---------- frustratie-noodrem ----------
+// Drie keer achter elkaar fout in een oefenronde (bij elke vraag stond de uitleg erbij): dan zet de app dit leerdoel 2 dagen
+// opzij (niet bij "Hier ga je verder") en wordt de rest van de ronde vragen die het kind al kan, zodat de ronde goed eindigt.
+const NOODREM_RIJ = 3, NOODREM_DAGEN = 2, NOODREM_VRAGEN = 3;
+function geparkeerd(ld) { return !!(S.park && S.park[ld.id] && Date.now() < S.park[ld.id]); }
+function kanAl(ld, uitgesloten) {
+  const kies = lds => schud([].concat(...lds.map(l => l.items))).filter(id => losseVraag(id) && !uitgesloten.has(id));
+  const lager = LEERDOELEN.filter(l => l.id !== ld.id && l.n <= ld.n && !ldDicht(l));
+  let pool = kies(lager).filter(id => stap(id) >= 2);                         // al gekend
+  if (pool.length < NOODREM_VRAGEN) pool = pool.concat(kies(lager.filter(l => l.d === ld.d && l.n < ld.n)));   // makkelijker, zelfde soort
+  if (pool.length < NOODREM_VRAGEN) pool = pool.concat(kies(lager.filter(l => l.n < ld.n || l.n === 1)));
+  return [...new Set(pool)].slice(0, NOODREM_VRAGEN);
+}
+function noodrem() {
+  if (!R || R.soort !== 'oef' || R.rem || !R.ld) return false;
+  const tel = R.antw.filter(a => !VRAGEN[a.id].bij).slice(-NOODREM_RIJ);
+  if (tel.length < NOODREM_RIJ || tel.some(a => a.goed)) return false;
+  R.rem = true; S.park = S.park || {}; S.park[R.ld.id] = Date.now() + NOODREM_DAGEN * DAG; bewaar();
+  const rest = kanAl(R.ld, new Set(R.lijst));
+  R.lijst = R.lijst.slice(0, R.i + 1).concat(spreidVormen(rest));
+  toast('Even iets anders. Dit oefenen we over een paar dagen weer.');
+  return true;
+}
+
+// ---------- leer van je fouten ----------
+// Wat bij een toets, proefexamen of niveautest fout ging, en wat bij het oefenen nog niet lukt (fout en daarna nog niet goed).
+function foutenNu() { return Object.keys(S.w).filter(id => VRAGEN[id] && losseVraag(id) && S.w[id].f > 0 && stap(id) === 1 && S.w[id].r === 0 && !ldDicht(LD[VRAGEN[id].ld])); }
+function teHerhalen() { return Object.keys(S.w).filter(id => VRAGEN[id] && !VRAGEN[id].bij && isDue(id) && !ldDicht(LD[VRAGEN[id].ld])); }
+function startFouten(ids) {
+  ids = spreidVormen(schud(ids.filter(id => VRAGEN[id] && losseVraag(id))).slice(0, 10));
+  if (!ids.length) { toast('Er staan geen fouten klaar. Goed bezig!'); return; }
+  R = { soort: 'oef', fouten: true, ld: null, lijst: ids, i: 0, antw: [], naam: 'Leer van je fouten' };
+  go('spel');
+}
+function startHerhaal() {
+  const ids = spreidVormen(schud(teHerhalen()).slice(0, 10));
+  if (!ids.length) { startFouten(foutenNu()); return; }
+  R = { soort: 'oef', fouten: true, ld: null, lijst: ids, i: 0, antw: [], naam: 'Herhalen' };
+  go('spel');
+}
+
+// ---------- niveautest (gratis instaptoets) ----------
+// 12 vragen in 3 blokken van 4. Begin op het niveau van de groep of klas. 3 of 4 goed: het volgende blok een niveau hoger;
+// 0 of 1 goed: een niveau lager. Uitslag: het hoogste niveau waar het kind 3 van de 4 goed had (anders een niveau onder de start).
+const INSTAP_BLOK = 4, INSTAP_BLOKKEN = 3;
+function instapBlok(n, al) {
+  const per = DOMEINEN.map(([dm]) => schud([].concat(...ldVanNiveau(n).filter(l => l.d === dm).map(l => l.items)).filter(id => losseVraag(id) && !al.has(id)))).filter(p => p.length);
+  const uit = []; let i = 0;
+  while (uit.length < INSTAP_BLOK && per.some(p => p.length)) { const p = per[i % per.length]; if (p.length) uit.push(p.shift()); i++; }
+  return spreidVormen(uit);
+}
+function startInstap() {
+  const n = Math.min(6, Math.max(1, S.niveau || 1));
+  R = { soort: 'instap', instap: { start: n, n, blok: 0, uitslag: [] }, lijst: instapBlok(n, new Set()), i: 0, antw: [], naam: 'Niveautest' };
+  go('spel');
+}
+// na elk blok van 4: het volgende blok kiezen. Geeft true als de ronde verder gaat.
+function instapVerder() {
+  if (!R || R.soort !== 'instap' || (R.i + 1) % INSTAP_BLOK) return false;
+  const I = R.instap, blok = R.antw.slice(-INSTAP_BLOK), goed = blok.filter(a => a.goed).length;
+  I.uitslag.push({ n: I.n, goed }); I.blok++;
+  if (I.blok >= INSTAP_BLOKKEN) return false;
+  const volgend = goed >= 3 ? Math.min(6, I.n + 1) : goed <= 1 ? Math.max(1, I.n - 1) : I.n;
+  const al = new Set(R.lijst); let nieuw = instapBlok(volgend, al);
+  if (!nieuw.length) nieuw = instapBlok(I.n, al);
+  I.n = volgend; R.lijst = R.lijst.concat(nieuw);
+  return true;
+}
+function instapKlaar() {
+  const I = R.instap, gehaald = I.uitslag.filter(b => b.goed >= 3).map(b => b.n);
+  const n = gehaald.length ? Math.max(...gehaald) : Math.max(1, I.start - 1);
+  const d = DOMEINEN.map(([dm]) => { const a = R.antw.filter(x => VRAGEN[x.id].ld && LD[VRAGEN[x.id].ld].d === dm); return a.length ? Math.round(100 * a.filter(x => x.goed).length / a.length) : null; });
+  S.instap = { n, d, t: Date.now() }; S.niveau = n; R.instapN = n;
+}
+
+// ---------- startscherm van de Op Niveau-app (zie opnapp.js) ----------
+// Verkeer heeft 6 eigen niveaus. Op de gezamenlijke schaal (groep 3 = 1, groep 8 = 6, klas 1 = 7) telt de laagste groep
+// van het niveau (afgesproken met thread 20): 1 groep 3-4 -> 1, 2 groep 5-6 -> 3, 3 groep 7 -> 5, 4 groep 8 -> 6, 5 klas 1-2 -> 7, 6 klas 3-4 -> 9.
+const OPN_SCHAAL = [0, 1, 3, 5, 6, 7, 9];
+const OPN_VAK = {
+  id: 'verkeer', naam: 'Verkeer',
+  // onderdelen voor de cirkels op het startscherm, vaste volgorde L, F, B, V, S, M
+  delen: DOMEINEN.map(([, n]) => n),
+  voortgang() {
+    if (typeof S === 'undefined' || !S || !S.niveau) return null;
+    const n = S.niveau, d = DOMEINEN.map(([dm]) => { const ids = idsVanDomein(dm, n); return ids.length ? pctGekend(ids) : 0; });
+    return { n: OPN_SCHAAL[n] || 0, p: pctGekend(idsVanNiveau(n)), d, h: this.teHerhalen() };
+  },
+  teHerhalen() { return teHerhalen().length + foutenNu().length; },
+  slim() { const ld = aanbevolen(); if (ld) startRonde(ld, 'oef'); },
+  herhaal() { if (teHerhalen().length) startHerhaal(); else if (foutenNu().length) startFouten(foutenNu()); else this.slim(); },
+  test: {
+    uitslagScherm: 'uitslag', wat: 'niveautest',
+    heeftAccount() { return !!(S && !S.opnTest && (S.gezin || (!gezinAan() && S.naam))); },
+    isTest() { return !!(S && S.opnTest); },
+    start() { S = nieuweToestand(); Object.assign(S, { naam: 'Gast', opnTest: true }); bewaar(); go('instapKlas'); },
+    klaar() { return !!(S && S.opnTest && S.instap); },
+    mag(scherm) { return ['instapKlas', 'spel', 'uitslag'].includes(scherm); },
+    uitslag() { const I = S.instap || {}; return { n: OPN_SCHAAL[I.n] || 0, delen: DOMEINEN.map(([, naam], k) => [naam, I.d && I.d[k] != null ? I.d[k] + '% goed' : '–']).filter(x => x[1] !== '–') }; }
+  }
+};
+// groep of klas kiezen voor de niveautest (zonder naam: de gratis test is anoniem)
+function schInstapKlas() {
+  band('Gratis niveautest', 'Hoe goed ken jij het verkeer?', '12 vragen. Daarna weet je op welk niveau je zit.');
+  app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Niveautest</span><h2>In welke groep of klas zit je?</h2><select class="invoer" id="kl" style="text-align:center">' + KLASSEN.map(([k, n]) => '<option value="' + n + '">' + k + '</option>').join('') + '</select>' +
+    '<button class="knop groot" id="ok">Start de niveautest</button></div></div>';
+  $('#kl').value = String(S.niveau || 1);
+  $('#ok').onclick = () => { S.niveau = +$('#kl').value || 1; bewaar(); startInstap(); };
+}
+
+// ---------- leerlingdossier (bij sync2, vorm thread 20) ----------
+// Alleen getallen: n gezamenlijke schaal, p procent gekend op het eigen niveau, d per onderdeel (L, F, B, V, S, M),
+// h klaarstaande herhalingen en fouten, od dagen met minstens één oefenronde (ongeveer 5 minuten),
+// x.niv eigen niveau (1-6), x.ex aantal gehaalde proefexamens.
+function opnDossierVak() {
+  try {
+    const v = OPN_VAK.voortgang(); if (!v || !v.n) return null;
+    return { n: v.n, p: Math.round(v.p || 0), d: v.d.map(x => Math.round(x || 0)), h: Math.min(999, v.h || 0),
+      od: Math.min(999, Object.values(S.dag || {}).filter(x => x >= 1).length),
+      x: { niv: S.niveau, ex: Object.keys(EXAMENS).filter(k => S.stempel['ex:' + k]).length } };
+  } catch (e) { return null; }
 }
 
 /* ===== Ouderomgeving Op Niveau: koppelen met een ouderaccount, voortgang bewaren, abonnement =====
@@ -2450,7 +2603,7 @@ function gezinNeemOver(staat) {
   S = Object.assign(nieuweToestand(), m, eigen, { naam: staat.naam || S.naam });
   try { localStorage.setItem(SLEUTEL, JSON.stringify(S)); } catch (e) { }
 }
-function teVersturen() { const o = Object.assign({}, S); for (const k of ['pin', 'gezin', 'toegang', 'stem']) delete o[k]; return o; }
+function teVersturen() { const o = Object.assign({}, S); for (const k of ['pin', 'gezin', 'toegang', 'stem', 'opnTest']) delete o[k]; return o; }
 
 async function gezinPost(d) {
   const r = await fetch(gezinUrl(), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
@@ -2464,8 +2617,9 @@ function gezinStand(t) { if (!t) return; const was = gezinToegang(); S.toegang =
 async function gezinKoppel(code) {
   const j = await gezinPost({ actie: 'koppel', code });
   S.gezin = { id: j.id, code: j.code, naam: j.naam, klas: j.klas };
-  S.naam = j.naam || S.naam;
+  S.naam = j.naam || S.naam; delete S.opnTest;
   if (j.staat) gezinNeemOver(j.staat);
+  delete S.opnTest;
   gezinStand(j.toegang); S.upd = Date.now(); bewaar(); _vuil = true;
   try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { }
   return j;
@@ -2477,7 +2631,7 @@ function schGezinKoppel() {
     '<div class="rij" style="margin-top:12px"><button class="knop" id="gzStart">Koppelen</button>' + (S.naam ? '<button class="terug" id="gzTerug">← Terug</button>' : '') + '</div><div id="gzMelding"></div></div></div>';
   const doe = async () => {
     const b = $('#gzStart'); b.disabled = true; $('#gzMelding').innerHTML = '';
-    try { await gezinKoppel($('#gzCode').value); toast('Gekoppeld! Welkom, ' + S.naam + '.'); go('home'); }
+    try { await gezinKoppel($('#gzCode').value); toast('Gekoppeld! Welkom, ' + S.naam + '.'); if (typeof opnNaKoppelen === 'function' && opnNaKoppelen()) return; go('home'); }
     catch (e) { $('#gzMelding').innerHTML = '<div class="melding fout">' + esc(e.status === 429 ? 'Te vaak geprobeerd. Wacht een kwartiertje.' : e.message || 'Deze koppelcode klopt niet.') + '</div>'; b.disabled = false; }
   };
   $('#gzStart').onclick = doe; $('#gzCode').addEventListener('keydown', e => { if (e.key === 'Enter') doe(); });
@@ -2499,7 +2653,7 @@ function sync() {
   _syncBezig = (async () => {
     const ev = outbox().slice(0, 300);
     try {
-      const j = await gezinPost({ actie: 'sync2', id: S.gezin.id, code: S.gezin.code, staat: teVersturen(), events: ev });
+      const j = await gezinPost({ actie: 'sync2', id: S.gezin.id, code: S.gezin.code, staat: teVersturen(), events: ev, vak: opnDossierVak() || undefined });
       const was = gezinStand(j.toegang);
       if (j.toegang && j.toegang.ok) {
         const klaar = new Set(j.verwerkt || []); zetOutbox(outbox().filter(e => !klaar.has(e.eid)));
@@ -2530,4 +2684,157 @@ function gezinStart() {
   if (GEZIN_KOPPEL) return 'gezinKoppel';
   if (S.gezin) sync().then(() => { if (!gezinToegang() && SCHERM !== 'gezinGesloten') go('gezinGesloten'); });
   return null;
+}
+
+// ===== Op Niveau-app (App Store en Google Play) · © 2026 Op Niveau =====
+// De winkel-app zet "OpNiveauApp" in de user-agent. Dan: geen uitleg over het beginscherm, geen betaalknoppen (inStoreApp),
+// een knop terug naar alle vakken, en na het koppelen terug naar op-niveau.nl (zo koppelt één link alle vakken achter elkaar).
+// Ook vanaf het startscherm op op-niveau.nl/app in de browser (?schil=1): knop terug, voortgang mee terug, Slimme Start.
+// Zelfde bestand in Rekenen, Taal, Topo en Typen. Wat per vak anders is, staat in OPN_VAK (src/opnvak.js).
+const OPN_APP = /OpNiveauApp/.test((typeof navigator !== 'undefined' && navigator.userAgent) || '');
+const OPN_START = 'https://op-niveau.nl/app/?winkel=1';
+const OPN_SCHIL = OPN_APP || (() => { try {
+  if (/[?&]schil=1/.test(location.search)) sessionStorage.setItem('opn-schil', '1');
+  return sessionStorage.getItem('opn-schil') === '1';
+} catch (e) { return false; } })();
+const OPN_TERUG = (() => { try {
+  const t = new URLSearchParams(location.search).get('terug') || '';
+  if (/^https:\/\/op-niveau\.nl\/[^\s<>"']*$/.test(t)) sessionStorage.setItem('opn-terug', t);
+  return sessionStorage.getItem('opn-terug') || '';
+} catch (e) { return ''; } })();
+// ?koppelen=1: de app opent dit vak om een koppelcode in te typen (knop op het startscherm van de app)
+let OPN_KOPPELEN = OPN_APP && (() => { try { return /[?&]koppelen=1/.test(location.search); } catch (e) { return false; } })();
+// Slimme Start (?slim=15): meteen oefenen, een kwartier lang. Daarna terug naar alle vakken.
+// Slimme Start voor alle vakken bestaat uit twee delen van 10 minuten: ?slim=10&deel=herhaal&volgend=Taal (eerst herhalen in dit vak),
+// daarna via het startscherm ?slim=10&deel=nieuw in een ander vak (nieuwe stof).
+(() => { try {
+  const q = new URLSearchParams(location.search), m = /^\d+$/.exec(q.get('slim') || '');
+  if (m) {
+    sessionStorage.setItem('opn-slim-tot', String(Date.now() + Math.min(30, Math.max(5, +m[0])) * 60000)); sessionStorage.setItem('opn-slim-start', '1');
+    const deel = q.get('deel'), volgend = q.get('volgend') || '';
+    if (deel === 'herhaal' || deel === 'nieuw') sessionStorage.setItem('opn-slim-deel', deel); else sessionStorage.removeItem('opn-slim-deel');
+    if (deel === 'herhaal' && /^[A-Za-z &]{2,30}$/.test(volgend)) sessionStorage.setItem('opn-slim-volgend', volgend); else sessionStorage.removeItem('opn-slim-volgend');
+  }
+} catch (e) { } })();
+const opnSlimDeel = () => { try { return sessionStorage.getItem('opn-slim-deel') || ''; } catch (e) { return ''; } };
+const opnSlimVolgend = () => { try { return sessionStorage.getItem('opn-slim-volgend') || ''; } catch (e) { return ''; } };
+const opnSlimTot = () => { try { return +sessionStorage.getItem('opn-slim-tot') || 0; } catch (e) { return 0; } };
+// Gratis instaptoets (?test=1, vanaf het startscherm bij een vak dat nog niet open is): zonder account één keer per vak
+// per apparaat de instaptoets (Typen: de proefles). Daarna gaat het vak dicht: uitslag en "vraag je ouder om te koppelen".
+// Er gaat niets naar de server; de uitslag (alleen getallen) staat in localStorage 'opn-test-<vak>'. Zie OPN_VAK.test.
+let OPN_TEST = OPN_SCHIL && (() => { try {
+  if (/[?&]test=1/.test(location.search)) sessionStorage.setItem('opn-test', '1');
+  return sessionStorage.getItem('opn-test') === '1';
+} catch (e) { return false; } })();
+const opnTestSleutel = () => 'opn-test-' + (typeof OPN_VAK !== 'undefined' ? OPN_VAK.id : '');
+function opnTestUitslag() { try { return JSON.parse(localStorage.getItem(opnTestSleutel()) || 'null'); } catch (e) { return null; } }
+// true: dit scherm is overgenomen door de instaptoets (beginnen of het dichte vak)
+function opnTestStap(scherm) {
+  const T = typeof OPN_VAK !== 'undefined' && OPN_VAK.test;
+  if (!T || typeof document === 'undefined' || !document.body) return false;
+  if (T.heeftAccount()) { if (OPN_TEST) { OPN_TEST = false; try { sessionStorage.removeItem('opn-test'); } catch (e) { } } return false; }
+  if (scherm === 'gezinKoppel') return false;   // koppelen mag altijd: dan vervangt het account de test
+  // gewone browser zonder startscherm: de voorpagina en inloggen blijven gewoon bereikbaar (bijvoorbeeld voor de ouder)
+  if (!OPN_SCHIL && ['voorpagina', 'welkom', 'inloggen', 'installeren', 'kopen'].includes(scherm)) return false;
+  if (!T.isTest()) {
+    if (!OPN_TEST) return false;
+    if (!opnTestUitslag()) { setTimeout(() => T.start(), 0); return true; }
+    opnTestDicht(); return true;                  // de test is op dit apparaat al gedaan
+  }
+  if (T.klaar() && !opnTestUitslag()) {
+    const u = T.uitslag(); u.t = Date.now();
+    try { localStorage.setItem(opnTestSleutel(), JSON.stringify(u)); } catch (e) { }
+    if (scherm === T.uitslagScherm) return false;   // eerst de gewone uitslag van de toets laten zien
+  }
+  if (opnTestUitslag()) { opnTestDicht(); return true; }
+  if (!T.mag(scherm)) { setTimeout(() => T.start(), 0); return true; }
+  return false;
+}
+function opnTestDicht() {
+  const u = opnTestUitslag() || {}, naam = OPN_VAK.naam || '', wat = OPN_VAK.test.wat || 'instaptoets', el = document.getElementById('app') || document.body;
+  const esc2 = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const delen = (u.delen || []).map(([d, n]) => '<li style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 0;border-bottom:1px solid rgba(12,29,72,.1)"><span>' + esc2(d) + '</span><b>' + (typeof n === 'number' ? 'niveau ' + n : esc2(n || '–')) + '</b></li>').join('');
+  el.innerHTML = '<div style="max-width:560px;margin:28px auto 90px;padding:0 16px"><div style="background:#fff;border:1px solid rgba(12,29,72,.12);border-radius:18px;padding:24px 20px;text-align:center;box-shadow:0 6px 24px rgba(12,29,72,.08);color:#0C1D48">' +
+    '<div style="font:700 12px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#C8651A">Gratis ' + wat + '</div>' +
+    '<h2 style="margin:10px 0 14px">' + (u.t ? 'Je ' + wat + ' voor ' + esc2(naam) + ' is klaar!' : 'Je hebt de ' + wat + ' voor ' + esc2(naam) + ' al gedaan') + '</h2>' +
+    (u.n ? '<div style="display:inline-grid;place-items:center;width:110px;height:110px;border-radius:50%;border:10px solid #F28C28;font:800 40px/1 system-ui,sans-serif">' + u.n + '</div><p style="margin:8px 0 0"><b>Jij zit op niveau ' + u.n + '</b> van de 12 niveaus.</p>' : '') +
+    (delen ? '<ul style="list-style:none;padding:0;margin:16px auto;max-width:340px;text-align:left">' + delen + '</ul>' : '') +
+    '<p style="margin:16px 0 6px">Wil je verder oefenen op jouw niveau? Vraag je ouder of verzorger om ' + esc2(naam) + ' te koppelen.</p>' +
+    (OPN_APP ? '' : '<p style="margin:0 0 6px;font-size:15px;color:#4A5578">Voor ouders: op <a href="https://op-niveau.nl/" style="color:#0C1D48;font-weight:700">op-niveau.nl</a> kunt u alle vakken 7 dagen gratis proberen.</p>') +
+    '<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px"><button type="button" id="opnTestKoppel" style="font:700 16px system-ui,sans-serif;min-height:48px;border-radius:12px;border:0;background:#F28C28;color:#0C1D48;cursor:pointer">Ik heb een koppelcode</button>' +
+    '<a id="opnTestTerug" href="' + esc2(opnStartUrl()) + '" style="font:700 16px/48px system-ui,sans-serif;min-height:48px;border-radius:12px;border:2px solid #0C1D48;color:#0C1D48;text-decoration:none">← Alle vakken</a></div>' +
+    '<p style="margin:14px 0 0;font-size:14px;color:#4A5578">De gratis ' + wat + ' kun je één keer per vak doen.</p></div></div>';
+  const k = document.getElementById('opnTestKoppel'); if (k) k.onclick = () => { if (typeof go === 'function') go('gezinKoppel'); };
+  const a = document.getElementById('opnAlle'); if (a) a.hidden = true;
+  window.scrollTo(0, 0);
+}
+// Het adres van het startscherm, met de voortgang van dit vak erbij (alleen getallen: niveau, procent, per onderdeel).
+function opnStartUrl() {
+  let u = OPN_APP ? OPN_START : 'https://op-niveau.nl/app/';
+  if (location.hostname === 'raw.githack.com') u = 'https://raw.githack.com/Groefsema1984/doorsturen-op-niveau/claude/project-thread-jfgxyj/app/index.html';   // alleen de testlink
+  try {
+    const v = typeof OPN_VAK !== 'undefined' && OPN_VAK.voortgang && OPN_VAK.voortgang();
+    if (v && v.d) u += (u.indexOf('?') > -1 ? '&' : '?') + 'vg=' + [OPN_VAK.id, v.n || 0, Math.round(v.p || 0), v.d.map(x => Math.max(0, Math.min(100, Math.round(x || 0)))).join('.'), Math.max(0, Math.min(999, Math.round(v.h || 0)))].join('~');
+  } catch (e) { }
+  return u;
+}
+// na het koppelen (of als dit apparaat al gekoppeld was): terug naar de koppelpagina op op-niveau.nl voor het volgende vak
+function opnNaKoppelen() { if (!OPN_TERUG) return false; try { sessionStorage.removeItem('opn-terug'); } catch (e) { } location.href = OPN_TERUG; return true; }
+// knop "Alle vakken" (in de winkel-app en vanaf het startscherm, alleen op het beginscherm van het vak).
+// reclame: dit scherm is de voorpagina of het koopscherm van het vak (standaard: schermnaam 'voorpagina' of 'kopen').
+function opnKnop(scherm, reclame) {
+  if (opnTestStap(scherm)) return;
+  if (!OPN_SCHIL || typeof document === 'undefined' || !document.body) return;
+  if (OPN_KOPPELEN && scherm !== 'gezinKoppel') {
+    OPN_KOPPELEN = false;
+    const al = typeof S !== 'undefined' && S && S.gezin;
+    if (al && opnNaKoppelen()) return;   // al gekoppeld: meteen terug
+    if (!al && typeof go === 'function') { setTimeout(() => go('gezinKoppel'), 0); return; }
+  }
+  if (OPN_APP) {
+    // de voorpagina en het koopscherm van een vak (met prijzen en aanmelden) horen niet in de winkel-app: terug naar alle vakken
+    if (reclame === undefined ? (scherm === 'voorpagina' || scherm === 'kopen') : reclame) { location.replace(OPN_START); return; }
+    // winkelregels: geen links naar prijzen, het ouderportaal of aanmelden, ook niet in het menu of de voettekst
+    document.querySelectorAll('a[href]').forEach(l => { if (/prijzen|account\.html|aanmelden|kopen/.test(l.getAttribute('href') || '')) l.style.display = 'none'; });
+  }
+  // Slimme Start: zodra het kind op het beginscherm van het vak is (ingelogd), meteen beginnen (herhalen of slim oefenen)
+  try {
+    if (scherm === 'home' && sessionStorage.getItem('opn-slim-start') && typeof OPN_VAK !== 'undefined' && OPN_VAK.slim) {
+      sessionStorage.removeItem('opn-slim-start');
+      const herhaal = opnSlimDeel() === 'herhaal' && OPN_VAK.herhaal;
+      setTimeout(() => herhaal ? OPN_VAK.herhaal() : OPN_VAK.slim(), 0);
+    }
+  } catch (e) { }
+  let a = document.getElementById('opnAlle');
+  if (!a) {
+    a = document.createElement('a'); a.id = 'opnAlle'; a.textContent = '← Alle vakken';
+    a.style.cssText = 'position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;background:#0C1D48;color:#fff;font:700 15px/1 system-ui,sans-serif;padding:12px 16px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)';
+    a.onclick = () => { a.href = opnStartUrl(); };
+    document.body.appendChild(a);
+  }
+  a.href = opnStartUrl();
+  a.hidden = !['home', 'welkom', 'voorpagina', 'instapIntro'].includes(scherm);
+  opnSlimBalk();
+}
+// Knopje rechtsboven tijdens Slimme Start: hoeveel minuten nog, daarna terug naar alle vakken (of door naar deel 2).
+function opnSlimBalk() {
+  const tot = opnSlimTot(); let b = document.getElementById('opnSlim');
+  if (!tot) { if (b) b.hidden = true; return; }
+  const deel = opnSlimDeel(), volgend = opnSlimVolgend();
+  const klaarUrl = () => { const u = opnStartUrl(); return volgend ? u + (u.indexOf('?') > -1 ? '&' : '?') + 'verder=1' : u; };
+  if (!b) {
+    b = document.createElement('a'); b.id = 'opnSlim'; b.setAttribute('role', 'status');
+    b.style.cssText = 'position:fixed;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:61;background:#F28C28;color:#0C1D48;font:700 15px/1.2 system-ui,sans-serif;padding:12px 16px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:70vw';
+    b.onclick = e => { if (Date.now() < opnSlimTot()) { e.preventDefault(); return; } b.href = klaarUrl(); try { ['opn-slim-tot', 'opn-slim-deel', 'opn-slim-volgend'].forEach(k => sessionStorage.removeItem(k)); } catch (x) { } };
+    document.body.appendChild(b);
+    setInterval(opnSlimBalk, 20000);
+  }
+  b.hidden = false;
+  const rest = Math.ceil((tot - Date.now()) / 60000);
+  const wat = deel === 'herhaal' ? 'Deel 1 · herhalen' : deel === 'nieuw' ? 'Deel 2 · nieuwe stof' : 'Slimme Start';
+  if (rest > 0) { b.textContent = '⏱ ' + wat + ' · nog ' + rest + ' min'; b.removeAttribute('href'); b.style.pointerEvents = 'none'; b.style.opacity = '.92'; }
+  else {
+    b.textContent = volgend ? '✓ Deel 1 klaar! Door naar deel 2: ' + volgend : deel === 'nieuw' ? '✓ Klaar voor vandaag! Terug naar alle vakken' : '✓ Kwartier geoefend! Terug naar alle vakken';
+    b.href = klaarUrl(); b.style.pointerEvents = 'auto'; b.style.opacity = '1';
+  }
 }

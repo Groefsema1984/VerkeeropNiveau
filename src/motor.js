@@ -94,7 +94,7 @@ const idsVanDomein = (d, tot) => [].concat(...LEERDOELEN.filter(l => l.d === d &
 
 // ---------- toestand ----------
 const SLEUTEL = 'verkeeropniveau-v1', DAG = 864e5;
-function nieuweToestand() { return { v: 1, naam: '', niveau: 0, pt: 0, meter: 0, sterren: 0, w: {}, best: {}, toetsen: [], stempel: {}, gelezen: {}, dag: {}, missie: {}, dicht: {}, examendatum: '', pin: '', stem: true }; }
+function nieuweToestand() { return { v: 1, naam: '', niveau: 0, pt: 0, meter: 0, sterren: 0, w: {}, best: {}, toetsen: [], stempel: {}, gelezen: {}, dag: {}, missie: {}, dicht: {}, park: {}, instap: null, examendatum: '', pin: '', stem: true }; }
 let S = nieuweToestand();
 function laadToestand() { try { const r = localStorage.getItem(SLEUTEL); if (r) { const o = JSON.parse(r); if (o && o.v) S = Object.assign(nieuweToestand(), o); } } catch (e) { } }
 function bewaar() { S.upd = Date.now(); gezinVuil(); try { localStorage.setItem(SLEUTEL, JSON.stringify(S)); } catch (e) { } }
@@ -122,8 +122,8 @@ function balk(ids) { const t = telling(ids), n = t.n || 1; return '<div class="b
 function ldDicht(ld) { return !!(S.dicht['n' + ld.n] || S.dicht[ld.id]); }
 function aanbevolen() {
   const start = S.niveau || 1;
-  for (let n = start; n <= 6; n++) for (const ld of ldVanNiveau(n)) if (!ldDicht(ld) && pctGekend(ld.items) < 80) return ld;
-  for (let n = 1; n < start; n++) for (const ld of ldVanNiveau(n)) if (!ldDicht(ld) && pctGekend(ld.items) < 80) return ld;
+  for (let n = start; n <= 6; n++) for (const ld of ldVanNiveau(n)) if (!ldDicht(ld) && !geparkeerd(ld) && pctGekend(ld.items) < 80) return ld;
+  for (let n = 1; n < start; n++) for (const ld of ldVanNiveau(n)) if (!ldDicht(ld) && !geparkeerd(ld) && pctGekend(ld.items) < 80) return ld;
   return null;
 }
 

@@ -45,7 +45,7 @@ function gezinNeemOver(staat) {
   S = Object.assign(nieuweToestand(), m, eigen, { naam: staat.naam || S.naam });
   try { localStorage.setItem(SLEUTEL, JSON.stringify(S)); } catch (e) { }
 }
-function teVersturen() { const o = Object.assign({}, S); for (const k of ['pin', 'gezin', 'toegang', 'stem']) delete o[k]; return o; }
+function teVersturen() { const o = Object.assign({}, S); for (const k of ['pin', 'gezin', 'toegang', 'stem', 'opnTest']) delete o[k]; return o; }
 
 async function gezinPost(d) {
   const r = await fetch(gezinUrl(), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
@@ -59,8 +59,9 @@ function gezinStand(t) { if (!t) return; const was = gezinToegang(); S.toegang =
 async function gezinKoppel(code) {
   const j = await gezinPost({ actie: 'koppel', code });
   S.gezin = { id: j.id, code: j.code, naam: j.naam, klas: j.klas };
-  S.naam = j.naam || S.naam;
+  S.naam = j.naam || S.naam; delete S.opnTest;
   if (j.staat) gezinNeemOver(j.staat);
+  delete S.opnTest;
   gezinStand(j.toegang); S.upd = Date.now(); bewaar(); _vuil = true;
   try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { }
   return j;
@@ -72,7 +73,7 @@ function schGezinKoppel() {
     '<div class="rij" style="margin-top:12px"><button class="knop" id="gzStart">Koppelen</button>' + (S.naam ? '<button class="terug" id="gzTerug">← Terug</button>' : '') + '</div><div id="gzMelding"></div></div></div>';
   const doe = async () => {
     const b = $('#gzStart'); b.disabled = true; $('#gzMelding').innerHTML = '';
-    try { await gezinKoppel($('#gzCode').value); toast('Gekoppeld! Welkom, ' + S.naam + '.'); go('home'); }
+    try { await gezinKoppel($('#gzCode').value); toast('Gekoppeld! Welkom, ' + S.naam + '.'); if (typeof opnNaKoppelen === 'function' && opnNaKoppelen()) return; go('home'); }
     catch (e) { $('#gzMelding').innerHTML = '<div class="melding fout">' + esc(e.status === 429 ? 'Te vaak geprobeerd. Wacht een kwartiertje.' : e.message || 'Deze koppelcode klopt niet.') + '</div>'; b.disabled = false; }
   };
   $('#gzStart').onclick = doe; $('#gzCode').addEventListener('keydown', e => { if (e.key === 'Enter') doe(); });
@@ -94,7 +95,7 @@ function sync() {
   _syncBezig = (async () => {
     const ev = outbox().slice(0, 300);
     try {
-      const j = await gezinPost({ actie: 'sync2', id: S.gezin.id, code: S.gezin.code, staat: teVersturen(), events: ev });
+      const j = await gezinPost({ actie: 'sync2', id: S.gezin.id, code: S.gezin.code, staat: teVersturen(), events: ev, vak: opnDossierVak() || undefined });
       const was = gezinStand(j.toegang);
       if (j.toegang && j.toegang.ok) {
         const klaar = new Set(j.verwerkt || []); zetOutbox(outbox().filter(e => !klaar.has(e.eid)));
