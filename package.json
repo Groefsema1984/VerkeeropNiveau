@@ -4,7 +4,7 @@
   "description": "Verkeer op Niveau: verkeersregels, borden en voorrang oefenen",
   "scripts": {
     "bouw": "python3 src/build.py",
-    "test": "node tests/inhoud.test.js && node tests/voorrang.test.js",
+    "test": "node tests/inhoud.test.js && node tests/voorrang.test.js && node tests/voorlees.test.js",
     "rook": "node tests/rook.test.js && node tests/lancering.test.js",
     "gezin": "node tests/gezin.test.mjs"
   }
