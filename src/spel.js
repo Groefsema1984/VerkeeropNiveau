@@ -22,7 +22,7 @@ function schSpel() {
   }
   const allesBord = q.o && q.o.every(o => o.startsWith('bord:'));
   const metBeeld = !!q.beeld;
-  const stappen = R.lijst.map((_, k) => '<i class="' + (k < R.antw.length ? (R.soort === 'oef' ? (R.antw[k].goed ? 'ok' : 'x') : 'ok') : k === R.i ? 'nu' : '') + '"></i>').join('');
+  const stappen = Array.from({ length: R.soort === 'instap' ? INSTAP_BLOK * INSTAP_BLOKKEN : R.lijst.length }, (_, k) => '<i class="' + (k < R.antw.length ? (R.soort === 'oef' ? (R.antw[k].goed ? 'ok' : 'x') : 'ok') : k === R.i ? 'nu' : '') + '"></i>').join('');
   let vak;
   if (t === 'in') vak = '<div class="invul"><input id="invul" inputmode="' + (q.getal === false ? 'text' : 'decimal') + '" autocomplete="off" aria-label="Jouw antwoord" placeholder="Jouw antwoord">' + (q.eenheid ? '<span class="eenheid">' + esc(q.eenheid) + '</span>' : '') + '</div><div class="rij"><button class="knop" id="check">Controleer</button></div>';
   else if (t === 'klik') vak = /tik/i.test(q.v) ? '' : '<p class="zacht klein" style="margin:0">Tik op ' + (q.wat || 'de goede weggebruiker') + ' in de tekening.</p>';
@@ -116,10 +116,11 @@ function filmSpeler(q, klaar) {
   const p = v.play(); if (p && p.catch) p.catch(() => { const tip = $('#filmtip'); if (tip) tip.textContent = 'Tik op het filmpje om te starten. Het stopt bij de vraag.'; });
 }
 function filmVerder(q) { const v = $('#film'); if (!v) return; try { v.currentTime = q.door; v.dataset.door = '1'; const p = v.play(); if (p && p.catch) p.catch(() => { }); } catch (e) { } }
-function volgende() { if (!R) return; R.i++; if (R.i >= R.lijst.length) klaar(); else go('spel'); }
+function volgende() { if (!R) return; noodrem(); instapVerder(); R.i++; if (R.i >= R.lijst.length) klaar(); else go('spel'); }
 function klaar() {
   if (!R || R.klaar) return; R.klaar = true; if (R.klok) clearInterval(R.klok);
   const goed = R.antw.filter(a => a.goed).length, van = R.lijst.length;
+  if (R.soort === 'instap') { for (const a of R.antw) if (!a.goed) noteer(a.id, false); instapKlaar(); bewaar(); sync(); go('uitslag'); return; }
   if (R.soort !== 'oef') {
     for (const a of R.antw) a.goed ? toetsGoed(a.id) : noteer(a.id, false);
     const pct = goed / van; const naam = R.soort === 'examen' ? R.ex.naam : 'Toets ' + R.ld.naam;
@@ -138,11 +139,12 @@ function schUitslag() {
   const goed = R.antw.filter(a => a.goed).length, van = R.lijst.length, fout = R.antw.filter(a => !a.goed);
   const niet = van - R.antw.length; // niet beantwoord (tijd op)
   let kop, tekst;
-  if (R.soort === 'oef') { kop = goed + ' van de ' + van + ' goed'; tekst = goed === van ? 'Alles goed! Knap gedaan.' : 'Wat fout ging, komt de volgende keer vaker terug.'; }
+  if (R.soort === 'instap') { const N = NIVEAUS[R.instapN - 1]; kop = 'Jij zit op niveau ' + R.instapN; tekst = goed + ' van de ' + van + ' goed. Begin bij ' + N.naam + ': ' + N.titel.toLowerCase() + '.' + (fout.length ? ' Wat fout ging, zie je hieronder.' : ''); }
+  else if (R.soort === 'oef') { kop = goed + ' van de ' + van + ' goed'; tekst = goed === van ? 'Alles goed! Knap gedaan.' : 'Wat fout ging, komt de volgende keer vaker terug.'; }
   else if (R.soort === 'examen') { kop = R.gehaald ? 'Geslaagd!' : 'Nog niet geslaagd'; tekst = goed + ' van de ' + van + ' goed. Je had er ' + R.ex.goed + ' nodig.' + (niet ? ' ' + niet + ' vragen had je niet meer gemaakt.' : ''); }
   else { kop = R.gehaald ? 'Toets gehaald!' : 'Toets nog niet gehaald'; tekst = goed + ' van de ' + van + ' goed. Met 80% goed haal je de stempel.'; }
   let h = '<div class="wrap" style="max-width:980px"><div class="kaart" style="text-align:center"><span class="eyebrow">' + esc(R.naam) + '</span><h1 style="font-size:34px;margin:6px 0">' + kop + '</h1><p class="zacht" style="margin:0 0 14px">' + tekst + '</p><div class="rij" style="justify-content:center">' +
-    (R.ld ? '<button class="knop" id="nog">Nog een ronde</button><button class="knop zacht" id="les">Terug naar de les</button>' : '<button class="knop" id="nogex">Nog een keer</button>') + '<button class="knop zacht" id="thuis">Naar het begin</button></div></div>';
+    (R.soort === 'instap' ? '' : R.ld ? '<button class="knop" id="nog">Nog een ronde</button><button class="knop zacht" id="les">Terug naar de les</button>' : R.exk ? '<button class="knop" id="nogex">Nog een keer</button>' : '') + (fout.length && R.soort !== 'oef' && (!gezinAan() || S.gezin) ? '<button class="knop" id="oeffout">Oefen je fouten</button>' : '') + '<button class="knop zacht" id="thuis">Naar het begin</button></div></div>';
   if (fout.length && R.soort !== 'oef') h += '<div class="sectie">Dit ging fout</div><div class="fouten">' + fout.map(a => { const q = VRAGEN[a.id]; return '<div class="kaart"><div class="rij" style="align-items:flex-start;gap:16px">' + (q.beeld ? '<div style="flex:0 0 min(300px,100%)">' + beeldSvg(q.beeld) + '</div>' : '') + '<div style="flex:1;min-width:220px"><b>' + esc(q.v) + '</b>' + (q.sub ? '<p class="sub" style="font-size:15px">' + esc(q.sub) + '</p>' : '') + '<p class="klein" style="margin:8px 0 4px">Jouw antwoord: ' + antwTekst(q, a.keuze) + '</p><p class="klein" style="margin:0 0 8px">Goed antwoord: <b>' + goedTekst(q) + '</b></p><div class="uitleg fout" style="font-size:15px">' + esc(q.u || '') + '</div></div></div></div>'; }).join('') + '</div>';
   h += '</div>';
   app().innerHTML = h;
@@ -152,6 +154,7 @@ function schUitslag() {
   const nog = $('#nog'); if (nog) nog.onclick = () => startRonde(r.ld, r.soort);
   const ls = $('#les'); if (ls) ls.onclick = () => go('les', r.ld.id);
   const ne = $('#nogex'); if (ne) ne.onclick = () => startExamen(r.exk);
+  const of = $('#oeffout'); if (of) of.onclick = () => startFouten(fout.map(a => a.id));
   $('#thuis').onclick = () => { R = null; go('home'); };
 }
 function feest(t) {
@@ -196,5 +199,8 @@ function start() {
   laadToestand();
   $('#logo').onclick = () => { if (S.naam) { if (R && R.klok) clearInterval(R.klok); R = null; go('home'); } };
   const gz = gezinStart();
+  // ?test=1 (knop "Instaptoets" op op-niveau.nl): meteen groep kiezen en de niveautest, anoniem en zonder naam.
+  // In de app-schil (?schil=1) regelt opnapp.js dit. Een kind met eigen voortgang verliest niets: dan alleen de test.
+  if (!gz && !OPN_SCHIL && /[?&]test=1/.test(location.search) && !S.gezin) { if (S.naam && !S.opnTest) go('instapKlas'); else OPN_VAK.test.start(); return; }
   go(gz || (S.naam ? 'home' : 'welkom'));
 }

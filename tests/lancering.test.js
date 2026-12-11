@@ -1,0 +1,86 @@
+// Browsertest lancering: frustratie-noodrem, leer van je fouten, niveautest, dossier, startscherm-app (?schil=1, ?test=1)
+// en de poort met de ouderomgeving aan (zonder koppeling alleen de gratis niveautest). Gebruik: node tests/lancering.test.js
+const { chromium } = require('playwright'); const { spawn } = require('child_process'); const path = require('path');
+const POORT = 8791, root = path.join(__dirname, '..'), URL = 'http://localhost:' + POORT + '/';
+let fout = 0; const ok = (v, t) => { if (v) console.log('✓ ' + t); else { fout++; console.log('✗ ' + t); } };
+const STAAT = { v: 1, naam: 'Test', niveau: 3, pt: 0, meter: 0, sterren: 0, w: {}, best: {}, toetsen: [], stempel: {}, gelezen: {}, dag: {}, missie: {}, dicht: {}, park: {}, instap: null, examendatum: '', pin: '', stem: false };
+(async () => {
+  const srv = spawn('python3', ['-m', 'http.server', String(POORT)], { cwd: root, stdio: 'ignore' });
+  await new Promise(r => setTimeout(r, 800));
+  const b = await chromium.launch(); const fouten = [];
+  const pagina = async (init, url = URL) => {
+    const c = await b.newContext({ viewport: { width: 1100, height: 900 } });
+    await c.addInitScript(([s, g]) => { if (s && !localStorage.getItem('verkeeropniveau-v1')) localStorage.setItem('verkeeropniveau-v1', JSON.stringify(s)); if (g) window.GEZIN_URL = g; }, init);
+    const p = await c.newPage(); p.on('pageerror', e => fouten.push(e.message));
+    await p.route('**/functions/v1/**', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":false}' }));
+    await p.goto(url); await p.waitForTimeout(300); return p;
+  };
+  try {
+    // 1. noodrem: 3x fout in een oefenronde -> leerdoel 2 dagen opzij, rest van de ronde = vragen die je al kunt
+    let p = await pagina([STAAT]);
+    const r = await p.evaluate(() => {
+      const ld = LD['3V1']; const kan = LD['2B1'].items.filter(losseVraag); kan.forEach(id => S.w[id] = { g: 3, f: 0, r: 2, k: Date.now(), due: Date.now() + 9e9 });
+      startRonde(ld, 'oef'); const voor = R.lijst.length;
+      for (let i = 0; i < 3; i++) { R.antw.push({ id: R.lijst[R.i], goed: false }); noteer(R.lijst[R.i], false); volgende(); }
+      const rest = R.lijst.slice(R.i);
+      return { rem: R.rem, park: (S.park['3V1'] - Date.now()) / 864e5, rest: rest.length, eigen: rest.filter(id => VRAGEN[id].ld === '3V1').length, voor, aanbevolen: aanbevolen() && aanbevolen().id };
+    });
+    ok(r.rem && r.park > 1.9 && r.park <= 2, 'noodrem: na 3x fout gaat het leerdoel 2 dagen opzij');
+    ok(r.rest >= 1 && r.rest <= 3 && r.eigen === 0, 'noodrem: daarna alleen vragen uit andere lessen (' + r.rest + ')');
+    ok(r.aanbevolen !== '3V1', 'noodrem: leerdoel niet bij "Hier ga je verder"');
+    // 2. leer van je fouten: kaart op het beginscherm en een ronde met de foute vragen
+    await p.evaluate(() => { R = null; go('home'); });
+    ok(await p.$('#fouten') !== null, 'beginscherm: kaart om fouten te oefenen');
+    await p.click('#fouten'); ok(await p.evaluate(() => SCHERM === 'spel' && R.fouten && R.lijst.every(id => VRAGEN[id].ld === '3V1')), 'leer van je fouten: ronde met de foute vragen');
+    // 3. toets met fouten -> knop "Oefen je fouten"
+    await p.evaluate(() => { startRonde(LD['2B1'], 'toets'); R.lijst.forEach((id, i) => R.antw.push({ id, goed: i > 2 })); R.i = R.lijst.length - 1; klaar(); });
+    ok(await p.$('#oeffout') !== null, 'uitslag toets: knop "Oefen je fouten"');
+    await p.click('#oeffout'); ok(await p.evaluate(() => R.fouten && R.lijst.length === 3), 'oefen je fouten: precies de 3 foute vragen');
+    // 4. niveautest: 12 vragen, stapt omhoog bij goed, uitslag zet het niveau
+    const t = await p.evaluate(() => {
+      R = null; S.niveau = 2; startInstap(); const niv = [];
+      while (R && R.soort === 'instap' && SCHERM === 'spel') { const id = R.lijst[R.i]; niv.push(LD[VRAGEN[id].ld].n); const q = VRAGEN[id]; R.antw.push({ id, goed: controleer(q, goedeKeuze(q)) }); volgende(); }
+      return { n: niv.length, niv, uit: S.instap && S.instap.n, niveau: S.niveau, scherm: SCHERM };
+    });
+    ok(t.n === 12, 'niveautest: 12 vragen');
+    ok(t.niv[0] === 2 && t.niv[4] === 3 && t.niv[8] === 4 && t.uit === 4 && t.niveau === 4, 'niveautest: alles goed -> twee keer een niveau hoger, uitslag niveau 4 (' + t.niv.join('') + ')');
+    ok(t.scherm === 'uitslag' && /niveau 4/.test(await p.textContent('h1')), 'niveautest: uitslag toont het niveau');
+    // 5. dossier en voortgang voor het startscherm
+    const d = await p.evaluate(() => { S.stempel['ex:vvn'] = '2026-12-11'; S.dag = { '2026-12-10': 2, '2026-12-11': 1 }; return { d: opnDossierVak(), url: opnStartUrl() }; });
+    ok(d.d && d.d.n === 6 && d.d.d.length === 6 && d.d.od === 2 && d.d.x.niv === 4 && d.d.x.ex === 1, 'dossier: n op de gezamenlijke schaal, 6 onderdelen, od, x.niv, x.ex');
+    ok(Object.keys(d.d.x).every(k => /^[a-z]{1,4}$/.test(k) && Number.isInteger(d.d.x[k])), 'dossier: x alleen korte sleutels met gehele getallen');
+    ok(/vg=verkeer~6~\d+~(\d+\.){5}\d+~\d+$/.test(d.url), 'startscherm-app: voortgang terug als getallen (' + d.url.split('vg=')[1] + ')');
+    await p.context().close();
+    // 6. ouderomgeving aan, geen koppeling: alleen koppelen of de gratis niveautest
+    p = await pagina([null, 'http://127.0.0.1:9']);
+    ok(await p.$('#gzWelkom') !== null && await p.$('#instap') !== null && await p.$('#nm') === null, 'met ouderomgeving: welkom met koppelcode en niveautest, geen vrije start');
+    ok(await p.evaluate(() => { go('home'); return SCHERM; }) === 'welkom', 'met ouderomgeving: zonder koppeling geen oefenscherm');
+    await p.click('#instap'); await p.waitForTimeout(100);
+    ok(await p.evaluate(() => SCHERM) === 'instapKlas', 'gratis niveautest: eerst groep of klas kiezen');
+    await p.click('#ok'); ok(await p.evaluate(() => SCHERM === 'spel' && R.soort === 'instap'), 'gratis niveautest start');
+    await p.context().close();
+    // 6b. knop Instaptoets op op-niveau.nl (?test=1, zonder app-schil): groep kiezen en de niveautest, geen naam
+    p = await pagina([null], URL + '?test=1');
+    ok(await p.evaluate(() => SCHERM === 'instapKlas' && S.naam === 'Gast') && await p.$('#nm') === null, '?test=1: meteen groep kiezen, geen naam vragen');
+    await p.click('#ok'); ok(await p.evaluate(() => SCHERM === 'spel' && R.soort === 'instap'), '?test=1: daarna de niveautest');
+    await p.context().close();
+    p = await pagina([Object.assign({}, STAAT, { pt: 77 })], URL + '?test=1');
+    ok(await p.evaluate(() => SCHERM === 'instapKlas' && S.naam === 'Test' && S.pt === 77), '?test=1 met eigen voortgang: niveautest zonder iets te wissen');
+    ok(await p.evaluate(() => document.documentElement.dataset.thema === 'licht' && getComputedStyle(document.body).colorScheme !== 'dark'), 'altijd licht thema');
+    await p.context().close();
+    // 7. startscherm-app: ?schil=1&test=1 -> anonieme niveautest, daarna dicht met de uitslag
+    p = await pagina([null, 'http://127.0.0.1:9'], URL + '?schil=1&test=1');
+    await p.waitForTimeout(200);
+    ok(await p.evaluate(() => SCHERM === 'instapKlas' && S.opnTest && S.naam === 'Gast'), 'app ?test=1: anonieme niveautest als Gast');
+    await p.click('#ok');
+    await p.evaluate(() => { while (R && R.soort === 'instap' && SCHERM === 'spel') { const id = R.lijst[R.i], q = VRAGEN[id]; R.antw.push({ id, goed: R.i % 2 === 0 }); volgende(); } });
+    await p.waitForTimeout(100);
+    ok(await p.evaluate(() => !!localStorage.getItem('opn-test-verkeer')), 'app ?test=1: uitslag bewaard (opn-test-verkeer)');
+    await p.evaluate(() => go('home')); await p.waitForTimeout(100);
+    ok(await p.$('#opnTestKoppel') !== null, 'app ?test=1: daarna dicht met "Ik heb een koppelcode"');
+    const u = JSON.parse(await p.evaluate(() => localStorage.getItem('opn-test-verkeer')));
+    ok(u.n >= 1 && u.n <= 9 && u.delen.length >= 1, 'app ?test=1: uitslag op gezamenlijke schaal met onderdelen');
+  } finally { await b.close(); srv.kill(); }
+  ok(!fouten.length, 'geen JavaScript-fouten' + (fouten.length ? ': ' + fouten.join(' | ') : ''));
+  console.log('\nLancering Verkeer: ' + (fout ? fout + ' fout' : 'alles goed')); process.exit(fout ? 1 : 0);
+})();

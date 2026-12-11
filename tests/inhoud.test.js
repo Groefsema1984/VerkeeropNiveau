@@ -84,3 +84,8 @@ for (const [k, ex] of Object.entries(A.EXAMENS)) { if (!ex.matrijs) continue; co
 // CBR (cbr.nl, gecontroleerd 11-12-2026): bromfiets 50 vragen, 43 goed, 30 minuten
 assert.ok(A.EXAMENS.am.aantal === 50 && A.EXAMENS.am.goed === 43 && A.EXAMENS.am.minuten === 30, 'AM-examen volgt CBR-eisen');
 console.log('examens: toetsmatrijs in orde');
+// kerndoelen: elk leerdoel hoort bij een bekend kerndoel (kerndoelen/koppeling.json)
+const KD = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'kerndoelen', 'koppeling.json'), 'utf8'));
+for (const l of A.LEERDOELEN) { const c = KD.leerdoelen[l.id]; assert.ok(c && c.length, l.id + ': geen kerndoel'); for (const x of c) assert.ok(KD.bronnen[x], l.id + ': onbekend kerndoel ' + x); }
+assert.strictEqual(Object.keys(KD.leerdoelen).length, A.LEERDOELEN.length, 'kerndoelen: leerdoel in koppeling.json bestaat niet meer');
+console.log('kerndoelen: ' + A.LEERDOELEN.length + ' leerdoelen gekoppeld');

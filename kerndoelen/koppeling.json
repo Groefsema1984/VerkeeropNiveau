@@ -1,0 +1,183 @@
+{
+ "versie": "2026-12-11",
+ "vak": "verkeer",
+ "bronnen": {
+  "PO-35": "Kerndoel 35 primair onderwijs (2006): leerlingen leren zich redzaam te gedragen, onder meer als verkeersdeelnemer.",
+  "PO-28E": "Conceptkerndoel 28E mens en maatschappij (SLO, in te voeren vanaf 1-8-2027): de leerling neemt op een veilige en verantwoorde wijze deel aan het verkeer.",
+  "VO-35": "Kerndoel 35 onderbouw vo (2006), samengevat: de leerling leert over veiligheid, ook in het verkeer.",
+  "VO-42": "Kerndoel 42 onderbouw vo (2006), samengevat: de leerling leert verantwoorde keuzes maken, ook in het verkeer.",
+  "VVN": "Theoretisch verkeersexamen VVN, groep 7: 25 vragen, geslaagd bij 16 goed.",
+  "CBR-AM": "CBR theorie-examen bromfiets (cbr.nl, 11-12-2026): 50 vragen, 43 goed, 30 minuten."
+ },
+ "leerdoelen": {
+  "1L1": [
+   "PO-35",
+   "PO-28E"
+  ],
+  "1L2": [
+   "PO-35",
+   "PO-28E"
+  ],
+  "1L3": [
+   "PO-35",
+   "PO-28E"
+  ],
+  "1S1": [
+   "PO-35",
+   "PO-28E"
+  ],
+  "1S2": [
+   "PO-35",
+   "PO-28E"
+  ],
+  "1F1": [
+   "PO-35",
+   "PO-28E"
+  ],
+  "1B1": [
+   "PO-35",
+   "PO-28E"
+  ],
+  "2F1": [
+   "PO-35",
+   "PO-28E"
+  ],
+  "2F2": [
+   "PO-35",
+   "PO-28E"
+  ],
+  "2B1": [
+   "PO-35",
+   "PO-28E"
+  ],
+  "2B2": [
+   "PO-35",
+   "PO-28E"
+  ],
+  "2V1": [
+   "PO-35",
+   "PO-28E"
+  ],
+  "2V2": [
+   "PO-35",
+   "PO-28E"
+  ],
+  "2S1": [
+   "PO-35",
+   "PO-28E"
+  ],
+  "3B1": [
+   "PO-35",
+   "PO-28E",
+   "VVN"
+  ],
+  "3V1": [
+   "PO-35",
+   "PO-28E",
+   "VVN"
+  ],
+  "3V2": [
+   "PO-35",
+   "PO-28E",
+   "VVN"
+  ],
+  "3S1": [
+   "PO-35",
+   "PO-28E",
+   "VVN"
+  ],
+  "3S2": [
+   "PO-35",
+   "PO-28E",
+   "VVN"
+  ],
+  "3F1": [
+   "PO-35",
+   "PO-28E",
+   "VVN"
+  ],
+  "3L1": [
+   "PO-35",
+   "PO-28E",
+   "VVN"
+  ],
+  "4F1": [
+   "PO-35",
+   "PO-28E"
+  ],
+  "4F2": [
+   "PO-35",
+   "PO-28E"
+  ],
+  "4S1": [
+   "PO-35",
+   "PO-28E"
+  ],
+  "4S2": [
+   "PO-35",
+   "PO-28E"
+  ],
+  "4S3": [
+   "PO-35",
+   "PO-28E"
+  ],
+  "4V1": [
+   "PO-35",
+   "PO-28E"
+  ],
+  "5F1": [
+   "VO-35",
+   "VO-42"
+  ],
+  "5S1": [
+   "VO-35",
+   "VO-42"
+  ],
+  "5S2": [
+   "VO-35",
+   "VO-42"
+  ],
+  "5S3": [
+   "VO-35",
+   "VO-42"
+  ],
+  "5S4": [
+   "VO-35",
+   "VO-42"
+  ],
+  "5B1": [
+   "VO-35",
+   "VO-42"
+  ],
+  "6M1": [
+   "VO-35",
+   "VO-42",
+   "CBR-AM"
+  ],
+  "6M2": [
+   "VO-35",
+   "VO-42",
+   "CBR-AM"
+  ],
+  "6V1": [
+   "VO-35",
+   "VO-42",
+   "CBR-AM"
+  ],
+  "6B1": [
+   "VO-35",
+   "VO-42",
+   "CBR-AM"
+  ],
+  "6M3": [
+   "VO-35",
+   "VO-42",
+   "CBR-AM"
+  ],
+  "6S1": [
+   "VO-35",
+   "VO-42",
+   "CBR-AM"
+  ]
+ }
+}
