@@ -57,22 +57,30 @@ const STAAT = { v: 1, naam: 'Test', niveau: 3, pt: 0, meter: 0, sterren: 0, w: {
     ok(await p.evaluate(() => { go('home'); return SCHERM; }) === 'welkom', 'met ouderomgeving: zonder koppeling geen oefenscherm');
     await p.click('#instap'); await p.waitForTimeout(100);
     ok(await p.evaluate(() => SCHERM) === 'instapKlas', 'gratis niveautest: eerst groep of klas kiezen');
-    await p.click('#ok'); ok(await p.evaluate(() => SCHERM === 'spel' && R.soort === 'instap'), 'gratis niveautest start');
+    await p.selectOption('#kl', '4'); await p.click('#ok'); ok(await p.evaluate(() => SCHERM === 'spel' && R.soort === 'instap'), 'gratis niveautest start');
     await p.context().close();
     // 6b. knop Instaptoets op op-niveau.nl (?test=1, zonder app-schil): groep kiezen en de niveautest, geen naam
     p = await pagina([null], URL + '?test=1');
     ok(await p.evaluate(() => SCHERM === 'instapKlas' && S.naam === 'Gast') && await p.$('#nm') === null, '?test=1: meteen groep kiezen, geen naam vragen');
-    await p.click('#ok'); ok(await p.evaluate(() => SCHERM === 'spel' && R.soort === 'instap'), '?test=1: daarna de niveautest');
+    await p.selectOption('#kl', '4'); await p.click('#ok'); ok(await p.evaluate(() => SCHERM === 'spel' && R.soort === 'instap'), '?test=1: daarna de niveautest');
     await p.context().close();
     p = await pagina([Object.assign({}, STAAT, { pt: 77 })], URL + '?test=1');
     ok(await p.evaluate(() => SCHERM === 'instapKlas' && S.naam === 'Test' && S.pt === 77), '?test=1 met eigen voortgang: niveautest zonder iets te wissen');
     ok(await p.evaluate(() => document.documentElement.dataset.thema === 'licht' && getComputedStyle(document.body).colorScheme !== 'dark'), 'altijd licht thema');
     await p.context().close();
+    // 6c. groepkeuze begint op "Kies"; "Meer over" (?schil=0) na de instaptoets toont de uitleg, niet weer de toets
+    p = await pagina([null, 'http://127.0.0.1:9'], URL + '?schil=1&test=1'); await p.waitForTimeout(200);
+    ok(await p.evaluate(() => $('#kl').value === '' && $('#kl').selectedOptions[0].textContent === 'Kies'), 'groepkeuze begint op "Kies"');
+    await p.click('#ok'); ok(await p.evaluate(() => SCHERM === 'instapKlas'), 'zonder keuze start de test niet');
+    await p.goto(URL + '?schil=0'); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => SCHERM === 'welkom' && !!document.querySelector('.uitleg-vk') && !document.querySelector('#opnTestKoppel')), '?schil=0: uitleg "Zo werkt Verkeer op Niveau", geen toets');
+    ok(await p.evaluate(() => !!document.querySelector('.uitleg-beeld svg')), 'uitleg: met voorbeeldtekening');
+    await p.context().close();
     // 7. startscherm-app: ?schil=1&test=1 -> anonieme niveautest, daarna dicht met de uitslag
     p = await pagina([null, 'http://127.0.0.1:9'], URL + '?schil=1&test=1');
     await p.waitForTimeout(200);
     ok(await p.evaluate(() => SCHERM === 'instapKlas' && S.opnTest && S.naam === 'Gast'), 'app ?test=1: anonieme niveautest als Gast');
-    await p.click('#ok');
+    await p.selectOption('#kl', '4'); await p.click('#ok');
     await p.evaluate(() => { while (R && R.soort === 'instap' && SCHERM === 'spel') { const id = R.lijst[R.i], q = VRAGEN[id]; R.antw.push({ id, goed: R.i % 2 === 0 }); volgende(); } });
     await p.waitForTimeout(100);
     ok(await p.evaluate(() => !!localStorage.getItem('opn-test-verkeer')), 'app ?test=1: uitslag bewaard (opn-test-verkeer)');

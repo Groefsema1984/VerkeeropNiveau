@@ -1,4 +1,4 @@
-const BOUW = '07aa958e58';
+const BOUW = 'ef0b936f65';
 /* Socialemediaknoppen Op Niveau: in de voettekst van elke site en app, in deze vaste volgorde.
    DIT IS DE ENIGE PLEK MET DE PROFIELLINKS. Dit bestand is in elke Op Niveau-repo precies hetzelfde:
    pas je een link aan, kopieer het bestand dan naar alle repo's (zie de README van op-niveau.nl).
@@ -2125,14 +2125,16 @@ function nlDatum(d) { try { return new Date(d + 'T12:00').toLocaleDateString('nl
 
 // ---------- welkom ----------
 const KLASSEN = [['Groep 3', 1], ['Groep 4', 1], ['Groep 5', 2], ['Groep 6', 2], ['Groep 7', 3], ['Groep 8', 4], ['Klas 1', 5], ['Klas 2', 5], ['Klas 3', 6], ['Klas 4', 6]];
+// keuzelijst groep of klas: begint op "Kies", waarde = plek in KLASSEN (groep 3 en 4 hebben hetzelfde niveau)
+function klasKeuze() { return '<select class="invoer" id="kl" style="text-align:center" aria-label="Groep of klas"><option value="" selected disabled>Kies</option>' + KLASSEN.map(([k], i) => '<option value="' + i + '">' + k + '</option>').join('') + '</select>'; }
+function klasNiveau() { const v = $('#kl').value; if (v === '') { $('#kl').focus(); toast('Kies eerst je groep of klas.'); return 0; } return KLASSEN[+v][1]; }
 function schWelkom() {
   if (gezinAan() && !S.gezin) { schWelkomAccount(); return; }
   band('Groep 3 tot en met klas 4', 'Veilig op weg', 'Leer de regels, de borden en de voorrang. Van oversteken tot het verkeersexamen en de brommer.');
   app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Welkom</span><h1>Verkeer op Niveau</h1><p class="zacht">Hoe heet jij?</p><input class="invoer" id="nm" maxlength="20" autocomplete="off" spellcheck="false" style="text-align:center">' +
-    '<p class="zacht" style="margin:4px 0 0">In welke groep of klas zit je?</p><select class="invoer" id="kl" style="text-align:center">' + KLASSEN.map(([k, n]) => '<option value="' + n + '">' + k + '</option>').join('') + '</select>' +
+    '<p class="zacht" style="margin:4px 0 0">In welke groep of klas zit je?</p>' + klasKeuze() +
     '<button class="knop groot" id="ok">Start</button>' + (gezinAan() ? '<button class="terug" id="gzWelkom" style="margin-top:8px">Ik heb een koppelcode van mijn ouder</button>' : '') + '</div></div>';
-  $('#kl').value = '3';
-  const ok = () => { const v = $('#nm').value.trim(); if (!v) { $('#nm').focus(); return; } S.naam = v.slice(0, 20); S.niveau = +$('#kl').value || 1; bewaar(); zeg('Welkom!'); go('home'); };
+  const ok = () => { const v = $('#nm').value.trim(); if (!v) { $('#nm').focus(); return; } const n = klasNiveau(); if (!n) return; S.naam = v.slice(0, 20); S.niveau = n; bewaar(); zeg('Welkom!'); go('home'); };
   $('#ok').onclick = ok; const gzw = $('#gzWelkom'); if (gzw) gzw.onclick = () => go('gezinKoppel'); $('#nm').addEventListener('keydown', e => { if (e.key === 'Enter') ok(); }); $('#nm').focus();
 }
 
@@ -2144,7 +2146,7 @@ function schWelkomAccount() {
     (I ? '<p>Je deed de niveautest. Jij zit op <b>niveau ' + I.n + '</b>: ' + esc(NIVEAUS[I.n - 1].naam) + ', ' + esc(NIVEAUS[I.n - 1].titel.toLowerCase()) + '.</p><p class="zacht">Wil je verder oefenen? Vraag je ouder of verzorger om Verkeer te koppelen.</p>'
       : '<p class="zacht">Heb je een koppelcode van je ouder? Of doe eerst de gratis niveautest.</p>') +
     '<button class="knop groot" id="gzWelkom">Ik heb een koppelcode</button>' + (I ? '' : '<button class="knop zacht" id="instap" style="margin-top:10px">Gratis niveautest</button>') +
-    (OPN_APP ? '' : '<p class="klein zacht" style="margin-top:14px">Voor ouders: op <a href="https://op-niveau.nl/">op-niveau.nl</a> kunt u alle vakken 7 dagen gratis proberen.</p>') + '</div></div>';
+    (OPN_APP ? '' : '<p class="klein zacht" style="margin-top:14px">Voor ouders: op <a href="https://op-niveau.nl/">op-niveau.nl</a> kunt u alle vakken 7 dagen gratis proberen.</p>') + '</div>' + uitlegHtml() + '</div>';
   $('#gzWelkom').onclick = () => go('gezinKoppel');
   const t = $('#instap'); if (t) t.onclick = () => OPN_VAK.test.start();
 }
@@ -2540,10 +2542,9 @@ const OPN_VAK = {
 // groep of klas kiezen voor de niveautest (zonder naam: de gratis test is anoniem)
 function schInstapKlas() {
   band('Gratis niveautest', 'Hoe goed ken jij het verkeer?', '12 vragen. Daarna weet je op welk niveau je zit.');
-  app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Niveautest</span><h2>In welke groep of klas zit je?</h2><select class="invoer" id="kl" style="text-align:center">' + KLASSEN.map(([k, n]) => '<option value="' + n + '">' + k + '</option>').join('') + '</select>' +
+  app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Niveautest</span><h2>In welke groep of klas zit je?</h2>' + klasKeuze() +
     '<button class="knop groot" id="ok">Start de niveautest</button></div></div>';
-  $('#kl').value = String(S.niveau || 1);
-  $('#ok').onclick = () => { S.niveau = +$('#kl').value || 1; bewaar(); startInstap(); };
+  $('#ok').onclick = () => { const n = klasNiveau(); if (!n) return; S.niveau = n; bewaar(); startInstap(); };
 }
 
 // ---------- leerlingdossier (bij sync2, vorm thread 20) ----------
@@ -2557,6 +2558,23 @@ function opnDossierVak() {
       od: Math.min(999, Object.values(S.dag || {}).filter(x => x >= 1).length),
       x: { niv: S.niveau, ex: Object.keys(EXAMENS).filter(k => S.stempel['ex:' + k]).length } };
   } catch (e) { return null; }
+}
+
+// ---------- uitleg "Zo werkt Verkeer op Niveau" (knop "Meer over" / "Uitleg" op op-niveau.nl: ?schil=0) ----------
+// Staat onder het welkomstscherm zolang er geen account is gekoppeld. Voor ouders, dus "u". Geen prijzen.
+function uitlegHtml() {
+  const vb = (VRAGEN[LD['2V1'].items.find(id => VRAGEN[id].beeld && VRAGEN[id].beeld.kruis)] || {}).beeld;
+  const stap = (n, kop, t) => '<li><b>' + n + '. ' + kop + '</b><br>' + t + '</li>';
+  return '<div class="uitleg-vk"><h2>Zo werkt Verkeer op Niveau</h2>' +
+    '<p>Verkeer op Niveau leert kinderen van groep 3 tot en met klas 4 veilig meedoen in het verkeer. Van oversteken en fietsen tot het verkeersexamen van groep 7 en de theorie voor de brommer.</p>' +
+    '<div class="uitleg-rij"><div><h3>Zo leert uw kind</h3><ol class="uitleg-stappen">' +
+    stap(1, 'Een korte les', 'Eerst een korte uitleg met een tekening. De les kan worden voorgelezen.') +
+    stap(2, 'Oefenen op zeven manieren', 'Kiezen uit antwoorden, waar of niet waar, invullen, de goede volgorde, tikken op de tekening en filmpjes met vragen. Bij elke fout staat meteen waarom.') +
+    stap(3, 'Slim herhalen', 'Wat fout ging, komt vaker terug. Wat goed ging, komt terug na 2 dagen, 1 week, 2 weken, 1 maand en 2 maanden. Zo onthoudt uw kind het echt.') +
+    stap(4, 'Toetsen en proefexamens', 'Een toets per les, een proefexamen zoals het verkeersexamen van groep 7 en een proefexamen brommer zoals bij het CBR: 50 vragen, 43 goed.') +
+    '</ol></div>' + (vb ? '<figure class="uitleg-beeld">' + beeldSvg(vb) + '<figcaption>De app rekent elke vraag over voorrang zelf na.</figcaption></figure>' : '') + '</div>' +
+    '<h3>Zes niveaus</h3><ul class="uitleg-niveaus">' + NIVEAUS.map(N => '<li><b>' + esc(N.naam) + '</b> · ' + esc(N.titel) + '</li>').join('') + '</ul>' +
+    '<h3>Voor ouders</h3><p>Uw kind oefent zonder naam of andere gegevens. U ziet de voortgang in het ouderportaal op op-niveau.nl. Verkeer zit in Compleet, samen met alle andere vakken. De lessen volgen de kerndoelen voor verkeer in het basisonderwijs en de onderbouw.</p></div>';
 }
 
 /* ===== Ouderomgeving Op Niveau: koppelen met een ouderaccount, voortgang bewaren, abonnement =====
@@ -2697,6 +2715,7 @@ function gezinStart() {
 const OPN_APP = /OpNiveauApp/.test((typeof navigator !== 'undefined' && navigator.userAgent) || '');
 const OPN_START = 'https://op-niveau.nl/app/?winkel=1';
 const OPN_SCHIL = OPN_APP || (() => { try {
+  if (/[?&]schil=0/.test(location.search)) { ['opn-schil', 'opn-test', 'opn-terug', 'opn-slim-tot', 'opn-slim-start', 'opn-slim-deel', 'opn-slim-volgend'].forEach(k => sessionStorage.removeItem(k)); return false; }   // ?schil=0: gewone site (bv. 'Meer over' na de instaptoets)
   if (/[?&]schil=1/.test(location.search)) sessionStorage.setItem('opn-schil', '1');
   return sessionStorage.getItem('opn-schil') === '1';
 } catch (e) { return false; } })();

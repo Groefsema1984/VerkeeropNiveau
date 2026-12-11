@@ -291,3 +291,10 @@ th{color:var(--zacht);font-weight:600}
 .vakkenlijst p{margin:12px 0 0;font-size:15px}
 .vakkenlijst p a{color:var(--ink);font-weight:700}
 body[data-scherm="spel"] .vakkenlijst{display:none}
+/* uitleg "Zo werkt Verkeer op Niveau" onder het welkomstscherm */
+.uitleg-vk{max-width:900px;margin:28px auto 0;background:var(--kaart);border:1px solid var(--lijn);border-radius:var(--r);padding:22px 22px 8px}
+.uitleg-vk h2{font-size:26px;margin:0 0 8px}.uitleg-vk h3{font-size:19px;margin:18px 0 6px}
+.uitleg-rij{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}.uitleg-rij>div{flex:1 1 320px}
+.uitleg-stappen{padding-left:0;list-style:none;margin:0}.uitleg-stappen li{margin:0 0 10px}
+.uitleg-beeld{flex:0 1 300px;margin:8px 0}.uitleg-beeld figcaption{font-size:14px;color:var(--zacht);text-align:center}
+.uitleg-niveaus{padding-left:18px;margin:0}
