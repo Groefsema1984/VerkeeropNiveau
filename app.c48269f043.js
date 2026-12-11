@@ -1,4 +1,4 @@
-const BOUW = 'b702c6edb8';
+const BOUW = 'c48269f043';
 /* Socialemediaknoppen Op Niveau: in de voettekst van elke site en app, in deze vaste volgorde.
    DIT IS DE ENIGE PLEK MET DE PROFIELLINKS. Dit bestand is in elke Op Niveau-repo precies hetzelfde:
    pas je een link aan, kopieer het bestand dan naar alle repo's (zie de README van op-niveau.nl).
@@ -1527,7 +1527,7 @@ const EXAMENS = {
   vvn: { naam: 'Proefexamen verkeersexamen', niveau: 3, aantal: 25, goed: 16, uitleg: 'Zoals het theoretisch verkeersexamen van groep 7: 25 vragen over lopen, fietsen en meerijden. Met 16 of meer goed ben je geslaagd.', uit: [1, 2, 3],
     // toetsmatrijs: zoals het echte examen vooral voorrang, borden en fietssituaties (verbeterronde 5)
     matrijs: { '2V1': 3, '2V2': 3, '3V1': 3, '3V2': 2, '1B1': 1, '2B1': 2, '3B1': 2, '2B2': 1, '3S1': 1, '2F1': 1, '2F2': 1, '3F1': 1, '3S2': 1, '3L1': 1, '1L2': 1, '1S1': 1 } },
-  am: { naam: 'Proefexamen brommer (AM)', niveau: 6, aantal: 50, goed: 44, minuten: 30, uitleg: 'Oefenen voor het theorie-examen bromfiets: 50 vragen in 30 minuten. Wij rekenen het geslaagd bij 44 goed. Kijk voor de echte regels van het examen bij het CBR.', uit: [3, 4, 5, 6],
+  am: { naam: 'Proefexamen brommer (AM)', niveau: 6, aantal: 50, goed: 43, minuten: 30, uitleg: 'Oefenen voor het theorie-examen bromfiets: 50 vragen in 30 minuten. Net als bij het CBR ben je geslaagd met 43 of meer goed. Kijk voor de echte regels van het examen bij het CBR.', uit: [3, 4, 5, 6],
     matrijs: { '6V1': 6, '4V1': 4, '3V1': 2, '3V2': 2, '6B1': 6, '3B1': 2, '5B1': 4, '6M2': 5, '6M1': 3, '6M3': 5, '6S1': 3, '4S3': 2, '3S1': 1, '4F2': 2, '4S1': 2, '5S2': 1 } },
 };
 
@@ -2409,7 +2409,7 @@ function start() {
    - koppelt een kind de app met de koppelcode uit het ouderportaal (link ...?koppel=ABCD-EFGH),
    - gaat de voortgang naar de ouderomgeving (functie app?app=verkeer) en terug naar andere apparaten,
    - stopt het oefenen netjes als het abonnement afloopt; niets gaat verloren. */
-const GEZIN = { url: (typeof window !== 'undefined' && window.GEZIN_URL) || '', portaal: 'https://taalenrekenenopniveau.nl/account.html', app: 'verkeer' };
+const GEZIN = { url: (typeof window !== 'undefined' && window.GEZIN_URL) || '', portaal: 'https://op-niveau.nl/account.html', app: 'verkeer' };
 const GEZIN_SLEUTEL_OUTBOX = 'verkeeropniveau-outbox';
 const GEZIN_KOPPEL = (() => { try { return (new URLSearchParams(location.search).get('koppel') || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 12); } catch (e) { return ''; } })();
 let syncStatus = '', syncFout = '', _syncBezig = null, _vuil = false;

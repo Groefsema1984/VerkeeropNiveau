@@ -20,8 +20,8 @@ const APP_POORT = 8797, API_POORT = 8798;
 
 const { q, db } = await maakDb();
 const ouder = (await q("insert into auth.users(email) values ('ouder@voorbeeld.nl') returning id"))[0].id;
-const kind = (await q("insert into public.kinderen(ouder_id, naam, groep) values ($1, 'Mila', 'groep 6') returning id", [ouder]))[0].id;
-await q("insert into public.abonnementen(ouder_id, pakket, extra, plan, status, proef_eind, betaald_tot) values ($1, 'taal', array['verkeer'], 'maand', 'proef', now() + interval '7 days', now() + interval '7 days')", [ouder]);
+const kind = (await q("insert into public.kinderen(ouder_id, bijnaam, groep) values ($1, 'Mila', 'groep 6') returning id", [ouder]))[0].id;
+await q("insert into public.abonnementen(ouder_id, pakket, plan, status, proef_eind, betaald_tot) values ($1, 'verkeer', 'maand', 'proef', now() + interval '7 days', now() + interval '7 days')", [ouder]);
 await q("insert into prive.koppelcodes(hash, kind_id, app, verloopt) values ($1, $2, 'verkeer', now() + interval '15 minutes')", [await sha256('ABCDEFGH'), kind]);
 
 const handler = appHandler({ db, nu: () => new Date(), cfg: { origins: ['http://127.0.0.1:' + APP_POORT] } });
@@ -42,7 +42,7 @@ try {
   await page.close();
 
   // met ouderomgeving
-  const ctx = await browser.newContext();
+  const ctx = await browser.newContext({ bypassCSP: true });
   await ctx.addInitScript(p => { window.GEZIN_URL = 'http://127.0.0.1:' + p; }, API_POORT);
   page = await ctx.newPage();
   page.on('pageerror', e => { fouten++; console.log('✗ fout in de pagina: ' + e.message); });
@@ -51,7 +51,7 @@ try {
   await page.goto('http://127.0.0.1:' + APP_POORT + '/?koppel=ABCD-EFGH'); await page.waitForSelector('#gzCode');
   ok(await page.inputValue('#gzCode') === 'ABCD-EFGH', 'code uit de link ingevuld');
   await page.fill('#gzCode', 'ABCD-EFGX'); await page.click('#gzStart'); await page.waitForSelector('#gzMelding .melding');
-  ok((await page.textContent('#gzMelding')).includes('klopt niet'), 'verkeerde code: nette melding');
+ok((await page.textContent('#gzMelding')).includes('klopt niet'), 'verkeerde code: nette melding');
   await page.fill('#gzCode', 'abcd efgh'); await page.click('#gzStart');
   await page.waitForFunction(() => document.body.dataset.scherm === 'home');
   const S1 = await page.evaluate(() => S);
@@ -68,7 +68,7 @@ try {
 
   // tweede apparaat krijgt de voortgang
   await q("insert into prive.koppelcodes(hash, kind_id, app, verloopt) values ($1, $2, 'verkeer', now() + interval '15 minutes')", [await sha256('JKLMNPQR'), kind]);
-  const ctx2 = await browser.newContext(); await ctx2.addInitScript(p => { window.GEZIN_URL = 'http://127.0.0.1:' + p; }, API_POORT);
+  const ctx2 = await browser.newContext({ bypassCSP: true }); await ctx2.addInitScript(p => { window.GEZIN_URL = 'http://127.0.0.1:' + p; }, API_POORT);
   const p2 = await ctx2.newPage();
   await p2.goto('http://127.0.0.1:' + APP_POORT + '/?koppel=JKLM-NPQR'); await p2.waitForSelector('#gzCode'); await p2.click('#gzStart');
   await p2.waitForFunction(() => document.body.dataset.scherm === 'home');
