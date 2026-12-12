@@ -73,7 +73,7 @@ const EXTRA = {
   ],
   // ---------- niveau 4: groep 8 ----------
   '4F1': [
-    { k: 'y1', t: 'wn', v: 'De kortste route naar school is altijd de veiligste.', a: false, u: 'Een iets langere route met fietspaden en lichten is vaak veel veiliger.' },
+    { k: 'y1', t: 'wn', v: 'Een rotonde met een fietspad eromheen is vaak veiliger dan een gewoon kruispunt.', a: true, u: 'Op een rotonde rijdt iedereen langzaam en in één richting. Daardoor gebeuren er minder ernstige ongelukken.' },
     { k: 'y2', t: 'mm', v: 'Welke plekken op je route zijn lastig? Kies alles wat klopt.', o: ['Een druk kruispunt', 'Een uitrit van een bedrijf', 'Een bushalte', 'Een rustig fietspad door het park'], a: [0, 1, 2], u: 'Bij kruispunten, uitritten en bushaltes kan veel tegelijk gebeuren. Daar let je extra op.' },
     { k: 'y3', t: 'mk', v: 'Hoe vaak fiets je de nieuwe route samen, voor school begint?', o: ['Een paar keer, ook in de spits', 'Eén keer, op een rustige zondag', 'Niet nodig, je hebt een kaart in je app'], a: 0, u: 'In de spits is het drukker dan op zondag. Fiets de route dus ook eens op een schoolochtend.' },
     { k: 'y4', t: 'in', v: 'Je vertrekt later. Wat neem je dan sneller? Risico\'s of tijd?', sub: 'Typ één woord.', a: ['risico\'s', 'risicos', 'risico'], getal: false, u: 'Met haast neem je sneller risico\'s. Ga dus op tijd weg.' },
@@ -99,7 +99,7 @@ const EXTRA = {
     { k: 'y5', t: 'in', v: 'Hoe heet de lijn op het perron waarachter je wacht? De … lijn', sub: 'Typ de kleur.', a: ['witte', 'wit', 'gele', 'geel'], getal: false, u: 'Je wacht achter de lijn (vaak wit of geel), ver van de rand van het perron.' },
   ],
   '4S3': [
-    { k: 'y1', t: 'wn', v: 'Een vrachtwagen die rechtsaf gaat, maakt soms eerst een beweging naar links.', a: true, u: 'Een lange vrachtwagen heeft ruimte nodig. Hij zwaait eerst uit naar links. Fiets er dan niet rechts langs.' },
+    { k: 'y1', t: 'wn', v: 'Een trekker rijdt langzaam. Toch kan inhalen gevaarlijk zijn, omdat hij zomaar linksaf kan slaan.', a: true, u: 'Een trekker slaat vaak af naar een weiland of erf. Kijk of hij knippert en haal pas in als je zeker weet wat hij doet.' },
     { k: 'y2', t: 'mm', v: 'Welke voertuigen hebben een dode hoek? Kies alles wat klopt.', o: ['Een vrachtwagen', 'Een bus', 'Een grote bestelbus', 'Een fiets'], a: [0, 1, 2], u: 'Alle grote voertuigen hebben een dode hoek. Een fietser kan gewoon om zich heen kijken.' },
     { k: 'y3', t: 'in', v: 'Een vrachtwagen slaat rechtsaf. Waar wacht je: voor, naast of achter de vrachtwagen?', a: ['achter', 'erachter', 'achter de vrachtwagen'], getal: false, u: 'Achter de vrachtwagen ben je uit de dode hoek en uit de bocht.' },
     { k: 'y4', t: 'mk', v: 'Een tram belt. Wat betekent dat?', o: ['Opzij, hij kan niet uitwijken', 'De tram gaat zo stoppen bij de halte', 'Je mag nu voor de tram langs'], a: 0, u: 'Een tram rijdt over rails en kan niet uitwijken. Hij remt ook slecht. Ga opzij.' },
