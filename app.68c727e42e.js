@@ -1,4 +1,4 @@
-const BOUW = '57895c991c';
+const BOUW = '68c727e42e';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -3188,8 +3188,17 @@ async function gezinPost(d) {
 function gezinStand(t) { if (!t) return; const was = gezinToegang(); S.toegang = { ok: !!t.ok, tot: t.tot ? +new Date(t.tot) || t.tot : 0, status: t.status || '' }; try { localStorage.setItem(SLEUTEL, JSON.stringify(S)); } catch (e) { } return was; }
 
 // ---------- koppelen ----------
+// Koppelen in één keer: het startscherm op op-niveau.nl geeft de apparaatsleutel van dit vak mee in het #-deel (#opnk=id.sleutel).
+// Is dit apparaat nog niet gekoppeld, dan haalt het vak daarmee naam, groep en voortgang op. De sleutel verloopt niet.
+let GEZIN_SLEUTEL = (() => { try {
+  const m = /[#&]opnk=([0-9a-fA-F-]{8,40})\.([A-Za-z0-9_-]{16,100})/.exec(decodeURIComponent(location.hash || ''));
+  if (!m) return null;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
+  return { i: m[1], t: m[2] };
+} catch (e) { return null; } })();
 async function gezinKoppel(code) {
-  const j = await gezinPost({ actie: 'koppel', code });
+  const sl = !String(code || '').trim() && GEZIN_SLEUTEL;
+  let j; try { j = await gezinPost(sl ? { actie: 'koppel', id: sl.i, token: sl.t } : { actie: 'koppel', code }); } catch (e) { GEZIN_SLEUTEL = null; throw e; }
   S.gezin = { id: j.id, code: j.code, naam: j.naam, klas: j.klas };
   S.naam = j.naam || S.naam; delete S.opnTest;
   if (j.staat) gezinNeemOver(j.staat);
@@ -3212,7 +3221,7 @@ function schGezinKoppel() {
     catch (e) { $('#gzMelding').innerHTML = '<div class="melding fout">' + esc(e.status === 429 ? 'Te vaak geprobeerd. Wacht een kwartiertje.' : e.message || 'Deze koppelcode klopt niet.') + '</div>'; b.disabled = false; }
   };
   $('#gzStart').onclick = doe; $('#gzCode').addEventListener('keydown', e => { if (e.key === 'Enter') doe(); });
-  if (GEZIN_KOPPEL && !S.gezin) setTimeout(doe, 60);   // koppellink of startscherm: meteen stil koppelen
+  if ((GEZIN_KOPPEL || GEZIN_SLEUTEL) && !S.gezin) setTimeout(doe, 60);   // koppellink of startscherm: meteen stil koppelen
   const t = $('#gzTerug'); if (t) t.onclick = () => go('home');
 }
 
@@ -3260,7 +3269,7 @@ function gezinStart() {
   if (!gezinAan()) return null;
   setInterval(() => { if (_vuil || outbox().length) sync(); }, 60000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') sync(); });
-  if (GEZIN_KOPPEL && !S.gezin) return 'gezinKoppel';   // al gekoppeld: code negeren
+  if ((GEZIN_KOPPEL || GEZIN_SLEUTEL) && !S.gezin) return 'gezinKoppel';   // al gekoppeld: code negeren
   if (S.gezin) sync().then(() => { if (!gezinToegang() && SCHERM !== 'gezinGesloten') go('gezinGesloten'); });
   return null;
 }
