@@ -1,5 +1,113 @@
 // Aoede-opnames (stemserver Op Niveau): tekst -> bestand + duur in seconden
 const STEMDUUR = {
+ "Oversteken.": {
+  "bestand": "z87.mp3",
+  "duur": 1.85
+ },
+ "Kijk goed. Wie gaat als eerste?": {
+  "bestand": "z88.mp3",
+  "duur": 3.62
+ },
+ "Kind B wil oversteken.": {
+  "bestand": "z89.mp3",
+  "duur": 1.97
+ },
+ "Hier is geen zebrapad. Auto A komt eraan.": {
+  "bestand": "z90.mp3",
+  "duur": 3.94
+ },
+ "A: de auto. Of B: het kind?": {
+  "bestand": "z91.mp3",
+  "duur": 5.06
+ },
+ "Het kind wacht tot de weg vrij is.": {
+  "bestand": "z92.mp3",
+  "duur": 2.38
+ },
+ "Kijk links, rechts en weer links. Dan steek je recht over.": {
+  "bestand": "z93.mp3",
+  "duur": 4.54
+ },
+ "Het zebrapad.": {
+  "bestand": "z94.mp3",
+  "duur": 1.54
+ },
+ "Auto A komt eraan.": {
+  "bestand": "z95.mp3",
+  "duur": 1.61
+ },
+ "Kind B wil oversteken op het zebrapad.": {
+  "bestand": "z96.mp3",
+  "duur": 3.02
+ },
+ "Het kind gaat eerst.": {
+  "bestand": "z97.mp3",
+  "duur": 1.73
+ },
+ "Op het zebrapad gaat de voetganger voor.": {
+  "bestand": "z98.mp3",
+  "duur": 2.86
+ },
+ "Kijk wel goed of de auto echt stopt.": {
+  "bestand": "z99.mp3",
+  "duur": 2.38
+ },
+ "Linksaf met je hand uit.": {
+  "bestand": "z73.mp3",
+  "duur": 2.33
+ },
+ "Kijk goed. Wie mag als eerste?": {
+  "bestand": "z74.mp3",
+  "duur": 3.38
+ },
+ "Fietser A wil linksaf en steekt de linkerhand uit.": {
+  "bestand": "z75.mp3",
+  "duur": 3.46
+ },
+ "Fietser B komt van de andere kant en gaat rechtdoor.": {
+  "bestand": "z76.mp3",
+  "duur": 3.26
+ },
+ "A: fietser A. Of B: fietser B?": {
+  "bestand": "z77.mp3",
+  "duur": 4.58
+ },
+ "Ga je linksaf? Dan laat je tegemoetkomend verkeer eerst gaan.": {
+  "bestand": "z78.mp3",
+  "duur": 4.46
+ },
+ "Fietser A wacht en gaat daarna.": {
+  "bestand": "z79.mp3",
+  "duur": 2.54
+ },
+ "Rechtsaf met je hand uit.": {
+  "bestand": "z80.mp3",
+  "duur": 1.9
+ },
+ "Fietser A wil rechtsaf en steekt de rechterhand uit.": {
+  "bestand": "z81.mp3",
+  "duur": 3.77
+ },
+ "Auto B komt van links en gaat rechtdoor.": {
+  "bestand": "z82.mp3",
+  "duur": 3.1
+ },
+ "A: fietser A. Of B: auto B?": {
+  "bestand": "z83.mp3",
+  "duur": 3.5
+ },
+ "Fietser A gaat eerst.": {
+  "bestand": "z84.mp3",
+  "duur": 1.94
+ },
+ "Voor auto B komt de fietser van rechts.": {
+  "bestand": "z85.mp3",
+  "duur": 3.17
+ },
+ "Toch steekt de fietser de hand uit. Zo weet de auto waar de fietser heen gaat.": {
+  "bestand": "z86.mp3",
+  "duur": 5.21
+ },
  "Haaientanden.": {
   "bestand": "z00.mp3",
   "duur": 1.18
