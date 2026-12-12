@@ -62,6 +62,8 @@ async function gezinKoppel(code) {
   S.naam = j.naam || S.naam; delete S.opnTest;
   if (j.staat) gezinNeemOver(j.staat);
   delete S.opnTest;
+  // nieuw op dit apparaat en nog geen niveau: begin bij de groep uit het startscherm (OPN_GROEP) of uit het ouderaccount
+  if (!j.staat && !S.instap) { const g = globalThis.OPN_GROEP || (/groep\s*(\d)/i.exec(String(j.klas || '')) || [])[1]; const i = Math.max(0, Math.min(9, (+g || 0) - 3)); if (+g >= 3) S.niveau = KLASSEN[i][1]; }
   if (j.steun) steunVanServer(j.steun);
   gezinStand(j.toegang); S.upd = Date.now(); bewaar(); _vuil = true;
   try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { }
@@ -69,7 +71,7 @@ async function gezinKoppel(code) {
 }
 function schGezinKoppel() {
   band('Ouderaccount', 'Koppel dit apparaat', 'Met de koppelcode uit het ouderportaal bewaar je je voortgang veilig, ook op andere apparaten.');
-  app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Koppelen</span><h2>Typ de koppelcode</h2><p class="zacht">Je ouder maakt de code in het ouderportaal. Hij is 15 minuten geldig.</p>' +
+  app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Koppelen</span><h2>Typ de koppelcode</h2><p class="zacht">Je ouder maakt de code in het ouderportaal. Hij is 7 dagen geldig.</p>' +
     '<input class="invoer" id="gzCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH" maxlength="12" value="' + esc(GEZIN_KOPPEL) + '">' +
     '<div class="rij" style="margin-top:12px"><button class="knop" id="gzStart">Koppelen</button>' + (S.naam ? '<button class="terug" id="gzTerug">← Terug</button>' : '') + '</div><div id="gzMelding"></div></div></div>';
   const doe = async () => {
@@ -78,6 +80,7 @@ function schGezinKoppel() {
     catch (e) { $('#gzMelding').innerHTML = '<div class="melding fout">' + esc(e.status === 429 ? 'Te vaak geprobeerd. Wacht een kwartiertje.' : e.message || 'Deze koppelcode klopt niet.') + '</div>'; b.disabled = false; }
   };
   $('#gzStart').onclick = doe; $('#gzCode').addEventListener('keydown', e => { if (e.key === 'Enter') doe(); });
+  if (GEZIN_KOPPEL && !S.gezin) setTimeout(doe, 60);   // koppellink of startscherm: meteen stil koppelen
   const t = $('#gzTerug'); if (t) t.onclick = () => go('home');
 }
 
@@ -125,7 +128,7 @@ function gezinStart() {
   if (!gezinAan()) return null;
   setInterval(() => { if (_vuil || outbox().length) sync(); }, 60000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') sync(); });
-  if (GEZIN_KOPPEL) return 'gezinKoppel';
+  if (GEZIN_KOPPEL && !S.gezin) return 'gezinKoppel';   // al gekoppeld: code negeren
   if (S.gezin) sync().then(() => { if (!gezinToegang() && SCHERM !== 'gezinGesloten') go('gezinGesloten'); });
   return null;
 }
