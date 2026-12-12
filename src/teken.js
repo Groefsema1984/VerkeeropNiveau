@@ -75,6 +75,8 @@ const BORDEN = {
   'autoweg': ['Autoweg (alleen voor motorvoertuigen die harder kunnen dan 60 km per uur)', 'aanwijzing', bordVierkant(`<g transform="translate(8 6) scale(.84)">${wit(PICTO.auto())}</g>`)],
   'autosnelweg': ['Autosnelweg', 'aanwijzing', bordVierkant(`<path d="M18 84 L40 30 M82 84 L60 30" stroke="#fff" stroke-width="8"/><path d="M50 44 L50 54 M50 64 L50 78" stroke="#fff" stroke-width="5"/><path d="M14 30 L86 30" stroke="#fff" stroke-width="10"/><path d="M22 30 L22 42 M78 30 L78 42" stroke="#fff" stroke-width="6"/>`)],
 };
+// officiële RVV-tekeningen (src/rvv.js) vervangen de eigen tekeningen
+if (typeof RVV !== "undefined") for (const k in RVV) if (BORDEN[k]) BORDEN[k][2] = RVV[k];
 const BORDSOORT = { verbod: 'Verbodsbord', gebod: 'Gebodsbord', waarschuwing: 'Waarschuwingsbord', voorrang: 'Voorrangsbord', aanwijzing: 'Aanwijzingsbord', parkeren: 'Parkeerbord', snelheid: 'Snelheidsbord' };
 function bordSvg(id, grootte) {
   const b = BORDEN[id]; if (!b) return '';
