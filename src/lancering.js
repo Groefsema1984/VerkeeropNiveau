@@ -31,13 +31,13 @@ function noodrem() {
 function foutenNu() { return Object.keys(S.w).filter(id => VRAGEN[id] && losseVraag(id) && S.w[id].f > 0 && stap(id) === 1 && S.w[id].r === 0 && !ldDicht(LD[VRAGEN[id].ld])); }
 function teHerhalen() { return Object.keys(S.w).filter(id => VRAGEN[id] && !VRAGEN[id].bij && isDue(id) && !ldDicht(LD[VRAGEN[id].ld])); }
 function startFouten(ids) {
-  ids = spreidVormen(schud(ids.filter(id => VRAGEN[id] && losseVraag(id))).slice(0, 10));
+  ids = spreidVormen(zonderTweelingen(schud(ids.filter(id => VRAGEN[id] && losseVraag(id)))).slice(0, 10));
   if (!ids.length) { toast('Er staan geen fouten klaar. Goed bezig!'); return; }
   R = { soort: 'oef', fouten: true, ld: null, lijst: ids, i: 0, antw: [], naam: 'Leer van je fouten' };
   go('spel');
 }
 function startHerhaal() {
-  const ids = spreidVormen(schud(teHerhalen()).slice(0, 10));
+  const ids = spreidVormen(zonderTweelingen(schud(teHerhalen())).slice(0, 10));
   if (!ids.length) { startFouten(foutenNu()); return; }
   R = { soort: 'oef', fouten: true, ld: null, lijst: ids, i: 0, antw: [], naam: 'Herhalen' };
   go('spel');
@@ -50,7 +50,8 @@ const INSTAP_BLOK = 4, INSTAP_BLOKKEN = 3;
 function instapBlok(n, al) {
   const per = DOMEINEN.map(([dm]) => schud([].concat(...ldVanNiveau(n).filter(l => l.d === dm).map(l => l.items)).filter(id => losseVraag(id) && !al.has(id)))).filter(p => p.length);
   const uit = []; let i = 0;
-  while (uit.length < INSTAP_BLOK && per.some(p => p.length)) { const p = per[i % per.length]; if (p.length) uit.push(p.shift()); i++; }
+  const eerder = [...al];
+  while (uit.length < INSTAP_BLOK && per.some(p => p.length)) { const p = per[i % per.length]; if (p.length) { const id = p.shift(); if (!heeftTweeling(id, eerder.concat(uit))) uit.push(id); } i++; }
   return spreidVormen(uit);
 }
 function startInstap() {

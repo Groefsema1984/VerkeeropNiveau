@@ -137,6 +137,28 @@ let STERWACHT = 0;
 function punten(n) { if (n <= 0) return; S.pt += n; S.meter += n; while (S.meter >= PER_STER) { S.meter -= PER_STER; S.sterren++; STERWACHT++; } bewaar(); }
 function rondeKlaar() { const d = vandaag(); S.dag[d] = (S.dag[d] || 0) + 1; if (S.dag[d] >= 3 && !S.missie[d]) { S.missie[d] = true; punten(30); setTimeout(() => toast('Dagmissie volbracht: +30 punten!'), 300); } bewaar(); sync(); }
 
+// ---------- tweelingvragen ----------
+// Vragen die hetzelfde vragen in een andere vorm (open, meerkeuze, waar/niet waar). Er komt er hooguit één van in
+// dezelfde oefenronde, toets, examen of instaptoets: anders verklapt de ene vraag het antwoord van de andere.
+// tests/inhoud.test.js zoekt nieuwe tweelingen en eist dat ze hier staan.
+const TWEELINGEN = [
+  ['1L1-c', '1L1-x2'], ['1L3-a', '1L3-film-zebrapad-n1'], ['1S2-c', '1S2-y1'], ['1F1-a', '1F1-x1'],
+  ['1B1-x2', '1B1-s-waarschuwing'], ['2B1-x3', '2B1-s-verbod'],
+  ['2F2-a', '2F2-y1', '2F2-film-linksaf-hand-n1'], ['2F2-d', '2F2-x3'],
+  ['3F1-c', '3F1-x2'], ['3S1-b', '3S1-film-dode-hoek-n3'], ['3S1-e', '3S1-film-dode-hoek-2-n3'],
+  ['5S2-b', '5S2-y2'], ['5B1-a', '5B1-x1'], ['5B1-d', '5B1-x2'], ['5F1-b', '5F1-x3', '5F1-y1'],
+  ['6M1-a', '6M1-x1'], ['6M1-c', '6S1-y3'], ['6M1-x2', '6M2-d'], ['6M2-e', '6M2-x1'], ['6M2-f', '6M2-x2'],
+  ['6S1-a', '6S1-x1'], ['6M3-a', '6M3-x2'], ['6M3-b', '6M3-x1'],
+];
+const TWEELING = {}; TWEELINGEN.forEach((g, i) => g.forEach(id => { TWEELING[id] = i; }));
+// de vraag zelf plus de vragen na een filmpje: die komen altijd mee
+function metNa(id) { return [id].concat((VRAGEN[id] && VRAGEN[id].na) || []); }
+// botst id met een tweeling die al in de lijst staat?
+function heeftTweeling(id, lijst) { const fam = new Set([].concat(...lijst.map(metNa)).filter(x => x in TWEELING).map(x => TWEELING[x]));
+  return metNa(id).some(x => x in TWEELING && fam.has(TWEELING[x]) && !lijst.includes(x)); }
+// laat van elke tweeling alleen de eerste staan
+function zonderTweelingen(ids) { const uit = []; for (const id of ids) if (!heeftTweeling(id, uit)) uit.push(id); return uit; }
+
 // ---------- adaptief kiezen ----------
 function gewicht(id) { const s = stap(id); if (s === 0) return 3; if (s === 1) return S.w[id].r === 0 && S.w[id].f ? 7 : 5; if (s === 2) return isDue(id) ? 5 : 1.2; return isDue(id) ? 4 : 0.4; }
 function kiesRonde(ids, n) {
@@ -148,7 +170,7 @@ function kiesRonde(ids, n) {
   const pool = ids.filter(id => toegestaan.has(id));
   const uit = []; let vorige = null;
   for (let i = 0; i < n; i++) {
-    let tot = 0; const w = pool.map(id => { let g = gewicht(id); if (id === vorige) g = 0; if (uit.filter(x => x === id).length >= (VRAGEN[id].t === 'film' ? 1 : 2)) g = 0; tot += g; return g; });
+    let tot = 0; const w = pool.map(id => { let g = gewicht(id); if (id === vorige) g = 0; if (uit.filter(x => x === id).length >= (VRAGEN[id].t === 'film' ? 1 : 2)) g = 0; if (g && heeftTweeling(id, uit)) g = 0; tot += g; return g; });
     if (!tot) break; let r = Math.random() * tot, k = 0; while (r > w[k] && k < pool.length - 1) { r -= w[k]; k++; }
     uit.push(pool[k]); vorige = pool[k];
   }
@@ -171,11 +193,11 @@ function spreidVormen(uit) {
 }
 // een proefexamen: vragen verdeeld over de leerdoelen van de gekozen niveaus
 function kiesExamen(ex) {
-  if (ex.matrijs) return schud([].concat(...Object.entries(ex.matrijs).map(([ld, n]) => schud(LD[ld].items.filter(losseVraag)).slice(0, n))));
+  if (ex.matrijs) { const uit = []; for (const [ld, n] of Object.entries(ex.matrijs)) { let k = 0; for (const id of schud(LD[ld].items.filter(losseVraag))) if (k < n && !heeftTweeling(id, uit)) { uit.push(id); k++; } } return schud(uit); }
   const lds = LEERDOELEN.filter(l => ex.uit.includes(l.n));
   const per = lds.map(l => schud(l.items.filter(losseVraag)));
   const uit = []; let i = 0;
-  while (uit.length < ex.aantal && per.some(p => p.length)) { const p = per[i % per.length]; if (p.length) uit.push(p.shift()); i++; }
+  while (uit.length < ex.aantal && per.some(p => p.length)) { const p = per[i % per.length]; if (p.length) { const id = p.shift(); if (!heeftTweeling(id, uit)) uit.push(id); } i++; }
   return schud(uit);
 }
 
