@@ -1,4 +1,4 @@
-const BOUW = '7070cb223c';
+const BOUW = '3f7123024d';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -973,6 +973,62 @@ if (typeof module !== 'undefined') module.exports = { FILMS, filmTijdlijn };
 
 // Aoede-opnames (stemserver Op Niveau): tekst -> bestand + duur in seconden
 const STEMDUUR = {
+ "Linksaf met je hand uit.": {
+  "bestand": "z73.mp3",
+  "duur": 2.33
+ },
+ "Kijk goed. Wie mag als eerste?": {
+  "bestand": "z74.mp3",
+  "duur": 3.38
+ },
+ "Fietser A wil linksaf en steekt de linkerhand uit.": {
+  "bestand": "z75.mp3",
+  "duur": 3.46
+ },
+ "Fietser B komt van de andere kant en gaat rechtdoor.": {
+  "bestand": "z76.mp3",
+  "duur": 3.26
+ },
+ "A: fietser A. Of B: fietser B?": {
+  "bestand": "z77.mp3",
+  "duur": 4.58
+ },
+ "Ga je linksaf? Dan laat je tegemoetkomend verkeer eerst gaan.": {
+  "bestand": "z78.mp3",
+  "duur": 4.46
+ },
+ "Fietser A wacht en gaat daarna.": {
+  "bestand": "z79.mp3",
+  "duur": 2.54
+ },
+ "Rechtsaf met je hand uit.": {
+  "bestand": "z80.mp3",
+  "duur": 1.9
+ },
+ "Fietser A wil rechtsaf en steekt de rechterhand uit.": {
+  "bestand": "z81.mp3",
+  "duur": 3.77
+ },
+ "Auto B komt van links en gaat rechtdoor.": {
+  "bestand": "z82.mp3",
+  "duur": 3.1
+ },
+ "A: fietser A. Of B: auto B?": {
+  "bestand": "z83.mp3",
+  "duur": 3.5
+ },
+ "Fietser A gaat eerst.": {
+  "bestand": "z84.mp3",
+  "duur": 1.94
+ },
+ "Voor auto B komt de fietser van rechts.": {
+  "bestand": "z85.mp3",
+  "duur": 3.17
+ },
+ "Toch steekt de fietser de hand uit. Zo weet de auto waar de fietser heen gaat.": {
+  "bestand": "z86.mp3",
+  "duur": 5.21
+ },
  "Haaientanden.": {
   "bestand": "z00.mp3",
   "duur": 1.18
