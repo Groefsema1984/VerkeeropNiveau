@@ -1,6 +1,6 @@
 /* ===== Oefenen, toetsen, proefexamens, uitslag en ouderhoek ===== */
 function startRonde(ld, soort) {
-  const lijst = soort === 'toets' ? schud(ld.items.filter(losseVraag)).slice(0, 12) : kiesRonde(ld.items, 10);
+  const lijst = soort === 'toets' ? zonderTweelingen(schud(ld.items.filter(losseVraag))).slice(0, 12) : kiesRonde(ld.items, 10);
   R = { soort, ld, lijst, i: 0, antw: [], naam: (soort === 'toets' ? 'Toets: ' : '') + ld.naam };
   go('spel');
 }
