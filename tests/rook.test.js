@@ -12,9 +12,9 @@ const foto = (p, naam, vol) => p.screenshot({ path: path.join(MAP, naam + '.png'
       const p = await b.newPage({ viewport: { width: breed, height: 900 } }); await p.addInitScript(() => { window.GEZIN_URL = ''; }); // ouderomgeving uit: oefenen zonder koppeling
       await p.route('**/functions/v1/stem', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":false}' })); // stemserver niet echt aanroepen
       p.on('pageerror', e => fouten.push(breed + ': ' + e.message)); p.on('console', m => { if (m.type() === 'error') fouten.push(breed + ': ' + m.text()); });
-      await p.goto('http://localhost:' + POORT + '/'); await p.waitForSelector('#nm');
+      await p.goto('http://localhost:' + POORT + '/'); await p.waitForSelector('#kl');
       await foto(p, breed + '-1-welkom');
-      await p.fill('#nm', 'Test'); await p.selectOption('#kl', '3'); await p.click('#ok'); await p.waitForTimeout(300);
+      await p.selectOption('#kl', '3'); await p.click('#ok'); await p.waitForTimeout(300);
       await foto(p, breed + '-2-dashboard', true);
       await p.click('[data-n="3"]'); await p.waitForTimeout(200); await foto(p, breed + '-3-niveau', true);
       for (const ld of ['3V1', '1L2', '3B1']) {
