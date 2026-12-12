@@ -124,7 +124,7 @@ const EXTRA = {
     { k: 'y4', t: 'wn', v: 'Drugs en sommige medicijnen kunnen je rijgedrag ook slechter maken.', a: true, u: 'Niet alleen alcohol. Ook drugs en sommige medicijnen maken je trager of suf.' },
   ],
   '5S3': [
-    { k: 'y1', t: 'in', v: 'Welk nummer bel je bij een ongeluk met gewonden?', a: ['112'], getal: true, u: '112 is het alarmnummer voor spoed: politie, ambulance en brandweer.' },
+    { k: 'y1', t: 'wn', v: 'Na een klein ongeluk zonder gewonden en zonder gevaar bel je 112.', a: false, u: 'Niet waar. 112 is alleen voor spoed: gewonden, brand of gevaar. Zonder spoed bel je de politie op 0900-8844.' },
     { k: 'y2', t: 'mm', v: 'Wat vertel je als je 112 belt? Kies alles wat klopt.', o: ['Waar het ongeluk is', 'Wat er is gebeurd', 'Hoeveel gewonden er zijn', 'Hoe laat je thuis moet zijn'], a: [0, 1, 2], u: 'Zeg waar je bent, wat er is gebeurd en hoeveel mensen gewond zijn. Volg dan de vragen.' },
     { k: 'y3', t: 'wn', v: 'Een gewonde verplaats je alleen als het daar gevaarlijk is.', a: true, u: 'Verplaats een gewonde niet, tenzij hij daar gevaar loopt. Bijvoorbeeld midden op een drukke weg.' },
     { k: 'y4', t: 'mk', v: 'Iemand is gevallen en heeft pijn aan zijn been. Wat doe je eerst?', o: ['Kijken of het veilig is', 'Hem meteen laten opstaan', 'Snel verder fietsen'], a: 0, u: 'Eerst je eigen veiligheid en die van de gewonde. Daarna help je of bel je hulp.' },

@@ -110,3 +110,25 @@ console.log('kerndoelen: ' + A.LEERDOELEN.length + ' leerdoelen gekoppeld');
   const q = Object.values(A.VRAGEN).filter(q => !q.bij && q.t !== 'film'), mk = q.filter(q => (q.t || 'mk') === 'mk').length;
   assert.ok(mk / q.length <= 0.45, 'meerkeuze ' + mk + ' van ' + q.length);
   console.log('meerkeuze: ' + mk + ' van ' + q.length + ' (' + Math.round(100 * mk / q.length) + '%, max 45%)'); }
+
+// tweelingvragen: dezelfde vraag in een andere vorm (bv. open "2" en meerkeuze "twee seconden") mag niet samen in één
+// ronde, toets of examen. Zoekt vragen op hetzelfde niveau met bijna dezelfde tekst en hetzelfde antwoord; die moeten in TWEELINGEN staan.
+{
+  const Q = Object.values(A.VRAGEN).filter(q => q.t !== 'film' && !q.beeld); // met een tekening is het een andere situatie
+  const stop = new Set(['wat', 'welke', 'hoe', 'het', 'een', 'van', 'jij', 'bij', 'voor', 'met', 'dit', 'die', 'dat', 'zijn', 'wordt']);
+  const woorden = q => new Set(String(q.v + ' ' + (q.sub || '')).toLowerCase().replace(/[^a-zà-ÿ0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 2 && !stop.has(w)));
+  const ant = q => { const t = q.t || 'mk'; if (t === 'in') return [].concat(q.a).map(x => String(x).toLowerCase()); if (t === 'mk') return [String(q.o[q.a]).toLowerCase()]; if (t === 'mm') return q.a.map(i => String(q.o[i]).toLowerCase()); return []; };
+  const cijfer = x => x.replace(/\D/g, '');
+  const W = new Map(Q.map(q => [q.id, woorden(q)])), missen = [];
+  for (let i = 0; i < Q.length; i++) for (let j = i + 1; j < Q.length; j++) { const a = Q[i], b = Q[j];
+    if (a.ld[0] !== b.ld[0] || (a.t || 'mk') === (b.t || 'mk') && a.v !== b.v) continue;
+    const wa = W.get(a.id), wb = W.get(b.id); let n = 0; wa.forEach(w => wb.has(w) && n++);
+    const sim = n / Math.max(1, Math.min(wa.size, wb.size)), aa = ant(a), ab = ant(b);
+    const zelfde = aa.some(x => ab.some(y => x === y || cijfer(x) && cijfer(x) === cijfer(y)));
+    if ((sim >= 0.6 && zelfde || sim === 1 && a.v === b.v && (a.t || 'mk') === 'mm') && A.TWEELING[a.id] !== A.TWEELING[b.id] || (sim >= 0.6 && zelfde && !(a.id in A.TWEELING))) missen.push(a.id + ' + ' + b.id); }
+  assert.deepStrictEqual(missen, [], 'tweelingvragen niet in TWEELINGEN (src/motor.js): ' + missen.join(', '));
+  for (const g of A.TWEELINGEN) { g.forEach(id => assert.ok(A.VRAGEN[id], 'TWEELINGEN: onbekende vraag ' + id));
+    assert.strictEqual(A.zonderTweelingen(g).length, 1, 'zonderTweelingen laat er één over: ' + g.join(', ')); }
+  for (const ex of Object.values(A.EXAMENS)) for (let k = 0; k < 30; k++) { const l = A.kiesExamen(ex), f = l.filter(id => id in A.TWEELING).map(id => A.TWEELING[id]);
+    assert.strictEqual(new Set(f).size, f.length, 'proefexamen met tweelingvragen'); }
+  console.log('tweelingvragen: ' + A.TWEELINGEN.length + ' groepen, nooit samen in toets of examen'); }
