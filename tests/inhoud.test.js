@@ -47,9 +47,9 @@ const films = V.filter(q => q.t === 'film');
 assert.ok(films.length >= 12, 'te weinig filmvragen: ' + films.length);
 for (const q of films) {
   const F = A.FILMS[q.film], r = A.voorrangVolgorde(Object.assign({}, F.kruis, { wie: F.wie }));
-  // zonder vaste volgorde rekent de voorrangsmotor het antwoord uit; met lichten of een dode hoek staat het vast in de film
+  // zonder vaste volgorde rekent de voorrangsmotor het antwoord uit; met lichten, een dode hoek of een voetganger staat het vast in de film
   if (!F.volgorde) assert.strictEqual(F.opties[q.a][0], r.volgorde[0].l, q.id + ': antwoord klopt niet met de voorrangsmotor');
-  else { assert.strictEqual(F.opties[q.a][0], F.goed || F.volgorde[0], q.id + ': antwoord'); assert.ok(F.kruis.lichten || F.wie.some(w => w.soort === 'vrachtwagen'), q.id + ': vaste volgorde zonder reden');
+  else { assert.strictEqual(F.opties[q.a][0], F.goed || F.volgorde[0], q.id + ': antwoord'); assert.ok(F.kruis.lichten || F.wie.some(w => w.soort === 'vrachtwagen' || w.soort === 'voetganger'), q.id + ': vaste volgorde zonder reden');
     if (F.kruis.lichten) assert.ok(F.volgorde.every((l, i) => !i || F.kruis.lichten[F.wie.find(w => w.l === l).van] !== 'groen' || F.kruis.lichten[F.wie.find(w => w.l === F.volgorde[i - 1]).van] === 'groen'), q.id + ': groen moet eerst'); }
   assert.ok(F.antwoord.includes(F.opties[q.a][1].toLowerCase().replace(/^de /, '')) || F.antwoord.toLowerCase().includes(F.opties[q.a][1].toLowerCase()), q.id + ': antwoordtekst noemt de verkeerde');
   assert.strictEqual(q.na.length, 3, q.id + ': geen 3 vragen erna');

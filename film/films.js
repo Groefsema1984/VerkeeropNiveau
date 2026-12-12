@@ -228,6 +228,52 @@ const FILMS = {
       { t: 'in', v: 'Je gaat rechtsaf. Welke hand steek je uit? Typ links of rechts.', a: ['rechts', 'rechter', 'rechterhand', 'je rechterhand', 'mijn rechterhand'], getal: false, u: 'Rechtsaf? Dan steek je je rechterhand uit.' },
     ],
   },
+  'oversteken': {
+    ld: '1L2', les: 'Oversteken', groep: 'Groep 3 – 4',
+    titel: 'Oversteken', ondertitel: 'Kijk goed. Wie gaat als eerste?',
+    kruis: { soort: 'gelijk' },
+    wie: [{ l: 'A', soort: 'auto', kleur: '#2F6FB3', van: 'z', naar: 'rd', stop: 262 }, { l: 'B', soort: 'voetganger', kleur: '#E0322F', van: 'o', naar: 'rd', stop: 214, x: 83 }],
+    volgorde: ['A', 'B'], goed: 'A', // geen zebrapad: het kind wacht tot de weg vrij is
+    intro: ['Geen zebrapad', 'Kind B wil oversteken. Auto A komt eraan.'],
+    vraag: 'Wie gaat als eerste?', opties: [['A', 'De auto'], ['B', 'Het kind']],
+    antwoord: 'De auto gaat eerst', regel: ['Wacht tot de weg vrij is.', 'Kijk links, rechts en weer links. Is de weg vrij? Steek dan recht over.'],
+    hint: { soort: 'geen' },
+    zeg: {
+      titel: ['Oversteken.', 'Kijk goed. Wie gaat als eerste?'],
+      kijk: ['Kind B wil oversteken.', 'Hier is geen zebrapad. Auto A komt eraan.'],
+      vraag: VRAAG_AB('de auto', 'het kind'),
+      antwoord: ['De auto gaat eerst.', 'Het kind wacht tot de weg vrij is.', 'Kijk links, rechts en weer links. Dan steek je recht over.'],
+      eind: ['Nu jij! Drie vragen over dit filmpje.'],
+    },
+    na: [
+      { t: 'mk', v: 'Hoe steek je de straat over?', o: ['Recht over, in één keer', 'Schuin over de weg', 'Rennend tussen auto\'s door'], a: 0, u: 'Steek recht over. Dan ben je zo snel mogelijk aan de overkant.' },
+      { t: 'wn', v: 'In het filmpje wachtte het kind tot de auto voorbij was.', a: true, u: 'Ja. Er was geen zebrapad. Dus wacht je tot de weg vrij is.' },
+      { t: 'volg', v: 'Zet in de goede volgorde: zo kijk je voor je oversteekt.', o: ['Kijk naar links', 'Kijk naar rechts', 'Kijk weer naar links'], u: 'Links, rechts en weer links. Dan weet je zeker dat de weg vrij is.' },
+    ],
+  },
+  'zebrapad': {
+    ld: '1L3', les: 'Zebrapad', groep: 'Groep 3 – 4',
+    titel: 'Het zebrapad', ondertitel: 'Kijk goed. Wie mag als eerste?',
+    kruis: { soort: 'gelijk', zebra: ['z'] },
+    wie: [{ l: 'A', soort: 'auto', kleur: '#2F6FB3', van: 'z', naar: 'rd', stop: 262 }, { l: 'B', soort: 'voetganger', kleur: '#E0322F', van: 'o', naar: 'rd', stop: 214, x: 83 }],
+    volgorde: ['B', 'A'], goed: 'B', // op het zebrapad laat de auto de voetganger voorgaan
+    intro: ['Een zebrapad', 'Auto A komt eraan. Kind B wil oversteken op het zebrapad.'],
+    vraag: 'Wie mag als eerste?', opties: [['A', 'De auto'], ['B', 'Het kind']],
+    antwoord: 'Het kind gaat eerst', regel: ['Op het zebrapad gaat de voetganger voor.', 'De auto stopt. Maar kijk wel goed of de auto echt stopt.'],
+    hint: { soort: 'zebra', arm: 'z' },
+    zeg: {
+      titel: ['Het zebrapad.', 'Kijk goed. Wie mag als eerste?'],
+      kijk: ['Auto A komt eraan.', 'Kind B wil oversteken op het zebrapad.'],
+      vraag: VRAAG_AB('de auto', 'het kind'),
+      antwoord: ['Het kind gaat eerst.', 'Op het zebrapad gaat de voetganger voor.', 'Kijk wel goed of de auto echt stopt.'],
+      eind: ['Nu jij! Drie vragen over dit filmpje.'],
+    },
+    na: [
+      { t: 'wn', v: 'Op het zebrapad moet de auto stoppen voor wie oversteekt.', a: true, u: 'Ja. Op het zebrapad laat de auto de voetganger voorgaan.' },
+      { t: 'mk', v: 'Je wilt oversteken op het zebrapad. Wat doe je eerst?', o: ['Kijken of de auto echt stopt', 'Snel de weg op rennen', 'Je ogen dichtdoen'], a: 0, u: 'Kijk eerst of de auto echt stopt. Pas dan steek je over.' },
+      { t: 'volg', v: 'Zet in de goede volgorde: oversteken op het zebrapad.', o: ['Stop bij de stoeprand', 'Kijk of de auto stopt', 'Steek recht over'], u: 'Eerst stoppen, dan kijken, dan recht oversteken.' },
+    ],
+  },
   'dode-hoek': {
     ld: '3S1', les: 'De dode hoek', groep: 'Groep 7',
     titel: 'De dode hoek', ondertitel: 'Waar wacht je het veiligst?',

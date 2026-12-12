@@ -1,5 +1,57 @@
 // Aoede-opnames (stemserver Op Niveau): tekst -> bestand + duur in seconden
 const STEMDUUR = {
+ "Oversteken.": {
+  "bestand": "z87.mp3",
+  "duur": 1.85
+ },
+ "Kijk goed. Wie gaat als eerste?": {
+  "bestand": "z88.mp3",
+  "duur": 3.62
+ },
+ "Kind B wil oversteken.": {
+  "bestand": "z89.mp3",
+  "duur": 1.97
+ },
+ "Hier is geen zebrapad. Auto A komt eraan.": {
+  "bestand": "z90.mp3",
+  "duur": 3.94
+ },
+ "A: de auto. Of B: het kind?": {
+  "bestand": "z91.mp3",
+  "duur": 5.06
+ },
+ "Het kind wacht tot de weg vrij is.": {
+  "bestand": "z92.mp3",
+  "duur": 2.38
+ },
+ "Kijk links, rechts en weer links. Dan steek je recht over.": {
+  "bestand": "z93.mp3",
+  "duur": 4.54
+ },
+ "Het zebrapad.": {
+  "bestand": "z94.mp3",
+  "duur": 1.54
+ },
+ "Auto A komt eraan.": {
+  "bestand": "z95.mp3",
+  "duur": 1.61
+ },
+ "Kind B wil oversteken op het zebrapad.": {
+  "bestand": "z96.mp3",
+  "duur": 3.02
+ },
+ "Het kind gaat eerst.": {
+  "bestand": "z97.mp3",
+  "duur": 1.73
+ },
+ "Op het zebrapad gaat de voetganger voor.": {
+  "bestand": "z98.mp3",
+  "duur": 2.86
+ },
+ "Kijk wel goed of de auto echt stopt.": {
+  "bestand": "z99.mp3",
+  "duur": 2.38
+ },
  "Linksaf met je hand uit.": {
   "bestand": "z73.mp3",
   "duur": 2.33

@@ -82,6 +82,7 @@ function pad(w, p) {
   if (w.opRotonde) return ring(w.hoek || 128, 18, p, .65);
   if (F.kruis.soort === 'rotonde') { const ye = 150 + Math.sqrt(52 * 52 - (x0 - 150) ** 2), ae = Math.atan2(ye - 150, x0 - 150) * 180 / Math.PI;
     if (p < .2) return [x0, y0 - (y0 - ye) * p / .2, 0]; const [x, y, h] = ring(ae, 18, (p - .2) / .8, .55); return [x, y, h]; }
+  if (w.soort === 'voetganger') return [x0, y0 - p * 125, 0]; // lopen: rustig de straat over, blijft aan de overkant staan
   if (w.naar !== 'l' && w.naar !== 'r') return [x0, y0 - p * 420, 0];
   const ty = w.naar === 'l' ? 300 - x0 : x0, ex = w.naar === 'l' ? 150 - 30 : x0 + 30, uit = w.naar === 'l' ? -1 : 1;
   const P = [[x0, y0], [x0, ty], [ex, ty]], q = 0.5; // eerste helft van de rit is de bocht
@@ -102,7 +103,7 @@ function wie(w, y, gloed, p) {
   if (gloed) s += `<circle r="${w.soort === 'fiets' ? 26 : 34}" fill="rgba(46,156,106,${.25 * gloed})" stroke="#2E9C6A" stroke-width="${2.5 * gloed}"/>`;
   // richting aangeven: arm uit naar links of rechts tot halverwege de bocht
   const d = w.arm === 'l' ? -1 : 1, arm = w.arm && p < .25 ? `<path d="M${d * 4} 1 L${d * 15} 0" stroke="#1b1f2a" stroke-width="4.6" stroke-linecap="round"/><path d="M${d * 4} 1 L${d * 15} 0" stroke="#f1c9a5" stroke-width="2.8" stroke-linecap="round"/>` : '';
-  s += `<g filter="url(#schaduw)" transform="scale(${w.soort === 'fiets' ? 1.5 : 1.1})">${voertuig(w.soort, w.kleur)}${arm}</g></g></g>`;
+  s += `<g filter="url(#schaduw)" transform="scale(${w.soort === 'fiets' ? 1.5 : w.soort === 'voetganger' ? 2 : 1.1})">${voertuig(w.soort, w.kleur)}${arm}</g></g></g>`;
   const [lx, ly] = draai(x + (w.soort === 'fiets' ? (w.arm === 'r' ? -20 : 20) : -26), yy + 4, rot);
   if (w.geenLabel) return s;
   return s + `<g transform="translate(${lx} ${ly}) scale(1.15) translate(${-lx} ${-ly})">${labelSvg(w.l, lx, ly)}</g>`;
@@ -116,6 +117,8 @@ function hint(o) {
     return `<g opacity="${o}"><circle cx="${gx}" cy="${gy}" r="15" fill="rgba(46,156,106,.25)" stroke="#2E9C6A" stroke-width="3"/><rect x="${lx - 30}" y="${ly - 9.5}" width="60" height="19" rx="9.5" fill="#2E9C6A"/><text x="${lx}" y="${ly + 4}" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="10.5" fill="#fff">hand uit</text></g>`; }
   if (F.hint.soort === 'rechts') { const w = F.wie.find(x => x.l === F.hint.van), r = RICHTING[w.van], [lx, ly] = draai(262, 200, r);
     return `<g opacity="${o}"><g transform="rotate(${r} 150 150)"><path d="M184 200 H222" stroke="#2E9C6A" stroke-width="4" stroke-linecap="round"/><path d="M220 192 L232 200 L220 208 Z" fill="#2E9C6A"/></g><rect x="${lx - 22}" y="${ly - 8.5}" width="44" height="17" rx="8.5" fill="#2E9C6A"/><text x="${lx}" y="${ly + 4}" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="10.5" fill="#fff">rechts</text></g>`; }
+  if (F.hint.soort === 'zebra') { const r = RICHTING[F.hint.arm], [lx, ly] = draai(66, 217, r);
+    return `<g opacity="${o}"><g transform="rotate(${r} 150 150)"><rect x="108" y="202" width="84" height="30" rx="6" fill="rgba(46,156,106,.2)" stroke="#2E9C6A" stroke-width="3"/></g><rect x="${lx - 34}" y="${ly - 9.5}" width="68" height="19" rx="9.5" fill="#2E9C6A"/><text x="${lx}" y="${ly + 4}" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="10.5" fill="#fff">zebrapad</text></g>`; }
   if (F.hint.soort === 'haaientanden') { const r = RICHTING[F.hint.arm], dy = F.hint.dy || 0, [lx, ly] = draai(250, 200 + dy, r);
     return `<g opacity="${o}"><g transform="rotate(${r} 150 150)"><rect x="149" y="${192 + dy}" width="44" height="15" rx="7" fill="rgba(46,156,106,.25)" stroke="#2E9C6A" stroke-width="2.5"/></g><rect x="${lx - 43}" y="${ly - 9.5}" width="86" height="19" rx="9.5" fill="#2E9C6A"/><text x="${lx}" y="${ly + 4}" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="10.5" fill="#fff">haaientanden</text></g>`; }
   return '';
