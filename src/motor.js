@@ -146,9 +146,11 @@ const TWEELINGEN = [
   ['1B1-x2', '1B1-s-waarschuwing'], ['2B1-x3', '2B1-s-verbod'],
   ['2F2-a', '2F2-y1', '2F2-film-linksaf-hand-n1'], ['2F2-d', '2F2-x3'],
   ['3F1-c', '3F1-x2'], ['3S1-b', '3S1-film-dode-hoek-n3'], ['3S1-e', '3S1-film-dode-hoek-2-n3'],
-  ['5S2-b', '5S2-y2'], ['5B1-a', '5B1-x1'], ['5B1-d', '5B1-x2'], ['5F1-b', '5F1-x3', '5F1-y1'],
+  ['5S2-b', '5S2-y2'], ['5B1-a', '5B1-x1'], ['5B1-d', '5B1-x2'], ['5F1-b', '5F1-x3', '5F1-y1', '5F1-y3'],
   ['6M1-a', '6M1-x1'], ['6M1-c', '6S1-y3'], ['6M1-x2', '6M2-d'], ['6M2-e', '6M2-x1'], ['6M2-f', '6M2-x2'],
   ['6S1-a', '6S1-x1'], ['6M3-a', '6M3-x2'], ['6M3-b', '6M3-x1'],
+  ['2F1-c', '2F1-x2', '2S1-y3'], ['2S1-x2', '2S1-y2'], ['3F1-d', '3F1-y3'], ['5F1-x1', '5F1-y2'],
+  ['5S2-e', '5S2-x2'], ['6M1-f', '6M1-x3'],
 ];
 const TWEELING = {}; TWEELINGEN.forEach((g, i) => g.forEach(id => { TWEELING[id] = i; }));
 // de vraag zelf plus de vragen na een filmpje: die komen altijd mee
@@ -162,15 +164,16 @@ function zonderTweelingen(ids) { const uit = []; for (const id of ids) if (!heef
 // ---------- adaptief kiezen ----------
 function gewicht(id) { const s = stap(id); if (s === 0) return 3; if (s === 1) return S.w[id].r === 0 && S.w[id].f ? 7 : 5; if (s === 2) return isDue(id) ? 5 : 1.2; return isDue(id) ? 4 : 0.4; }
 function kiesRonde(ids, n) {
-  // hooguit 5 nieuwe vragen tegelijk; een vraag komt hooguit 2 keer in een ronde (een filmpje 1 keer, met zijn 3 vragen erna)
+  // hooguit 10 vragen die nog bezig of nieuw zijn; elke vraag hooguit 1 keer in een ronde (Sander 12-12: dezelfde vraag steeds
+  // opnieuw voelt als herhaling). Zijn er te weinig vragen, dan wordt de ronde korter.
   ids = ids.filter(id => !VRAGEN[id].bij);
   const bezig = ids.filter(id => stap(id) === 1).length;
-  const nieuw = ids.filter(id => stap(id) === 0); const ruimte = Math.max(2, 5 - bezig);
+  const nieuw = ids.filter(id => stap(id) === 0); const ruimte = Math.max(4, 10 - bezig);
   const toegestaan = new Set(ids.filter(id => stap(id) !== 0).concat(schud(nieuw).slice(0, ruimte)));
   const pool = ids.filter(id => toegestaan.has(id));
   const uit = []; let vorige = null;
   for (let i = 0; i < n; i++) {
-    let tot = 0; const w = pool.map(id => { let g = gewicht(id); if (id === vorige) g = 0; if (uit.filter(x => x === id).length >= (VRAGEN[id].t === 'film' ? 1 : 2)) g = 0; if (g && heeftTweeling(id, uit)) g = 0; tot += g; return g; });
+    let tot = 0; const w = pool.map(id => { let g = gewicht(id); if (id === vorige) g = 0; if (uit.includes(id)) g = 0; if (g && heeftTweeling(id, uit)) g = 0; tot += g; return g; });
     if (!tot) break; let r = Math.random() * tot, k = 0; while (r > w[k] && k < pool.length - 1) { r -= w[k]; k++; }
     uit.push(pool[k]); vorige = pool[k];
   }
@@ -184,8 +187,10 @@ function spreidVormen(uit) {
   const zoek = (maxMk) => { const r = [], over = uit.slice(); let stappen = 0;
     const stap = () => { if (!over.length) return true; if (++stappen > 5000) return false;
       const n = r.length, rij = n >= maxMk && r.slice(-maxMk).every(mk);
+      const geprobeerd = new Set();
       for (let k = 0; k < over.length; k++) { const id = over[k];
         if (id === r[n - 1] || (rij && mk(id)) || over.indexOf(id) !== k) continue;
+        if (r.indexOf(id) < 0 && over.filter(x => x === id).length === 1) { if (geprobeerd.has(mk(id))) continue; geprobeerd.add(mk(id)); }
         r.push(id); over.splice(k, 1); if (stap()) return true; over.splice(k, 0, id); r.pop(); }
       return false; };
     return stap() ? r : null; };

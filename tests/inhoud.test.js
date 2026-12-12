@@ -121,7 +121,7 @@ console.log('kerndoelen: ' + A.LEERDOELEN.length + ' leerdoelen gekoppeld');
   const cijfer = x => x.replace(/\D/g, '');
   const W = new Map(Q.map(q => [q.id, woorden(q)])), missen = [];
   for (let i = 0; i < Q.length; i++) for (let j = i + 1; j < Q.length; j++) { const a = Q[i], b = Q[j];
-    if (a.ld[0] !== b.ld[0] || (a.t || 'mk') === (b.t || 'mk') && a.v !== b.v) continue;
+    if (a.ld[0] !== b.ld[0]) continue;
     const wa = W.get(a.id), wb = W.get(b.id); let n = 0; wa.forEach(w => wb.has(w) && n++);
     const sim = n / Math.max(1, Math.min(wa.size, wb.size)), aa = ant(a), ab = ant(b);
     const zelfde = aa.some(x => ab.some(y => x === y || cijfer(x) && cijfer(x) === cijfer(y)));

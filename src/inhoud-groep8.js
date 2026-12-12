@@ -51,5 +51,15 @@ const GROEP8 = {
     { k: 'z5', t: 'volg', v: 'Wat gaat voor? Zet in de goede volgorde, van belangrijkst naar minst belangrijk.', o: ['Wat een agent aangeeft', 'Verkeerslichten', 'Verkeersborden', 'De gewone verkeersregels'], u: 'Agent, lichten, borden, regels. Staat het licht op groen, maar geeft de agent stop? Dan stop je.' },
     { k: 'z6', t: 'wn', v: 'Een ambulance met zwaailicht en sirene laat je altijd voorgaan.', a: true, u: 'Een ambulance, brandweer of politie met zwaailicht en sirene laat je altijd voorgaan. Maak ruimte.' },
   ],
+  // klas 3-4: snorfiets, bromfiets en rijbewijs AM had maar 12 vragen (Sander 12-12: steeds dezelfde vraag)
+  '6M1': [
+    { k: 'z1', t: 'wn', v: 'Staat er een bord fiets- en bromfietspad? Dan moet je met je brommer over dat pad.', a: true, u: 'Waar. Het blauwe bord met fiets en brommer betekent: hier moeten fietsers en brommers rijden.' },
+    { k: 'z2', t: 'wn', v: 'Heeft je brommer een duozitting? Dan mag er iemand achterop. Die draagt ook een helm.', a: true, u: 'Waar. Op een brommer draagt ook de passagier een helm.' },
+    { k: 'z3', t: 'wn', v: 'Je mag je brommer opvoeren, zodat hij harder kan.', a: false, u: 'Niet waar. Opvoeren is verboden. Een brommer mag niet harder kunnen dan de wet toestaat.' },
+    { k: 'z4', t: 'mm', v: 'Je gaat op je brommer naar school. Wat moet? Kies alles wat klopt.', o: ['Je rijbewijs bij je hebben', 'Een helm op', 'Een fietsbel op je stuur', 'Een reflecterend hesje aan'], a: [0, 1], u: 'Je rijbewijs heb je bij je en je draagt een helm. Een bel of hesje is niet verplicht.' },
+    { k: 'z5', t: 'volg', v: 'Zet in de goede volgorde: zo krijg je je rijbewijs AM.', o: ['Het theorie-examen halen', 'Het praktijkexamen halen', 'Je rijbewijs aanvragen bij de gemeente'], u: 'Eerst theorie, dan het praktijkexamen. Daarna vraag je je rijbewijs aan bij de gemeente.' },
+    { k: 'z6', t: 'wn', v: 'Op je brommer mag je je telefoon niet in je hand houden.', a: true, u: 'Waar. Een telefoon vasthouden mag niet, ook niet op een fiets of brommer.' },
+    { k: 'z7', t: 'wn', v: 'Een brommer heeft een kenteken nodig.', a: true, u: 'Waar. Een bromfiets heeft een geel kenteken, een snorfiets een blauw.' },
+  ],
 };
 for (const [ld, lijst] of Object.entries(GROEP8)) VARIA[ld] = (VARIA[ld] || []).concat(lijst);
