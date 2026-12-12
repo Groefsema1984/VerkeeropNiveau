@@ -1,4 +1,4 @@
-const BOUW = 'e02ee18a5e';
+const BOUW = 'f993019805';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -2392,8 +2392,9 @@ function nlDatum(d) { try { return new Date(d + 'T12:00').toLocaleDateString('nl
 
 // ---------- welkom ----------
 const KLASSEN = [['Groep 3', 1], ['Groep 4', 1], ['Groep 5', 2], ['Groep 6', 2], ['Groep 7', 3], ['Groep 8', 4], ['Klas 1', 5], ['Klas 2', 5], ['Klas 3', 6], ['Klas 4', 6]];
-// keuzelijst groep of klas: begint op "Kies", waarde = plek in KLASSEN (groep 3 en 4 hebben hetzelfde niveau)
-function klasKeuze() { return '<select class="invoer" id="kl" style="text-align:center" aria-label="Groep of klas"><option value="" selected disabled>Kies</option>' + KLASSEN.map(([k], i) => '<option value="' + i + '">' + k + '</option>').join('') + '</select>'; }
+// keuzelijst groep of klas: begint op "Kies", waarde = plek in KLASSEN (groep 3 en 4 hebben hetzelfde niveau).
+// Komt de groep uit de app (OPN_GROEP 3-14, zie opnapp.js), dan staat die al klaar.
+function klasKeuze() { const vk = globalThis.OPN_GROEP ? Math.max(0, Math.min(9, OPN_GROEP - 3)) : -1; return '<select class="invoer" id="kl" style="text-align:center" aria-label="Groep of klas"><option value=""' + (vk < 0 ? ' selected' : '') + ' disabled>Kies</option>' + KLASSEN.map(([k], i) => '<option value="' + i + '"' + (i === vk ? ' selected' : '') + '>' + k + '</option>').join('') + '</select>'; }
 function klasNiveau() { const v = $('#kl').value; if (v === '') { $('#kl').focus(); toast('Kies eerst je groep of klas.'); return 0; } return KLASSEN[+v][1]; }
 function schWelkom() {
   if (gezinAan() && !S.gezin) { schWelkomAccount(); return; }
@@ -3177,6 +3178,13 @@ function opnSlimBalk() {
     b.href = klaarUrl(); b.style.pointerEvents = 'auto'; b.style.opacity = '1';
   }
 }
+
+// Groep uit de app: op-niveau.nl/app geeft ?groep= mee, alleen een getal 3-14 (3-8 = groep 3-8, 9-14 = klas 1-6).
+// Het vak kiest daarmee zelf de groep voor als die nog niet bekend is. Er wordt niets anders bewaard dan dit getal, alleen in deze sessie.
+globalThis.OPN_GROEP = (() => { try {
+  const q = new URLSearchParams(location.search).get('groep'), n = +(q || sessionStorage.getItem('opn-groep') || 0);
+  if (n >= 3 && n <= 14) { if (q) sessionStorage.setItem('opn-groep', String(n)); return n; }
+} catch (e) { } return 0; })();
 
 // ===== Makerstoegang (master.js) in Verkeer op Niveau =====
 // Het startscherm van de Op Niveau-app opent een vak met #gsm=<code>; master.js controleert die en onthoudt hem.
