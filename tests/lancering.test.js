@@ -72,6 +72,11 @@ const STAAT = { v: 1, naam: 'Test', niveau: 3, pt: 0, meter: 0, sterren: 0, w: {
     ok(dm.vanzelf, 'dyslexiemodus: vraag vanzelf voorgelezen, borden niet');
     ok(dm.tijd, 'dyslexiemodus: proefexamen 50% extra tijd');
     ok(dm.server, 'dyslexiemodus: stand uit het ouderportaal wordt overgenomen');
+    // 3d. uitlegpagina (vast adres /uitleg/, licht, knop naar de instaptoets, in de sitemap)
+    await p.goto(URL + 'uitleg/'); await p.waitForTimeout(200);
+    ok(/Zo werkt Verkeer op Niveau/.test(await p.textContent('h1')) && await p.$('a[href="../?test=1"]') !== null && await p.getAttribute('html', 'data-thema') === 'licht' && require('fs').readFileSync(require('path').join(__dirname, '..', 'sitemap.xml'), 'utf8').includes('/uitleg/'), 'uitlegpagina: vast adres, licht, knop Instaptoets, in de sitemap');
+    ok((await p.$$('img')).length >= 10 && (await p.$$eval('img', l => l.map(i => i.getAttribute('src')))).every(src => require('fs').existsSync(require('path').join(__dirname, '..', 'uitleg', src))), 'uitlegpagina: alle schermafbeeldingen laden');
+    await p.goto(URL); await p.waitForTimeout(300);
     // 4. niveautest: 12 vragen, stapt omhoog bij goed, uitslag zet het niveau
     const t = await p.evaluate(() => {
       R = null; S.niveau = 2; startInstap(); const niv = [];

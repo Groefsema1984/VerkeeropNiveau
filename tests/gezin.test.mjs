@@ -47,7 +47,7 @@ try {
   page = await ctx.newPage();
   page.on('pageerror', e => { fouten++; console.log('✗ fout in de pagina: ' + e.message); });
   await page.goto('http://127.0.0.1:' + APP_POORT + '/'); await page.waitForSelector('#gzWelkom');
-  ok(!(await page.$('#nm')) && !!(await page.$('#instap')), 'welkomstscherm: koppelcode of gratis niveautest, geen vrije start');
+  ok(!(await page.$('#nm')) && !!(await page.$('#instap')), 'welkomstscherm: koppelcode of gratis instaptoets, geen vrije start');
   await page.goto('http://127.0.0.1:' + APP_POORT + '/?koppel=ABCD-EFGH'); await page.waitForSelector('#gzCode');
   ok(await page.inputValue('#gzCode') === 'ABCD-EFGH', 'code uit de link ingevuld');
   await page.fill('#gzCode', 'ABCD-EFGX'); await page.click('#gzStart'); await page.waitForSelector('#gzMelding .melding');
