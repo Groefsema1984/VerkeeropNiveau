@@ -1,4 +1,4 @@
-const BOUW = '3f2f32d6b8';
+const BOUW = '7070cb223c';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -2187,7 +2187,11 @@ function bordVragen(ld) {
     const zelfde = lijst.filter(x => x !== b && BORDEN[x][1] === soort), rest = Object.keys(BORDEN).filter(x => x !== b && !zelfde.includes(x) && BORDEN[x][0] !== naam);
     const pak = (pool, n) => { pool = pool.slice(); const u = []; while (u.length < n && pool.length) u.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]); return u; };
     let fout = pak(zelfde, 2); if (fout.length < 2) fout = fout.concat(pak(rest.filter(x => BORDEN[x][1] === soort), 2 - fout.length)); if (fout.length < 2) fout = fout.concat(pak(rest, 2 - fout.length));
-    uit.push({ id: ld.id + '-b-' + b, ld: ld.id, t: 'mk', v: 'Wat betekent dit bord?', beeld: { bord: b }, o: [naam].concat(fout.map(x => BORDEN[x][0])), a: 0, u: 'Dit is een ' + BORDSOORT[soort].toLowerCase() + ': ' + naam.charAt(0).toLowerCase() + naam.slice(1) + '.', bordId: b });
+    const kl = t => t.charAt(0).toLowerCase() + t.slice(1), uitleg = 'Dit is een ' + BORDSOORT[soort].toLowerCase() + ': ' + kl(naam) + '.';
+    // Kwaliteitsslag stap 3 (minder meerkeuze): bij de helft van de borden wordt "Wat betekent dit bord?" een waar/niet waar-vraag.
+    // Bij "niet waar" staat de betekenis van een bord dat erop lijkt (zelfde soort) in de zin.
+    if ((lijst.indexOf(b) % 2 === 1 || lijst.indexOf(b) % 8 === 4)) { const echt = rnd() < .5; uit.push({ id: ld.id + '-b-' + b, ld: ld.id, t: 'wn', v: 'Dit bord betekent: ' + kl(echt ? naam : BORDEN[fout[0]][0]) + '.', beeld: { bord: b }, o: ['Waar', 'Niet waar'], a: echt ? 0 : 1, u: (echt ? '' : 'Niet waar. ') + uitleg, bordId: b }); }
+    else uit.push({ id: ld.id + '-b-' + b, ld: ld.id, t: 'mk', v: 'Wat betekent dit bord?', beeld: { bord: b }, o: [naam].concat(fout.map(x => BORDEN[x][0])), a: 0, u: uitleg, bordId: b });
     uit.push({ id: ld.id + '-w-' + b, ld: ld.id, t: 'mk', v: 'Welk bord betekent: ' + naam.charAt(0).toLowerCase() + naam.slice(1) + '?', o: ['bord:' + b].concat(fout.map(x => 'bord:' + x)), a: 0, u: 'Dit is het goede bord: ' + naam.charAt(0).toLowerCase() + naam.slice(1) + '. Let op de vorm en de kleur.', bordId: b });
   }
   // soorten borden herkennen aan vorm en kleur: "Welke borden …? Kies ze allemaal." (meer goede antwoorden)

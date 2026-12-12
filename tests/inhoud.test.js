@@ -104,3 +104,9 @@ console.log('kerndoelen: ' + A.LEERDOELEN.length + ' leerdoelen gekoppeld');
   }
   console.log('gevaarherkenning: ' + gv.length + ' vragen in orde');
 }
+
+// afwisseling: hooguit 45% van de losse vragen is meerkeuze (kwaliteitsslag 12-12)
+{
+  const q = Object.values(A.VRAGEN).filter(q => !q.bij && q.t !== 'film'), mk = q.filter(q => (q.t || 'mk') === 'mk').length;
+  assert.ok(mk / q.length <= 0.45, 'meerkeuze ' + mk + ' van ' + q.length);
+  console.log('meerkeuze: ' + mk + ' van ' + q.length + ' (' + Math.round(100 * mk / q.length) + '%, max 45%)'); }
