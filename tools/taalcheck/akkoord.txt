@@ -3,8 +3,13 @@
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Een blauw bord met een fiets
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Je ziet een rond blauw bord met een witte fiets. Wat betekent het?
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Waar rijdt een bromfiets binnen de bebouwde kom als er alleen een fietspad is (rond blauw bord met alleen een fiets)?
+MORFOLOGIK_RULE_NL_NL | Dyslexiemodus | > Dyslexiemodus (extra leessteun)
+MORFOLOGIK_RULE_NL_NL | Dyslexiemodus | Dyslexiemodus staat
+MORFOLOGIK_RULE_NL_NL | Niveauop-niveau | © 2026 Op Niveau · Verkeer op Niveauop-niveau.nlPrivacyAlle tekeningen: eigen werk · regels: RVV 1990
 MORFOLOGIK_RULE_NL_NL | Terugtypen | Terugtypen met één hand
 MORFOLOGIK_RULE_NL_NL | controls | " playsinline controls
+MORFOLOGIK_RULE_NL_NL | dyslexiemodus | 7. Voorlezen en dyslexiemodus
+MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Elke vraag kan worden voorgelezen. Met de dyslexiemodus gebeurt dat vanzelf, ook bij de uitleg. Er komt meer ruimte tussen letters, woorden en regels, en bij he
 MORFOLOGIK_RULE_NL_NL | geoefendbeziggekendbeheerst | nog niet geoefendbeziggekendbeheerst
 MORFOLOGIK_RULE_NL_NL | playsinline | " playsinline controls
 MORFOLOGIK_RULE_NL_NL | remklaar | Je hebt voorrang, maar weet niet zeker of hij jou ziet. Gas los en remklaar.

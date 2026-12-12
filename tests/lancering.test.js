@@ -36,6 +36,47 @@ const STAAT = { v: 1, naam: 'Test', niveau: 3, pt: 0, meter: 0, sterren: 0, w: {
     await p.evaluate(() => { startRonde(LD['2B1'], 'toets'); R.lijst.forEach((id, i) => R.antw.push({ id, goed: i > 2 })); R.i = R.lijst.length - 1; klaar(); });
     ok(await p.$('#oeffout') !== null, 'uitslag toets: knop "Oefen je fouten"');
     await p.click('#oeffout'); ok(await p.evaluate(() => R.fouten && R.lijst.length === 3), 'oefen je fouten: precies de 3 foute vragen');
+    // 3b. hint voor de uitleg: eerste fout bij oefenen -> hint en nog een kans; geen hint bij toets
+    const h = await p.evaluate(() => {
+      const uit = {};
+      const vind = (t, f) => Object.keys(VRAGEN).find(id => (VRAGEN[id].t || 'mk') === t && !VRAGEN[id].bij && (!f || f(VRAGEN[id])));
+      const zet = (id, soort) => { R = { soort, ld: LD[VRAGEN[id].ld], lijst: [id], i: 0, antw: [], naam: 'Test' }; go('spel'); };
+      const mk = vind('mk', q => q.o.length >= 3); zet(mk, 'oef'); const q = VRAGEN[mk];
+      R.kies(fouteKeuze(q));
+      uit.mkHint = !!document.querySelector('.uitleg.hint') && !document.querySelector('#verder') && R.antw.length === 0;
+      uit.mkWeg = document.querySelector('[data-k="' + fouteKeuze(q) + '"]').disabled && !document.querySelector('[data-k="' + q.a + '"]').disabled;
+      uit.mkFoutGenoteerd = S.w[mk].f > 0;
+      R.kies(q.a); uit.mkTweede = R.antw.length === 1 && R.antw[0].goed && R.antw[0].hulp && !!document.querySelector('#verder');
+      const inv = vind('in', x => x.getal !== false && !isNaN(parseFloat(String(x.a[0]).replace(',', '.')))); zet(inv, 'oef');
+      R.kies('9999'); uit.inKleiner = /kleiner/.test(document.querySelector('.uitleg.hint').textContent);
+      const wn = vind('wn'); zet(wn, 'oef'); R.kies(fouteKeuze(VRAGEN[wn])); uit.wnGeenHint = !document.querySelector('.uitleg.hint') && !!document.querySelector('#verder');
+      zet(mk, 'toets'); R.kies(fouteKeuze(q)); uit.toetsGeenHint = !document.querySelector('.uitleg.hint') && R.antw.length === 1;
+      R = null; return uit;
+    });
+    ok(h.mkHint && h.mkWeg, 'hint: eerste fout bij oefenen geeft een hint, fout antwoord weg, nog een kans');
+    ok(h.mkFoutGenoteerd && h.mkTweede, 'hint: eerste poging telt als fout, tweede kans daarna met uitleg');
+    ok(h.inKleiner, 'hint: invulgetal zegt groter of kleiner');
+    ok(h.wnGeenHint && h.toetsGeenHint, 'hint: niet bij waar/niet waar en niet bij een toets');
+    // 3c. dyslexiemodus: aan via ouderhoek-functie of server, vanzelf voorlezen zonder borden, 50% extra examentijd
+    const dm = await p.evaluate(() => {
+      const uit = {}; const gezegd = []; const oud = window.zeg; window.zeg = t => gezegd.push(t);
+      zetLeessteun(true); uit.klasse = document.body.classList.contains('leessteun') && S.stem === true;
+      const bord = Object.keys(VRAGEN).find(id => VRAGEN[id].o && VRAGEN[id].o.some(o => o.startsWith('bord:')) && (VRAGEN[id].t || 'mk') === 'mk');
+      R = { soort: 'oef', ld: LD[VRAGEN[bord].ld], lijst: [bord], i: 0, antw: [], naam: 'Test' }; go('spel');
+      uit.vanzelf = gezegd.length === 1 && gezegd[0].includes(VRAGEN[bord].v) && !/bord:/.test(gezegd[0]);
+      startExamen('am'); uit.tijd = Math.round((R.eind - Date.now()) / 60e3) === Math.round(EXAMENS.am.minuten * 1.5);
+      R = null; steunVanServer({ lezen: false }); uit.server = !S.leessteun && !document.body.classList.contains('leessteun');
+      window.zeg = oud; return uit;
+    });
+    ok(dm.klasse, 'dyslexiemodus: aan zet meer ruimte en voorlezen aan');
+    ok(dm.vanzelf, 'dyslexiemodus: vraag vanzelf voorgelezen, borden niet');
+    ok(dm.tijd, 'dyslexiemodus: proefexamen 50% extra tijd');
+    ok(dm.server, 'dyslexiemodus: stand uit het ouderportaal wordt overgenomen');
+    // 3d. uitlegpagina (vast adres /uitleg/, licht, knop naar de instaptoets, in de sitemap)
+    await p.goto(URL + 'uitleg/'); await p.waitForTimeout(200);
+    ok(/Zo werkt Verkeer op Niveau/.test(await p.textContent('h1')) && await p.$('a[href="../?test=1"]') !== null && await p.getAttribute('html', 'data-thema') === 'licht' && require('fs').readFileSync(require('path').join(__dirname, '..', 'sitemap.xml'), 'utf8').includes('/uitleg/'), 'uitlegpagina: vast adres, licht, knop Instaptoets, in de sitemap');
+    ok((await p.$$('img')).length >= 10 && (await p.$$eval('img', l => l.map(i => i.getAttribute('src')))).every(src => require('fs').existsSync(require('path').join(__dirname, '..', 'uitleg', src))), 'uitlegpagina: alle schermafbeeldingen laden');
+    await p.goto(URL); await p.waitForTimeout(300);
     // 4. niveautest: 12 vragen, stapt omhoog bij goed, uitslag zet het niveau
     const t = await p.evaluate(() => {
       R = null; S.niveau = 2; startInstap(); const niv = [];
@@ -57,22 +98,30 @@ const STAAT = { v: 1, naam: 'Test', niveau: 3, pt: 0, meter: 0, sterren: 0, w: {
     ok(await p.evaluate(() => { go('home'); return SCHERM; }) === 'welkom', 'met ouderomgeving: zonder koppeling geen oefenscherm');
     await p.click('#instap'); await p.waitForTimeout(100);
     ok(await p.evaluate(() => SCHERM) === 'instapKlas', 'gratis niveautest: eerst groep of klas kiezen');
-    await p.click('#ok'); ok(await p.evaluate(() => SCHERM === 'spel' && R.soort === 'instap'), 'gratis niveautest start');
+    await p.selectOption('#kl', '4'); await p.click('#ok'); ok(await p.evaluate(() => SCHERM === 'spel' && R.soort === 'instap'), 'gratis niveautest start');
     await p.context().close();
     // 6b. knop Instaptoets op op-niveau.nl (?test=1, zonder app-schil): groep kiezen en de niveautest, geen naam
     p = await pagina([null], URL + '?test=1');
     ok(await p.evaluate(() => SCHERM === 'instapKlas' && S.naam === 'Gast') && await p.$('#nm') === null, '?test=1: meteen groep kiezen, geen naam vragen');
-    await p.click('#ok'); ok(await p.evaluate(() => SCHERM === 'spel' && R.soort === 'instap'), '?test=1: daarna de niveautest');
+    await p.selectOption('#kl', '4'); await p.click('#ok'); ok(await p.evaluate(() => SCHERM === 'spel' && R.soort === 'instap'), '?test=1: daarna de niveautest');
     await p.context().close();
     p = await pagina([Object.assign({}, STAAT, { pt: 77 })], URL + '?test=1');
     ok(await p.evaluate(() => SCHERM === 'instapKlas' && S.naam === 'Test' && S.pt === 77), '?test=1 met eigen voortgang: niveautest zonder iets te wissen');
     ok(await p.evaluate(() => document.documentElement.dataset.thema === 'licht' && getComputedStyle(document.body).colorScheme !== 'dark'), 'altijd licht thema');
     await p.context().close();
+    // 6c. groepkeuze begint op "Kies"; "Meer over" (?schil=0) na de instaptoets toont de uitleg, niet weer de toets
+    p = await pagina([null, 'http://127.0.0.1:9'], URL + '?schil=1&test=1'); await p.waitForTimeout(200);
+    ok(await p.evaluate(() => $('#kl').value === '' && $('#kl').selectedOptions[0].textContent === 'Kies'), 'groepkeuze begint op "Kies"');
+    await p.click('#ok'); ok(await p.evaluate(() => SCHERM === 'instapKlas'), 'zonder keuze start de test niet');
+    await p.goto(URL + '?schil=0'); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => SCHERM === 'welkom' && !!document.querySelector('.uitleg-vk') && !document.querySelector('#opnTestKoppel')), '?schil=0: uitleg "Zo werkt Verkeer op Niveau", geen toets');
+    ok(await p.evaluate(() => !!document.querySelector('.uitleg-beeld svg')), 'uitleg: met voorbeeldtekening');
+    await p.context().close();
     // 7. startscherm-app: ?schil=1&test=1 -> anonieme niveautest, daarna dicht met de uitslag
     p = await pagina([null, 'http://127.0.0.1:9'], URL + '?schil=1&test=1');
     await p.waitForTimeout(200);
     ok(await p.evaluate(() => SCHERM === 'instapKlas' && S.opnTest && S.naam === 'Gast'), 'app ?test=1: anonieme niveautest als Gast');
-    await p.click('#ok');
+    await p.selectOption('#kl', '4'); await p.click('#ok');
     await p.evaluate(() => { while (R && R.soort === 'instap' && SCHERM === 'spel') { const id = R.lijst[R.i], q = VRAGEN[id]; R.antw.push({ id, goed: R.i % 2 === 0 }); volgende(); } });
     await p.waitForTimeout(100);
     ok(await p.evaluate(() => !!localStorage.getItem('opn-test-verkeer')), 'app ?test=1: uitslag bewaard (opn-test-verkeer)');

@@ -6,6 +6,7 @@ self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Pr
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin) return;
   if (u.pathname.includes('/media/film/')) return; // filmpjes niet in de offline-opslag (groot, en video vraagt stukjes op)
+  if (u.pathname.includes('/uitleg/')) return; // uitlegpagina: gewone webpagina, niet in de app-opslag (en nooit als index.html bewaren)
   if (e.request.mode === 'navigate') { e.respondWith(fetch(e.request).then(r => { const k = r.clone(); caches.open(CACHE).then(c => c.put('index.html', k)); return r; }).catch(() => caches.match('index.html'))); return; }
   e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request).then(n => { const k = n.clone(); caches.open(CACHE).then(c => c.put(e.request, k)); return n; })));
 });

@@ -1,4 +1,4 @@
-/* ===== Klaar voor de lancering: noodrem, fouten oefenen, niveautest, startscherm-app en dossier · © 2026 Op Niveau =====
+/* ===== Klaar voor de lancering: noodrem, fouten oefenen, instaptoets, startscherm-app en dossier · © 2026 Op Niveau =====
    Eigen motor van Verkeer (de gedeelde motor van de andere vakken verandert niet). Afspraken met thread 20 (motor, dossier)
    en thread 12 (app): zie /mnt/project-files/onderwijskwaliteit/voorstellen/09-verkeer.md. */
 
@@ -27,7 +27,7 @@ function noodrem() {
 }
 
 // ---------- leer van je fouten ----------
-// Wat bij een toets, proefexamen of niveautest fout ging, en wat bij het oefenen nog niet lukt (fout en daarna nog niet goed).
+// Wat bij een toets, proefexamen of instaptoets fout ging, en wat bij het oefenen nog niet lukt (fout en daarna nog niet goed).
 function foutenNu() { return Object.keys(S.w).filter(id => VRAGEN[id] && losseVraag(id) && S.w[id].f > 0 && stap(id) === 1 && S.w[id].r === 0 && !ldDicht(LD[VRAGEN[id].ld])); }
 function teHerhalen() { return Object.keys(S.w).filter(id => VRAGEN[id] && !VRAGEN[id].bij && isDue(id) && !ldDicht(LD[VRAGEN[id].ld])); }
 function startFouten(ids) {
@@ -43,7 +43,7 @@ function startHerhaal() {
   go('spel');
 }
 
-// ---------- niveautest (gratis instaptoets) ----------
+// ---------- instaptoets (gratis instaptoets) ----------
 // 12 vragen in 3 blokken van 4. Begin op het niveau van de groep of klas. 3 of 4 goed: het volgende blok een niveau hoger;
 // 0 of 1 goed: een niveau lager. Uitslag: het hoogste niveau waar het kind 3 van de 4 goed had (anders een niveau onder de start).
 const INSTAP_BLOK = 4, INSTAP_BLOKKEN = 3;
@@ -55,7 +55,7 @@ function instapBlok(n, al) {
 }
 function startInstap() {
   const n = Math.min(6, Math.max(1, S.niveau || 1));
-  R = { soort: 'instap', instap: { start: n, n, blok: 0, uitslag: [] }, lijst: instapBlok(n, new Set()), i: 0, antw: [], naam: 'Niveautest' };
+  R = { soort: 'instap', instap: { start: n, n, blok: 0, uitslag: [] }, lijst: instapBlok(n, new Set()), i: 0, antw: [], naam: 'Instaptoets' };
   go('spel');
 }
 // na elk blok van 4: het volgende blok kiezen. Geeft true als de ronde verder gaat.
@@ -94,7 +94,7 @@ const OPN_VAK = {
   slim() { const ld = aanbevolen(); if (ld) startRonde(ld, 'oef'); },
   herhaal() { if (teHerhalen().length) startHerhaal(); else if (foutenNu().length) startFouten(foutenNu()); else this.slim(); },
   test: {
-    uitslagScherm: 'uitslag', wat: 'niveautest',
+    uitslagScherm: 'uitslag', wat: 'instaptoets',
     heeftAccount() { return !!(S && !S.opnTest && (S.gezin || (!gezinAan() && S.naam))); },
     isTest() { return !!(S && S.opnTest); },
     start() { S = nieuweToestand(); Object.assign(S, { naam: 'Gast', opnTest: true }); bewaar(); go('instapKlas'); },
@@ -103,13 +103,12 @@ const OPN_VAK = {
     uitslag() { const I = S.instap || {}; return { n: OPN_SCHAAL[I.n] || 0, delen: DOMEINEN.map(([, naam], k) => [naam, I.d && I.d[k] != null ? I.d[k] + '% goed' : '–']).filter(x => x[1] !== '–') }; }
   }
 };
-// groep of klas kiezen voor de niveautest (zonder naam: de gratis test is anoniem)
+// groep of klas kiezen voor de instaptoets (zonder naam: de gratis test is anoniem)
 function schInstapKlas() {
-  band('Gratis niveautest', 'Hoe goed ken jij het verkeer?', '12 vragen. Daarna weet je op welk niveau je zit.');
-  app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Niveautest</span><h2>In welke groep of klas zit je?</h2><select class="invoer" id="kl" style="text-align:center">' + klasOpties() + '</select>' +
-    '<button class="knop groot" id="ok">Start de niveautest</button></div></div>';
-  if (S.niveau || !globalThis.OPN_GROEP) $('#kl').value = String(S.niveau || 1);
-  $('#ok').onclick = () => { S.niveau = +$('#kl').value || 1; bewaar(); startInstap(); };
+  band('Gratis instaptoets', 'Hoe goed ken jij het verkeer?', '12 vragen. Daarna weet je op welk niveau je zit.');
+  app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Instaptoets</span><h2>In welke groep of klas zit je?</h2>' + klasKeuze() +
+    '<button class="knop groot" id="ok">Start de instaptoets</button></div></div>';
+  $('#ok').onclick = () => { const n = klasNiveau(); if (!n) return; S.niveau = n; bewaar(); startInstap(); };
 }
 
 // ---------- leerlingdossier (bij sync2, vorm thread 20) ----------
@@ -123,4 +122,21 @@ function opnDossierVak() {
       od: Math.min(999, Object.values(S.dag || {}).filter(x => x >= 1).length),
       x: { niv: S.niveau, ex: Object.keys(EXAMENS).filter(k => S.stempel['ex:' + k]).length } };
   } catch (e) { return null; }
+}
+
+// ---------- uitleg "Zo werkt Verkeer op Niveau" (knop "Meer over" / "Uitleg" op op-niveau.nl: ?schil=0) ----------
+// Staat onder het welkomstscherm zolang er geen account is gekoppeld. Voor ouders, dus "u". Geen prijzen.
+function uitlegHtml() {
+  const vb = (VRAGEN[LD['2V1'].items.find(id => VRAGEN[id].beeld && VRAGEN[id].beeld.kruis)] || {}).beeld;
+  const stap = (n, kop, t) => '<li><b>' + n + '. ' + kop + '</b><br>' + t + '</li>';
+  return '<div class="uitleg-vk"><h2>Zo werkt Verkeer op Niveau</h2>' +
+    '<p>Verkeer op Niveau leert kinderen van groep 3 tot en met klas 4 veilig meedoen in het verkeer. Van oversteken en fietsen tot het verkeersexamen van groep 7 en de theorie voor de brommer.</p>' +
+    '<div class="uitleg-rij"><div><h3>Zo leert uw kind</h3><ol class="uitleg-stappen">' +
+    stap(1, 'Een korte les', 'Eerst een korte uitleg met een tekening. De les kan worden voorgelezen.') +
+    stap(2, 'Oefenen op zeven manieren', 'Kiezen uit antwoorden, waar of niet waar, invullen, de goede volgorde, tikken op de tekening en filmpjes met vragen. Bij elke fout staat meteen waarom.') +
+    stap(3, 'Slim herhalen', 'Wat fout ging, komt vaker terug. Wat goed ging, komt terug na 2 dagen, 1 week, 2 weken, 1 maand en 2 maanden. Zo onthoudt uw kind het echt.') +
+    stap(4, 'Toetsen en proefexamens', 'Een toets per les, een proefexamen zoals het verkeersexamen van groep 7 en een proefexamen brommer zoals bij het CBR: 50 vragen, 43 goed.') +
+    '</ol></div>' + (vb ? '<figure class="uitleg-beeld">' + beeldSvg(vb) + '<figcaption>De app rekent elke vraag over voorrang zelf na.</figcaption></figure>' : '') + '</div>' +
+    '<h3>Zes niveaus</h3><ul class="uitleg-niveaus">' + NIVEAUS.map(N => '<li><b>' + esc(N.naam) + '</b> · ' + esc(N.titel) + '</li>').join('') + '</ul>' +
+    '<h3>Voor ouders</h3><p>Uw kind oefent zonder naam of andere gegevens. U ziet de voortgang in het ouderportaal op op-niveau.nl. Verkeer zit in Compleet, samen met alle andere vakken. De lessen volgen de kerndoelen voor verkeer in het basisonderwijs en de onderbouw.</p></div>';
 }

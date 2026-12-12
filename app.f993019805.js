@@ -1,4 +1,4 @@
-const BOUW = 'bed754564c';
+const BOUW = 'f993019805';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -259,10 +259,24 @@ function voertuig(soort, kleur) {
     case 'fiets': return `<rect x="-1.6" y="-15" width="3.2" height="30" rx="1.5" fill="#1b1f2a"/><rect x="-7" y="-9" width="14" height="2.6" rx="1.3" fill="#1b1f2a"/><ellipse cx="0" cy="1" rx="6" ry="4.5" fill="${kleur}"/><circle cx="0" cy="-1" r="3.6" fill="#f1c9a5" stroke="#1b1f2a" stroke-width=".8"/>`;
     case 'brommer': return `<rect x="-2.6" y="-17" width="5.2" height="34" rx="2.6" fill="#1b1f2a"/><rect x="-8" y="-10" width="16" height="3" rx="1.5" fill="#1b1f2a"/><ellipse cx="0" cy="2" rx="7" ry="5" fill="${kleur}"/><circle cx="0" cy="0" r="4.4" fill="#e8e8e8" stroke="#1b1f2a" stroke-width="1"/>`;
     case 'voetganger': return `<ellipse cx="0" cy="0" rx="7" ry="4.5" fill="${kleur}"/><circle cx="0" cy="0" r="3.6" fill="#f1c9a5" stroke="#1b1f2a" stroke-width=".8"/>`;
+    case 'hond': return `<ellipse cx="0" cy="3" rx="4" ry="8" fill="${kleur === '#2F6FB3' ? '#8B5A3C' : kleur}"/><circle cx="0" cy="-7" r="3.6" fill="${kleur === '#2F6FB3' ? '#8B5A3C' : kleur}"/><path d="M0 11 l2 5" stroke="#5a3a26" stroke-width="1.6" stroke-linecap="round"/>`;
+    case 'bal': return `<circle r="5.5" fill="#fff" stroke="#1b1f2a" stroke-width="1"/><path d="M-5.5 0 H5.5 M0 -5.5 V5.5" stroke="#E0322F" stroke-width="1.6"/>`;
     case 'ambulance': return `<rect x="-11" y="-22" width="22" height="44" rx="5" fill="#fff" stroke="#1b1f2a" stroke-width="1.2"/><rect x="-11" y="-2" width="22" height="5" fill="#F2C230"/><rect x="-6" y="-24" width="12" height="4" rx="1.5" fill="#2F6FB3"/><rect x="-8.5" y="-13" width="17" height="7" rx="2" fill="#cfe3f5"/>`;
   }
   return '';
 }
+// Gevaarherkenning: 'jij' (oranje ring + label, niet aantikbaar), richtingaanwijzer, pijl met wat iemand gaat doen, telefoon.
+const VOORKANT = { auto: 20, ambulance: 22, vrachtwagen: 44, bus: 40, tram: 62, fiets: 15, brommer: 17, voetganger: 5, hond: 11, bal: 6 };
+function jijSvg(x, y) { return `<g aria-hidden="true"><rect x="${x - 15}" y="${y - 9}" width="30" height="18" rx="9" fill="#F28C28" stroke="#fff" stroke-width="1.5"/><text x="${x}" y="${y + 4.5}" text-anchor="middle" font-family="Lexend,Arial,sans-serif" font-weight="700" font-size="12" fill="#fff">jij</text></g>`; }
+function extraSvg(p) { // in het gedraaide assenstelsel van het voertuig: voorkant is -y, rechts is +x
+  const f = VOORKANT[p.soort] || 20, groot = f >= 20; let s = '';
+  if (p.jij) s += `<circle r="${groot ? f + 6 : f + 7}" fill="none" stroke="#F28C28" stroke-width="2.6" stroke-dasharray="5 3"/>`;
+  if (p.knipper) { const k = p.knipper === 'r' ? 1 : -1; s += `<circle cx="${k * 11}" cy="${-f + 1}" r="3.4" fill="#F2B21B" stroke="#9a6400"/><circle cx="${k * 11}" cy="${f - 1}" r="3.4" fill="#F2B21B" stroke="#9a6400"/>`; }
+  if (p.pijl) { const d = p.pijl === 'rd' ? `M0 ${-f - 4} V${-f - 52}` : p.pijl === 'r' ? `M0 ${-f - 4} V${-f - 16} Q0 ${-f - 30} 14 ${-f - 30} H46` : p.pijl === 'l' ? `M0 ${-f - 4} V${-f - 16} Q0 ${-f - 30} -14 ${-f - 30} H-46` : `M0 ${f + 4} V${f + 46}`; s += `<path d="${d}" fill="none" stroke="#0C1D48" stroke-width="3.2" stroke-dasharray="7 5" stroke-linecap="round" marker-end="url(#vp)" opacity=".85"/>`; }
+  if (p.telefoon) s += `<rect x="3" y="-9" width="6" height="9" rx="1.2" fill="#1b1f2a" stroke="#7FD3FF" stroke-width="1.4"/>`;
+  return s;
+}
+const PIJLPUNT = '<defs><marker id="vp" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#0C1D48"/></marker></defs>';
 function labelSvg(t, x, y) { return `<g class="lbl"><circle class="raak" cx="${x}" cy="${y}" r="22" fill="transparent"/><circle cx="${x}" cy="${y}" r="10" fill="#fff" stroke="#0C1D48" stroke-width="2"/><text x="${x}" y="${y + 4.5}" text-anchor="middle" font-family="Lexend,Arial,sans-serif" font-weight="700" font-size="13" fill="#0C1D48">${t}</text></g>`; }
 
 // ---------- kruispunt van bovenaf ----------
@@ -344,8 +358,8 @@ function kruispuntSvg(k) {
     }
     const rot = voet ? h - 90 : h;
     let lbl = '';
-    if (w.l) { const off = w.soort === 'fiets' || w.soort === 'brommer' || voet ? 18 : 26; const [lx, ly2] = draai(x + (fietser || voet ? off : -off - 4), y + 6, h); lbl = labelSvg(w.l, lx, ly2); }
-    dat.push(pijl + `<g${w.l ? ` data-wie="${w.l}"` : ''}><g transform="translate(${px} ${py}) rotate(${rot})">${voertuig(w.soort, w.kleur)}</g>${lbl}</g>`);
+    if (w.l || w.jij) { const off = w.soort === 'fiets' || w.soort === 'brommer' || voet ? 18 : 26; const [lx, ly2] = draai(x + (fietser || voet ? off : -off - 4), y + 6, h); lbl = w.l ? labelSvg(w.l, lx, ly2) : jijSvg(lx, ly2); }
+    dat.push(pijl + `<g${w.l ? ` data-wie="${w.l}"` : ''}><g transform="translate(${px} ${py}) rotate(${rot})">${voertuig(w.soort, w.kleur)}${extraSvg(Object.assign({}, w, { pijl: null }))}</g>${lbl}</g>`);
   }
   // lichten
   if (k.lichten) for (const a of armen) s += arm(a, `<g transform="translate(${150 + B + (fp ? F + 12 : 14)} ${150 + B + 8})"><rect x="-5" y="-13" width="10" height="26" rx="3" fill="#1b1f2a"/><circle cx="0" cy="-7" r="3" fill="${(k.lichten[a] || '') === 'rood' ? '#E0322F' : '#4a2a2a'}"/><circle cx="0" cy="0" r="3" fill="${(k.lichten[a] || '') === 'oranje' ? '#F2B21B' : '#4a422a'}"/><circle cx="0" cy="7" r="3" fill="${(k.lichten[a] || '') === 'groen' ? '#2EA44F' : '#2a4a32'}"/></g>`);
@@ -375,22 +389,32 @@ function wegSvg(w) {
   const L = Object.fromEntries(lagen.map(l => [l.naam, l]));
   const mid = L.rechts.y;
   s += w.middenstreep === 'doorgetrokken' ? `<path d="M0 ${mid} H400" stroke="#fff" stroke-width="3"/>` : `<path d="M0 ${mid} H400" stroke="#fff" stroke-width="3" stroke-dasharray="16 12"/>`;
+  // zijwegen (onder = aan jouw rechterkant als je naar rechts rijdt) en uitritten; haai: haaientanden voor wie uit de zijweg komt
+  for (const z of (w.zijweg || [])) {
+    const onder = z.kant !== 'boven', y0 = onder ? L.rechts.y + 44 : 0, y1 = onder ? H : L.links.y;
+    s += `<rect x="${z.x - 26}" y="${y0}" width="52" height="${y1 - y0}" fill="${z.uitrit ? '#8C8F96' : '#5D6470'}"/>`;
+    if (z.uitrit) { const sl = onder ? L.stoep : L['stoep-boven']; if (sl) s += `<rect x="${z.x - 32}" y="${sl.y}" width="64" height="${sl.h}" fill="#D9D5CC"/>`; }
+    for (const fpn of onder ? ['fietspad'] : ['fietspad-boven']) if (L[fpn]) s += `<rect x="${z.x - 26}" y="${L[fpn].y}" width="52" height="${L[fpn].h}" fill="#B5543C"/>`;
+    if (z.haai) { const y = onder ? L.rechts.y + 48 + (L.berm ? 34 : 0) : (L['fietspad-boven'] ? L['fietspad-boven'].y : L.links.y) - 12; s += Array.from({ length: 5 }, (_, i) => { const x = z.x - 20 + i * 8.6; return onder ? `<path d="M${x} ${y} L${x + 3.6} ${y + 7} L${x + 7.2} ${y} Z" fill="#fff"/>` : `<path d="M${x} ${y + 7} L${x + 3.6} ${y} L${x + 7.2} ${y + 7} Z" fill="#fff"/>`; }).join(''); }
+  }
   if (w.parkeren) s += `<path d="M0 ${L.parkeer.y} H400" stroke="#fff" stroke-width="1.5"/>` + Array.from({ length: 8 }, (_, i) => `<path d="M${i * 52} ${L.parkeer.y} v${L.parkeer.h}" stroke="#fff" stroke-width="1.5"/>`).join('');
   if (w.zebra != null) s += Array.from({ length: 9 }, (_, i) => `<rect x="${w.zebra - 15}" y="${L.links.y + 2 + i * 9.6}" width="30" height="5.6" fill="#fff"/>`).join('');
   if (w.bushalte != null) { const hy = (L.stoep || L.rechts).y; s += `<rect x="${w.bushalte}" y="${L.rechts.y + 44}" width="70" height="${(L.parkeer ? L.parkeer.h : 0) + 2}" fill="none"/><path d="M${w.bushalte} ${L.rechts.y + 42} h70" stroke="#F2C230" stroke-width="3" stroke-dasharray="6 4"/><g transform="translate(${w.bushalte + 80} ${hy + 10}) scale(.2) translate(-50 -50)">${BORDEN.bushalte[2]}</g>`; }
   for (const b of (w.borden || [])) { const by = b.boven ? 10 : H - 12; s += `<path d="M${b.x} ${by} v${b.boven ? 8 : -8}" stroke="#555" stroke-width="2"/><g transform="translate(${b.x} ${by}) scale(.2) translate(-50 -50)">${BORDEN[b.id][2]}</g>`; }
   let dat = '';
   for (const p of (w.wie || [])) {
-    const laag = L[p.baan || 'rechts'] || L.rechts; const cy = laag.y + laag.h / 2 + (p.dy || 0);
+    const laag = L[p.baan || 'rechts'] || L.rechts; const cy = p.y != null ? p.y : laag.y + laag.h / 2 + (p.dy || 0);
     const rot = p.richting === 'w' ? 270 : p.richting === 'n' ? 0 : p.richting === 's' ? 180 : 90;
-    dat += `<g${p.l ? ` data-wie="${p.l}"` : ''}><g transform="translate(${p.x} ${cy}) rotate(${rot})">${voertuig(p.soort, p.kleur)}</g>`;
-    if (p.deur) dat += `<path d="M${p.x - 6} ${cy - 11} l-12 -12" stroke="${p.kleur || '#2F6FB3'}" stroke-width="3.5" stroke-linecap="round"/>`;
-    if (p.licht) dat += `<path d="M${p.x + 16} ${cy} l46 -12 v24 Z" fill="rgba(255,240,170,.35)"/>`;
-    if (p.l) dat += labelSvg(p.l, p.x, cy - (p.soort === 'fiets' || p.soort === 'voetganger' || p.soort === 'brommer' ? 18 : 24));
+    dat += `<g${p.l ? ` data-wie="${p.l}"` : ''}><g transform="translate(${p.x} ${cy}) rotate(${rot})">${voertuig(p.soort, p.kleur)}${extraSvg(p)}</g>`;
+    if (p.deur) dat += `<path d="M${p.x - 6} ${cy - 11} l-14 -15" stroke="${p.kleur || "#2F6FB3"}" stroke-width="4.5" stroke-linecap="round"/>`;
+    if (p.licht) { const k = p.richting === 'w' ? -1 : 1; dat += `<path d="M${p.x + k * 16} ${cy} l${k * 46} -12 v24 Z" fill="rgba(255,240,170,.35)"/>`; }
+    const klein = p.soort === 'fiets' || p.soort === 'voetganger' || p.soort === 'brommer' || p.soort === 'hond' || p.soort === 'bal';
+    if (p.l) dat += labelSvg(p.l, p.x, cy - (klein ? 18 : 24) + (p.ldy || 0));
     dat += '</g>';
+    if (p.jij) dat += jijSvg(p.x, cy + (klein ? 20 : 30) + (p.ldy || 0));
   }
   if (w.dodehoek) { const v = w.wie.find(x => x.soort === 'vrachtwagen'); if (v) { const cy = L.rechts.y + 22; dat = `<path d="M${v.x - 30} ${cy + 15} L${v.x + 44} ${cy + 15} L${v.x + 60} ${cy + 70} L${v.x - 40} ${cy + 70} Z" fill="rgba(224,50,47,.28)" stroke="#E0322F" stroke-dasharray="5 4"/><path d="M${v.x + 46} ${cy - 15} L${v.x + 80} ${cy - 22} L${v.x + 80} ${cy + 22} L${v.x + 46} ${cy + 15} Z" fill="rgba(224,50,47,.28)" stroke="#E0322F" stroke-dasharray="5 4"/>` + dat; } }
-  return `<svg class="scene" viewBox="0 0 400 ${H}" role="img" aria-label="Weg van bovenaf">${s}${dat}</svg>`;
+  return `<svg class="scene" viewBox="0 0 400 ${H}" role="img" aria-label="Weg van bovenaf">${PIJLPUNT}${s}${dat}</svg>`;
 }
 
 // ---------- fiets van opzij, met onderdelen ----------
@@ -1920,6 +1944,180 @@ const EXTRA = {
 };
 for (const [ld, lijst] of Object.entries(EXTRA)) VARIA[ld] = (VARIA[ld] || []).concat(lijst);
 
+/* ===== Zie jij het gevaar? Gevaarherkenning (kwaliteitsslag stap 1, 12-12-2026) =====
+   Groep 5 tot en met klas 2. Een tekening van bovenaf. Jij staat erin (oranje "jij"). Je tikt op de weggebruiker die
+   voor jou gevaarlijk kan worden. Precies één goed antwoord; de rest doet niets geks.
+   Gemaakt als vraagsoort 'klik' met gevaar: true. Elke vraag heeft een eigen hint (komt na de eerste fout bij oefenen).
+   Bronnen: RVV 1990 (o.a. art. 15, 18 voorrang, art. 49 voetgangers op zebra, art. 50 bus bij halte), VVN-lesstof
+   verkeersexamen, SWOV-factsheets dode hoek en afleiding. */
+const GEVAAR = {
+  // ---------- groep 5 en 6 ----------
+  '2F1': [
+    { k: 'g1', v: 'Zie jij het gevaar? Jij fietst langs geparkeerde auto\'s.', hint: 'Kijk goed naar de deuren van de auto\'s.',
+      beeld: { weg: { parkeren: true, wie: [{ soort: 'fiets', x: 60, baan: 'rechts', dy: 2, jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', x: 170, baan: 'parkeer', kleur: '#6544B8', deur: true }, { l: 'B', soort: 'auto', x: 280, baan: 'parkeer', kleur: '#127F76' }, { l: 'C', soort: 'voetganger', x: 350, baan: 'stoep', richting: 'o' }] } },
+      a: 'A', u: 'Bij auto A gaat de deur open. Fiets niet vlak langs geparkeerde auto\'s. Houd zo\'n halve meter afstand.' },
+    { k: 'g2', v: 'Zie jij het gevaar? Jij fietst op het fietspad.', hint: 'Wat rolt er over de weg? En wie komt erachteraan?',
+      beeld: { weg: { fietspad: true, wie: [{ soort: 'fiets', x: 50, baan: 'fietspad', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'voetganger', x: 150, baan: 'stoep', richting: 'o' }, { soort: 'bal', x: 248, baan: 'fietspad' }, { l: 'B', soort: 'voetganger', x: 268, baan: 'stoep', richting: 'n', kleur: '#E0322F' }, { l: 'C', soort: 'auto', x: 350, baan: 'rechts', kleur: '#2F6FB3' }] } },
+      a: 'B', u: 'Er rolt een bal over het fietspad. Kind B rent er zo achteraan. Rem af en let goed op.' },
+    { k: 'g3', v: 'Zie jij het gevaar? Jij fietst door een straat met huizen.', hint: 'Wie rijdt er achteruit?',
+      beeld: { weg: { zijweg: [{ x: 220, kant: 'boven', uitrit: true }], wie: [{ soort: 'fiets', x: 70, baan: 'rechts', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'voetganger', x: 330, baan: 'stoep', richting: 'o' }, { l: 'B', soort: 'auto', x: 220, y: 10, richting: 'n', kleur: '#127F76', pijl: 'achter' }, { l: 'C', soort: 'fiets', x: 120, baan: 'links', richting: 'w' }] } },
+      a: 'B', u: 'Auto B rijdt achteruit de uitrit uit. De bestuurder ziet jou slecht. Hij moet jou voor laten gaan, maar let zelf ook op.' },
+    { k: 'g4', v: 'Zie jij het gevaar? Jij fietst op het fietspad.', hint: 'Kijk naar wat er naast het fietspad loopt.',
+      beeld: { weg: { fietspad: true, wie: [{ soort: 'fiets', x: 60, baan: 'fietspad', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'voetganger', x: 190, baan: 'stoep-boven', richting: 'o' }, { l: 'B', soort: 'hond', x: 235, baan: 'stoep', richting: 'n' }, { l: 'C', soort: 'fiets', x: 340, baan: 'fietspad', richting: 'o' }] } },
+      a: 'B', u: 'Hond B loopt los en gaat zo het fietspad op. Rem af en bel als het nodig is.' },
+  ],
+  '2F2': [
+    { k: 'g1', v: 'Zie jij het gevaar? Jij fietst rechtdoor op het fietspad.', hint: 'Kijk naar de lampjes van de auto\'s.',
+      beeld: { weg: { fietspad: true, zijweg: [{ x: 300 }], wie: [{ soort: 'fiets', x: 150, baan: 'fietspad', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', x: 220, baan: 'rechts', kleur: '#6544B8', knipper: 'r', pijl: 'r' }, { l: 'B', soort: 'voetganger', x: 90, baan: 'stoep-boven', richting: 'w' }, { l: 'C', soort: 'auto', x: 110, baan: 'links', richting: 'w', kleur: '#127F76' }] } },
+      a: 'A', u: 'Auto A knippert naar rechts. Hij slaat af over het fietspad, vlak voor jou. Hij moet jou voor laten gaan, maar kijk of hij jou ziet.' },
+    { k: 'g2', v: 'Zie jij het gevaar? Jij fietst rechtdoor.', hint: 'Wie slaat af en gaat dan voor jou langs?',
+      beeld: { kruis: { soort: 'gelijk', wie: [{ soort: 'fiets', van: 'z', naar: 'rd', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', van: 'n', naar: 'l', kleur: '#2F6FB3' }, { l: 'B', soort: 'voetganger', van: 'o' }, { l: 'C', soort: 'fiets', van: 'z', naar: 'rd', afstand: 60, kleur: '#127F76' }] } },
+      a: 'A', u: 'Auto A komt jou tegemoet en slaat linksaf. Hij moet jou voor laten gaan, maar ziet jou misschien niet. Kijk hem aan voor je doorfietst.' },
+    { k: 'g3', v: 'Zie jij het gevaar? Jij fietst rechtdoor op het fietspad.', hint: 'Wie gaat er over het fietspad heen?',
+      beeld: { weg: { fietspad: true, zijweg: [{ x: 250 }], wie: [{ soort: 'fiets', x: 110, baan: 'fietspad', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', x: 300, baan: 'links', richting: 'w', kleur: '#C8651A', knipper: 'l', pijl: 'l' }, { l: 'B', soort: 'auto', x: 60, baan: 'rechts', kleur: '#127F76' }, { l: 'C', soort: 'voetganger', x: 360, baan: 'stoep-boven', richting: 'o' }] } },
+      a: 'A', u: 'Auto A slaat linksaf de zijstraat in. Hij gaat dan over jouw fietspad. Hij moet jou voor laten gaan, maar let op of hij stopt.' },
+  ],
+  '2V1': [
+    { k: 'g1', v: 'Zie jij het gevaar? Jij fietst rechtdoor. Er staan geen borden.', hint: 'Op een kruispunt zonder borden: wie komt er van rechts?',
+      beeld: { weg: { zijweg: [{ x: 230 }, { x: 230, kant: 'boven' }], wie: [{ soort: 'fiets', x: 110, baan: 'rechts', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'fiets', x: 230, y: 30, richting: 's', kleur: '#2F6FB3' }, { l: 'B', soort: 'auto', x: 230, y: 175, richting: 'n', kleur: '#6544B8' }, { l: 'C', soort: 'voetganger', x: 350, baan: 'stoep', richting: 'o' }] } },
+      a: 'B', u: 'Auto B komt van rechts. Op een kruispunt zonder borden gaat verkeer van rechts voor. Fietser A komt van links: die moet jou voor laten gaan.' },
+    { k: 'g2', v: 'Zie jij het gevaar? Jij fietst rechtdoor.', hint: 'Wie komt er uit een straat aan jouw rechterkant?',
+      beeld: { weg: { zijweg: [{ x: 260 }], wie: [{ soort: 'fiets', x: 100, baan: 'rechts', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', x: 330, baan: 'links', richting: 'w', kleur: '#127F76' }, { l: 'B', soort: 'fiets', x: 260, y: 168, richting: 'n', kleur: '#E0322F' }, { l: 'C', soort: 'voetganger', x: 180, baan: 'stoep-boven', richting: 'w' }] } },
+      a: 'B', u: 'Fietser B komt van rechts uit de zijstraat. Hij heeft voorrang. Auto A rijdt op zijn eigen kant van de weg.' },
+  ],
+  '2V2': [
+    { k: 'g1', v: 'Zie jij het gevaar? Jij staat bij de haaientanden.', hint: 'Haaientanden: wie heeft er voorrang op de grote weg?',
+      beeld: { weg: { zijweg: [{ x: 200, haai: true }], wie: [{ soort: 'fiets', x: 200, y: 176, richting: 'n', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', x: 80, baan: 'rechts', kleur: '#6544B8' }, { l: 'B', soort: 'auto', x: 90, baan: 'links', richting: 'w', kleur: '#127F76' }, { l: 'C', soort: 'voetganger', x: 330, baan: 'stoep-boven', richting: 'o' }] } },
+      a: 'A', u: 'Auto A komt van links en rijdt zo voor jou langs. Bij haaientanden laat je het verkeer op de grote weg voorgaan. Auto B is al voorbij.' },
+  ],
+  '2B2': [
+    { k: 'g1', v: 'Zie jij het gevaar? Jij hebt groen en fietst rechtdoor.', hint: 'Wie heeft ook groen, en gaat er voor jou langs?',
+      beeld: { kruis: { soort: 'gelijk', lichten: { z: 'groen', n: 'groen', w: 'rood', o: 'rood' }, wie: [{ soort: 'fiets', van: 'z', naar: 'rd', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', van: 'n', naar: 'l', kleur: '#6544B8' }, { l: 'B', soort: 'auto', van: 'w', naar: 'rd', kleur: '#127F76' }, { l: 'C', soort: 'voetganger', van: 'o' }] } },
+      a: 'A', u: 'Auto A heeft ook groen en slaat linksaf. Hij moet jou voor laten gaan, maar kijk of hij dat echt doet. Auto B wacht voor het rode licht.' },
+  ],
+  '2S1': [
+    { k: 'g1', v: 'Zie jij het gevaar? De bus staat bij de halte.', hint: 'Wie kan er vlak voor de bus de weg op lopen?',
+      beeld: { weg: { bushalte: 200, wie: [{ soort: 'fiets', x: 50, baan: 'rechts', jij: true, kleur: '#C8651A' }, { soort: 'bus', x: 205, baan: 'rechts', kleur: '#2F6FB3' }, { l: 'A', soort: 'voetganger', x: 120, baan: 'stoep-boven', richting: 'o' }, { l: 'B', soort: 'voetganger', x: 262, baan: 'stoep', richting: 'n', kleur: '#E0322F' }, { l: 'C', soort: 'fiets', x: 360, baan: 'rechts' }] } },
+      a: 'B', u: 'Kind B komt vlak voor de bus vandaan. Jij ziet hem pas laat, en hij jou ook. Fiets rustig langs een bus die stilstaat.' },
+    { k: 'g2', v: 'Zie jij het gevaar? Het is donker. Jij fietst op het fietspad.', hint: 'Wie heeft geen licht, en rijdt aan de verkeerde kant?',
+      beeld: { weg: { nacht: true, fietspad: true, wie: [{ soort: 'fiets', x: 70, baan: 'fietspad', jij: true, licht: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', x: 140, baan: 'rechts', licht: true, kleur: '#2F6FB3' }, { l: 'B', soort: 'fiets', x: 270, baan: 'fietspad', richting: 'w', kleur: '#3B4252' }, { l: 'C', soort: 'voetganger', x: 340, baan: 'stoep', richting: 'o' }] } },
+      a: 'B', u: 'Fietser B heeft geen licht en fietst aan de verkeerde kant. In het donker zie je hem bijna niet. Auto A heeft licht aan.' },
+    { k: 'g3', v: 'Zie jij het gevaar? Je fietst met de klas.', hint: 'Wie haalt in en slaat meteen af?',
+      beeld: { weg: { zijweg: [{ x: 320 }], wie: [{ soort: 'fiets', x: 150, baan: 'rechts', dy: 12, jij: true, kleur: '#C8651A' }, { soort: 'fiets', x: 110, baan: 'rechts', dy: 12, kleur: '#127F76' }, { l: 'A', soort: 'auto', x: 225, baan: 'rechts', dy: -6, kleur: '#6544B8', knipper: 'r', pijl: 'r' }, { l: 'B', soort: 'fiets', x: 50, baan: 'rechts', dy: 12, kleur: '#2F6FB3' }, { l: 'C', soort: 'auto', x: 90, baan: 'links', richting: 'w', kleur: '#127F76' }] } },
+      a: 'A', u: 'Auto A haalt jullie in en wil meteen rechtsaf. Dan snijdt hij jullie af. Let op als een auto naast je knippert.' },
+  ],
+  // ---------- groep 7 ----------
+  '3S1': [
+    { k: 'g1', v: 'Zie jij het gevaar? Jij fietst rechtdoor op het fietspad.', hint: 'Wie gaat rechtsaf, en kan jou niet zien?',
+      beeld: { weg: { fietspad: true, zijweg: [{ x: 320 }], wie: [{ soort: 'fiets', x: 220, baan: 'fietspad', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'vrachtwagen', x: 200, baan: 'rechts', richting: 'o', kleur: '#2F6FB3', knipper: 'r' }, { l: 'B', soort: 'fiets', x: 70, baan: 'fietspad', kleur: '#127F76' }, { l: 'C', soort: 'auto', x: 110, baan: 'links', richting: 'w', kleur: '#6544B8' }] } },
+      a: 'A', u: 'Vrachtwagen A gaat rechtsaf. Jij zit in zijn dode hoek: de chauffeur ziet jou niet. Blijf achter de vrachtwagen.' },
+    { k: 'g2', v: 'Je staat te wachten bij een vrachtwagen. Tik op de fietser die in gevaar is.', wat: 'de fietser in gevaar', hint: 'Waar kan de chauffeur niet kijken?',
+      beeld: { weg: { fietspad: true, zijweg: [{ x: 330 }], wie: [{ soort: 'vrachtwagen', x: 190, baan: 'rechts', kleur: '#2F6FB3', knipper: 'r' }, { l: 'A', soort: 'fiets', x: 230, baan: 'fietspad', kleur: '#E0322F' }, { l: 'B', soort: 'fiets', x: 80, baan: 'fietspad', kleur: '#127F76' }, { l: 'C', soort: 'voetganger', x: 120, baan: 'stoep-boven', richting: 'o' }] } },
+      a: 'A', u: 'Fietser A staat rechts naast de cabine, in de dode hoek. Fietser B staat achter de vrachtwagen: daar is het veilig.' },
+  ],
+  '3L1': [
+    { k: 'g1', v: 'Zie jij het gevaar? Jij wilt hier oversteken.', hint: 'Wie komt er naar de plek waar jij wilt oversteken?',
+      beeld: { weg: { parkeren: true, wie: [{ soort: 'voetganger', x: 230, baan: 'stoep', richting: 'n', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', x: 80, baan: 'rechts', kleur: '#6544B8' }, { l: 'B', soort: 'auto', x: 320, baan: 'parkeer', kleur: '#127F76' }, { l: 'C', soort: 'fiets', x: 110, baan: 'links', richting: 'w', kleur: '#2F6FB3' }] } },
+      a: 'A', u: 'Auto A komt naar de plek waar jij wilt oversteken. Wacht tot hij voorbij is. Fietser C rijdt al van je weg.' },
+    { k: 'g2', v: 'Zie jij het gevaar? Jij zit in de auto en wilt uitstappen.', hint: 'Wie komt er langs jouw deur?',
+      beeld: { weg: { parkeren: true, wie: [{ soort: 'auto', x: 240, baan: 'parkeer', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'fiets', x: 120, baan: 'rechts', dy: 14, kleur: '#2F6FB3' }, { l: 'B', soort: 'voetganger', x: 330, baan: 'stoep', richting: 'w' }, { l: 'C', soort: 'auto', x: 70, baan: 'links', richting: 'w', kleur: '#127F76' }] } },
+      a: 'A', u: 'Fietser A komt van achteren langs jouw deur. Stap uit aan de kant van de stoep. Of kijk eerst goed achterom.' },
+  ],
+  '3F1': [
+    { k: 'g1', v: 'Zie jij het gevaar? Jij fietst op de weg.', hint: 'Wie rijdt er aan jouw kant van de weg, en komt jou tegemoet?',
+      beeld: { weg: { wie: [{ soort: 'fiets', x: 70, baan: 'rechts', dy: 12, jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'voetganger', x: 150, baan: 'stoep', richting: 'o' }, { l: 'B', soort: 'auto', x: 280, baan: 'rechts', dy: 4, richting: 'w', kleur: '#6544B8' }, { l: 'C', soort: 'fiets', x: 300, baan: 'links', dy: -10, richting: 'w', kleur: '#127F76' }] } },
+      a: 'B', u: 'Auto B haalt fietser C in en rijdt nu op jouw kant van de weg. Ga zo ver mogelijk naar rechts en rem af.' },
+    { k: 'g2', v: 'Zie jij het gevaar? Jij wilt fietser A inhalen.', hint: 'Is de weg vrij als je links gaat rijden?',
+      beeld: { weg: { wie: [{ soort: 'fiets', x: 120, baan: 'rechts', dy: 10, jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'fiets', x: 190, baan: 'rechts', dy: 10, kleur: '#127F76' }, { l: 'B', soort: 'auto', x: 330, baan: 'links', richting: 'w', kleur: '#6544B8' }, { l: 'C', soort: 'voetganger', x: 60, baan: 'stoep-boven', richting: 'o' }] } },
+      a: 'B', u: 'Auto B komt jou tegemoet. Inhalen mag alleen als de weg vrij is. Wacht tot de auto voorbij is.' },
+  ],
+  '3V2': [
+    { k: 'g1', v: 'Zie jij het gevaar? Jij fietst rechtdoor.', hint: 'Wie komt er van een uitrit?',
+      beeld: { kruis: { soort: 'gelijk', uitrit: 'o', wie: [{ soort: 'fiets', van: 'z', naar: 'rd', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', van: 'o', naar: 'l', kleur: '#6544B8' }, { l: 'B', soort: 'fiets', van: 'n', naar: 'rd', kleur: '#127F76' }, { l: 'C', soort: 'voetganger', van: 'w' }] } },
+      a: 'A', u: 'Auto A komt van rechts, maar uit een uitrit. Wie van een uitrit komt, moet iedereen voor laten gaan. Toch is A het gevaar: misschien ziet hij jou niet.' },
+  ],
+  '3S2': [
+    { k: 'g1', v: 'Zie jij het gevaar? Jij fietst. Achter je hoor je een sirene.', hint: 'Wie moet je ruimte geven?',
+      beeld: { weg: { wie: [{ soort: 'fiets', x: 230, baan: 'rechts', dy: 10, jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'ambulance', x: 90, baan: 'rechts', dy: -6, pijl: 'rd' }, { l: 'B', soort: 'voetganger', x: 330, baan: 'stoep', richting: 'o' }, { l: 'C', soort: 'auto', x: 330, baan: 'links', richting: 'w', kleur: '#127F76' }] } },
+      a: 'A', u: 'Ambulance A heeft zwaailicht en sirene aan. Ga zo ver mogelijk naar rechts en laat hem voorgaan.' },
+  ],
+  // ---------- groep 8 ----------
+  '4F1': [
+    { k: 'g1', v: 'Zie jij het gevaar? Jij fietst naar school.', hint: 'Wie rijdt er zo over het fietspad?',
+      beeld: { weg: { fietspad: 'beide', zijweg: [{ x: 210, kant: 'boven', uitrit: true }], wie: [{ soort: 'fiets', x: 320, baan: 'fietspad-boven', richting: 'w', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'fiets', x: 90, baan: 'fietspad', kleur: '#127F76' }, { l: 'B', soort: 'auto', x: 210, y: 14, richting: 's', kleur: '#6544B8' }, { l: 'C', soort: 'voetganger', x: 330, baan: 'stoep', richting: 'w' }] } },
+      a: 'B', u: 'Auto B rijdt een uitrit uit, over jouw fietspad. Hij moet jou voor laten gaan, maar ziet jou misschien laat.' },
+    { k: 'g2', v: 'Zie jij het gevaar? Jij fietst op het fietspad.', hint: 'Wie kijkt niet waar hij loopt?',
+      beeld: { weg: { fietspad: true, wie: [{ soort: 'fiets', x: 70, baan: 'fietspad', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'voetganger', x: 230, baan: 'stoep', richting: 'n', telefoon: true, kleur: '#6544B8' }, { l: 'B', soort: 'voetganger', x: 300, baan: 'stoep', richting: 'o' }, { l: 'C', soort: 'fiets', x: 375, baan: 'fietspad' }] } },
+      a: 'A', u: 'Voetganger A kijkt op zijn telefoon en loopt zo het fietspad op. Rem af en bel op tijd.' },
+    { k: 'g3', v: 'Zie jij het gevaar? Jij fietst langs een bouwplaats.', hint: 'Wie rijdt er achteruit?',
+      beeld: { weg: { fietspad: true, zijweg: [{ x: 250, uitrit: true }], wie: [{ soort: 'fiets', x: 110, baan: 'fietspad', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'vrachtwagen', x: 250, y: 206, richting: 's', kleur: '#C8651A', pijl: 'achter' }, { l: 'B', soort: 'auto', x: 160, baan: 'links', richting: 'w', kleur: '#127F76' }, { l: 'C', soort: 'voetganger', x: 60, baan: 'stoep-boven', richting: 'o' }] } },
+      a: 'A', u: 'Vrachtwagen A rijdt achteruit de bouwplaats uit, over het fietspad. De chauffeur ziet jou niet. Wacht tot hij weg is.' },
+  ],
+  '4F2': [
+    { k: 'g1', v: 'Zie jij het gevaar? Het is donker. Jij fietst op de weg.', hint: 'Wie zie je in het donker het slechtst?',
+      beeld: { weg: { nacht: true, wie: [{ soort: 'fiets', x: 60, baan: 'rechts', dy: 12, jij: true, licht: true, kleur: '#C8651A' }, { l: 'A', soort: 'voetganger', x: 170, baan: 'stoep-boven', richting: 'o', kleur: '#F2C230' }, { l: 'B', soort: 'voetganger', x: 260, baan: 'links', richting: 's', kleur: '#2B3040' }, { l: 'C', soort: 'auto', x: 340, baan: 'links', richting: 'w', licht: true, kleur: '#127F76' }] } },
+      a: 'B', u: 'Voetganger B steekt over in donkere kleren. In het donker zie je hem bijna niet. Auto C heeft licht aan.' },
+    { k: 'g2', v: 'Zie jij het gevaar? Het is donker. Jij wilt oversteken.', hint: 'Wie heeft geen licht aan?',
+      beeld: { weg: { nacht: true, fietspad: true, wie: [{ soort: 'voetganger', x: 230, baan: 'stoep', richting: 'n', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'fiets', x: 120, baan: 'fietspad', kleur: '#2B3040' }, { l: 'B', soort: 'auto', x: 80, baan: 'links', richting: 'w', licht: true, kleur: '#6544B8' }, { l: 'C', soort: 'fiets', x: 360, baan: 'fietspad', licht: true, kleur: '#127F76' }] } },
+      a: 'A', u: 'Fietser A komt naar je toe zonder licht. Je ziet hem bijna niet. Auto B rijdt al van je weg.' },
+  ],
+  '4V1': [
+    { k: 'g1', v: 'Zie jij het gevaar? Jij fietst op de grote weg en hebt voorrang.', hint: 'Wie moet jou voor laten gaan, maar stopt niet?',
+      beeld: { weg: { fietspad: true, zijweg: [{ x: 260, haai: true }], wie: [{ soort: 'fiets', x: 130, baan: 'fietspad', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', x: 260, y: 198, richting: 'n', kleur: '#6544B8', pijl: 'rd', ldy: -2 }, { l: 'B', soort: 'auto', x: 80, baan: 'links', richting: 'w', kleur: '#127F76' }, { l: 'C', soort: 'voetganger', x: 360, baan: 'stoep-boven', richting: 'o' }] } },
+      a: 'A', u: 'Auto A heeft haaientanden en moet jou voor laten gaan. Maar hij rijdt door. Rem af: voorrang krijg je, die neem je niet.' },
+  ],
+  '4S1': [
+    { k: 'g1', v: 'Zie jij het gevaar? Jij fietst achter een andere fietser.', hint: 'Wie let niet op de weg?',
+      beeld: { weg: { fietspad: true, wie: [{ soort: 'fiets', x: 80, baan: 'fietspad', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'fiets', x: 180, baan: 'fietspad', telefoon: true, kleur: '#6544B8' }, { l: 'B', soort: 'auto', x: 300, baan: 'rechts', kleur: '#127F76' }, { l: 'C', soort: 'voetganger', x: 330, baan: 'stoep', richting: 'o' }] } },
+      a: 'A', u: 'Fietser A kijkt op zijn telefoon. Hij kan zomaar remmen of opzij gaan. Houd afstand en haal pas in als het veilig is.' },
+    { k: 'g2', v: 'Zie jij het gevaar? Jij fietst op het fietspad.', hint: 'In welke auto let de bestuurder niet op?',
+      beeld: { weg: { fietspad: true, zijweg: [{ x: 300 }], wie: [{ soort: 'fiets', x: 140, baan: 'fietspad', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', x: 60, baan: 'rechts', kleur: '#127F76' }, { l: 'B', soort: 'auto', x: 300, y: 196, richting: 'n', telefoon: true, kleur: '#6544B8' }, { l: 'C', soort: 'auto', x: 330, baan: 'links', richting: 'w', kleur: '#2F6FB3' }] } },
+      a: 'B', u: 'De bestuurder van auto B kijkt op zijn telefoon. Hij moet jou voor laten gaan, maar ziet jou misschien niet. Kijk of hij stopt.' },
+  ],
+  '4S2': [
+    { k: 'g1', v: 'Zie jij het gevaar? Jij fietst rechtdoor over de rails.', hint: 'Wie heeft hier altijd voorrang?',
+      beeld: { kruis: { soort: 'gelijk', tram: 'wo', wie: [{ soort: 'fiets', van: 'z', naar: 'rd', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'tram', van: 'w', naar: 'rd' }, { l: 'B', soort: 'voetganger', van: 'n' }, { l: 'C', soort: 'auto', van: 'n', naar: 'rd', kleur: '#127F76' }] } },
+      a: 'A', u: 'Tram A heeft op een gewoon kruispunt voorrang, ook als hij van links komt. Een tram kan niet uitwijken en remt slecht.' },
+    { k: 'g2', v: 'Zie jij het gevaar? Jij stapt uit de bus en wilt oversteken.', hint: 'Wie kun je niet zien zolang de bus er staat?',
+      beeld: { weg: { bushalte: 160, wie: [{ soort: 'voetganger', x: 240, baan: 'stoep', richting: 'n', jij: true, kleur: '#C8651A' }, { soort: 'bus', x: 165, baan: 'rechts', kleur: '#2F6FB3' }, { l: 'A', soort: 'auto', x: 360, baan: 'links', richting: 'w', kleur: '#6544B8' }, { l: 'B', soort: 'voetganger', x: 80, baan: 'stoep', richting: 'w' }, { l: 'C', soort: 'fiets', x: 60, baan: 'links', richting: 'w', kleur: '#127F76' }] } },
+      a: 'A', u: 'Auto A komt aanrijden. Zolang de bus er staat, zie jij hem niet en hij jou ook niet. Wacht tot de bus weg is.' },
+  ],
+  '4S3': [
+    { k: 'g1', v: 'Zie jij het gevaar? Jij fietst op de weg achter een bus.', hint: 'Kijk naar de lampjes van de bus.',
+      beeld: { weg: { bushalte: 220, wie: [{ soort: 'fiets', x: 110, baan: 'rechts', dy: -8, jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'bus', x: 225, baan: 'rechts', kleur: '#2F6FB3', knipper: 'l' }, { l: 'B', soort: 'voetganger', x: 330, baan: 'stoep', richting: 'o' }, { l: 'C', soort: 'auto', x: 340, baan: 'links', richting: 'w', kleur: '#127F76' }] } },
+      a: 'A', u: 'Bus A knippert naar links en gaat wegrijden. In de bebouwde kom laat je een bus die wegrijdt van de halte voorgaan.' },
+    { k: 'g2', v: 'Zie jij het gevaar? Jij wilt de straat oversteken.', hint: 'Wie rijdt er achteruit?',
+      beeld: { weg: { parkeren: true, wie: [{ soort: 'voetganger', x: 110, baan: 'stoep', richting: 'n', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'vrachtwagen', x: 190, baan: 'parkeer', dy: -6, richting: 'o', kleur: '#6544B8', pijl: 'achter' }, { l: 'B', soort: 'auto', x: 330, baan: 'parkeer', kleur: '#127F76' }, { l: 'C', soort: 'fiets', x: 300, baan: 'links', richting: 'w' }] } },
+      a: 'A', u: 'Vrachtwagen A rijdt achteruit, jouw kant op. De chauffeur ziet jou niet. Steek nooit achter een vrachtwagen over die achteruitrijdt.' },
+  ],
+  // ---------- klas 1 en 2 ----------
+  '5F1': [
+    { k: 'g1', v: 'Zie jij het gevaar? Jij wilt het fietspad oversteken.', hint: 'Wie gaat er veel harder dan een gewone fiets?',
+      beeld: { weg: { fietspad: true, wie: [{ soort: 'voetganger', x: 220, baan: 'stoep', richting: 'n', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'brommer', x: 140, baan: 'fietspad', kleur: '#2F6FB3', pijl: 'rd' }, { l: 'B', soort: 'fiets', x: 330, baan: 'fietspad', kleur: '#127F76' }, { l: 'C', soort: 'auto', x: 80, baan: 'links', richting: 'w', kleur: '#6544B8' }] } },
+      a: 'A', u: 'A is een speedpedelec of brommer en komt snel dichterbij. Schat de snelheid niet te laag: wacht tot hij voorbij is.' },
+    { k: 'g2', v: 'Zie jij het gevaar? Jij wilt linksaf.', hint: 'Kijk achterom: wie komt er snel aan?',
+      beeld: { weg: { fietspad: true, zijweg: [{ x: 330, kant: 'boven' }], wie: [{ soort: 'fiets', x: 230, baan: 'rechts', dy: -12, jij: true, kleur: '#C8651A', pijl: 'l' }, { l: 'A', soort: 'voetganger', x: 330, baan: 'stoep', richting: 'o' }, { l: 'B', soort: 'brommer', x: 100, baan: 'rechts', kleur: '#2F6FB3', pijl: 'rd' }, { l: 'C', soort: 'fiets', x: 60, baan: 'fietspad', kleur: '#127F76' }] } },
+      a: 'B', u: 'Brommer B komt snel van achteren. Kijk altijd achterom voor je linksaf gaat. Laat hem eerst voorbij.' },
+    { k: 'g3', v: 'Zie jij het gevaar? Jij loopt op de stoep.', hint: 'Wie hoort niet op de stoep?',
+      beeld: { weg: { fietspad: true, wie: [{ soort: 'voetganger', x: 250, baan: 'stoep', richting: 'w', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'fiets', x: 120, baan: 'stoep', kleur: '#3B4252', pijl: 'rd' }, { l: 'B', soort: 'fiets', x: 330, baan: 'fietspad', kleur: '#127F76' }, { l: 'C', soort: 'auto', x: 160, baan: 'rechts', kleur: '#6544B8' }] } },
+      a: 'A', u: 'Fietser A rijdt hard over de stoep, recht op je af. Een (fat)bike hoort op het fietspad. Ga opzij.' },
+  ],
+  '5S3': [
+    { k: 'g1', v: 'Zie jij het gevaar? Er is een fietser gevallen. Jij wilt helpen.', hint: 'Eerst je eigen veiligheid: wie komt er aan?',
+      beeld: { weg: { wie: [{ soort: 'voetganger', x: 310, baan: 'stoep-boven', richting: 's', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', x: 80, baan: 'rechts', kleur: '#6544B8' }, { l: 'B', soort: 'fiets', x: 230, baan: 'links', richting: 's', kleur: '#E0322F' }, { l: 'C', soort: 'voetganger', x: 330, baan: 'stoep', richting: 'w' }] } },
+      a: 'A', u: 'Auto A komt eraan. Bij een ongeluk let je eerst op je eigen veiligheid. Waarschuw het verkeer en bel 112 als het nodig is.' },
+  ],
+  '5S4': [
+    { k: 'g1', v: 'Zie jij het gevaar? Jij fietst langs een parkeerplaats.', hint: 'Wie rijdt er achteruit uit een parkeervak?',
+      beeld: { weg: { parkeren: true, wie: [{ soort: 'fiets', x: 50, baan: 'rechts', dy: 8, jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', x: 190, baan: 'parkeer', richting: 's', dy: 4, kleur: '#2F6FB3', pijl: 'achter' }, { l: 'B', soort: 'auto', x: 300, baan: 'parkeer', richting: 's', dy: 4, kleur: '#127F76' }, { l: 'C', soort: 'voetganger', x: 360, baan: 'stoep', richting: 'w' }] } },
+      a: 'A', u: 'Auto A rijdt achteruit het parkeervak uit, de weg op. De bestuurder ziet jou slecht. Rem af en laat hem eerst gaan.' },
+    { k: 'g2', v: 'Zie jij het gevaar? Jij fietst door de stad.', hint: 'Wie gaat er de rotonde af, over het fietspad?',
+      beeld: { weg: { fietspad: true, zijweg: [{ x: 280 }], wie: [{ soort: 'fiets', x: 170, baan: 'fietspad', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', x: 210, baan: 'rechts', kleur: '#6544B8', knipper: 'r', pijl: 'r' }, { l: 'B', soort: 'fiets', x: 60, baan: 'fietspad', kleur: '#127F76' }, { l: 'C', soort: 'auto', x: 330, baan: 'links', richting: 'w', kleur: '#2F6FB3' }] } },
+      a: 'A', u: 'Auto A slaat rechtsaf over jouw fietspad. Hij moet jou voor laten gaan. Maar kijk of de bestuurder jou ziet voordat je doorfietst.' },
+  ],
+};
+for (const [ld, lijst] of Object.entries(GEVAAR)) VARIA[ld] = (VARIA[ld] || []).concat(lijst.map(x => Object.assign({ t: 'klik', gevaar: true, wat: 'het gevaar' }, x)));
+
 /* ===== Motor: vragen opbouwen, voortgang, beheersing en slim herhalen ===== */
 // ---------- alle vragen klaarzetten ----------
 const VRAGEN = {}; // id -> vraag
@@ -2140,11 +2338,41 @@ function piep(s) { try { AC = AC || new (window.AudioContext || window.webkitAud
 function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2400); }
 const $ = s => document.querySelector(s);
 
+/* ===== Dyslexiemodus (extra leessteun) =====
+   Neutrale schakelaar S.leessteun. De ouder zet hem aan in het portaal op op-niveau.nl (komt mee bij koppelen en
+   opslaan), of het kind zet hem aan bij Account. We bewaren alleen aan of uit: geen reden, geen verklaring.
+   Alleen hulpmiddelen uit de landelijke richtlijnen voor scholen (Rijksoverheid, Protocol ERWD): voorlezen, meer
+   ruimte in de tekst, extra tijd. Geen speciaal lettertype. Zelfde opbouw als Topo/Typen; alleen HULP_PUNTEN per vak. */
+const leesSteun = () => !!(typeof S !== 'undefined' && S && S.leessteun);
+const HULP_PUNTEN = [
+  'De vraag en de antwoorden worden vanzelf voorgelezen, ook de uitleg. Verkeersborden lees je zelf.',
+  'Meer ruimte tussen letters, woorden en regels.',
+  'Bij het proefexamen 50% meer tijd (zoals bij het CBR).',
+];
+function hulpstandToepassen() { if (typeof document !== 'undefined' && document.body) document.body.classList.toggle('leessteun', leesSteun()); }
+function zetLeessteun(aan) { S.leessteun = !!aan; if (aan) S.stem = true; bewaar(); hulpstandToepassen(); toast('Dyslexiemodus staat ' + (aan ? 'aan.' : 'uit.')); if (typeof profiel === 'function') try { profiel(); } catch (e) { } }
+// Stand uit het ouderportaal: alleen overnemen als de ouder iets veranderde.
+function steunVanServer(st) {
+  if (!S || !st || typeof st !== 'object' || typeof st.lezen !== 'boolean') return;
+  const was = S.steunSrv || {};
+  if (st.lezen !== was.lezen) { S.leessteun = st.lezen; if (st.lezen) S.stem = true; }
+  S.steunSrv = { lezen: !!st.lezen, rekenen: !!st.rekenen };
+  try { localStorage.setItem(SLEUTEL, JSON.stringify(S)); } catch (e) { }
+  hulpstandToepassen();
+}
+function steunKaartHtml(ouder) {   // ouder: in de ouderhoek (u), anders voor het kind (je)
+  return '<div class="kaart steunkaart" style="margin-top:16px"><h3 class="kaartkop">Extra steun</h3>' +
+    '<label class="steunvink"><input type="checkbox" id="leessteunVink"' + (leesSteun() ? ' checked' : '') + '> <b>Dyslexiemodus</b> <span class="zacht">(extra leessteun)</span></label>' +
+    '<ul class="klein">' + HULP_PUNTEN.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>' +
+    '<p class="klein zacht" style="margin:8px 0 0">Deze hulpmiddelen komen uit de landelijke richtlijnen voor scholen. ' + (ouder ? 'U heeft geen verklaring nodig. We bewaren alleen of het aan is.' + (S.gezin ? ' U kunt het ook aanzetten in het ouderportaal op op-niveau.nl.' : '') : 'Je hebt geen verklaring nodig. We bewaren alleen of het aan is.' + (S.gezin ? ' Je ouder kan het ook aanzetten op op-niveau.nl.' : '')) + '</p></div>';
+}
+function steunKaartKnoppen() { const v = $('#leessteunVink'); if (v) v.onchange = () => zetLeessteun(v.checked); }
+
 /* ===== Schermen ===== */
 let SCHERM = 'home', R = null, OUDER_OPEN = false, PIN_IN = '';
 const app = () => $('#app');
 function ster(vul) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.3 5.7 21l1.6-7.1L1.9 9.1l7.2-.7z" fill="' + (vul ? 'var(--goud)' : 'none') + '" stroke="' + (vul ? '#a8800f' : '#c8c4ba') + '" stroke-width="1.6" stroke-linejoin="round"/></svg>'; }
-// Met de ouderomgeving aan kan je zonder koppeling alleen de gratis niveautest doen (zoals in de andere vakken).
+// Met de ouderomgeving aan kan je zonder koppeling alleen de gratis instaptoets doen (zoals in de andere vakken).
 const ZONDER_ACCOUNT = ['welkom', 'gezinKoppel', 'gezinGesloten', 'instapKlas', 'uitslag', 'ouder'];
 function go(s, a, b) {
   s = gezinBlok(s);
@@ -2164,28 +2392,29 @@ function nlDatum(d) { try { return new Date(d + 'T12:00').toLocaleDateString('nl
 
 // ---------- welkom ----------
 const KLASSEN = [['Groep 3', 1], ['Groep 4', 1], ['Groep 5', 2], ['Groep 6', 2], ['Groep 7', 3], ['Groep 8', 4], ['Klas 1', 5], ['Klas 2', 5], ['Klas 3', 6], ['Klas 4', 6]];
-// Keuzelijst groep/klas; de groep uit de app (OPN_GROEP 3-14, zie opnapp.js) staat dan al klaar
-const klasOpties = () => { const vk = globalThis.OPN_GROEP ? Math.min(9, OPN_GROEP - 3) : -1; return KLASSEN.map(([k, n], i) => '<option value="' + n + '"' + (i === vk ? ' selected' : '') + '>' + k + '</option>').join(''); };
+// keuzelijst groep of klas: begint op "Kies", waarde = plek in KLASSEN (groep 3 en 4 hebben hetzelfde niveau).
+// Komt de groep uit de app (OPN_GROEP 3-14, zie opnapp.js), dan staat die al klaar.
+function klasKeuze() { const vk = globalThis.OPN_GROEP ? Math.max(0, Math.min(9, OPN_GROEP - 3)) : -1; return '<select class="invoer" id="kl" style="text-align:center" aria-label="Groep of klas"><option value=""' + (vk < 0 ? ' selected' : '') + ' disabled>Kies</option>' + KLASSEN.map(([k], i) => '<option value="' + i + '"' + (i === vk ? ' selected' : '') + '>' + k + '</option>').join('') + '</select>'; }
+function klasNiveau() { const v = $('#kl').value; if (v === '') { $('#kl').focus(); toast('Kies eerst je groep of klas.'); return 0; } return KLASSEN[+v][1]; }
 function schWelkom() {
   if (gezinAan() && !S.gezin) { schWelkomAccount(); return; }
   band('Groep 3 tot en met klas 4', 'Veilig op weg', 'Leer de regels, de borden en de voorrang. Van oversteken tot het verkeersexamen en de brommer.');
   app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Welkom</span><h1>Verkeer op Niveau</h1><p class="zacht">Hoe heet jij?</p><input class="invoer" id="nm" maxlength="20" autocomplete="off" spellcheck="false" style="text-align:center">' +
-    '<p class="zacht" style="margin:4px 0 0">In welke groep of klas zit je?</p><select class="invoer" id="kl" style="text-align:center">' + klasOpties() + '</select>' +
+    '<p class="zacht" style="margin:4px 0 0">In welke groep of klas zit je?</p>' + klasKeuze() +
     '<button class="knop groot" id="ok">Start</button>' + (gezinAan() ? '<button class="terug" id="gzWelkom" style="margin-top:8px">Ik heb een koppelcode van mijn ouder</button>' : '') + '</div></div>';
-  if (!globalThis.OPN_GROEP) $('#kl').value = '3';
-  const ok = () => { const v = $('#nm').value.trim(); if (!v) { $('#nm').focus(); return; } S.naam = v.slice(0, 20); S.niveau = +$('#kl').value || 1; bewaar(); zeg('Welkom!'); go('home'); };
+  const ok = () => { const v = $('#nm').value.trim(); if (!v) { $('#nm').focus(); return; } const n = klasNiveau(); if (!n) return; S.naam = v.slice(0, 20); S.niveau = n; bewaar(); zeg('Welkom!'); go('home'); };
   $('#ok').onclick = ok; const gzw = $('#gzWelkom'); if (gzw) gzw.onclick = () => go('gezinKoppel'); $('#nm').addEventListener('keydown', e => { if (e.key === 'Enter') ok(); }); $('#nm').focus();
 }
 
-// met de ouderomgeving aan: koppelen met de code van je ouder, of eerst de gratis niveautest
+// met de ouderomgeving aan: koppelen met de code van je ouder, of eerst de gratis instaptoets
 function schWelkomAccount() {
   band('Groep 3 tot en met klas 4', 'Veilig op weg', 'Leer de regels, de borden en de voorrang. Van oversteken tot het verkeersexamen en de brommer.');
   const I = S.instap;
   app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Welkom</span><h1>Verkeer op Niveau</h1>' +
-    (I ? '<p>Je deed de niveautest. Jij zit op <b>niveau ' + I.n + '</b>: ' + esc(NIVEAUS[I.n - 1].naam) + ', ' + esc(NIVEAUS[I.n - 1].titel.toLowerCase()) + '.</p><p class="zacht">Wil je verder oefenen? Vraag je ouder of verzorger om Verkeer te koppelen.</p>'
-      : '<p class="zacht">Heb je een koppelcode van je ouder? Of doe eerst de gratis niveautest.</p>') +
-    '<button class="knop groot" id="gzWelkom">Ik heb een koppelcode</button>' + (I ? '' : '<button class="knop zacht" id="instap" style="margin-top:10px">Gratis niveautest</button>') +
-    (OPN_APP ? '' : '<p class="klein zacht" style="margin-top:14px">Voor ouders: op <a href="https://op-niveau.nl/">op-niveau.nl</a> kunt u alle vakken 7 dagen gratis proberen.</p>') + '</div></div>';
+    (I ? '<p>Je deed de instaptoets. Jij zit op <b>niveau ' + I.n + '</b>: ' + esc(NIVEAUS[I.n - 1].naam) + ', ' + esc(NIVEAUS[I.n - 1].titel.toLowerCase()) + '.</p><p class="zacht">Wil je verder oefenen? Vraag je ouder of verzorger om Verkeer te koppelen.</p>'
+      : '<p class="zacht">Heb je een koppelcode van je ouder? Of doe eerst de gratis instaptoets.</p>') +
+    '<button class="knop groot" id="gzWelkom">Ik heb een koppelcode</button>' + (I ? '' : '<button class="knop zacht" id="instap" style="margin-top:10px">Gratis instaptoets</button>') +
+    (OPN_APP ? '' : '<p class="klein zacht" style="margin-top:14px">Voor ouders: op <a href="https://op-niveau.nl/">op-niveau.nl</a> kunt u alle vakken 7 dagen gratis proberen.</p>') + '</div>' + uitlegHtml() + '</div>';
   $('#gzWelkom').onclick = () => go('gezinKoppel');
   const t = $('#instap'); if (t) t.onclick = () => OPN_VAK.test.start();
 }
@@ -2203,7 +2432,7 @@ function schHome() {
   }
   const nh = teHerhalen().length, nf = foutenNu().length;
   if (nh || nf) h += '<div class="kaart" style="margin-bottom:18px"><span class="eyebrow">' + (nh ? 'Herhalen' : 'Leer van je fouten') + '</span><div class="rij" style="margin-top:6px"><div><h2 style="font-size:24px">' + (nh ? nh + (nh === 1 ? ' vraag' : ' vragen') + ' om te herhalen' : nf + (nf === 1 ? ' vraag' : ' vragen') + ' die nog niet lukten') + '</h2><p class="zacht klein" style="margin:4px 0 0">' + (nh ? 'Zo onthoud je het echt.' : 'Oefen ze nog een keer, met uitleg.') + '</p></div><span class="sp"></span><button class="knop" id="fouten">Oefen nu</button></div></div>';
-  if (!S.instap) h += '<div class="kaart" style="margin-bottom:18px"><span class="eyebrow">Niveautest</span><div class="rij" style="margin-top:6px"><div><h2 style="font-size:24px">Op welk niveau zit jij?</h2><p class="zacht klein" style="margin:4px 0 0">12 vragen. Daarna weet je waar je kunt beginnen.</p></div><span class="sp"></span><button class="knop zacht" id="instap">Doe de test</button></div></div>';
+  if (!S.instap) h += '<div class="kaart" style="margin-bottom:18px"><span class="eyebrow">Instaptoets</span><div class="rij" style="margin-top:6px"><div><h2 style="font-size:24px">Op welk niveau zit jij?</h2><p class="zacht klein" style="margin:4px 0 0">12 vragen. Daarna weet je waar je kunt beginnen.</p></div><span class="sp"></span><button class="knop zacht" id="instap">Doe de test</button></div></div>';
   if (aan) h += '<div class="kaart" style="margin-bottom:18px"><span class="eyebrow">Hier ga je verder</span><div class="rij" style="margin-top:6px"><div><h2 style="font-size:24px">' + esc(aan.naam) + '</h2><p class="zacht klein" style="margin:4px 0 0">' + NIVEAUS[aan.n - 1].naam + ' · ' + DOMNAAM[aan.d] + ' · ' + pctGekend(aan.items) + '% gekend</p></div><span class="sp"></span>' + (S.gelezen[aan.id] ? '' : '<button class="knop zacht" data-les="' + aan.id + '">Eerst de les</button>') + '<button class="knop" data-oef="' + aan.id + '">Oefenen</button></div><div style="margin-top:12px">' + balk(aan.items) + '</div></div>';
   h += '<div class="sectie">Niveaus <small>alles staat open, kies wat je wilt</small></div><div class="niveaus">';
   for (const N of NIVEAUS) {
@@ -2212,7 +2441,7 @@ function schHome() {
   }
   h += '</div><div class="legenda" style="margin-top:12px"><span><i style="background:var(--s0)"></i>nog niet geoefend</span><span><i style="background:var(--s1)"></i>bezig</span><span><i style="background:var(--s2)"></i>gekend</span><span><i style="background:var(--s3)"></i>beheerst</span></div>';
   const ex = Object.entries(EXAMENS).filter(([, e]) => !S.dicht['n' + e.niveau]);
-  if (ex.length) h += '<div class="sectie">Proefexamens</div><div class="examens">' + ex.map(([k, e]) => '<button class="ld" data-ex="' + k + '"><span class="dom">' + NIVEAUS[e.niveau - 1].naam + '</span><b>' + e.naam + '</b><small>' + e.aantal + ' vragen' + (e.minuten ? ' · ' + e.minuten + ' minuten' : '') + ' · geslaagd bij ' + e.goed + ' goed</small>' + (S.best['ex:' + k] != null ? '<small>Beste score: ' + S.best['ex:' + k] + ' goed</small>' : '') + (S.stempel['ex:' + k] ? '<span class="stempel">GESLAAGD</span>' : '') + '</button>').join('') + '</div>';
+  if (ex.length) h += '<div class="sectie">Proefexamens</div><div class="examens">' + ex.map(([k, e]) => '<button class="ld" data-ex="' + k + '"><span class="dom">' + NIVEAUS[e.niveau - 1].naam + '</span><b>' + e.naam + '</b><small>' + e.aantal + ' vragen' + (e.minuten ? ' · ' + Math.round(e.minuten * (leesSteun() ? 1.5 : 1)) + ' minuten' : '') + ' · geslaagd bij ' + e.goed + ' goed</small>' + (S.best['ex:' + k] != null ? '<small>Beste score: ' + S.best['ex:' + k] + ' goed</small>' : '') + (S.stempel['ex:' + k] ? '<span class="stempel">GESLAAGD</span>' : '') + '</button>').join('') + '</div>';
   h += '</div><aside style="display:flex;flex-direction:column;gap:18px"><div class="kaart"><span class="eyebrow">Dagmissie</span><p style="margin:6px 0 10px">Doe vandaag drie oefenrondes. Dat is goed voor 30 extra punten.</p><div class="stip">' + [0, 1, 2].map(i => '<i class="' + (i < gedaan ? 'aan' : '') + '"></i>').join('') + '</div></div>' +
     '<div class="kaart"><span class="eyebrow">Sterren</span><div class="sterren" style="margin:8px 0">' + Array.from({ length: 10 }, (_, i) => ster(i < S.sterren % 10 || (S.sterren && S.sterren % 10 === 0))).join('') + '</div><p class="klein zacht" style="margin:0">' + S.meter + ' van de ' + PER_STER + ' punten tot je volgende ster. Je hebt er ' + S.sterren + '.</p></div>' +
     '<div class="kaart"><span class="eyebrow">Wat ken je al?</span><p class="klein zacht" style="margin:4px 0 0">Tot en met jouw niveau</p><div class="cats" style="margin-top:10px">' + DOMEINEN.map(([dm, n]) => { const ids = idsVanDomein(dm, Math.max(S.niveau || 1, 1)); return ids.length ? '<div class="cat"><b>' + n + '</b>' + balk(ids) + '<span>' + pctGekend(ids) + '%</span></div>' : ''; }).join('') + '</div></div></aside></div></div>';
@@ -2274,7 +2503,7 @@ function startRonde(ld, soort) {
 }
 function startExamen(k) {
   const ex = EXAMENS[k];
-  R = { soort: 'examen', ex, exk: k, lijst: kiesExamen(ex), i: 0, antw: [], naam: ex.naam, eind: ex.minuten ? Date.now() + ex.minuten * 60e3 : 0 };
+  R = { soort: 'examen', ex, exk: k, lijst: kiesExamen(ex), i: 0, antw: [], naam: ex.naam, eind: ex.minuten ? Date.now() + ex.minuten * 60e3 * (leesSteun() ? 1.5 : 1) : 0 };   // dyslexiemodus: 50% extra tijd (CBR: 30 -> 45 min)
   go('spel');
 }
 function optieHtml(o) { return o.startsWith('bord:') ? bordSvg(o.slice(5)) : esc(o); }
@@ -2307,13 +2536,31 @@ function schSpel() {
     vak + '<div id="na"></div></div></div></div>';
   app().innerHTML = h;
   $('#stop').onclick = () => { R = null; go('home'); };
-  if ($('#lees')) $('#lees').onclick = () => { const was = S.stem; S.stem = true; zeg(q.v + ' ' + (q.sub || '') + ' ' + (SOORTUITLEG[t] || '') + ' ' + (t === 'in' || t === 'klik' ? '' : volg.map(k => q.o[k].startsWith('bord:') ? '' : q.o[k]).join('. '))); S.stem = was; };
+  // Voorleestekst: vraag, soortuitleg en antwoorden. Verkeersborden lezen we niet voor (dat is juist wat je moet herkennen).
+  const leesTekst = () => [q.v, q.sub || '', SOORTUITLEG[t] || '', t === 'in' || t === 'klik' ? '' : volg.map(k => q.o[k].startsWith('bord:') ? '' : q.o[k]).filter(Boolean).join('. ')].filter(Boolean).join(' ');
+  if ($('#lees')) $('#lees').onclick = () => { const was = S.stem; S.stem = true; zeg(leesTekst()); S.stem = was; };
   if (R.eind) { const tik = () => { const s = Math.max(0, Math.round((R.eind - Date.now()) / 1000)); const k = $('#klok'); if (k) k.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); if (!s) { clearInterval(R.klok); klaar(); } }; R.klok = setInterval(tik, 1000); tik(); }
   let beantwoord = false;
   const knoppen = () => document.querySelectorAll('[data-k]');
+  // Hint voor de uitleg (thread 16): bij oefenen krijg je na je eerste fout een hint en nog één kans. Daarna pas de uitleg.
+  // Geen hint bij waar/niet waar, filmpjes, meerkeuze met twee antwoorden en buiten het oefenen (toets, examen, instaptoets).
+  const geefHint = keuze => {
+    if (R.soort !== 'oef' || t === 'wn' || t === 'film' || (t === 'mk' && q.o.length < 3)) return false;
+    const tekst = hintTekst(q, t, keuze);
+    if (!tekst) return false;
+    R.hint = R.hint || {}; R.hint[R.i] = true;
+    noteer(id, false); bewaar();   // de eerste poging telt als fout
+    piep('fout');
+    $('#na').innerHTML = '<div class="uitleg hint" role="status"><b>Probeer het nog een keer.</b><br>' + esc(tekst) + '</div>';
+    if (leesSteun()) zeg('Probeer het nog een keer. ' + tekst);
+    return true;
+  };
   const kies = keuze => {
-    if (beantwoord || !R) return; beantwoord = true;
-    const goed = controleer(q, keuze); R.antw.push({ id, goed, keuze });
+    if (beantwoord || !R) return;
+    const goed = controleer(q, keuze), tweede = !!(R.hint && R.hint[R.i]);
+    if (!goed && !tweede && geefHint(keuze)) { hintToon(q, t, keuze); return; }   // eerste fout bij oefenen: eerst een hint, dan nog een kans
+    beantwoord = true;
+    R.antw.push(tweede ? { id, goed, keuze, hulp: true } : { id, goed, keuze });
     knoppen().forEach(b => { b.disabled = true; if (R.soort === 'oef') b.classList.remove('aan'); });
     document.querySelectorAll('#check,#opnieuw,#invul').forEach(b => b.disabled = true);
     document.querySelectorAll('[data-wie]').forEach(g => { g.classList.remove('klikbaar'); g.removeAttribute('tabindex'); g.onclick = null; });
@@ -2321,15 +2568,16 @@ function schSpel() {
     if (t === 'film') filmVerder(q);
     if (t === 'klik') { const g = document.querySelector('[data-wie="' + q.o[keuze] + '"]'); if (g) g.classList.add('gekozen'); }
     if (R.soort === 'oef') {
-      noteer(id, goed); if (goed) punten(10);
+      if (!tweede) noteer(id, goed); if (goed) punten(tweede ? 5 : 10);   // na een hint telt de vraag niet als gekend (al als fout genoteerd)
       if (t === 'mk' || t === 'wn' || t === 'film') knoppen().forEach(b => { if (+b.dataset.k === q.a) b.classList.add('goed'); else if (+b.dataset.k === keuze) b.classList.add('fout'); });
       if (t === 'mm') knoppen().forEach(b => { const k = +b.dataset.k, isGoed = q.a.includes(k), gekozen = keuze.includes(k); if (gekozen) b.classList.add('vinkt'); if (isGoed) b.classList.add(gekozen ? 'goed' : 'gemist'); else if (gekozen) b.classList.add('fout'); });
       if (t === 'volg') knoppen().forEach(b => { const k = +b.dataset.k; b.classList.add(keuze[k] === k ? 'goed' : 'fout'); b.querySelector('.lt').textContent = k + 1; });
       if (t === 'klik') { const g = document.querySelector('[data-wie="' + q.o[q.a] + '"]'); if (g) g.classList.add('isgoed'); if (!goed) { const f = document.querySelector('[data-wie="' + q.o[keuze] + '"]'); if (f) f.classList.add('isfout'); } }
       if (t === 'in') $('#invul').classList.add(goed ? 'goed' : 'fout');
       piep(goed ? 'goed' : 'fout');
-      const wat = goed ? (t === 'film' ? 'Goed zo! Kijk hoe het verder gaat.' : 'Goed zo!') : t === 'film' ? 'Niet goed. Kijk in het filmpje hoe het zit.' : t === 'mk' || t === 'wn' ? 'Niet goed. Het goede antwoord is groen.' : t === 'volg' ? 'Niet goed. De goede volgorde is: ' + goedTekst(q) + '.' : t === 'mm' ? 'Niet helemaal. Goed is: ' + goedTekst(q) + '.' : t === 'in' ? 'Niet goed. Het goede antwoord is ' + goedTekst(q) + '.' : 'Niet goed. Het goede antwoord is ' + esc(q.o[q.a]) + '.';
+      const wat = goed ? (t === 'film' ? 'Goed zo! Kijk hoe het verder gaat.' : tweede ? 'Goed zo! Nu klopt het.' : 'Goed zo!') : t === 'film' ? 'Niet goed. Kijk in het filmpje hoe het zit.' : t === 'mk' || t === 'wn' ? 'Niet goed. Het goede antwoord is groen.' : t === 'volg' ? 'Niet goed. De goede volgorde is: ' + goedTekst(q) + '.' : t === 'mm' ? 'Niet helemaal. Goed is: ' + goedTekst(q) + '.' : t === 'in' ? 'Niet goed. Het goede antwoord is ' + goedTekst(q) + '.' : 'Niet goed. Het goede antwoord is ' + esc(q.o[q.a]) + '.';
       $('#na').innerHTML = '<div class="uitleg ' + (goed ? 'goed' : 'fout') + '"><b>' + wat + '</b><br>' + esc(q.u || '') + '</div><div class="rij" style="margin-top:12px"><button class="knop" id="verder">' + (R.i + 1 < R.lijst.length ? 'Volgende' : 'Klaar') + '</button></div>';
+      if (leesSteun()) zeg(((goed ? (tweede ? 'Goed zo! Nu klopt het.' : 'Goed zo!') : 'Niet goed.') + ' ' + (q.u || '')).trim());   // dyslexiemodus: ook de uitleg voorlezen
       bewaar(); $('#verder').focus(t === 'film' ? { preventScroll: true } : undefined); $('#verder').onclick = volgende;
     } else { setTimeout(volgende, 250); }
   };
@@ -2361,12 +2609,13 @@ function schSpel() {
   });
   document.onkeydown = e => {
     if (SCHERM !== 'spel') return;
-    if (!beantwoord && (t === 'mk' || t === 'wn' || t === 'film') && !document.querySelector('.opties.wacht') && /^[1-4]$/.test(e.key) && volg[+e.key - 1] != null) kies(volg[+e.key - 1]);
+    if (!beantwoord && (t === 'mk' || t === 'wn' || t === 'film') && !document.querySelector('.opties.wacht') && /^[1-4]$/.test(e.key) && volg[+e.key - 1] != null) { const b = document.querySelector('[data-k="' + volg[+e.key - 1] + '"]'); if (!b || !b.disabled) kies(volg[+e.key - 1]); }
     else if (!beantwoord && t === 'wn' && /^[wWnN]$/.test(e.key)) kies(/w/i.test(e.key) ? 0 : 1);
     else if (!beantwoord && t === 'klik' && /^[a-dA-D]$/.test(e.key) && q.o.includes(e.key.toUpperCase())) kies(q.o.indexOf(e.key.toUpperCase()));
     else if (beantwoord && e.key === 'Enter' && $('#verder')) { e.preventDefault(); volgende(); }
   };
-  if (S.stem && R.soort === 'oef' && (S.niveau || 1) <= 2 && t !== 'film') zeg(q.v);
+  if (leesSteun() && t !== 'film') zeg(leesTekst());   // dyslexiemodus: vanzelf voorlezen (het filmpje heeft een eigen stem)
+  else if (S.stem && R.soort === 'oef' && (S.niveau || 1) <= 2 && t !== 'film') zeg(q.v);
 }
 // Filmvraag: het filmpje speelt tot de vraag en stopt dan; pas dan kun je kiezen. Na je keuze speelt het antwoord, tot vlak
 // voor de eindkaart. Pauzeren en terugspoelen mag altijd; vooruitspoelen voorbij de vraag kan pas na je antwoord.
@@ -2384,6 +2633,33 @@ function filmSpeler(q, klaar) {
   const p = v.play(); if (p && p.catch) p.catch(() => { const tip = $('#filmtip'); if (tip) tip.textContent = 'Tik op het filmpje om te starten. Het stopt bij de vraag.'; });
 }
 function filmVerder(q) { const v = $('#film'); if (!v) return; try { v.currentTime = q.door; v.dataset.door = '1'; const p = v.play(); if (p && p.catch) p.catch(() => { }); } catch (e) { } }
+function hintTekst(q, t, keuze) {
+  if (q.hint) return q.hint;   // eigen hint bij de vraag (bijvoorbeeld bij gevaarherkenning)
+  if (t === 'mk') return q.o.length >= 4 ? 'Dat antwoord is fout. Nog een fout antwoord is weg.' : 'Dat antwoord is fout. Het is nu weg.';
+  if (t === 'mm') {
+    const fout = keuze.filter(k => !q.a.includes(k)).length, mis = q.a.filter(k => !keuze.includes(k)).length;
+    return fout ? (fout === 1 ? 'Er zit een fout antwoord bij.' : 'Er zitten ' + fout + ' foute antwoorden bij.') + ' Haal het vinkje weg.' : mis === 1 ? 'Je mist nog één goed antwoord.' : 'Je mist nog ' + mis + ' goede antwoorden.';
+  }
+  if (t === 'in') {
+    const goed = String(q.a[0]), g = parseFloat(goed.replace(',', '.')), k = parseFloat(String(keuze).replace(',', '.'));
+    if (q.getal !== false && !isNaN(g) && !isNaN(k) && g !== k) return 'Het goede getal is ' + (g > k ? 'groter' : 'kleiner') + '.';
+    if (q.getal === false && /^[a-z]/i.test(goed)) return 'Het woord begint met de letter ' + goed[0].toLowerCase() + '.';
+    return 'Lees de vraag nog eens goed.';
+  }
+  if (t === 'volg') { const n = keuze.filter((k, i) => k === i).length; return (n === 0 ? 'Er staat er nog geen op de goede plek.' : n === 1 ? 'Eén staat al op de goede plek.' : n + ' staan al op de goede plek.') + ' Tik op Opnieuw en probeer het nog een keer.'; }
+  if (t === 'klik') return LD[q.ld] && LD[q.ld].d === 'V' ? 'Kijk eerst wie er van rechts komt.' : 'Kijk nog eens goed naar de tekening.';
+  return '';
+}
+// Na de hint: het foute antwoord zichtbaar fout maken en weer laten kiezen.
+function hintToon(q, t, keuze) {
+  if (t === 'mk') {
+    const fout = [...document.querySelectorAll('[data-k]')].filter(b => +b.dataset.k !== q.a);
+    fout.forEach(b => { if (+b.dataset.k === keuze) { b.disabled = true; b.classList.add('fout', 'weg'); } });
+    if (q.o.length >= 4) { const nog = schud(fout.filter(b => !b.disabled))[0]; if (nog) { nog.disabled = true; nog.classList.add('weg'); } }
+  }
+  if (t === 'in') { const i = $('#invul'); if (i) { i.classList.add('fout'); i.select(); i.oninput = () => i.classList.remove('fout'); } }
+  if (t === 'klik') { const g = document.querySelector('[data-wie="' + q.o[keuze] + '"]'); if (g) { g.classList.add('isfout'); g.classList.remove('klikbaar'); g.onclick = null; g.removeAttribute('tabindex'); } }
+}
 function volgende() { if (!R) return; noodrem(); instapVerder(); R.i++; if (R.i >= R.lijst.length) klaar(); else go('spel'); }
 function klaar() {
   if (!R || R.klaar) return; R.klaar = true; if (R.klok) clearInterval(R.klok);
@@ -2441,9 +2717,10 @@ function schOuder() {
   h += '<div class="kaart" style="margin-top:16px"><span class="eyebrow">Onderdelen dichtzetten</span><p class="klein">Alles staat open. Zet hier dicht wat uw kind (nog) niet moet zien.</p>' + NIVEAUS.map(N => '<details style="margin:8px 0"><summary><label><input type="checkbox" data-dicht="n' + N.nr + '" ' + (S.dicht['n' + N.nr] ? '' : 'checked') + '> <b>' + N.naam + '</b> · ' + N.titel + '</label></summary><div class="vinkjes" style="max-height:none">' + ldVanNiveau(N.nr).map(l => '<label><input type="checkbox" data-dicht="' + l.id + '" ' + (S.dicht[l.id] ? '' : 'checked') + '> ' + esc(l.naam) + '</label>').join('') + '</div></details>').join('') + '</div>';
   h += '<div class="kaart" style="margin-top:16px"><span class="eyebrow">Toetsen en proefexamens</span>' + (S.toetsen.length ? '<table style="margin-top:8px"><tr><th>Datum</th><th>Onderdeel</th><th>Goed</th><th></th></tr>' + S.toetsen.slice().reverse().map(t => '<tr><td>' + nlDatum(t.datum) + '</td><td>' + esc(t.naam) + '</td><td>' + t.goed + ' / ' + t.van + '</td><td>' + (t.gehaald ? '<b style="color:var(--goed)">gehaald</b>' : 'nog niet') + '</td></tr>').join('') + '</table>' : '<p class="zacht klein">Nog geen toetsen gemaakt.</p>') + '</div>';
   h += '<div class="kaart" style="margin-top:16px"><span class="eyebrow">Waar het op gebaseerd is</span><p class="klein">De lessen volgen de kerndoelen voor verkeer: in de basisschool kerndoel 35 (en het nieuwe kerndoel 28E: "neemt op een veilige en verantwoorde wijze deel aan het verkeer"), in de onderbouw van het voortgezet onderwijs kerndoel 35 en 42. Niveau 3 bereidt voor op het theoretisch verkeersexamen van groep 7, niveau 6 op het theorie-examen voor de bromfiets (rijbewijs AM). De regels komen uit het Reglement verkeersregels en verkeerstekens (RVV 1990). Alle tekeningen zijn zelf gemaakt.</p></div>';
+  h += steunKaartHtml(true);
   h += gezinOuderKaart();
   h += '<div class="kaart" style="margin-top:16px"><span class="eyebrow">Alles wissen</span><p class="klein zacht">Wist alle voortgang op dit apparaat.</p><div id="rs"><button class="knop klein zacht" id="r1">Reset…</button></div></div></div>';
-  app().innerHTML = h; gezinOuderKnoppen();
+  app().innerHTML = h; gezinOuderKnoppen(); steunKaartKnoppen();
   $('#tr').onclick = () => { OUDER_OPEN = false; go('home'); };
   $('#niv').onchange = function () { S.niveau = +this.value; bewaar(); toast('Niveau bewaard'); };
   $('#exok').onclick = () => { S.examendatum = $('#exd').value || ''; bewaar(); toast(S.examendatum ? 'Examendatum bewaard' : 'Geen datum gekozen'); schOuder(); };
@@ -2464,16 +2741,16 @@ function pinScherm() {
 
 // ---------- start ----------
 function start() {
-  laadToestand();
+  laadToestand(); hulpstandToepassen();
   $('#logo').onclick = () => { if (S.naam) { if (R && R.klok) clearInterval(R.klok); R = null; go('home'); } };
   const gz = gezinStart();
-  // ?test=1 (knop "Instaptoets" op op-niveau.nl): meteen groep kiezen en de niveautest, anoniem en zonder naam.
+  // ?test=1 (knop "Instaptoets" op op-niveau.nl): meteen groep kiezen en de instaptoets, anoniem en zonder naam.
   // In de app-schil (?schil=1) regelt opnapp.js dit. Een kind met eigen voortgang verliest niets: dan alleen de test.
   if (!gz && !OPN_SCHIL && /[?&]test=1/.test(location.search) && !S.gezin) { if (S.naam && !S.opnTest) go('instapKlas'); else OPN_VAK.test.start(); return; }
   go(gz || (S.naam ? 'home' : 'welkom'));
 }
 
-/* ===== Klaar voor de lancering: noodrem, fouten oefenen, niveautest, startscherm-app en dossier · © 2026 Op Niveau =====
+/* ===== Klaar voor de lancering: noodrem, fouten oefenen, instaptoets, startscherm-app en dossier · © 2026 Op Niveau =====
    Eigen motor van Verkeer (de gedeelde motor van de andere vakken verandert niet). Afspraken met thread 20 (motor, dossier)
    en thread 12 (app): zie /mnt/project-files/onderwijskwaliteit/voorstellen/09-verkeer.md. */
 
@@ -2502,7 +2779,7 @@ function noodrem() {
 }
 
 // ---------- leer van je fouten ----------
-// Wat bij een toets, proefexamen of niveautest fout ging, en wat bij het oefenen nog niet lukt (fout en daarna nog niet goed).
+// Wat bij een toets, proefexamen of instaptoets fout ging, en wat bij het oefenen nog niet lukt (fout en daarna nog niet goed).
 function foutenNu() { return Object.keys(S.w).filter(id => VRAGEN[id] && losseVraag(id) && S.w[id].f > 0 && stap(id) === 1 && S.w[id].r === 0 && !ldDicht(LD[VRAGEN[id].ld])); }
 function teHerhalen() { return Object.keys(S.w).filter(id => VRAGEN[id] && !VRAGEN[id].bij && isDue(id) && !ldDicht(LD[VRAGEN[id].ld])); }
 function startFouten(ids) {
@@ -2518,7 +2795,7 @@ function startHerhaal() {
   go('spel');
 }
 
-// ---------- niveautest (gratis instaptoets) ----------
+// ---------- instaptoets (gratis instaptoets) ----------
 // 12 vragen in 3 blokken van 4. Begin op het niveau van de groep of klas. 3 of 4 goed: het volgende blok een niveau hoger;
 // 0 of 1 goed: een niveau lager. Uitslag: het hoogste niveau waar het kind 3 van de 4 goed had (anders een niveau onder de start).
 const INSTAP_BLOK = 4, INSTAP_BLOKKEN = 3;
@@ -2530,7 +2807,7 @@ function instapBlok(n, al) {
 }
 function startInstap() {
   const n = Math.min(6, Math.max(1, S.niveau || 1));
-  R = { soort: 'instap', instap: { start: n, n, blok: 0, uitslag: [] }, lijst: instapBlok(n, new Set()), i: 0, antw: [], naam: 'Niveautest' };
+  R = { soort: 'instap', instap: { start: n, n, blok: 0, uitslag: [] }, lijst: instapBlok(n, new Set()), i: 0, antw: [], naam: 'Instaptoets' };
   go('spel');
 }
 // na elk blok van 4: het volgende blok kiezen. Geeft true als de ronde verder gaat.
@@ -2569,7 +2846,7 @@ const OPN_VAK = {
   slim() { const ld = aanbevolen(); if (ld) startRonde(ld, 'oef'); },
   herhaal() { if (teHerhalen().length) startHerhaal(); else if (foutenNu().length) startFouten(foutenNu()); else this.slim(); },
   test: {
-    uitslagScherm: 'uitslag', wat: 'niveautest',
+    uitslagScherm: 'uitslag', wat: 'instaptoets',
     heeftAccount() { return !!(S && !S.opnTest && (S.gezin || (!gezinAan() && S.naam))); },
     isTest() { return !!(S && S.opnTest); },
     start() { S = nieuweToestand(); Object.assign(S, { naam: 'Gast', opnTest: true }); bewaar(); go('instapKlas'); },
@@ -2578,13 +2855,12 @@ const OPN_VAK = {
     uitslag() { const I = S.instap || {}; return { n: OPN_SCHAAL[I.n] || 0, delen: DOMEINEN.map(([, naam], k) => [naam, I.d && I.d[k] != null ? I.d[k] + '% goed' : '–']).filter(x => x[1] !== '–') }; }
   }
 };
-// groep of klas kiezen voor de niveautest (zonder naam: de gratis test is anoniem)
+// groep of klas kiezen voor de instaptoets (zonder naam: de gratis test is anoniem)
 function schInstapKlas() {
-  band('Gratis niveautest', 'Hoe goed ken jij het verkeer?', '12 vragen. Daarna weet je op welk niveau je zit.');
-  app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Niveautest</span><h2>In welke groep of klas zit je?</h2><select class="invoer" id="kl" style="text-align:center">' + klasOpties() + '</select>' +
-    '<button class="knop groot" id="ok">Start de niveautest</button></div></div>';
-  if (S.niveau || !globalThis.OPN_GROEP) $('#kl').value = String(S.niveau || 1);
-  $('#ok').onclick = () => { S.niveau = +$('#kl').value || 1; bewaar(); startInstap(); };
+  band('Gratis instaptoets', 'Hoe goed ken jij het verkeer?', '12 vragen. Daarna weet je op welk niveau je zit.');
+  app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Instaptoets</span><h2>In welke groep of klas zit je?</h2>' + klasKeuze() +
+    '<button class="knop groot" id="ok">Start de instaptoets</button></div></div>';
+  $('#ok').onclick = () => { const n = klasNiveau(); if (!n) return; S.niveau = n; bewaar(); startInstap(); };
 }
 
 // ---------- leerlingdossier (bij sync2, vorm thread 20) ----------
@@ -2598,6 +2874,23 @@ function opnDossierVak() {
       od: Math.min(999, Object.values(S.dag || {}).filter(x => x >= 1).length),
       x: { niv: S.niveau, ex: Object.keys(EXAMENS).filter(k => S.stempel['ex:' + k]).length } };
   } catch (e) { return null; }
+}
+
+// ---------- uitleg "Zo werkt Verkeer op Niveau" (knop "Meer over" / "Uitleg" op op-niveau.nl: ?schil=0) ----------
+// Staat onder het welkomstscherm zolang er geen account is gekoppeld. Voor ouders, dus "u". Geen prijzen.
+function uitlegHtml() {
+  const vb = (VRAGEN[LD['2V1'].items.find(id => VRAGEN[id].beeld && VRAGEN[id].beeld.kruis)] || {}).beeld;
+  const stap = (n, kop, t) => '<li><b>' + n + '. ' + kop + '</b><br>' + t + '</li>';
+  return '<div class="uitleg-vk"><h2>Zo werkt Verkeer op Niveau</h2>' +
+    '<p>Verkeer op Niveau leert kinderen van groep 3 tot en met klas 4 veilig meedoen in het verkeer. Van oversteken en fietsen tot het verkeersexamen van groep 7 en de theorie voor de brommer.</p>' +
+    '<div class="uitleg-rij"><div><h3>Zo leert uw kind</h3><ol class="uitleg-stappen">' +
+    stap(1, 'Een korte les', 'Eerst een korte uitleg met een tekening. De les kan worden voorgelezen.') +
+    stap(2, 'Oefenen op zeven manieren', 'Kiezen uit antwoorden, waar of niet waar, invullen, de goede volgorde, tikken op de tekening en filmpjes met vragen. Bij elke fout staat meteen waarom.') +
+    stap(3, 'Slim herhalen', 'Wat fout ging, komt vaker terug. Wat goed ging, komt terug na 2 dagen, 1 week, 2 weken, 1 maand en 2 maanden. Zo onthoudt uw kind het echt.') +
+    stap(4, 'Toetsen en proefexamens', 'Een toets per les, een proefexamen zoals het verkeersexamen van groep 7 en een proefexamen brommer zoals bij het CBR: 50 vragen, 43 goed.') +
+    '</ol></div>' + (vb ? '<figure class="uitleg-beeld">' + beeldSvg(vb) + '<figcaption>De app rekent elke vraag over voorrang zelf na.</figcaption></figure>' : '') + '</div>' +
+    '<h3>Zes niveaus</h3><ul class="uitleg-niveaus">' + NIVEAUS.map(N => '<li><b>' + esc(N.naam) + '</b> · ' + esc(N.titel) + '</li>').join('') + '</ul>' +
+    '<h3>Voor ouders</h3><p>Uw kind oefent zonder naam of andere gegevens. U ziet de voortgang in het ouderportaal op op-niveau.nl. Verkeer zit in Compleet, samen met alle andere vakken. De lessen volgen de kerndoelen voor verkeer in het basisonderwijs en de onderbouw.</p></div>';
 }
 
 /* ===== Ouderomgeving Op Niveau: koppelen met een ouderaccount, voortgang bewaren, abonnement =====
@@ -2664,6 +2957,7 @@ async function gezinKoppel(code) {
   S.naam = j.naam || S.naam; delete S.opnTest;
   if (j.staat) gezinNeemOver(j.staat);
   delete S.opnTest;
+  if (j.steun) steunVanServer(j.steun);
   gezinStand(j.toegang); S.upd = Date.now(); bewaar(); _vuil = true;
   try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { }
   return j;
@@ -2702,6 +2996,7 @@ function sync() {
       if (j.toegang && j.toegang.ok) {
         const klaar = new Set(j.verwerkt || []); zetOutbox(outbox().filter(e => !klaar.has(e.eid)));
         if (j.staat) gezinNeemOver(j.staat);
+        if (j.steun) steunVanServer(j.steun);
         _vuil = false;
       }
       syncStatus = 'ok'; syncFout = '';
@@ -2738,6 +3033,7 @@ function gezinStart() {
 const OPN_APP = /OpNiveauApp/.test((typeof navigator !== 'undefined' && navigator.userAgent) || '');
 const OPN_START = 'https://op-niveau.nl/app/?winkel=1';
 const OPN_SCHIL = OPN_APP || (() => { try {
+  if (/[?&]schil=0/.test(location.search)) { ['opn-schil', 'opn-test', 'opn-terug', 'opn-slim-tot', 'opn-slim-start', 'opn-slim-deel', 'opn-slim-volgend'].forEach(k => sessionStorage.removeItem(k)); return false; }   // ?schil=0: gewone site (bv. 'Meer over' na de instaptoets)
   if (/[?&]schil=1/.test(location.search)) sessionStorage.setItem('opn-schil', '1');
   return sessionStorage.getItem('opn-schil') === '1';
 } catch (e) { return false; } })();
