@@ -1,4 +1,4 @@
-const BOUW = '07aa958e58';
+const BOUW = 'de754192b1';
 /* Socialemediaknoppen Op Niveau: in de voettekst van elke site en app, in deze vaste volgorde.
    DIT IS DE ENIGE PLEK MET DE PROFIELLINKS. Dit bestand is in elke Op Niveau-repo precies hetzelfde:
    pas je een link aan, kopieer het bestand dan naar alle repo's (zie de README van op-niveau.nl).
@@ -2125,13 +2125,15 @@ function nlDatum(d) { try { return new Date(d + 'T12:00').toLocaleDateString('nl
 
 // ---------- welkom ----------
 const KLASSEN = [['Groep 3', 1], ['Groep 4', 1], ['Groep 5', 2], ['Groep 6', 2], ['Groep 7', 3], ['Groep 8', 4], ['Klas 1', 5], ['Klas 2', 5], ['Klas 3', 6], ['Klas 4', 6]];
+// Keuzelijst groep/klas; de groep uit de app (OPN_GROEP 3-14, zie opnapp.js) staat dan al klaar
+const klasOpties = () => { const vk = globalThis.OPN_GROEP ? Math.min(9, OPN_GROEP - 3) : -1; return KLASSEN.map(([k, n], i) => '<option value="' + n + '"' + (i === vk ? ' selected' : '') + '>' + k + '</option>').join(''); };
 function schWelkom() {
   if (gezinAan() && !S.gezin) { schWelkomAccount(); return; }
   band('Groep 3 tot en met klas 4', 'Veilig op weg', 'Leer de regels, de borden en de voorrang. Van oversteken tot het verkeersexamen en de brommer.');
   app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Welkom</span><h1>Verkeer op Niveau</h1><p class="zacht">Hoe heet jij?</p><input class="invoer" id="nm" maxlength="20" autocomplete="off" spellcheck="false" style="text-align:center">' +
-    '<p class="zacht" style="margin:4px 0 0">In welke groep of klas zit je?</p><select class="invoer" id="kl" style="text-align:center">' + KLASSEN.map(([k, n]) => '<option value="' + n + '">' + k + '</option>').join('') + '</select>' +
+    '<p class="zacht" style="margin:4px 0 0">In welke groep of klas zit je?</p><select class="invoer" id="kl" style="text-align:center">' + klasOpties() + '</select>' +
     '<button class="knop groot" id="ok">Start</button>' + (gezinAan() ? '<button class="terug" id="gzWelkom" style="margin-top:8px">Ik heb een koppelcode van mijn ouder</button>' : '') + '</div></div>';
-  $('#kl').value = '3';
+  if (!globalThis.OPN_GROEP) $('#kl').value = '3';
   const ok = () => { const v = $('#nm').value.trim(); if (!v) { $('#nm').focus(); return; } S.naam = v.slice(0, 20); S.niveau = +$('#kl').value || 1; bewaar(); zeg('Welkom!'); go('home'); };
   $('#ok').onclick = ok; const gzw = $('#gzWelkom'); if (gzw) gzw.onclick = () => go('gezinKoppel'); $('#nm').addEventListener('keydown', e => { if (e.key === 'Enter') ok(); }); $('#nm').focus();
 }
@@ -2540,9 +2542,9 @@ const OPN_VAK = {
 // groep of klas kiezen voor de niveautest (zonder naam: de gratis test is anoniem)
 function schInstapKlas() {
   band('Gratis niveautest', 'Hoe goed ken jij het verkeer?', '12 vragen. Daarna weet je op welk niveau je zit.');
-  app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Niveautest</span><h2>In welke groep of klas zit je?</h2><select class="invoer" id="kl" style="text-align:center">' + KLASSEN.map(([k, n]) => '<option value="' + n + '">' + k + '</option>').join('') + '</select>' +
+  app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Niveautest</span><h2>In welke groep of klas zit je?</h2><select class="invoer" id="kl" style="text-align:center">' + klasOpties() + '</select>' +
     '<button class="knop groot" id="ok">Start de niveautest</button></div></div>';
-  $('#kl').value = String(S.niveau || 1);
+  if (S.niveau || !globalThis.OPN_GROEP) $('#kl').value = String(S.niveau || 1);
   $('#ok').onclick = () => { S.niveau = +$('#kl').value || 1; bewaar(); startInstap(); };
 }
 
@@ -2841,3 +2843,10 @@ function opnSlimBalk() {
     b.href = klaarUrl(); b.style.pointerEvents = 'auto'; b.style.opacity = '1';
   }
 }
+
+// Groep uit de app: op-niveau.nl/app geeft ?groep= mee, alleen een getal 3-14 (3-8 = groep 3-8, 9-14 = klas 1-6).
+// Het vak kiest daarmee zelf de groep voor als die nog niet bekend is. Er wordt niets anders bewaard dan dit getal, alleen in deze sessie.
+globalThis.OPN_GROEP = (() => { try {
+  const q = new URLSearchParams(location.search).get('groep'), n = +(q || sessionStorage.getItem('opn-groep') || 0);
+  if (n >= 3 && n <= 14) { if (q) sessionStorage.setItem('opn-groep', String(n)); return n; }
+} catch (e) { } return 0; })();

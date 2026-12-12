@@ -22,13 +22,15 @@ function nlDatum(d) { try { return new Date(d + 'T12:00').toLocaleDateString('nl
 
 // ---------- welkom ----------
 const KLASSEN = [['Groep 3', 1], ['Groep 4', 1], ['Groep 5', 2], ['Groep 6', 2], ['Groep 7', 3], ['Groep 8', 4], ['Klas 1', 5], ['Klas 2', 5], ['Klas 3', 6], ['Klas 4', 6]];
+// Keuzelijst groep/klas; de groep uit de app (OPN_GROEP 3-14, zie opnapp.js) staat dan al klaar
+const klasOpties = () => { const vk = globalThis.OPN_GROEP ? Math.min(9, OPN_GROEP - 3) : -1; return KLASSEN.map(([k, n], i) => '<option value="' + n + '"' + (i === vk ? ' selected' : '') + '>' + k + '</option>').join(''); };
 function schWelkom() {
   if (gezinAan() && !S.gezin) { schWelkomAccount(); return; }
   band('Groep 3 tot en met klas 4', 'Veilig op weg', 'Leer de regels, de borden en de voorrang. Van oversteken tot het verkeersexamen en de brommer.');
   app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Welkom</span><h1>Verkeer op Niveau</h1><p class="zacht">Hoe heet jij?</p><input class="invoer" id="nm" maxlength="20" autocomplete="off" spellcheck="false" style="text-align:center">' +
-    '<p class="zacht" style="margin:4px 0 0">In welke groep of klas zit je?</p><select class="invoer" id="kl" style="text-align:center">' + KLASSEN.map(([k, n]) => '<option value="' + n + '">' + k + '</option>').join('') + '</select>' +
+    '<p class="zacht" style="margin:4px 0 0">In welke groep of klas zit je?</p><select class="invoer" id="kl" style="text-align:center">' + klasOpties() + '</select>' +
     '<button class="knop groot" id="ok">Start</button>' + (gezinAan() ? '<button class="terug" id="gzWelkom" style="margin-top:8px">Ik heb een koppelcode van mijn ouder</button>' : '') + '</div></div>';
-  $('#kl').value = '3';
+  if (!globalThis.OPN_GROEP) $('#kl').value = '3';
   const ok = () => { const v = $('#nm').value.trim(); if (!v) { $('#nm').focus(); return; } S.naam = v.slice(0, 20); S.niveau = +$('#kl').value || 1; bewaar(); zeg('Welkom!'); go('home'); };
   $('#ok').onclick = ok; const gzw = $('#gzWelkom'); if (gzw) gzw.onclick = () => go('gezinKoppel'); $('#nm').addEventListener('keydown', e => { if (e.key === 'Enter') ok(); }); $('#nm').focus();
 }

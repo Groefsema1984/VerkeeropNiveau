@@ -106,9 +106,9 @@ const OPN_VAK = {
 // groep of klas kiezen voor de niveautest (zonder naam: de gratis test is anoniem)
 function schInstapKlas() {
   band('Gratis niveautest', 'Hoe goed ken jij het verkeer?', '12 vragen. Daarna weet je op welk niveau je zit.');
-  app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Niveautest</span><h2>In welke groep of klas zit je?</h2><select class="invoer" id="kl" style="text-align:center">' + KLASSEN.map(([k, n]) => '<option value="' + n + '">' + k + '</option>').join('') + '</select>' +
+  app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Niveautest</span><h2>In welke groep of klas zit je?</h2><select class="invoer" id="kl" style="text-align:center">' + klasOpties() + '</select>' +
     '<button class="knop groot" id="ok">Start de niveautest</button></div></div>';
-  $('#kl').value = String(S.niveau || 1);
+  if (S.niveau || !globalThis.OPN_GROEP) $('#kl').value = String(S.niveau || 1);
   $('#ok').onclick = () => { S.niveau = +$('#kl').value || 1; bewaar(); startInstap(); };
 }
 
