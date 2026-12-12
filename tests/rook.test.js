@@ -25,6 +25,8 @@ const foto = (p, naam, vol) => p.screenshot({ path: path.join(MAP, naam + '.png'
         while (await p.evaluate(() => SCHERM === 'spel')) {
           const goed = n % 4 !== 3; // af en toe bewust fout
           await p.evaluate(g => { const q = VRAGEN[R.lijst[R.i]]; R.kies(g ? goedeKeuze(q) : fouteKeuze(q)); }, goed);
+          if (!goed && n === 3 && ld === '3V1' && await p.$('.uitleg.hint')) await foto(p, breed + '-5a-hint', true);
+          if (!goed) await p.evaluate(() => { if (!document.querySelector('#verder')) { const q = VRAGEN[R.lijst[R.i]]; R.kies(fouteKeuze(q)); } });   // na de hint nog een keer fout
           if (n === 3 && ld === '3V1') await foto(p, breed + '-5-uitleg-bij-fout', true);
           if (n === 0 && ld === '3B1') await foto(p, breed + '-6-bordvraag', true);
           await p.click('#verder'); n++; if (n > 20) throw new Error('ronde stopt niet');

@@ -36,6 +36,42 @@ const STAAT = { v: 1, naam: 'Test', niveau: 3, pt: 0, meter: 0, sterren: 0, w: {
     await p.evaluate(() => { startRonde(LD['2B1'], 'toets'); R.lijst.forEach((id, i) => R.antw.push({ id, goed: i > 2 })); R.i = R.lijst.length - 1; klaar(); });
     ok(await p.$('#oeffout') !== null, 'uitslag toets: knop "Oefen je fouten"');
     await p.click('#oeffout'); ok(await p.evaluate(() => R.fouten && R.lijst.length === 3), 'oefen je fouten: precies de 3 foute vragen');
+    // 3b. hint voor de uitleg: eerste fout bij oefenen -> hint en nog een kans; geen hint bij toets
+    const h = await p.evaluate(() => {
+      const uit = {};
+      const vind = (t, f) => Object.keys(VRAGEN).find(id => (VRAGEN[id].t || 'mk') === t && !VRAGEN[id].bij && (!f || f(VRAGEN[id])));
+      const zet = (id, soort) => { R = { soort, ld: LD[VRAGEN[id].ld], lijst: [id], i: 0, antw: [], naam: 'Test' }; go('spel'); };
+      const mk = vind('mk', q => q.o.length >= 3); zet(mk, 'oef'); const q = VRAGEN[mk];
+      R.kies(fouteKeuze(q));
+      uit.mkHint = !!document.querySelector('.uitleg.hint') && !document.querySelector('#verder') && R.antw.length === 0;
+      uit.mkWeg = document.querySelector('[data-k="' + fouteKeuze(q) + '"]').disabled && !document.querySelector('[data-k="' + q.a + '"]').disabled;
+      uit.mkFoutGenoteerd = S.w[mk].f > 0;
+      R.kies(q.a); uit.mkTweede = R.antw.length === 1 && R.antw[0].goed && R.antw[0].hulp && !!document.querySelector('#verder');
+      const inv = vind('in', x => x.getal !== false && !isNaN(parseFloat(String(x.a[0]).replace(',', '.')))); zet(inv, 'oef');
+      R.kies('9999'); uit.inKleiner = /kleiner/.test(document.querySelector('.uitleg.hint').textContent);
+      const wn = vind('wn'); zet(wn, 'oef'); R.kies(fouteKeuze(VRAGEN[wn])); uit.wnGeenHint = !document.querySelector('.uitleg.hint') && !!document.querySelector('#verder');
+      zet(mk, 'toets'); R.kies(fouteKeuze(q)); uit.toetsGeenHint = !document.querySelector('.uitleg.hint') && R.antw.length === 1;
+      R = null; return uit;
+    });
+    ok(h.mkHint && h.mkWeg, 'hint: eerste fout bij oefenen geeft een hint, fout antwoord weg, nog een kans');
+    ok(h.mkFoutGenoteerd && h.mkTweede, 'hint: eerste poging telt als fout, tweede kans daarna met uitleg');
+    ok(h.inKleiner, 'hint: invulgetal zegt groter of kleiner');
+    ok(h.wnGeenHint && h.toetsGeenHint, 'hint: niet bij waar/niet waar en niet bij een toets');
+    // 3c. dyslexiemodus: aan via ouderhoek-functie of server, vanzelf voorlezen zonder borden, 50% extra examentijd
+    const dm = await p.evaluate(() => {
+      const uit = {}; const gezegd = []; const oud = window.zeg; window.zeg = t => gezegd.push(t);
+      zetLeessteun(true); uit.klasse = document.body.classList.contains('leessteun') && S.stem === true;
+      const bord = Object.keys(VRAGEN).find(id => VRAGEN[id].o && VRAGEN[id].o.some(o => o.startsWith('bord:')) && (VRAGEN[id].t || 'mk') === 'mk');
+      R = { soort: 'oef', ld: LD[VRAGEN[bord].ld], lijst: [bord], i: 0, antw: [], naam: 'Test' }; go('spel');
+      uit.vanzelf = gezegd.length === 1 && gezegd[0].includes(VRAGEN[bord].v) && !/bord:/.test(gezegd[0]);
+      startExamen('am'); uit.tijd = Math.round((R.eind - Date.now()) / 60e3) === Math.round(EXAMENS.am.minuten * 1.5);
+      R = null; steunVanServer({ lezen: false }); uit.server = !S.leessteun && !document.body.classList.contains('leessteun');
+      window.zeg = oud; return uit;
+    });
+    ok(dm.klasse, 'dyslexiemodus: aan zet meer ruimte en voorlezen aan');
+    ok(dm.vanzelf, 'dyslexiemodus: vraag vanzelf voorgelezen, borden niet');
+    ok(dm.tijd, 'dyslexiemodus: proefexamen 50% extra tijd');
+    ok(dm.server, 'dyslexiemodus: stand uit het ouderportaal wordt overgenomen');
     // 4. niveautest: 12 vragen, stapt omhoog bij goed, uitslag zet het niveau
     const t = await p.evaluate(() => {
       R = null; S.niveau = 2; startInstap(); const niv = [];

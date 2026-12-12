@@ -62,6 +62,7 @@ async function gezinKoppel(code) {
   S.naam = j.naam || S.naam; delete S.opnTest;
   if (j.staat) gezinNeemOver(j.staat);
   delete S.opnTest;
+  if (j.steun) steunVanServer(j.steun);
   gezinStand(j.toegang); S.upd = Date.now(); bewaar(); _vuil = true;
   try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { }
   return j;
@@ -100,6 +101,7 @@ function sync() {
       if (j.toegang && j.toegang.ok) {
         const klaar = new Set(j.verwerkt || []); zetOutbox(outbox().filter(e => !klaar.has(e.eid)));
         if (j.staat) gezinNeemOver(j.staat);
+        if (j.steun) steunVanServer(j.steun);
         _vuil = false;
       }
       syncStatus = 'ok'; syncFout = '';
