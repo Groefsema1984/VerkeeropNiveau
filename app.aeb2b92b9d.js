@@ -1,4 +1,4 @@
-const BOUW = 'c2cc727b87';
+const BOUW = 'aeb2b92b9d';
 /* Socialemediaknoppen Op Niveau: in de voettekst van elke site en app, in deze vaste volgorde.
    DIT IS DE ENIGE PLEK MET DE PROFIELLINKS. Dit bestand is in elke Op Niveau-repo precies hetzelfde:
    pas je een link aan, kopieer het bestand dan naar alle repo's (zie de README van op-niveau.nl).
@@ -220,10 +220,24 @@ function voertuig(soort, kleur) {
     case 'fiets': return `<rect x="-1.6" y="-15" width="3.2" height="30" rx="1.5" fill="#1b1f2a"/><rect x="-7" y="-9" width="14" height="2.6" rx="1.3" fill="#1b1f2a"/><ellipse cx="0" cy="1" rx="6" ry="4.5" fill="${kleur}"/><circle cx="0" cy="-1" r="3.6" fill="#f1c9a5" stroke="#1b1f2a" stroke-width=".8"/>`;
     case 'brommer': return `<rect x="-2.6" y="-17" width="5.2" height="34" rx="2.6" fill="#1b1f2a"/><rect x="-8" y="-10" width="16" height="3" rx="1.5" fill="#1b1f2a"/><ellipse cx="0" cy="2" rx="7" ry="5" fill="${kleur}"/><circle cx="0" cy="0" r="4.4" fill="#e8e8e8" stroke="#1b1f2a" stroke-width="1"/>`;
     case 'voetganger': return `<ellipse cx="0" cy="0" rx="7" ry="4.5" fill="${kleur}"/><circle cx="0" cy="0" r="3.6" fill="#f1c9a5" stroke="#1b1f2a" stroke-width=".8"/>`;
+    case 'hond': return `<ellipse cx="0" cy="3" rx="4" ry="8" fill="${kleur === '#2F6FB3' ? '#8B5A3C' : kleur}"/><circle cx="0" cy="-7" r="3.6" fill="${kleur === '#2F6FB3' ? '#8B5A3C' : kleur}"/><path d="M0 11 l2 5" stroke="#5a3a26" stroke-width="1.6" stroke-linecap="round"/>`;
+    case 'bal': return `<circle r="5.5" fill="#fff" stroke="#1b1f2a" stroke-width="1"/><path d="M-5.5 0 H5.5 M0 -5.5 V5.5" stroke="#E0322F" stroke-width="1.6"/>`;
     case 'ambulance': return `<rect x="-11" y="-22" width="22" height="44" rx="5" fill="#fff" stroke="#1b1f2a" stroke-width="1.2"/><rect x="-11" y="-2" width="22" height="5" fill="#F2C230"/><rect x="-6" y="-24" width="12" height="4" rx="1.5" fill="#2F6FB3"/><rect x="-8.5" y="-13" width="17" height="7" rx="2" fill="#cfe3f5"/>`;
   }
   return '';
 }
+// Gevaarherkenning: 'jij' (oranje ring + label, niet aantikbaar), richtingaanwijzer, pijl met wat iemand gaat doen, telefoon.
+const VOORKANT = { auto: 20, ambulance: 22, vrachtwagen: 44, bus: 40, tram: 62, fiets: 15, brommer: 17, voetganger: 5, hond: 11, bal: 6 };
+function jijSvg(x, y) { return `<g aria-hidden="true"><rect x="${x - 15}" y="${y - 9}" width="30" height="18" rx="9" fill="#F28C28" stroke="#fff" stroke-width="1.5"/><text x="${x}" y="${y + 4.5}" text-anchor="middle" font-family="Lexend,Arial,sans-serif" font-weight="700" font-size="12" fill="#fff">jij</text></g>`; }
+function extraSvg(p) { // in het gedraaide assenstelsel van het voertuig: voorkant is -y, rechts is +x
+  const f = VOORKANT[p.soort] || 20, groot = f >= 20; let s = '';
+  if (p.jij) s += `<circle r="${groot ? f + 6 : f + 7}" fill="none" stroke="#F28C28" stroke-width="2.6" stroke-dasharray="5 3"/>`;
+  if (p.knipper) { const k = p.knipper === 'r' ? 1 : -1; s += `<circle cx="${k * 11}" cy="${-f + 1}" r="3.4" fill="#F2B21B" stroke="#9a6400"/><circle cx="${k * 11}" cy="${f - 1}" r="3.4" fill="#F2B21B" stroke="#9a6400"/>`; }
+  if (p.pijl) { const d = p.pijl === 'rd' ? `M0 ${-f - 4} V${-f - 52}` : p.pijl === 'r' ? `M0 ${-f - 4} V${-f - 16} Q0 ${-f - 30} 14 ${-f - 30} H46` : p.pijl === 'l' ? `M0 ${-f - 4} V${-f - 16} Q0 ${-f - 30} -14 ${-f - 30} H-46` : `M0 ${f + 4} V${f + 46}`; s += `<path d="${d}" fill="none" stroke="#0C1D48" stroke-width="3.2" stroke-dasharray="7 5" stroke-linecap="round" marker-end="url(#vp)" opacity=".85"/>`; }
+  if (p.telefoon) s += `<rect x="3" y="-9" width="6" height="9" rx="1.2" fill="#1b1f2a" stroke="#7FD3FF" stroke-width="1.4"/>`;
+  return s;
+}
+const PIJLPUNT = '<defs><marker id="vp" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#0C1D48"/></marker></defs>';
 function labelSvg(t, x, y) { return `<g class="lbl"><circle class="raak" cx="${x}" cy="${y}" r="22" fill="transparent"/><circle cx="${x}" cy="${y}" r="10" fill="#fff" stroke="#0C1D48" stroke-width="2"/><text x="${x}" y="${y + 4.5}" text-anchor="middle" font-family="Lexend,Arial,sans-serif" font-weight="700" font-size="13" fill="#0C1D48">${t}</text></g>`; }
 
 // ---------- kruispunt van bovenaf ----------
@@ -305,8 +319,8 @@ function kruispuntSvg(k) {
     }
     const rot = voet ? h - 90 : h;
     let lbl = '';
-    if (w.l) { const off = w.soort === 'fiets' || w.soort === 'brommer' || voet ? 18 : 26; const [lx, ly2] = draai(x + (fietser || voet ? off : -off - 4), y + 6, h); lbl = labelSvg(w.l, lx, ly2); }
-    dat.push(pijl + `<g${w.l ? ` data-wie="${w.l}"` : ''}><g transform="translate(${px} ${py}) rotate(${rot})">${voertuig(w.soort, w.kleur)}</g>${lbl}</g>`);
+    if (w.l || w.jij) { const off = w.soort === 'fiets' || w.soort === 'brommer' || voet ? 18 : 26; const [lx, ly2] = draai(x + (fietser || voet ? off : -off - 4), y + 6, h); lbl = w.l ? labelSvg(w.l, lx, ly2) : jijSvg(lx, ly2); }
+    dat.push(pijl + `<g${w.l ? ` data-wie="${w.l}"` : ''}><g transform="translate(${px} ${py}) rotate(${rot})">${voertuig(w.soort, w.kleur)}${extraSvg(Object.assign({}, w, { pijl: null }))}</g>${lbl}</g>`);
   }
   // lichten
   if (k.lichten) for (const a of armen) s += arm(a, `<g transform="translate(${150 + B + (fp ? F + 12 : 14)} ${150 + B + 8})"><rect x="-5" y="-13" width="10" height="26" rx="3" fill="#1b1f2a"/><circle cx="0" cy="-7" r="3" fill="${(k.lichten[a] || '') === 'rood' ? '#E0322F' : '#4a2a2a'}"/><circle cx="0" cy="0" r="3" fill="${(k.lichten[a] || '') === 'oranje' ? '#F2B21B' : '#4a422a'}"/><circle cx="0" cy="7" r="3" fill="${(k.lichten[a] || '') === 'groen' ? '#2EA44F' : '#2a4a32'}"/></g>`);
@@ -336,22 +350,32 @@ function wegSvg(w) {
   const L = Object.fromEntries(lagen.map(l => [l.naam, l]));
   const mid = L.rechts.y;
   s += w.middenstreep === 'doorgetrokken' ? `<path d="M0 ${mid} H400" stroke="#fff" stroke-width="3"/>` : `<path d="M0 ${mid} H400" stroke="#fff" stroke-width="3" stroke-dasharray="16 12"/>`;
+  // zijwegen (onder = aan jouw rechterkant als je naar rechts rijdt) en uitritten; haai: haaientanden voor wie uit de zijweg komt
+  for (const z of (w.zijweg || [])) {
+    const onder = z.kant !== 'boven', y0 = onder ? L.rechts.y + 44 : 0, y1 = onder ? H : L.links.y;
+    s += `<rect x="${z.x - 26}" y="${y0}" width="52" height="${y1 - y0}" fill="${z.uitrit ? '#8C8F96' : '#5D6470'}"/>`;
+    if (z.uitrit) { const sl = onder ? L.stoep : L['stoep-boven']; if (sl) s += `<rect x="${z.x - 32}" y="${sl.y}" width="64" height="${sl.h}" fill="#D9D5CC"/>`; }
+    for (const fpn of onder ? ['fietspad'] : ['fietspad-boven']) if (L[fpn]) s += `<rect x="${z.x - 26}" y="${L[fpn].y}" width="52" height="${L[fpn].h}" fill="#B5543C"/>`;
+    if (z.haai) { const y = onder ? L.rechts.y + 48 + (L.berm ? 34 : 0) : (L['fietspad-boven'] ? L['fietspad-boven'].y : L.links.y) - 12; s += Array.from({ length: 5 }, (_, i) => { const x = z.x - 20 + i * 8.6; return onder ? `<path d="M${x} ${y} L${x + 3.6} ${y + 7} L${x + 7.2} ${y} Z" fill="#fff"/>` : `<path d="M${x} ${y + 7} L${x + 3.6} ${y} L${x + 7.2} ${y + 7} Z" fill="#fff"/>`; }).join(''); }
+  }
   if (w.parkeren) s += `<path d="M0 ${L.parkeer.y} H400" stroke="#fff" stroke-width="1.5"/>` + Array.from({ length: 8 }, (_, i) => `<path d="M${i * 52} ${L.parkeer.y} v${L.parkeer.h}" stroke="#fff" stroke-width="1.5"/>`).join('');
   if (w.zebra != null) s += Array.from({ length: 9 }, (_, i) => `<rect x="${w.zebra - 15}" y="${L.links.y + 2 + i * 9.6}" width="30" height="5.6" fill="#fff"/>`).join('');
   if (w.bushalte != null) { const hy = (L.stoep || L.rechts).y; s += `<rect x="${w.bushalte}" y="${L.rechts.y + 44}" width="70" height="${(L.parkeer ? L.parkeer.h : 0) + 2}" fill="none"/><path d="M${w.bushalte} ${L.rechts.y + 42} h70" stroke="#F2C230" stroke-width="3" stroke-dasharray="6 4"/><g transform="translate(${w.bushalte + 80} ${hy + 10}) scale(.2) translate(-50 -50)">${BORDEN.bushalte[2]}</g>`; }
   for (const b of (w.borden || [])) { const by = b.boven ? 10 : H - 12; s += `<path d="M${b.x} ${by} v${b.boven ? 8 : -8}" stroke="#555" stroke-width="2"/><g transform="translate(${b.x} ${by}) scale(.2) translate(-50 -50)">${BORDEN[b.id][2]}</g>`; }
   let dat = '';
   for (const p of (w.wie || [])) {
-    const laag = L[p.baan || 'rechts'] || L.rechts; const cy = laag.y + laag.h / 2 + (p.dy || 0);
+    const laag = L[p.baan || 'rechts'] || L.rechts; const cy = p.y != null ? p.y : laag.y + laag.h / 2 + (p.dy || 0);
     const rot = p.richting === 'w' ? 270 : p.richting === 'n' ? 0 : p.richting === 's' ? 180 : 90;
-    dat += `<g${p.l ? ` data-wie="${p.l}"` : ''}><g transform="translate(${p.x} ${cy}) rotate(${rot})">${voertuig(p.soort, p.kleur)}</g>`;
-    if (p.deur) dat += `<path d="M${p.x - 6} ${cy - 11} l-12 -12" stroke="${p.kleur || '#2F6FB3'}" stroke-width="3.5" stroke-linecap="round"/>`;
-    if (p.licht) dat += `<path d="M${p.x + 16} ${cy} l46 -12 v24 Z" fill="rgba(255,240,170,.35)"/>`;
-    if (p.l) dat += labelSvg(p.l, p.x, cy - (p.soort === 'fiets' || p.soort === 'voetganger' || p.soort === 'brommer' ? 18 : 24));
+    dat += `<g${p.l ? ` data-wie="${p.l}"` : ''}><g transform="translate(${p.x} ${cy}) rotate(${rot})">${voertuig(p.soort, p.kleur)}${extraSvg(p)}</g>`;
+    if (p.deur) dat += `<path d="M${p.x - 6} ${cy - 11} l-14 -15" stroke="${p.kleur || "#2F6FB3"}" stroke-width="4.5" stroke-linecap="round"/>`;
+    if (p.licht) { const k = p.richting === 'w' ? -1 : 1; dat += `<path d="M${p.x + k * 16} ${cy} l${k * 46} -12 v24 Z" fill="rgba(255,240,170,.35)"/>`; }
+    const klein = p.soort === 'fiets' || p.soort === 'voetganger' || p.soort === 'brommer' || p.soort === 'hond' || p.soort === 'bal';
+    if (p.l) dat += labelSvg(p.l, p.x, cy - (klein ? 18 : 24) + (p.ldy || 0));
     dat += '</g>';
+    if (p.jij) dat += jijSvg(p.x, cy + (klein ? 20 : 30) + (p.ldy || 0));
   }
   if (w.dodehoek) { const v = w.wie.find(x => x.soort === 'vrachtwagen'); if (v) { const cy = L.rechts.y + 22; dat = `<path d="M${v.x - 30} ${cy + 15} L${v.x + 44} ${cy + 15} L${v.x + 60} ${cy + 70} L${v.x - 40} ${cy + 70} Z" fill="rgba(224,50,47,.28)" stroke="#E0322F" stroke-dasharray="5 4"/><path d="M${v.x + 46} ${cy - 15} L${v.x + 80} ${cy - 22} L${v.x + 80} ${cy + 22} L${v.x + 46} ${cy + 15} Z" fill="rgba(224,50,47,.28)" stroke="#E0322F" stroke-dasharray="5 4"/>` + dat; } }
-  return `<svg class="scene" viewBox="0 0 400 ${H}" role="img" aria-label="Weg van bovenaf">${s}${dat}</svg>`;
+  return `<svg class="scene" viewBox="0 0 400 ${H}" role="img" aria-label="Weg van bovenaf">${PIJLPUNT}${s}${dat}</svg>`;
 }
 
 // ---------- fiets van opzij, met onderdelen ----------
@@ -1881,6 +1905,180 @@ const EXTRA = {
 };
 for (const [ld, lijst] of Object.entries(EXTRA)) VARIA[ld] = (VARIA[ld] || []).concat(lijst);
 
+/* ===== Zie jij het gevaar? Gevaarherkenning (kwaliteitsslag stap 1, 12-12-2026) =====
+   Groep 5 tot en met klas 2. Een tekening van bovenaf. Jij staat erin (oranje "jij"). Je tikt op de weggebruiker die
+   voor jou gevaarlijk kan worden. Precies één goed antwoord; de rest doet niets geks.
+   Gemaakt als vraagsoort 'klik' met gevaar: true. Elke vraag heeft een eigen hint (komt na de eerste fout bij oefenen).
+   Bronnen: RVV 1990 (o.a. art. 15, 18 voorrang, art. 49 voetgangers op zebra, art. 50 bus bij halte), VVN-lesstof
+   verkeersexamen, SWOV-factsheets dode hoek en afleiding. */
+const GEVAAR = {
+  // ---------- groep 5 en 6 ----------
+  '2F1': [
+    { k: 'g1', v: 'Zie jij het gevaar? Jij fietst langs geparkeerde auto\'s.', hint: 'Kijk goed naar de deuren van de auto\'s.',
+      beeld: { weg: { parkeren: true, wie: [{ soort: 'fiets', x: 60, baan: 'rechts', dy: 2, jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', x: 170, baan: 'parkeer', kleur: '#6544B8', deur: true }, { l: 'B', soort: 'auto', x: 280, baan: 'parkeer', kleur: '#127F76' }, { l: 'C', soort: 'voetganger', x: 350, baan: 'stoep', richting: 'o' }] } },
+      a: 'A', u: 'Bij auto A gaat de deur open. Fiets niet vlak langs geparkeerde auto\'s. Houd zo\'n halve meter afstand.' },
+    { k: 'g2', v: 'Zie jij het gevaar? Jij fietst op het fietspad.', hint: 'Wat rolt er over de weg? En wie komt erachteraan?',
+      beeld: { weg: { fietspad: true, wie: [{ soort: 'fiets', x: 50, baan: 'fietspad', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'voetganger', x: 150, baan: 'stoep', richting: 'o' }, { soort: 'bal', x: 248, baan: 'fietspad' }, { l: 'B', soort: 'voetganger', x: 268, baan: 'stoep', richting: 'n', kleur: '#E0322F' }, { l: 'C', soort: 'auto', x: 350, baan: 'rechts', kleur: '#2F6FB3' }] } },
+      a: 'B', u: 'Er rolt een bal over het fietspad. Kind B rent er zo achteraan. Rem af en let goed op.' },
+    { k: 'g3', v: 'Zie jij het gevaar? Jij fietst door een straat met huizen.', hint: 'Wie rijdt er achteruit?',
+      beeld: { weg: { zijweg: [{ x: 220, kant: 'boven', uitrit: true }], wie: [{ soort: 'fiets', x: 70, baan: 'rechts', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'voetganger', x: 330, baan: 'stoep', richting: 'o' }, { l: 'B', soort: 'auto', x: 220, y: 10, richting: 'n', kleur: '#127F76', pijl: 'achter' }, { l: 'C', soort: 'fiets', x: 120, baan: 'links', richting: 'w' }] } },
+      a: 'B', u: 'Auto B rijdt achteruit de uitrit uit. De bestuurder ziet jou slecht. Hij moet jou voor laten gaan, maar let zelf ook op.' },
+    { k: 'g4', v: 'Zie jij het gevaar? Jij fietst op het fietspad.', hint: 'Kijk naar wat er naast het fietspad loopt.',
+      beeld: { weg: { fietspad: true, wie: [{ soort: 'fiets', x: 60, baan: 'fietspad', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'voetganger', x: 190, baan: 'stoep-boven', richting: 'o' }, { l: 'B', soort: 'hond', x: 235, baan: 'stoep', richting: 'n' }, { l: 'C', soort: 'fiets', x: 340, baan: 'fietspad', richting: 'o' }] } },
+      a: 'B', u: 'Hond B loopt los en gaat zo het fietspad op. Rem af en bel als het nodig is.' },
+  ],
+  '2F2': [
+    { k: 'g1', v: 'Zie jij het gevaar? Jij fietst rechtdoor op het fietspad.', hint: 'Kijk naar de lampjes van de auto\'s.',
+      beeld: { weg: { fietspad: true, zijweg: [{ x: 300 }], wie: [{ soort: 'fiets', x: 150, baan: 'fietspad', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', x: 220, baan: 'rechts', kleur: '#6544B8', knipper: 'r', pijl: 'r' }, { l: 'B', soort: 'voetganger', x: 90, baan: 'stoep-boven', richting: 'w' }, { l: 'C', soort: 'auto', x: 110, baan: 'links', richting: 'w', kleur: '#127F76' }] } },
+      a: 'A', u: 'Auto A knippert naar rechts. Hij slaat af over het fietspad, vlak voor jou. Hij moet jou voor laten gaan, maar kijk of hij jou ziet.' },
+    { k: 'g2', v: 'Zie jij het gevaar? Jij fietst rechtdoor.', hint: 'Wie slaat af en gaat dan voor jou langs?',
+      beeld: { kruis: { soort: 'gelijk', wie: [{ soort: 'fiets', van: 'z', naar: 'rd', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', van: 'n', naar: 'l', kleur: '#2F6FB3' }, { l: 'B', soort: 'voetganger', van: 'o' }, { l: 'C', soort: 'fiets', van: 'z', naar: 'rd', afstand: 60, kleur: '#127F76' }] } },
+      a: 'A', u: 'Auto A komt jou tegemoet en slaat linksaf. Hij moet jou voor laten gaan, maar ziet jou misschien niet. Kijk hem aan voor je doorfietst.' },
+    { k: 'g3', v: 'Zie jij het gevaar? Jij fietst rechtdoor op het fietspad.', hint: 'Wie gaat er over het fietspad heen?',
+      beeld: { weg: { fietspad: true, zijweg: [{ x: 250 }], wie: [{ soort: 'fiets', x: 110, baan: 'fietspad', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', x: 300, baan: 'links', richting: 'w', kleur: '#C8651A', knipper: 'l', pijl: 'l' }, { l: 'B', soort: 'auto', x: 60, baan: 'rechts', kleur: '#127F76' }, { l: 'C', soort: 'voetganger', x: 360, baan: 'stoep-boven', richting: 'o' }] } },
+      a: 'A', u: 'Auto A slaat linksaf de zijstraat in. Hij gaat dan over jouw fietspad. Hij moet jou voor laten gaan, maar let op of hij stopt.' },
+  ],
+  '2V1': [
+    { k: 'g1', v: 'Zie jij het gevaar? Jij fietst rechtdoor. Er staan geen borden.', hint: 'Op een kruispunt zonder borden: wie komt er van rechts?',
+      beeld: { weg: { zijweg: [{ x: 230 }, { x: 230, kant: 'boven' }], wie: [{ soort: 'fiets', x: 110, baan: 'rechts', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'fiets', x: 230, y: 30, richting: 's', kleur: '#2F6FB3' }, { l: 'B', soort: 'auto', x: 230, y: 175, richting: 'n', kleur: '#6544B8' }, { l: 'C', soort: 'voetganger', x: 350, baan: 'stoep', richting: 'o' }] } },
+      a: 'B', u: 'Auto B komt van rechts. Op een kruispunt zonder borden gaat verkeer van rechts voor. Fietser A komt van links: die moet jou voor laten gaan.' },
+    { k: 'g2', v: 'Zie jij het gevaar? Jij fietst rechtdoor.', hint: 'Wie komt er uit een straat aan jouw rechterkant?',
+      beeld: { weg: { zijweg: [{ x: 260 }], wie: [{ soort: 'fiets', x: 100, baan: 'rechts', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', x: 330, baan: 'links', richting: 'w', kleur: '#127F76' }, { l: 'B', soort: 'fiets', x: 260, y: 168, richting: 'n', kleur: '#E0322F' }, { l: 'C', soort: 'voetganger', x: 180, baan: 'stoep-boven', richting: 'w' }] } },
+      a: 'B', u: 'Fietser B komt van rechts uit de zijstraat. Hij heeft voorrang. Auto A rijdt op zijn eigen kant van de weg.' },
+  ],
+  '2V2': [
+    { k: 'g1', v: 'Zie jij het gevaar? Jij staat bij de haaientanden.', hint: 'Haaientanden: wie heeft er voorrang op de grote weg?',
+      beeld: { weg: { zijweg: [{ x: 200, haai: true }], wie: [{ soort: 'fiets', x: 200, y: 176, richting: 'n', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', x: 80, baan: 'rechts', kleur: '#6544B8' }, { l: 'B', soort: 'auto', x: 90, baan: 'links', richting: 'w', kleur: '#127F76' }, { l: 'C', soort: 'voetganger', x: 330, baan: 'stoep-boven', richting: 'o' }] } },
+      a: 'A', u: 'Auto A komt van links en rijdt zo voor jou langs. Bij haaientanden laat je het verkeer op de grote weg voorgaan. Auto B is al voorbij.' },
+  ],
+  '2B2': [
+    { k: 'g1', v: 'Zie jij het gevaar? Jij hebt groen en fietst rechtdoor.', hint: 'Wie heeft ook groen, en gaat er voor jou langs?',
+      beeld: { kruis: { soort: 'gelijk', lichten: { z: 'groen', n: 'groen', w: 'rood', o: 'rood' }, wie: [{ soort: 'fiets', van: 'z', naar: 'rd', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', van: 'n', naar: 'l', kleur: '#6544B8' }, { l: 'B', soort: 'auto', van: 'w', naar: 'rd', kleur: '#127F76' }, { l: 'C', soort: 'voetganger', van: 'o' }] } },
+      a: 'A', u: 'Auto A heeft ook groen en slaat linksaf. Hij moet jou voor laten gaan, maar kijk of hij dat echt doet. Auto B wacht voor het rode licht.' },
+  ],
+  '2S1': [
+    { k: 'g1', v: 'Zie jij het gevaar? De bus staat bij de halte.', hint: 'Wie kan er vlak voor de bus de weg op lopen?',
+      beeld: { weg: { bushalte: 200, wie: [{ soort: 'fiets', x: 50, baan: 'rechts', jij: true, kleur: '#C8651A' }, { soort: 'bus', x: 205, baan: 'rechts', kleur: '#2F6FB3' }, { l: 'A', soort: 'voetganger', x: 120, baan: 'stoep-boven', richting: 'o' }, { l: 'B', soort: 'voetganger', x: 262, baan: 'stoep', richting: 'n', kleur: '#E0322F' }, { l: 'C', soort: 'fiets', x: 360, baan: 'rechts' }] } },
+      a: 'B', u: 'Kind B komt vlak voor de bus vandaan. Jij ziet hem pas laat, en hij jou ook. Fiets rustig langs een bus die stilstaat.' },
+    { k: 'g2', v: 'Zie jij het gevaar? Het is donker. Jij fietst op het fietspad.', hint: 'Wie heeft geen licht, en rijdt aan de verkeerde kant?',
+      beeld: { weg: { nacht: true, fietspad: true, wie: [{ soort: 'fiets', x: 70, baan: 'fietspad', jij: true, licht: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', x: 140, baan: 'rechts', licht: true, kleur: '#2F6FB3' }, { l: 'B', soort: 'fiets', x: 270, baan: 'fietspad', richting: 'w', kleur: '#3B4252' }, { l: 'C', soort: 'voetganger', x: 340, baan: 'stoep', richting: 'o' }] } },
+      a: 'B', u: 'Fietser B heeft geen licht en fietst aan de verkeerde kant. In het donker zie je hem bijna niet. Auto A heeft licht aan.' },
+    { k: 'g3', v: 'Zie jij het gevaar? Je fietst met de klas.', hint: 'Wie haalt in en slaat meteen af?',
+      beeld: { weg: { zijweg: [{ x: 320 }], wie: [{ soort: 'fiets', x: 150, baan: 'rechts', dy: 12, jij: true, kleur: '#C8651A' }, { soort: 'fiets', x: 110, baan: 'rechts', dy: 12, kleur: '#127F76' }, { l: 'A', soort: 'auto', x: 225, baan: 'rechts', dy: -6, kleur: '#6544B8', knipper: 'r', pijl: 'r' }, { l: 'B', soort: 'fiets', x: 50, baan: 'rechts', dy: 12, kleur: '#2F6FB3' }, { l: 'C', soort: 'auto', x: 90, baan: 'links', richting: 'w', kleur: '#127F76' }] } },
+      a: 'A', u: 'Auto A haalt jullie in en wil meteen rechtsaf. Dan snijdt hij jullie af. Let op als een auto naast je knippert.' },
+  ],
+  // ---------- groep 7 ----------
+  '3S1': [
+    { k: 'g1', v: 'Zie jij het gevaar? Jij fietst rechtdoor op het fietspad.', hint: 'Wie gaat rechtsaf, en kan jou niet zien?',
+      beeld: { weg: { fietspad: true, zijweg: [{ x: 320 }], wie: [{ soort: 'fiets', x: 220, baan: 'fietspad', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'vrachtwagen', x: 200, baan: 'rechts', richting: 'o', kleur: '#2F6FB3', knipper: 'r' }, { l: 'B', soort: 'fiets', x: 70, baan: 'fietspad', kleur: '#127F76' }, { l: 'C', soort: 'auto', x: 110, baan: 'links', richting: 'w', kleur: '#6544B8' }] } },
+      a: 'A', u: 'Vrachtwagen A gaat rechtsaf. Jij zit in zijn dode hoek: de chauffeur ziet jou niet. Blijf achter de vrachtwagen.' },
+    { k: 'g2', v: 'Je staat te wachten bij een vrachtwagen. Tik op de fietser die in gevaar is.', wat: 'de fietser in gevaar', hint: 'Waar kan de chauffeur niet kijken?',
+      beeld: { weg: { fietspad: true, zijweg: [{ x: 330 }], wie: [{ soort: 'vrachtwagen', x: 190, baan: 'rechts', kleur: '#2F6FB3', knipper: 'r' }, { l: 'A', soort: 'fiets', x: 230, baan: 'fietspad', kleur: '#E0322F' }, { l: 'B', soort: 'fiets', x: 80, baan: 'fietspad', kleur: '#127F76' }, { l: 'C', soort: 'voetganger', x: 120, baan: 'stoep-boven', richting: 'o' }] } },
+      a: 'A', u: 'Fietser A staat rechts naast de cabine, in de dode hoek. Fietser B staat achter de vrachtwagen: daar is het veilig.' },
+  ],
+  '3L1': [
+    { k: 'g1', v: 'Zie jij het gevaar? Jij wilt hier oversteken.', hint: 'Wie komt er naar de plek waar jij wilt oversteken?',
+      beeld: { weg: { parkeren: true, wie: [{ soort: 'voetganger', x: 230, baan: 'stoep', richting: 'n', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', x: 80, baan: 'rechts', kleur: '#6544B8' }, { l: 'B', soort: 'auto', x: 320, baan: 'parkeer', kleur: '#127F76' }, { l: 'C', soort: 'fiets', x: 110, baan: 'links', richting: 'w', kleur: '#2F6FB3' }] } },
+      a: 'A', u: 'Auto A komt naar de plek waar jij wilt oversteken. Wacht tot hij voorbij is. Fietser C rijdt al van je weg.' },
+    { k: 'g2', v: 'Zie jij het gevaar? Jij zit in de auto en wilt uitstappen.', hint: 'Wie komt er langs jouw deur?',
+      beeld: { weg: { parkeren: true, wie: [{ soort: 'auto', x: 240, baan: 'parkeer', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'fiets', x: 120, baan: 'rechts', dy: 14, kleur: '#2F6FB3' }, { l: 'B', soort: 'voetganger', x: 330, baan: 'stoep', richting: 'w' }, { l: 'C', soort: 'auto', x: 70, baan: 'links', richting: 'w', kleur: '#127F76' }] } },
+      a: 'A', u: 'Fietser A komt van achteren langs jouw deur. Stap uit aan de kant van de stoep. Of kijk eerst goed achterom.' },
+  ],
+  '3F1': [
+    { k: 'g1', v: 'Zie jij het gevaar? Jij fietst op de weg.', hint: 'Wie rijdt er aan jouw kant van de weg, en komt jou tegemoet?',
+      beeld: { weg: { wie: [{ soort: 'fiets', x: 70, baan: 'rechts', dy: 12, jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'voetganger', x: 150, baan: 'stoep', richting: 'o' }, { l: 'B', soort: 'auto', x: 280, baan: 'rechts', dy: 4, richting: 'w', kleur: '#6544B8' }, { l: 'C', soort: 'fiets', x: 300, baan: 'links', dy: -10, richting: 'w', kleur: '#127F76' }] } },
+      a: 'B', u: 'Auto B haalt fietser C in en rijdt nu op jouw kant van de weg. Ga zo ver mogelijk naar rechts en rem af.' },
+    { k: 'g2', v: 'Zie jij het gevaar? Jij wilt fietser A inhalen.', hint: 'Is de weg vrij als je links gaat rijden?',
+      beeld: { weg: { wie: [{ soort: 'fiets', x: 120, baan: 'rechts', dy: 10, jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'fiets', x: 190, baan: 'rechts', dy: 10, kleur: '#127F76' }, { l: 'B', soort: 'auto', x: 330, baan: 'links', richting: 'w', kleur: '#6544B8' }, { l: 'C', soort: 'voetganger', x: 60, baan: 'stoep-boven', richting: 'o' }] } },
+      a: 'B', u: 'Auto B komt jou tegemoet. Inhalen mag alleen als de weg vrij is. Wacht tot de auto voorbij is.' },
+  ],
+  '3V2': [
+    { k: 'g1', v: 'Zie jij het gevaar? Jij fietst rechtdoor.', hint: 'Wie komt er van een uitrit?',
+      beeld: { kruis: { soort: 'gelijk', uitrit: 'o', wie: [{ soort: 'fiets', van: 'z', naar: 'rd', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', van: 'o', naar: 'l', kleur: '#6544B8' }, { l: 'B', soort: 'fiets', van: 'n', naar: 'rd', kleur: '#127F76' }, { l: 'C', soort: 'voetganger', van: 'w' }] } },
+      a: 'A', u: 'Auto A komt van rechts, maar uit een uitrit. Wie van een uitrit komt, moet iedereen voor laten gaan. Toch is A het gevaar: misschien ziet hij jou niet.' },
+  ],
+  '3S2': [
+    { k: 'g1', v: 'Zie jij het gevaar? Jij fietst. Achter je hoor je een sirene.', hint: 'Wie moet je ruimte geven?',
+      beeld: { weg: { wie: [{ soort: 'fiets', x: 230, baan: 'rechts', dy: 10, jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'ambulance', x: 90, baan: 'rechts', dy: -6, pijl: 'rd' }, { l: 'B', soort: 'voetganger', x: 330, baan: 'stoep', richting: 'o' }, { l: 'C', soort: 'auto', x: 330, baan: 'links', richting: 'w', kleur: '#127F76' }] } },
+      a: 'A', u: 'Ambulance A heeft zwaailicht en sirene aan. Ga zo ver mogelijk naar rechts en laat hem voorgaan.' },
+  ],
+  // ---------- groep 8 ----------
+  '4F1': [
+    { k: 'g1', v: 'Zie jij het gevaar? Jij fietst naar school.', hint: 'Wie rijdt er zo over het fietspad?',
+      beeld: { weg: { fietspad: 'beide', zijweg: [{ x: 210, kant: 'boven', uitrit: true }], wie: [{ soort: 'fiets', x: 320, baan: 'fietspad-boven', richting: 'w', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'fiets', x: 90, baan: 'fietspad', kleur: '#127F76' }, { l: 'B', soort: 'auto', x: 210, y: 14, richting: 's', kleur: '#6544B8' }, { l: 'C', soort: 'voetganger', x: 330, baan: 'stoep', richting: 'w' }] } },
+      a: 'B', u: 'Auto B rijdt een uitrit uit, over jouw fietspad. Hij moet jou voor laten gaan, maar ziet jou misschien laat.' },
+    { k: 'g2', v: 'Zie jij het gevaar? Jij fietst op het fietspad.', hint: 'Wie kijkt niet waar hij loopt?',
+      beeld: { weg: { fietspad: true, wie: [{ soort: 'fiets', x: 70, baan: 'fietspad', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'voetganger', x: 230, baan: 'stoep', richting: 'n', telefoon: true, kleur: '#6544B8' }, { l: 'B', soort: 'voetganger', x: 300, baan: 'stoep', richting: 'o' }, { l: 'C', soort: 'fiets', x: 375, baan: 'fietspad' }] } },
+      a: 'A', u: 'Voetganger A kijkt op zijn telefoon en loopt zo het fietspad op. Rem af en bel op tijd.' },
+    { k: 'g3', v: 'Zie jij het gevaar? Jij fietst langs een bouwplaats.', hint: 'Wie rijdt er achteruit?',
+      beeld: { weg: { fietspad: true, zijweg: [{ x: 250, uitrit: true }], wie: [{ soort: 'fiets', x: 110, baan: 'fietspad', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'vrachtwagen', x: 250, y: 206, richting: 's', kleur: '#C8651A', pijl: 'achter' }, { l: 'B', soort: 'auto', x: 160, baan: 'links', richting: 'w', kleur: '#127F76' }, { l: 'C', soort: 'voetganger', x: 60, baan: 'stoep-boven', richting: 'o' }] } },
+      a: 'A', u: 'Vrachtwagen A rijdt achteruit de bouwplaats uit, over het fietspad. De chauffeur ziet jou niet. Wacht tot hij weg is.' },
+  ],
+  '4F2': [
+    { k: 'g1', v: 'Zie jij het gevaar? Het is donker. Jij fietst op de weg.', hint: 'Wie zie je in het donker het slechtst?',
+      beeld: { weg: { nacht: true, wie: [{ soort: 'fiets', x: 60, baan: 'rechts', dy: 12, jij: true, licht: true, kleur: '#C8651A' }, { l: 'A', soort: 'voetganger', x: 170, baan: 'stoep-boven', richting: 'o', kleur: '#F2C230' }, { l: 'B', soort: 'voetganger', x: 260, baan: 'links', richting: 's', kleur: '#2B3040' }, { l: 'C', soort: 'auto', x: 340, baan: 'links', richting: 'w', licht: true, kleur: '#127F76' }] } },
+      a: 'B', u: 'Voetganger B steekt over in donkere kleren. In het donker zie je hem bijna niet. Auto C heeft licht aan.' },
+    { k: 'g2', v: 'Zie jij het gevaar? Het is donker. Jij wilt oversteken.', hint: 'Wie heeft geen licht aan?',
+      beeld: { weg: { nacht: true, fietspad: true, wie: [{ soort: 'voetganger', x: 230, baan: 'stoep', richting: 'n', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'fiets', x: 120, baan: 'fietspad', kleur: '#2B3040' }, { l: 'B', soort: 'auto', x: 80, baan: 'links', richting: 'w', licht: true, kleur: '#6544B8' }, { l: 'C', soort: 'fiets', x: 360, baan: 'fietspad', licht: true, kleur: '#127F76' }] } },
+      a: 'A', u: 'Fietser A komt naar je toe zonder licht. Je ziet hem bijna niet. Auto B rijdt al van je weg.' },
+  ],
+  '4V1': [
+    { k: 'g1', v: 'Zie jij het gevaar? Jij fietst op de grote weg en hebt voorrang.', hint: 'Wie moet jou voor laten gaan, maar stopt niet?',
+      beeld: { weg: { fietspad: true, zijweg: [{ x: 260, haai: true }], wie: [{ soort: 'fiets', x: 130, baan: 'fietspad', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', x: 260, y: 198, richting: 'n', kleur: '#6544B8', pijl: 'rd', ldy: -2 }, { l: 'B', soort: 'auto', x: 80, baan: 'links', richting: 'w', kleur: '#127F76' }, { l: 'C', soort: 'voetganger', x: 360, baan: 'stoep-boven', richting: 'o' }] } },
+      a: 'A', u: 'Auto A heeft haaientanden en moet jou voor laten gaan. Maar hij rijdt door. Rem af: voorrang krijg je, die neem je niet.' },
+  ],
+  '4S1': [
+    { k: 'g1', v: 'Zie jij het gevaar? Jij fietst achter een andere fietser.', hint: 'Wie let niet op de weg?',
+      beeld: { weg: { fietspad: true, wie: [{ soort: 'fiets', x: 80, baan: 'fietspad', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'fiets', x: 180, baan: 'fietspad', telefoon: true, kleur: '#6544B8' }, { l: 'B', soort: 'auto', x: 300, baan: 'rechts', kleur: '#127F76' }, { l: 'C', soort: 'voetganger', x: 330, baan: 'stoep', richting: 'o' }] } },
+      a: 'A', u: 'Fietser A kijkt op zijn telefoon. Hij kan zomaar remmen of opzij gaan. Houd afstand en haal pas in als het veilig is.' },
+    { k: 'g2', v: 'Zie jij het gevaar? Jij fietst op het fietspad.', hint: 'In welke auto let de bestuurder niet op?',
+      beeld: { weg: { fietspad: true, zijweg: [{ x: 300 }], wie: [{ soort: 'fiets', x: 140, baan: 'fietspad', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', x: 60, baan: 'rechts', kleur: '#127F76' }, { l: 'B', soort: 'auto', x: 300, y: 196, richting: 'n', telefoon: true, kleur: '#6544B8' }, { l: 'C', soort: 'auto', x: 330, baan: 'links', richting: 'w', kleur: '#2F6FB3' }] } },
+      a: 'B', u: 'De bestuurder van auto B kijkt op zijn telefoon. Hij moet jou voor laten gaan, maar ziet jou misschien niet. Kijk of hij stopt.' },
+  ],
+  '4S2': [
+    { k: 'g1', v: 'Zie jij het gevaar? Jij fietst rechtdoor over de rails.', hint: 'Wie heeft hier altijd voorrang?',
+      beeld: { kruis: { soort: 'gelijk', tram: 'wo', wie: [{ soort: 'fiets', van: 'z', naar: 'rd', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'tram', van: 'w', naar: 'rd' }, { l: 'B', soort: 'voetganger', van: 'n' }, { l: 'C', soort: 'auto', van: 'n', naar: 'rd', kleur: '#127F76' }] } },
+      a: 'A', u: 'Tram A heeft op een gewoon kruispunt voorrang, ook als hij van links komt. Een tram kan niet uitwijken en remt slecht.' },
+    { k: 'g2', v: 'Zie jij het gevaar? Jij stapt uit de bus en wilt oversteken.', hint: 'Wie kun je niet zien zolang de bus er staat?',
+      beeld: { weg: { bushalte: 160, wie: [{ soort: 'voetganger', x: 240, baan: 'stoep', richting: 'n', jij: true, kleur: '#C8651A' }, { soort: 'bus', x: 165, baan: 'rechts', kleur: '#2F6FB3' }, { l: 'A', soort: 'auto', x: 360, baan: 'links', richting: 'w', kleur: '#6544B8' }, { l: 'B', soort: 'voetganger', x: 80, baan: 'stoep', richting: 'w' }, { l: 'C', soort: 'fiets', x: 60, baan: 'links', richting: 'w', kleur: '#127F76' }] } },
+      a: 'A', u: 'Auto A komt aanrijden. Zolang de bus er staat, zie jij hem niet en hij jou ook niet. Wacht tot de bus weg is.' },
+  ],
+  '4S3': [
+    { k: 'g1', v: 'Zie jij het gevaar? Jij fietst op de weg achter een bus.', hint: 'Kijk naar de lampjes van de bus.',
+      beeld: { weg: { bushalte: 220, wie: [{ soort: 'fiets', x: 110, baan: 'rechts', dy: -8, jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'bus', x: 225, baan: 'rechts', kleur: '#2F6FB3', knipper: 'l' }, { l: 'B', soort: 'voetganger', x: 330, baan: 'stoep', richting: 'o' }, { l: 'C', soort: 'auto', x: 340, baan: 'links', richting: 'w', kleur: '#127F76' }] } },
+      a: 'A', u: 'Bus A knippert naar links en gaat wegrijden. In de bebouwde kom laat je een bus die wegrijdt van de halte voorgaan.' },
+    { k: 'g2', v: 'Zie jij het gevaar? Jij wilt de straat oversteken.', hint: 'Wie rijdt er achteruit?',
+      beeld: { weg: { parkeren: true, wie: [{ soort: 'voetganger', x: 110, baan: 'stoep', richting: 'n', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'vrachtwagen', x: 190, baan: 'parkeer', dy: -6, richting: 'o', kleur: '#6544B8', pijl: 'achter' }, { l: 'B', soort: 'auto', x: 330, baan: 'parkeer', kleur: '#127F76' }, { l: 'C', soort: 'fiets', x: 300, baan: 'links', richting: 'w' }] } },
+      a: 'A', u: 'Vrachtwagen A rijdt achteruit, jouw kant op. De chauffeur ziet jou niet. Steek nooit achter een vrachtwagen over die achteruitrijdt.' },
+  ],
+  // ---------- klas 1 en 2 ----------
+  '5F1': [
+    { k: 'g1', v: 'Zie jij het gevaar? Jij wilt het fietspad oversteken.', hint: 'Wie gaat er veel harder dan een gewone fiets?',
+      beeld: { weg: { fietspad: true, wie: [{ soort: 'voetganger', x: 220, baan: 'stoep', richting: 'n', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'brommer', x: 140, baan: 'fietspad', kleur: '#2F6FB3', pijl: 'rd' }, { l: 'B', soort: 'fiets', x: 330, baan: 'fietspad', kleur: '#127F76' }, { l: 'C', soort: 'auto', x: 80, baan: 'links', richting: 'w', kleur: '#6544B8' }] } },
+      a: 'A', u: 'A is een speedpedelec of brommer en komt snel dichterbij. Schat de snelheid niet te laag: wacht tot hij voorbij is.' },
+    { k: 'g2', v: 'Zie jij het gevaar? Jij wilt linksaf.', hint: 'Kijk achterom: wie komt er snel aan?',
+      beeld: { weg: { fietspad: true, zijweg: [{ x: 330, kant: 'boven' }], wie: [{ soort: 'fiets', x: 230, baan: 'rechts', dy: -12, jij: true, kleur: '#C8651A', pijl: 'l' }, { l: 'A', soort: 'voetganger', x: 330, baan: 'stoep', richting: 'o' }, { l: 'B', soort: 'brommer', x: 100, baan: 'rechts', kleur: '#2F6FB3', pijl: 'rd' }, { l: 'C', soort: 'fiets', x: 60, baan: 'fietspad', kleur: '#127F76' }] } },
+      a: 'B', u: 'Brommer B komt snel van achteren. Kijk altijd achterom voor je linksaf gaat. Laat hem eerst voorbij.' },
+    { k: 'g3', v: 'Zie jij het gevaar? Jij loopt op de stoep.', hint: 'Wie hoort niet op de stoep?',
+      beeld: { weg: { fietspad: true, wie: [{ soort: 'voetganger', x: 250, baan: 'stoep', richting: 'w', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'fiets', x: 120, baan: 'stoep', kleur: '#3B4252', pijl: 'rd' }, { l: 'B', soort: 'fiets', x: 330, baan: 'fietspad', kleur: '#127F76' }, { l: 'C', soort: 'auto', x: 160, baan: 'rechts', kleur: '#6544B8' }] } },
+      a: 'A', u: 'Fietser A rijdt hard over de stoep, recht op je af. Een (fat)bike hoort op het fietspad. Ga opzij.' },
+  ],
+  '5S3': [
+    { k: 'g1', v: 'Zie jij het gevaar? Er is een fietser gevallen. Jij wilt helpen.', hint: 'Eerst je eigen veiligheid: wie komt er aan?',
+      beeld: { weg: { wie: [{ soort: 'voetganger', x: 310, baan: 'stoep-boven', richting: 's', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', x: 80, baan: 'rechts', kleur: '#6544B8' }, { l: 'B', soort: 'fiets', x: 230, baan: 'links', richting: 's', kleur: '#E0322F' }, { l: 'C', soort: 'voetganger', x: 330, baan: 'stoep', richting: 'w' }] } },
+      a: 'A', u: 'Auto A komt eraan. Bij een ongeluk let je eerst op je eigen veiligheid. Waarschuw het verkeer en bel 112 als het nodig is.' },
+  ],
+  '5S4': [
+    { k: 'g1', v: 'Zie jij het gevaar? Jij fietst langs een parkeerplaats.', hint: 'Wie rijdt er achteruit uit een parkeervak?',
+      beeld: { weg: { parkeren: true, wie: [{ soort: 'fiets', x: 50, baan: 'rechts', dy: 8, jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', x: 190, baan: 'parkeer', richting: 's', dy: 4, kleur: '#2F6FB3', pijl: 'achter' }, { l: 'B', soort: 'auto', x: 300, baan: 'parkeer', richting: 's', dy: 4, kleur: '#127F76' }, { l: 'C', soort: 'voetganger', x: 360, baan: 'stoep', richting: 'w' }] } },
+      a: 'A', u: 'Auto A rijdt achteruit het parkeervak uit, de weg op. De bestuurder ziet jou slecht. Rem af en laat hem eerst gaan.' },
+    { k: 'g2', v: 'Zie jij het gevaar? Jij fietst door de stad.', hint: 'Wie gaat er de rotonde af, over het fietspad?',
+      beeld: { weg: { fietspad: true, zijweg: [{ x: 280 }], wie: [{ soort: 'fiets', x: 170, baan: 'fietspad', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', x: 210, baan: 'rechts', kleur: '#6544B8', knipper: 'r', pijl: 'r' }, { l: 'B', soort: 'fiets', x: 60, baan: 'fietspad', kleur: '#127F76' }, { l: 'C', soort: 'auto', x: 330, baan: 'links', richting: 'w', kleur: '#2F6FB3' }] } },
+      a: 'A', u: 'Auto A slaat rechtsaf over jouw fietspad. Hij moet jou voor laten gaan. Maar kijk of de bestuurder jou ziet voordat je doorfietst.' },
+  ],
+};
+for (const [ld, lijst] of Object.entries(GEVAAR)) VARIA[ld] = (VARIA[ld] || []).concat(lijst.map(x => Object.assign({ t: 'klik', gevaar: true, wat: 'het gevaar' }, x)));
+
 /* ===== Motor: vragen opbouwen, voortgang, beheersing en slim herhalen ===== */
 // ---------- alle vragen klaarzetten ----------
 const VRAGEN = {}; // id -> vraag
@@ -2396,6 +2594,7 @@ function filmSpeler(q, klaar) {
 }
 function filmVerder(q) { const v = $('#film'); if (!v) return; try { v.currentTime = q.door; v.dataset.door = '1'; const p = v.play(); if (p && p.catch) p.catch(() => { }); } catch (e) { } }
 function hintTekst(q, t, keuze) {
+  if (q.hint) return q.hint;   // eigen hint bij de vraag (bijvoorbeeld bij gevaarherkenning)
   if (t === 'mk') return q.o.length >= 4 ? 'Dat antwoord is fout. Nog een fout antwoord is weg.' : 'Dat antwoord is fout. Het is nu weg.';
   if (t === 'mm') {
     const fout = keuze.filter(k => !q.a.includes(k)).length, mis = q.a.filter(k => !keuze.includes(k)).length;

@@ -24,6 +24,7 @@ const STAAT = { v: 1, naam: 'Sam', niveau: 3, pt: 420, meter: 0, sterren: 12, w,
   await zet(klik); await foto('kruispunt');
   await p.evaluate(() => { const q = VRAGEN[R.lijst[0]]; R.kies(fouteKeuze(q)); }); await foto('hint');
   await p.evaluate(() => { const q = VRAGEN[R.lijst[0]]; R.kies(fouteKeuze(q)); }); await foto('uitleg-na-fout');
+  await zet('2F1-g1'); await foto('gevaar');
   const film = await p.evaluate(() => Object.keys(VRAGEN).find(id => VRAGEN[id].t === 'film'));
   await zet(film); await p.waitForFunction(() => !document.querySelector('.opties.wacht'), null, { timeout: 60000 }).catch(() => console.log('film stopte niet op tijd')); await p.evaluate(() => { const v = document.querySelector('#film'); if (v) v.scrollIntoView({ block: 'start' }); }); await foto('filmpje');
   const volg = await p.evaluate(() => Object.keys(VRAGEN).find(id => VRAGEN[id].t === 'volg' && !VRAGEN[id].beeld));

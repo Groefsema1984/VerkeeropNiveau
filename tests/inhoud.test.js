@@ -89,3 +89,18 @@ const KD = JSON.parse(require('fs').readFileSync(require('path').join(__dirname,
 for (const l of A.LEERDOELEN) { const c = KD.leerdoelen[l.id]; assert.ok(c && c.length, l.id + ': geen kerndoel'); for (const x of c) assert.ok(KD.bronnen[x], l.id + ': onbekend kerndoel ' + x); }
 assert.strictEqual(Object.keys(KD.leerdoelen).length, A.LEERDOELEN.length, 'kerndoelen: leerdoel in koppeling.json bestaat niet meer');
 console.log('kerndoelen: ' + A.LEERDOELEN.length + ' leerdoelen gekoppeld');
+// gevaarherkenning "Zie jij het gevaar?": groep 5 t/m klas 2, één 'jij', 3 keuzes, één goed, eigen hint, tekening klopt
+{
+  const gv = Object.values(A.VRAGEN).filter(q => q.gevaar);
+  assert.ok(gv.length >= 40, 'gevaarherkenning: maar ' + gv.length + ' vragen');
+  for (const q of gv) {
+    const lv = A.LD[q.ld].n, b = q.beeld.weg || q.beeld.kruis, wie = b.wie;
+    assert.ok(lv >= 2 && lv <= 5, q.id + ': gevaarherkenning hoort bij groep 5 t/m klas 2');
+    assert.strictEqual(wie.filter(w => w.jij).length, q.id.includes('3S1-g2') ? 0 : 1, q.id + ': precies één "jij"');
+    assert.ok(q.o.length >= 3 && q.a >= 0 && q.a < q.o.length, q.id + ': minstens 3 keuzes en één goed');
+    assert.ok(q.hint && q.hint.length > 10 && q.u && q.u.includes(q.o[q.a]), q.id + ': hint en uitleg (uitleg noemt het goede antwoord)');
+    const svg = A.beeldSvg(q.beeld); for (const l of q.o) assert.ok(svg.includes('data-wie="' + l + '"'), q.id + ': ' + l + ' niet aantikbaar');
+    assert.ok(!/undefined|NaN/.test(svg), q.id + ': tekening klopt niet');
+  }
+  console.log('gevaarherkenning: ' + gv.length + ' vragen in orde');
+}
