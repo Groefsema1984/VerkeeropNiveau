@@ -1,4 +1,4 @@
-const BOUW = '4676408e2b';
+const BOUW = '2371e6ccf1';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -3267,7 +3267,7 @@ let GEZIN_SLEUTEL = (() => { try {
 async function gezinKoppel(code) {
   const sl = !String(code || '').trim() && GEZIN_SLEUTEL;
   let j; try { j = await gezinPost(sl ? { actie: 'koppel', id: sl.i, token: sl.t } : { actie: 'koppel', code }); } catch (e) { GEZIN_SLEUTEL = null; throw e; }
-  S.gezin = { id: j.id, code: j.code, naam: j.naam, klas: j.klas };
+  S.gezin = { id: j.id, code: j.code, naam: j.naam, klas: j.klas }; S.demoAcc = !!j.demo;
   S.naam = j.naam || S.naam; delete S.opnTest;
   if (j.staat) gezinNeemOver(j.staat);
   delete S.opnTest;
@@ -3342,6 +3342,10 @@ function gezinStart() {
   if (!gezinAan()) return null;
   setInterval(() => { if (_vuil || outbox().length) sync(); }, 60000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') sync(); });
+  // Demo voor scholen: "Opnieuw beginnen" geeft ?opnieuw=1 mee. Alleen bij een proefleerling van een democode
+  // (S.demoAcc, of de bijnaam Demo die de server daar altijd geeft) begint dit vak opnieuw. Echte leerlingen blijven ongemoeid.
+  if (GEZIN_KOPPEL && /[?&]opnieuw=1/.test(location.search) && S.gezin && (S.demoAcc || S.gezin.naam === 'Demo')) {
+    try { [SLEUTEL, GEZIN_SLEUTEL_OUTBOX].forEach(k => localStorage.removeItem(k)); } catch (e) { } S = nieuweToestand(); }
   if ((GEZIN_KOPPEL || GEZIN_SLEUTEL) && !S.gezin) return 'gezinKoppel';   // al gekoppeld: code negeren
   if (S.gezin) sync().then(() => { if (!gezinToegang() && SCHERM !== 'gezinGesloten') go('gezinGesloten'); });
   return null;
