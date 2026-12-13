@@ -7,7 +7,7 @@
 const GEZIN = { url: (typeof window !== 'undefined' && 'GEZIN_URL' in window) ? window.GEZIN_URL : 'https://pgdnappzbdlukhtjpkhk.supabase.co', portaal: 'https://op-niveau.nl/account.html', app: 'verkeer' };
 const GEZIN_SLEUTEL_OUTBOX = 'verkeeropniveau-outbox';
 const GEZIN_KOPPEL = (() => { try { return (new URLSearchParams(location.search).get('koppel') || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 12); } catch (e) { return ''; } })();
-let syncStatus = '', syncFout = '', _syncBezig = null, _vuil = false, syncTijd = 0;
+let syncStatus = '', syncFout = '', _syncBezig = null, _vuil = false, syncTijd = 0, syncTerug = '-';
 
 const gezinAan = () => !!GEZIN.url;
 const gezinUrl = () => GEZIN.url.replace(/\/$/, '') + '/functions/v1/app?app=' + GEZIN.app;
@@ -112,6 +112,7 @@ function sync() {
       const was = gezinStand(j.toegang);
       if (j.toegang && j.toegang.ok) {
         const klaar = new Set(j.verwerkt || []); zetOutbox(outbox().filter(e => !klaar.has(e.eid)));
+        syncTerug = j.staat && j.staat.w ? String(Object.keys(j.staat.w).length) : '0';
         if (j.staat) gezinNeemOver(j.staat);
         if (j.steun) steunVanServer(j.steun);
         _vuil = false;
@@ -128,7 +129,7 @@ function sync() {
 function gezinOuderKaart() {
   if (!gezinAan()) return '';
   if (!S.gezin) return '<div class="kaart" style="margin-top:16px"><span class="eyebrow">Ouderaccount</span><p class="klein">Met een ouderaccount bewaart u de voortgang veilig en kunt u op meer apparaten oefenen. Maak in het ouderportaal een koppelcode en typ die hier.</p><div class="rij"><button class="knop klein" id="gzNaarKoppel">Koppelcode invoeren</button><a class="knop klein zacht" href="' + GEZIN.portaal + '" target="_blank" rel="noopener">Ouderportaal</a></div></div>';
-  return '<div class="kaart" style="margin-top:16px"><span class="eyebrow">Ouderaccount</span><p class="klein">Gekoppeld als <b>' + esc(S.gezin.naam || S.naam) + '</b>' + (S.gezin.klas ? ' (' + esc(S.gezin.klas) + ')' : '') + '. De voortgang wordt bewaard in de ouderomgeving' + (syncStatus === 'fout' ? '; nu even niet: ' + esc(syncFout) : '') + '.' + (syncStatus === 'ok' && syncTijd ? ' Laatst opgeslagen om ' + new Date(syncTijd).toTimeString().slice(0, 5) + '.' : '') + '</p><a class="knop klein zacht" href="' + GEZIN.portaal + '" target="_blank" rel="noopener">Ouderportaal</a></div>';
+  return '<div class="kaart" style="margin-top:16px"><span class="eyebrow">Ouderaccount</span><p class="klein">Gekoppeld als <b>' + esc(S.gezin.naam || S.naam) + '</b>' + (S.gezin.klas ? ' (' + esc(S.gezin.klas) + ')' : '') + '. De voortgang wordt bewaard in de ouderomgeving' + (syncStatus === 'fout' ? '; nu even niet: ' + esc(syncFout) : '') + '.' + (syncStatus === 'ok' && syncTijd ? ' Laatst opgeslagen om ' + new Date(syncTijd).toTimeString().slice(0, 5) + '.' : '') + (S.gezin.id ? ' <span class="zacht">Kenmerk ' + esc(String(S.gezin.id).slice(0, 4).toUpperCase()) + ' · ' + Object.keys(S.w || {}).length + '/' + syncTerug + (S.toegang && S.toegang.ok === false ? ' · geen toegang' : '') + '</span>' : '') + '</p><a class="knop klein zacht" href="' + GEZIN.portaal + '" target="_blank" rel="noopener">Ouderportaal</a></div>';
 }
 function gezinOuderKnoppen() {
   const b = $('#gzNaarKoppel'); if (b) b.onclick = () => go('gezinKoppel');
