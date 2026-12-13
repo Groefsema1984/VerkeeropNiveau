@@ -37,7 +37,7 @@ const browser = await chromium.launch();
 try {
   // zonder ouderomgeving (GEZIN_URL leeg): niets van te zien
   let page = await browser.newPage(); await page.addInitScript(() => { window.GEZIN_URL = ''; });
-  await page.goto('http://127.0.0.1:' + APP_POORT + '/?koppel=ABCD-EFGH'); await page.waitForSelector('#nm');
+  await page.goto('http://127.0.0.1:' + APP_POORT + '/?koppel=ABCD-EFGH'); await page.waitForFunction(() => document.body.dataset.scherm);
   ok(!(await page.$('#gzCode')) && !(await page.$('#gzWelkom')), 'ouderomgeving staat uit: koppel-link doet niets');
   await page.close();
 
@@ -70,7 +70,7 @@ ok((await page.textContent('#gzMelding')).includes('klopt niet'), 'verkeerde cod
   await q("insert into prive.koppelcodes(hash, kind_id, app, verloopt) values ($1, $2, 'verkeer', now() + interval '15 minutes')", [await sha256('JKLMNPQR'), kind]);
   const ctx2 = await browser.newContext({ bypassCSP: true }); await ctx2.addInitScript(p => { window.GEZIN_URL = 'http://127.0.0.1:' + p; }, API_POORT);
   const p2 = await ctx2.newPage();
-  await p2.goto('http://127.0.0.1:' + APP_POORT + '/?koppel=JKLM-NPQR'); await p2.waitForSelector('#gzCode'); await p2.click('#gzStart');
+  await p2.goto('http://127.0.0.1:' + APP_POORT + '/?koppel=JKLM-NPQR'); /* koppelt vanzelf */
   await p2.waitForFunction(() => document.body.dataset.scherm === 'home');
   ok(await p2.evaluate(() => stap('1L1-a') === 2 && S.pt === 40 && !S.pin), 'tweede apparaat: zelfde voortgang (zonder pincode)');
   await p2.evaluate(() => { noteer('1L1-c', true); bewaar(); return sync(); });
@@ -98,6 +98,8 @@ ok((await page.textContent('#gzMelding')).includes('klopt niet'), 'verkeerde cod
   // ouderhoek toont de koppeling
   await page.click('#ouderknop'); for (const k of '1234') await page.click('[data-p="' + k + '"]');
   ok((await page.textContent('#app')).includes('Gekoppeld als'), 'ouderhoek toont het ouderaccount');
+  await page.waitForFunction(() => document.querySelector('#app').textContent.includes('Laatst opgeslagen om'));
+  ok(true, 'ouderhoek slaat meteen op en toont de tijd');
 
   // ontkoppeld door de ouder
   await q('update public.apparaten set ingetrokken = now()');
