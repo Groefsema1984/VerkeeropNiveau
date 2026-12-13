@@ -7,7 +7,7 @@
 const GEZIN = { url: (typeof window !== 'undefined' && 'GEZIN_URL' in window) ? window.GEZIN_URL : 'https://pgdnappzbdlukhtjpkhk.supabase.co', portaal: 'https://op-niveau.nl/account.html', app: 'verkeer' };
 const GEZIN_SLEUTEL_OUTBOX = 'verkeeropniveau-outbox';
 const GEZIN_KOPPEL = (() => { try { return (new URLSearchParams(location.search).get('koppel') || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 12); } catch (e) { return ''; } })();
-let syncStatus = '', syncFout = '', _syncBezig = null, _vuil = false;
+let syncStatus = '', syncFout = '', _syncBezig = null, _vuil = false, syncTijd = 0;
 
 const gezinAan = () => !!GEZIN.url;
 const gezinUrl = () => GEZIN.url.replace(/\/$/, '') + '/functions/v1/app?app=' + GEZIN.app;
@@ -116,7 +116,7 @@ function sync() {
         if (j.steun) steunVanServer(j.steun);
         _vuil = false;
       }
-      syncStatus = 'ok'; syncFout = '';
+      syncStatus = 'ok'; syncFout = ''; syncTijd = Date.now();
       if (was && !gezinToegang() && SCHERM !== 'gezinGesloten') go('gezinGesloten');
     } catch (e) { syncStatus = 'fout'; syncFout = e.message || ''; }
     finally { _syncBezig = null; }
@@ -128,9 +128,13 @@ function sync() {
 function gezinOuderKaart() {
   if (!gezinAan()) return '';
   if (!S.gezin) return '<div class="kaart" style="margin-top:16px"><span class="eyebrow">Ouderaccount</span><p class="klein">Met een ouderaccount bewaart u de voortgang veilig en kunt u op meer apparaten oefenen. Maak in het ouderportaal een koppelcode en typ die hier.</p><div class="rij"><button class="knop klein" id="gzNaarKoppel">Koppelcode invoeren</button><a class="knop klein zacht" href="' + GEZIN.portaal + '" target="_blank" rel="noopener">Ouderportaal</a></div></div>';
-  return '<div class="kaart" style="margin-top:16px"><span class="eyebrow">Ouderaccount</span><p class="klein">Gekoppeld als <b>' + esc(S.gezin.naam || S.naam) + '</b>' + (S.gezin.klas ? ' (' + esc(S.gezin.klas) + ')' : '') + '. De voortgang wordt bewaard in de ouderomgeving' + (syncStatus === 'fout' ? '; nu even niet: ' + esc(syncFout) : '') + '.</p><a class="knop klein zacht" href="' + GEZIN.portaal + '" target="_blank" rel="noopener">Ouderportaal</a></div>';
+  return '<div class="kaart" style="margin-top:16px"><span class="eyebrow">Ouderaccount</span><p class="klein">Gekoppeld als <b>' + esc(S.gezin.naam || S.naam) + '</b>' + (S.gezin.klas ? ' (' + esc(S.gezin.klas) + ')' : '') + '. De voortgang wordt bewaard in de ouderomgeving' + (syncStatus === 'fout' ? '; nu even niet: ' + esc(syncFout) : '') + '.' + (syncStatus === 'ok' && syncTijd ? ' Laatst opgeslagen om ' + new Date(syncTijd).toTimeString().slice(0, 5) + '.' : '') + '</p><a class="knop klein zacht" href="' + GEZIN.portaal + '" target="_blank" rel="noopener">Ouderportaal</a></div>';
 }
-function gezinOuderKnoppen() { const b = $('#gzNaarKoppel'); if (b) b.onclick = () => go('gezinKoppel'); }
+function gezinOuderKnoppen() {
+  const b = $('#gzNaarKoppel'); if (b) b.onclick = () => go('gezinKoppel');
+  // ouderhoek open: meteen opslaan en laten zien of het lukte (ook na een fout)
+  if (S.gezin && !_syncBezig && Date.now() - syncTijd > 5000) { const voor = syncStatus + syncTijd; sync().then(() => { if (SCHERM === 'ouder' && syncStatus + syncTijd !== voor) schOuder(); }); }
+}
 
 // ---------- opstarten ----------
 function gezinStart() {
