@@ -1,4 +1,4 @@
-const BOUW = '818ea09ad6';
+const BOUW = 'c0c26e5c59';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -3328,7 +3328,7 @@ function sync() {
 function gezinOuderKaart() {
   if (!gezinAan()) return '';
   if (!S.gezin) return '<div class="kaart" style="margin-top:16px"><span class="eyebrow">Ouderaccount</span><p class="klein">Met een ouderaccount bewaart u de voortgang veilig en kunt u op meer apparaten oefenen. Maak in het ouderportaal een koppelcode en typ die hier.</p><div class="rij"><button class="knop klein" id="gzNaarKoppel">Koppelcode invoeren</button><a class="knop klein zacht" href="' + GEZIN.portaal + '" target="_blank" rel="noopener">Ouderportaal</a></div></div>';
-  return '<div class="kaart" style="margin-top:16px"><span class="eyebrow">Ouderaccount</span><p class="klein">Gekoppeld als <b>' + esc(S.gezin.naam || S.naam) + '</b>' + (S.gezin.klas ? ' (' + esc(S.gezin.klas) + ')' : '') + '. De voortgang wordt bewaard in de ouderomgeving' + (syncStatus === 'fout' ? '; nu even niet: ' + esc(syncFout) : '') + '.' + (syncStatus === 'ok' && syncTijd ? ' Laatst opgeslagen om ' + new Date(syncTijd).toTimeString().slice(0, 5) + '.' : '') + '</p><a class="knop klein zacht" href="' + GEZIN.portaal + '" target="_blank" rel="noopener">Ouderportaal</a></div>';
+  return '<div class="kaart" style="margin-top:16px"><span class="eyebrow">Ouderaccount</span><p class="klein">Gekoppeld als <b>' + esc(S.gezin.naam || S.naam) + '</b>' + (S.gezin.klas ? ' (' + esc(S.gezin.klas) + ')' : '') + '. De voortgang wordt bewaard in de ouderomgeving' + (syncStatus === 'fout' ? '; nu even niet: ' + esc(syncFout) : '') + '.' + (syncStatus === 'ok' && syncTijd ? ' Laatst opgeslagen om ' + new Date(syncTijd).toTimeString().slice(0, 5) + '.' : '') + (S.gezin.id ? ' <span class="zacht">Kenmerk ' + esc(String(S.gezin.id).slice(0, 4).toUpperCase()) + (S.toegang && S.toegang.ok === false ? ' · geen toegang' : '') + '</span>' : '') + '</p><a class="knop klein zacht" href="' + GEZIN.portaal + '" target="_blank" rel="noopener">Ouderportaal</a></div>';
 }
 function gezinOuderKnoppen() {
   const b = $('#gzNaarKoppel'); if (b) b.onclick = () => go('gezinKoppel');
