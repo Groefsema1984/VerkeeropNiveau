@@ -29,10 +29,10 @@ Object.assign(VRAGENLIJST, {
     ['e', 'Wat wissel je uit na een klein ongeluk zonder gewonden?', ['Namen en adressen', 'Niets, het was maar klein', 'Alleen jullie telefoonnummers'], 'Dan kan de schade later netjes worden geregeld.'],
   ],
   '5S4': [
-    ['a', 'Waarom zijn er verkeersregels?', ['Zodat je weet wat een ander doet', 'Zodat de politie kan bekeuren', 'Zodat auto\'s sneller kunnen'], 'Regels zijn afspraken. Als iedereen ze kent, kun je voorspellen wat de ander doet.'],
+    ['a', 'Waarom zijn er verkeersregels?', ['Zodat je weet wat een ander doet', 'Zodat de politie boetes kan uitdelen', 'Zodat auto\'s sneller kunnen doorrijden'], 'Regels zijn afspraken. Als iedereen ze kent, kun je voorspellen wat de ander doet.'],
     ['b', 'Wie zijn kwetsbare verkeersdeelnemers?', ['Voetgangers, fietsers, ouderen', 'Vrachtwagenchauffeurs op de snelweg', 'Mensen in een bus of tram'], 'Zij hebben geen kreukelzone om zich heen. Bij een botsing raken zij het eerst gewond.'],
-    ['c', 'Een oudere voetganger steekt langzaam over. Je hebt groen. Wat doe je?', ['Wachten tot hij veilig over is', 'Bellen, zodat hij opschiet', 'Om hem heen fietsen'], 'Rekening houden met elkaar hoort bij het verkeer, ook als jij mag.'],
-    ['d', 'Wat wil Nederland bereiken met verkeersveiligheid?', ['Niemand meer dood in het verkeer', 'Iedereen een eigen auto', 'Overal 30 km per uur'], 'Het streven van het land is nul verkeersdoden. Iedereen helpt daaraan mee.'],
+    ['c', 'Een oudere voetganger steekt langzaam over. Je hebt groen. Wat doe je?', ['Wachten tot hij veilig over is', 'Bellen, zodat hij een beetje opschiet', 'Voorzichtig om hem heen fietsen'], 'Rekening houden met elkaar hoort bij het verkeer, ook als jij mag.'],
+    ['d', 'Wat wil Nederland bereiken met verkeersveiligheid?', ['Niemand meer dood in het verkeer', 'Iedereen in Nederland een eigen auto', 'Overal in het land 30 km per uur'], 'Het streven van het land is nul verkeersdoden. Iedereen helpt daaraan mee.'],
     ['e', 'Een automobilist maakt een fout en snijdt je af. Wat is verstandig?', ['Rustig blijven en ruimte nemen', 'Achter hem aan om het te zeggen', 'Boos bellen en gebaren maken'], 'Boos worden maakt het gevaarlijker. Veiligheid gaat voor gelijk krijgen.'],
   ],
   '5B1': [

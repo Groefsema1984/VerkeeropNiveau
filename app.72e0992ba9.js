@@ -1,4 +1,4 @@
-const BOUW = '2371e6ccf1';
+const BOUW = '72e0992ba9';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -294,6 +294,9 @@ const BORDEN = {
 };
 // officiële RVV-tekeningen (src/rvv.js) vervangen de eigen tekeningen
 if (typeof RVV !== "undefined") for (const k in RVV) if (BORDEN[k]) BORDEN[k][2] = RVV[k];
+// Het echte bord toont de naam van een plaats (hier Helmond). Uitleg erbij, zodat kinderen niet denken dat het om die ene plaats gaat.
+BORDEN["bebouwde-kom"][3] = "Op het bord staat de naam van de plaats. Hier is dat Helmond, maar elke plaats heeft zo'n bord met de eigen naam.";
+BORDEN["einde-bebouwde-kom"][3] = "De rode streep door de plaatsnaam betekent: je gaat die plaats uit. Hier is dat Helmond.";
 const BORDSOORT = { verbod: 'Verbodsbord', gebod: 'Gebodsbord', waarschuwing: 'Waarschuwingsbord', voorrang: 'Voorrangsbord', aanwijzing: 'Aanwijzingsbord', parkeren: 'Parkeerbord', snelheid: 'Snelheidsbord' };
 function bordSvg(id, grootte) {
   const b = BORDEN[id]; if (!b) return '';
@@ -1733,10 +1736,10 @@ Object.assign(VRAGENLIJST, {
     ['e', 'Wat wissel je uit na een klein ongeluk zonder gewonden?', ['Namen en adressen', 'Niets, het was maar klein', 'Alleen jullie telefoonnummers'], 'Dan kan de schade later netjes worden geregeld.'],
   ],
   '5S4': [
-    ['a', 'Waarom zijn er verkeersregels?', ['Zodat je weet wat een ander doet', 'Zodat de politie kan bekeuren', 'Zodat auto\'s sneller kunnen'], 'Regels zijn afspraken. Als iedereen ze kent, kun je voorspellen wat de ander doet.'],
+    ['a', 'Waarom zijn er verkeersregels?', ['Zodat je weet wat een ander doet', 'Zodat de politie boetes kan uitdelen', 'Zodat auto\'s sneller kunnen doorrijden'], 'Regels zijn afspraken. Als iedereen ze kent, kun je voorspellen wat de ander doet.'],
     ['b', 'Wie zijn kwetsbare verkeersdeelnemers?', ['Voetgangers, fietsers, ouderen', 'Vrachtwagenchauffeurs op de snelweg', 'Mensen in een bus of tram'], 'Zij hebben geen kreukelzone om zich heen. Bij een botsing raken zij het eerst gewond.'],
-    ['c', 'Een oudere voetganger steekt langzaam over. Je hebt groen. Wat doe je?', ['Wachten tot hij veilig over is', 'Bellen, zodat hij opschiet', 'Om hem heen fietsen'], 'Rekening houden met elkaar hoort bij het verkeer, ook als jij mag.'],
-    ['d', 'Wat wil Nederland bereiken met verkeersveiligheid?', ['Niemand meer dood in het verkeer', 'Iedereen een eigen auto', 'Overal 30 km per uur'], 'Het streven van het land is nul verkeersdoden. Iedereen helpt daaraan mee.'],
+    ['c', 'Een oudere voetganger steekt langzaam over. Je hebt groen. Wat doe je?', ['Wachten tot hij veilig over is', 'Bellen, zodat hij een beetje opschiet', 'Voorzichtig om hem heen fietsen'], 'Rekening houden met elkaar hoort bij het verkeer, ook als jij mag.'],
+    ['d', 'Wat wil Nederland bereiken met verkeersveiligheid?', ['Niemand meer dood in het verkeer', 'Iedereen in Nederland een eigen auto', 'Overal in het land 30 km per uur'], 'Het streven van het land is nul verkeersdoden. Iedereen helpt daaraan mee.'],
     ['e', 'Een automobilist maakt een fout en snijdt je af. Wat is verstandig?', ['Rustig blijven en ruimte nemen', 'Achter hem aan om het te zeggen', 'Boos bellen en gebaren maken'], 'Boos worden maakt het gevaarlijker. Veiligheid gaat voor gelijk krijgen.'],
   ],
   '5B1': [
@@ -2404,12 +2407,12 @@ function bordVragen(ld) {
     const zelfde = lijst.filter(x => x !== b && BORDEN[x][1] === soort), rest = Object.keys(BORDEN).filter(x => x !== b && !zelfde.includes(x) && BORDEN[x][0] !== naam);
     const pak = (pool, n) => { pool = pool.slice(); const u = []; while (u.length < n && pool.length) u.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]); return u; };
     let fout = pak(zelfde, 2); if (fout.length < 2) fout = fout.concat(pak(rest.filter(x => BORDEN[x][1] === soort), 2 - fout.length)); if (fout.length < 2) fout = fout.concat(pak(rest, 2 - fout.length));
-    const kl = t => t.charAt(0).toLowerCase() + t.slice(1), uitleg = 'Dit is een ' + BORDSOORT[soort].toLowerCase() + ': ' + kl(naam) + '.';
+    const kl = t => t.charAt(0).toLowerCase() + t.slice(1), extra = BORDEN[b][3] ? ' ' + BORDEN[b][3] : '', uitleg = 'Dit is een ' + BORDSOORT[soort].toLowerCase() + ': ' + kl(naam) + '.' + extra;
     // Kwaliteitsslag stap 3 (minder meerkeuze): bij de helft van de borden wordt "Wat betekent dit bord?" een waar/niet waar-vraag.
     // Bij "niet waar" staat de betekenis van een bord dat erop lijkt (zelfde soort) in de zin.
     if ((lijst.indexOf(b) % 2 === 1 || lijst.indexOf(b) % 8 === 4)) { const echt = rnd() < .5; uit.push({ id: ld.id + '-b-' + b, ld: ld.id, t: 'wn', v: 'Dit bord betekent: ' + kl(echt ? naam : BORDEN[fout[0]][0]) + '.', beeld: { bord: b }, o: ['Waar', 'Niet waar'], a: echt ? 0 : 1, u: (echt ? '' : 'Niet waar. ') + uitleg, bordId: b }); }
     else uit.push({ id: ld.id + '-b-' + b, ld: ld.id, t: 'mk', v: 'Wat betekent dit bord?', beeld: { bord: b }, o: [naam].concat(fout.map(x => BORDEN[x][0])), a: 0, u: uitleg, bordId: b });
-    uit.push({ id: ld.id + '-w-' + b, ld: ld.id, t: 'mk', v: 'Welk bord betekent: ' + naam.charAt(0).toLowerCase() + naam.slice(1) + '?', o: ['bord:' + b].concat(fout.map(x => 'bord:' + x)), a: 0, u: 'Dit is het goede bord: ' + naam.charAt(0).toLowerCase() + naam.slice(1) + '. Let op de vorm en de kleur.', bordId: b });
+    uit.push({ id: ld.id + '-w-' + b, ld: ld.id, t: 'mk', v: 'Welk bord betekent: ' + naam.charAt(0).toLowerCase() + naam.slice(1) + '?', o: ['bord:' + b].concat(fout.map(x => 'bord:' + x)), a: 0, u: 'Dit is het goede bord: ' + naam.charAt(0).toLowerCase() + naam.slice(1) + '. Let op de vorm en de kleur.' + extra, bordId: b });
   }
   // soorten borden herkennen aan vorm en kleur: "Welke borden …? Kies ze allemaal." (meer goede antwoorden)
   // Alleen soorten met een duidelijke vorm en kleur; snelheids- en parkeerborden en het voetpadbord doen niet mee.
@@ -2872,7 +2875,7 @@ function schSpel() {
     if (t === 'film') filmVerder(q);
     if (t === 'klik') { const g = document.querySelector('[data-wie="' + q.o[keuze] + '"]'); if (g) g.classList.add('gekozen'); }
     if (R.soort === 'oef') {
-      if (!tweede) noteer(id, goed); if (goed) punten(tweede ? 5 : 10);   // na een hint telt de vraag niet als gekend (al als fout genoteerd)
+      if (!tweede) { noteer(id, goed); itemEvent(q, goed, keuze); } if (goed) punten(tweede ? 5 : 10);   // na een hint telt de vraag niet als gekend (al als fout genoteerd)
       if (t === 'mk' || t === 'wn' || t === 'film') knoppen().forEach(b => { if (+b.dataset.k === q.a) b.classList.add('goed'); else if (+b.dataset.k === keuze) b.classList.add('fout'); });
       if (t === 'mm') knoppen().forEach(b => { const k = +b.dataset.k, isGoed = q.a.includes(k), gekozen = keuze.includes(k); if (gekozen) b.classList.add('vinkt'); if (isGoed) b.classList.add(gekozen ? 'goed' : 'gemist'); else if (gekozen) b.classList.add('fout'); });
       if (t === 'volg') knoppen().forEach(b => { const k = +b.dataset.k; b.classList.add(keuze[k] === k ? 'goed' : 'fout'); b.querySelector('.lt').textContent = k + 1; });
@@ -2882,7 +2885,7 @@ function schSpel() {
       const wat = goed ? (t === 'film' ? 'Goed zo! Kijk hoe het verder gaat.' : tweede ? 'Goed zo! Nu klopt het.' : 'Goed zo!') : t === 'film' ? 'Niet goed. Kijk in het filmpje hoe het zit.' : t === 'mk' || t === 'wn' ? 'Niet goed. Het goede antwoord is groen.' : t === 'volg' ? 'Niet goed. De goede volgorde is: ' + goedTekst(q) + '.' : t === 'mm' ? 'Niet helemaal. Goed is: ' + goedTekst(q) + '.' : t === 'in' ? 'Niet goed. Het goede antwoord is ' + goedTekst(q) + '.' : 'Niet goed. Het goede antwoord is ' + esc(q.o[q.a]) + '.';
       $('#na').innerHTML = '<div class="uitleg ' + (goed ? 'goed' : 'fout') + '"><b>' + wat + '</b><br>' + esc(q.u || '') + '</div><div class="rij" style="margin-top:12px"><button class="knop" id="verder">' + (R.i + 1 < R.lijst.length ? 'Volgende' : 'Klaar') + '</button></div>';
       if (leesSteun()) zeg(((goed ? (tweede ? 'Goed zo! Nu klopt het.' : 'Goed zo!') : 'Niet goed.') + ' ' + (q.u || '')).trim());   // dyslexiemodus: ook de uitleg voorlezen
-      bewaar(); $('#verder').focus(t === 'film' ? { preventScroll: true } : undefined); $('#verder').onclick = volgende;
+      meldKnop(q); bewaar(); $('#verder').focus(t === 'film' ? { preventScroll: true } : undefined); $('#verder').onclick = volgende;
     } else { setTimeout(volgende, 250); }
   };
   R.kies = kies; // ook voor de rooktest
@@ -3020,7 +3023,7 @@ function schOuder() {
   h += '<div class="kaart" style="margin-top:16px"><span class="eyebrow">Verkeersexamen groep 7</span><p class="klein">Weet u de datum van het verkeersexamen? Dan ziet uw kind een aftelling en een knop naar het proefexamen.</p><div class="rij"><input type="date" id="exd" class="invoer" style="width:auto;font-size:16px;padding:8px" value="' + esc(S.examendatum || '') + '"><button class="knop klein" id="exok">Bewaren</button>' + (S.examendatum ? '<button class="knop klein zacht" id="exweg">Weghalen</button>' : '') + '</div></div>';
   h += '<div class="kaart" style="margin-top:16px"><span class="eyebrow">Onderdelen dichtzetten</span><p class="klein">Alles staat open. Zet hier dicht wat uw kind (nog) niet moet zien.</p>' + NIVEAUS.map(N => '<details style="margin:8px 0"><summary><label><input type="checkbox" data-dicht="n' + N.nr + '" ' + (S.dicht['n' + N.nr] ? '' : 'checked') + '> <b>' + N.naam + '</b> · ' + N.titel + '</label></summary><div class="vinkjes" style="max-height:none">' + ldVanNiveau(N.nr).map(l => '<label><input type="checkbox" data-dicht="' + l.id + '" ' + (S.dicht[l.id] ? '' : 'checked') + '> ' + esc(l.naam) + '</label>').join('') + '</div></details>').join('') + '</div>';
   h += '<div class="kaart" style="margin-top:16px"><span class="eyebrow">Toetsen en proefexamens</span>' + (S.toetsen.length ? '<table style="margin-top:8px"><tr><th>Datum</th><th>Onderdeel</th><th>Goed</th><th></th></tr>' + S.toetsen.slice().reverse().map(t => '<tr><td>' + nlDatum(t.datum) + '</td><td>' + esc(t.naam) + '</td><td>' + t.goed + ' / ' + t.van + '</td><td>' + (t.gehaald ? '<b style="color:var(--goed)">gehaald</b>' : 'nog niet') + '</td></tr>').join('') + '</table>' : '<p class="zacht klein">Nog geen toetsen gemaakt.</p>') + '</div>';
-  h += '<div class="kaart" style="margin-top:16px"><span class="eyebrow">Waar het op gebaseerd is</span><p class="klein">De lessen volgen de kerndoelen voor verkeer: in de basisschool kerndoel 35 (en het nieuwe kerndoel 28E: "neemt op een veilige en verantwoorde wijze deel aan het verkeer"), in de onderbouw van het voortgezet onderwijs kerndoel 35 en 42. Niveau 3 bereidt voor op het theoretisch verkeersexamen van groep 7, niveau 6 op het theorie-examen voor de bromfiets (rijbewijs AM). De regels komen uit het Reglement verkeersregels en verkeerstekens (RVV 1990). Alle tekeningen zijn zelf gemaakt.</p></div>';
+  h += '<div class="kaart" style="margin-top:16px"><span class="eyebrow">Waar het op gebaseerd is</span><p class="klein">De lessen volgen de kerndoelen voor verkeer: in de basisschool kerndoel 35 (en het nieuwe conceptkerndoel 28E mens en maatschappij: "neemt op een veilige en verantwoorde wijze deel aan het verkeer"), in de onderbouw van het voortgezet onderwijs kerndoel 35 en 42. Niveau 3 bereidt voor op het theoretisch verkeersexamen van groep 7, niveau 6 op het theorie-examen voor de bromfiets (rijbewijs AM). De regels komen uit het Reglement verkeersregels en verkeerstekens (RVV 1990). De verkeersborden zijn de officiële tekeningen uit het RVV (Wikimedia Commons, publiek domein). De andere tekeningen zijn zelf gemaakt.</p></div>';
   h += steunKaartHtml(true);
   h += gezinOuderKaart();
   h += '<div class="kaart" style="margin-top:16px"><span class="eyebrow">Alles wissen</span><p class="klein zacht">Wist alle voortgang op dit apparaat.</p><div id="rs"><button class="knop klein zacht" id="r1">Reset…</button></div></div></div>';
@@ -3349,6 +3352,50 @@ function gezinStart() {
   if ((GEZIN_KOPPEL || GEZIN_SLEUTEL) && !S.gezin) return 'gezinKoppel';   // al gekoppeld: code negeren
   if (S.gezin) sync().then(() => { if (!gezinToegang() && SCHERM !== 'gezinGesloten') go('gezinGesloten'); });
   return null;
+}
+
+// ===== Kwaliteit van de vragen: itemanalyse en "Klopt deze vraag niet?" =====
+// Zelfde opzet als de andere Op Niveau-apps (kwaliteit.js, thread Platform en leermotor).
+// 1. Itemanalyse: na elke oefenvraag gaat een klein event mee met de gewone opslag in de ouderomgeving:
+//    vraagcode, leerdoel, vorm, goed of fout en bij een fout meerkeuze-antwoord welke keuze het kind koos.
+//    Zo ziet de maandcontrole welke vraag of afleider niet werkt.
+// 2. Twijfelvragen: onder de uitleg staat de knop "Klopt deze vraag niet?". Een melding gaat ook als event mee.
+// Alleen tekst uit de app zelf, nooit iets wat een kind intypt, geen persoonsgegevens. Alleen als de app gekoppeld is.
+const MELD_REDENEN = [['antwoord', 'Het goede antwoord klopt niet'], ['meer', 'Een ander antwoord is ook goed'], ['taal', 'Er staat een taalfout in'], ['onduidelijk', 'De vraag of de tekening is onduidelijk']];
+const kwKaal = t => String(t == null ? '' : t).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const kwOptie = o => { o = String(o); return o.startsWith('bord:') && typeof BORDEN !== 'undefined' && BORDEN[o.slice(5)] ? 'Bord: ' + BORDEN[o.slice(5)][0] : o; };
+const kwVraagCode = q => 'vk:' + q.id;
+function itemEvent(q, goed, keuze) {
+  if (!q || typeof gezinEvent !== 'function') return;
+  const e = { t: 'item', vc: kwVraagCode(q), sj: q.ld + '|' + (q.t || 'mk'), ld: q.ld, vorm: q.t || 'mk', goed: !!goed, vt: kwKaal(q.v).slice(0, 120) };
+  if (!goed && ['mk', 'wn', 'klik'].includes(q.t || 'mk') && Array.isArray(q.o) && Number.isInteger(keuze) && q.o[keuze] !== undefined) e.kz = kwKaal(kwOptie(q.o[keuze])).slice(0, 80);
+  gezinEvent(e);
+}
+const meldKan = () => !!(typeof S !== 'undefined' && S && S.gezin);
+function meldKnop(q) {
+  const na = document.getElementById('na'); if (!na || !meldKan() || !q) return;
+  const v = document.createElement('div'); v.id = 'meldVak'; v.style.marginTop = '10px'; na.appendChild(v); meldDicht(q);
+}
+function meldDicht(q) {
+  const v = document.getElementById('meldVak'); if (!v) return;
+  v.innerHTML = '<button type="button" class="knop zacht klein" id="meldOpen">Klopt deze vraag niet?</button>';
+  document.getElementById('meldOpen').onclick = () => meldOpen(q);
+}
+function meldOpen(q) {
+  const v = document.getElementById('meldVak'); if (!v) return;
+  v.innerHTML = '<div class="kaart" style="padding:14px"><b>Wat klopt er niet?</b>' +
+    MELD_REDENEN.map(([k, t], i) => '<label style="display:block;margin-top:8px"><input type="radio" name="meldReden" value="' + k + '"' + (i ? '' : ' checked') + '> ' + t + '</label>').join('') +
+    '<div class="rij" style="margin-top:12px;gap:8px"><button type="button" class="knop klein" id="meldStuur">Versturen</button><button type="button" class="knop zacht klein" id="meldTerug">Annuleren</button></div></div>';
+  document.getElementById('meldStuur').onclick = () => meldStuur(q);
+  document.getElementById('meldTerug').onclick = () => meldDicht(q);
+}
+function meldStuur(q) {
+  const v = document.getElementById('meldVak'); if (!v) return;
+  const r = document.querySelector('input[name="meldReden"]:checked');
+  gezinEvent({ t: 'melding', vc: kwVraagCode(q), sj: q.ld + '|' + (q.t || 'mk'), ld: q.ld, vorm: q.t || 'mk', reden: r ? r.value : 'antwoord',
+    vraag: kwKaal(q.v).slice(0, 400), opties: Array.isArray(q.o) ? q.o.map(o => kwKaal(kwOptie(o))).join(' | ').slice(0, 400) : '' });
+  if (typeof bewaar === 'function') bewaar();
+  v.innerHTML = '<p class="klein zacht" style="margin:0">Dank je! We kijken deze vraag na.</p>';
 }
 
 // ===== Op Niveau-app (App Store en Google Play) · © 2026 Op Niveau =====

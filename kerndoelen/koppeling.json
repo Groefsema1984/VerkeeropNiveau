@@ -1,9 +1,14 @@
 {
- "versie": "2026-12-11",
+ "versie": "2026-12-14",
  "vak": "verkeer",
+ "status": "concept",
+ "bron": [
+  "https://www.eerstekamer.nl/nonav/overig/20251121/kerndoelen_en_toelichting_mens_en_2/document"
+ ],
+ "toelichting": "Verkeer valt onder mens en maatschappij. Het Besluit vernieuwde kerndoelen (Stb. 2026, 198) geldt alleen voor Nederlands en rekenen, dus niet voor verkeer. Wettelijk geldt nu nog kerndoel 35 (po, 2006) en kerndoel 35 en 42 (onderbouw vo, 2006). Het nieuwe po-kerndoel 28E mens en maatschappij is nog concept (codes als MM-PO-28E, zoals bij Geschiedenis en Burgerschap). De nieuwe vo-kerndoelen noemen verkeer niet apart.",
  "bronnen": {
   "PO-35": "Kerndoel 35 primair onderwijs (2006): leerlingen leren zich redzaam te gedragen, onder meer als verkeersdeelnemer.",
-  "PO-28E": "Conceptkerndoel 28E mens en maatschappij (SLO, in te voeren vanaf 1-8-2027): de leerling neemt op een veilige en verantwoorde wijze deel aan het verkeer.",
+  "MM-PO-28E": "Conceptkerndoel 28E mens en maatschappij (SLO, 2025): de leerling neemt op een veilige en verantwoorde wijze deel aan het verkeer. Nog niet wettelijk vastgesteld; het nummer kan nog wijzigen.",
   "VO-35": "Kerndoel 35 onderbouw vo (2006), samengevat: de leerling leert over veiligheid, ook in het verkeer.",
   "VO-42": "Kerndoel 42 onderbouw vo (2006), samengevat: de leerling leert verantwoorde keuzes maken, ook in het verkeer.",
   "VVN": "Theoretisch verkeersexamen VVN, groep 7: 25 vragen, geslaagd bij 16 goed.",
@@ -12,118 +17,118 @@
  "leerdoelen": {
   "1L1": [
    "PO-35",
-   "PO-28E"
+   "MM-PO-28E"
   ],
   "1L2": [
    "PO-35",
-   "PO-28E"
+   "MM-PO-28E"
   ],
   "1L3": [
    "PO-35",
-   "PO-28E"
+   "MM-PO-28E"
   ],
   "1S1": [
    "PO-35",
-   "PO-28E"
+   "MM-PO-28E"
   ],
   "1S2": [
    "PO-35",
-   "PO-28E"
+   "MM-PO-28E"
   ],
   "1F1": [
    "PO-35",
-   "PO-28E"
+   "MM-PO-28E"
   ],
   "1B1": [
    "PO-35",
-   "PO-28E"
+   "MM-PO-28E"
   ],
   "2F1": [
    "PO-35",
-   "PO-28E"
+   "MM-PO-28E"
   ],
   "2F2": [
    "PO-35",
-   "PO-28E"
+   "MM-PO-28E"
   ],
   "2B1": [
    "PO-35",
-   "PO-28E"
+   "MM-PO-28E"
   ],
   "2B2": [
    "PO-35",
-   "PO-28E"
+   "MM-PO-28E"
   ],
   "2V1": [
    "PO-35",
-   "PO-28E"
+   "MM-PO-28E"
   ],
   "2V2": [
    "PO-35",
-   "PO-28E"
+   "MM-PO-28E"
   ],
   "2S1": [
    "PO-35",
-   "PO-28E"
+   "MM-PO-28E"
   ],
   "3B1": [
    "PO-35",
-   "PO-28E",
+   "MM-PO-28E",
    "VVN"
   ],
   "3V1": [
    "PO-35",
-   "PO-28E",
+   "MM-PO-28E",
    "VVN"
   ],
   "3V2": [
    "PO-35",
-   "PO-28E",
+   "MM-PO-28E",
    "VVN"
   ],
   "3S1": [
    "PO-35",
-   "PO-28E",
+   "MM-PO-28E",
    "VVN"
   ],
   "3S2": [
    "PO-35",
-   "PO-28E",
+   "MM-PO-28E",
    "VVN"
   ],
   "3F1": [
    "PO-35",
-   "PO-28E",
+   "MM-PO-28E",
    "VVN"
   ],
   "3L1": [
    "PO-35",
-   "PO-28E",
+   "MM-PO-28E",
    "VVN"
   ],
   "4F1": [
    "PO-35",
-   "PO-28E"
+   "MM-PO-28E"
   ],
   "4F2": [
    "PO-35",
-   "PO-28E"
+   "MM-PO-28E"
   ],
   "4S1": [
    "PO-35",
-   "PO-28E"
+   "MM-PO-28E"
   ],
   "4S2": [
    "PO-35",
-   "PO-28E"
+   "MM-PO-28E"
   ],
   "4S3": [
    "PO-35",
-   "PO-28E"
+   "MM-PO-28E"
   ],
   "4V1": [
    "PO-35",
-   "PO-28E"
+   "MM-PO-28E"
   ],
   "5F1": [
    "VO-35",
