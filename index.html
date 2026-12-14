@@ -3,7 +3,7 @@
 <html lang="nl" data-thema="licht" data-vak="verkeer">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-iqxqeANUjfHnuBF4pcLpynNddEfSBEpZbgG00QzG+ws='; connect-src 'self' https://pgdnappzbdlukhtjpkhk.supabase.co; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: data: https://pgdnappzbdlukhtjpkhk.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-iqxqeANUjfHnuBF4pcLpynNddEfSBEpZbgG00QzG+ws='; connect-src 'self' https://pgdnappzbdlukhtjpkhk.supabase.co https://op-niveau.nl; img-src 'self' data: blob: https://op-niveau.nl; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: data: https://pgdnappzbdlukhtjpkhk.supabase.co https://op-niveau.nl; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="author" content="Op Niveau">
@@ -337,6 +337,17 @@ body.leessteun .vraag{font-size:1.08em}
 .optie.weg{opacity:.35}
 .steunkaart .kaartkop{font-size:18px;margin:0 0 4px}
 
+/* uitlegfilmpjes (src/uitlegfilms.js) */
+.filmlaag{position:fixed;inset:0;z-index:100;background:rgba(10,20,40,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+.filmlaag .filmvak{background:#fff;border-radius:16px;padding:18px;width:min(860px,100%);max-height:100%;overflow:auto}
+.filmlaag h2{font-size:20px;margin:0 0 10px}
+.filmlaag video{width:100%;border-radius:10px;background:#000;display:block}
+body.filmopen{overflow:hidden}
+.filmrij{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:10px}
+.filmtegel{display:flex;flex-direction:column;gap:6px;text-align:left;background:#fff;border:1px solid #e3e6ee;border-radius:12px;padding:8px;cursor:pointer;font:inherit;color:inherit}
+.filmtegel img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#eef1f6}
+.filmtegel small{display:block;color:#2e7d32}
+
 </style>
 </head>
 <body>
@@ -360,7 +371,7 @@ body.leessteun .vraag{font-size:1.08em}
 <div id="app"></div>
 <section class="vakkenlijst" aria-label="Meer vakken van Op Niveau"><h2>Meer vakken van Op Niveau</h2><ul><li><a href="https://rekenenopniveau.nl/">Rekenen op Niveau</a><small>Groep 3 tot en met 6 vwo</small><span>Getallen, verhoudingen, meten en meetkunde, verbanden.</span></li><li><a href="https://taal-op-niveau.nl/">Taal op Niveau</a><small>Groep 3 tot en met 6 vwo</small><span>Lezen, woordenschat, spelling en grammatica, met voorleesknop.</span></li><li><a href="https://topoopniveau.nl/">Topo op Niveau</a><small>Groep 4 tot en met de brugklas</small><span>Nederland, Europa en de wereld op een echte kaart.</span></li><li><a href="https://engelsopniveau.nl/">Engels op Niveau</a><small>Groep 3 tot en met 6 vwo</small><span>Woorden, grammatica, lezen en luisteren, met een Britse voorleesstem.</span></li><li><a href="https://op-niveau.nl/begrijpend-lezen/uitleg/">Begrijpend Lezen op Niveau</a><small>Groep 3 tot en met 6 vwo</small><span>Teksten begrijpen met vaste leesstrategieën, stap voor stap.</span></li><li><a href="https://natuurentechniekopniveau.nl/">Natuur &amp; Techniek op Niveau</a><small>Groep 3 tot en met klas 3</small><span>Planten, dieren, het lichaam, techniek en proefjes om zelf te doen.</span></li><li><a href="https://burgerschapopniveau.nl/">Burgerschap op Niveau</a><small>Groep 3 tot en met 6 vwo</small><span>Samenleven, democratie, rechten en mediawijsheid.</span></li><li><a href="https://geschiedenisopniveau.nl/">Geschiedenis op Niveau</a><small>Groep 5 tot en met klas 3</small><span>De tien tijdvakken en de canon, met tijdlijnen en bronnen.</span></li><li><a href="https://typenopniveau.nl/">Typen op Niveau</a><small>Groep 5 tot volwassen</small><span>Blind typen met tien vingers, tot het typdiploma.</span></li></ul><p><a href="https://op-niveau.nl/scholen.html">Voor scholen</a> · <a href="https://op-niveau.nl/">Alle vakken in één account</a></p></section>
 <footer class="onder"><svg class="draad" aria-hidden="true"><use href="#draad"/></svg><div class="in"><span class="wm"><img src="huisstijl/logo/woordmerk-algemeen-licht.svg" alt="Op Niveau"></span><span>© 2026 Op Niveau · Verkeer op Niveau</span><span style="margin-left:auto">Alle tekeningen: eigen werk · regels: RVV 1990</span><span data-sociaal></span></div></footer>
-<script src="app.9ca2e836a1.js"></script>
+<script src="app.47b624ed2d.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

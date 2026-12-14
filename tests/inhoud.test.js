@@ -72,10 +72,19 @@ console.log('filmpjes: ' + films.length + ' filmvragen in orde');
   for (const lijst of Object.values(A.VARIA)) for (const q of lijst) { if (q.t !== 'mk' || q.o.length < 3) continue; n++; const L = q.o.map(x => x.length); if (L[q.a] > Math.max(...L.filter((_, i) => i !== q.a))) langst++; }
   assert.ok(langst / n <= 0.35, 'meerkeuze: bij ' + langst + ' van ' + n + ' vragen is het goede antwoord het langste (max 35%)');
   console.log('meerkeuze: goede antwoord is het langste bij ' + langst + ' van ' + n + ' (' + Math.round(100 * langst / n) + '%, max 35%)'); }
+// ook per les: in geen enkele les mag het goede antwoord bij meer dan 40% van de meerkeuzevragen het enige langste zijn
+{ const per = {};
+  for (const q of Object.values(A.VRAGEN)) { if ((q.t || 'mk') !== 'mk' || q.bij || !Array.isArray(q.o) || q.o.length < 3) continue;
+    const p = per[q.ld] = per[q.ld] || [0, 0]; p[0]++; const L = q.o.map(x => String(x).length);
+    if (L[q.a] > Math.max(...L.filter((_, i) => i !== q.a))) p[1]++; }
+  for (const [ld, [n, l]] of Object.entries(per)) if (n >= 4) assert.ok(l / n <= 0.4, ld + ': goede antwoord is bij ' + l + ' van ' + n + ' meerkeuzevragen het langste (max 40% per les)');
+  console.log('meerkeuze per les: overal max 40% langste goed'); }
 
 // elke les heeft genoeg vragen om gevarieerd te herhalen (verbeterronde 4)
 for (const l of A.LEERDOELEN) assert.ok(l.items.length >= 12, l.id + ': maar ' + l.items.length + ' vragen (minstens 12)');
 console.log('lessen: elke les minstens 12 vragen');
+for (const l of A.LEERDOELEN.filter(l => l.n === 1)) assert.ok(l.items.filter(i => !A.VRAGEN[i].bij).length >= 20, l.id + ': groep 3-4 heeft minstens 20 vragen per les nodig');
+console.log('groep 3-4: elke les minstens 20 vragen');
 
 // proefexamens volgen een toetsmatrijs: juiste aantal vragen, genoeg vragen per les
 for (const [k, ex] of Object.entries(A.EXAMENS)) { if (!ex.matrijs) continue; const som = Object.values(ex.matrijs).reduce((a, b) => a + b, 0); assert.strictEqual(som, ex.aantal, k + ': matrijs telt ' + som);
