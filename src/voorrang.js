@@ -11,6 +11,18 @@ function opHoofdweg(k, w) { return k.soort === 'voorrang' && (k.hoofd || 'nz').i
 function opRotonde(k, w) { return !!w.opRotonde; }
 // geeft [winnaar, reden] terug voor twee weggebruikers, of null als ze elkaar niet hinderen (mogen tegelijk)
 // of 'onduidelijk' als de app deze combinatie niet gebruikt
+// Rijden twee weggebruikers elkaar in de weg? Elke arm heeft op de rand van het kruispunt een punt waar je
+// binnenkomt en een punt waar je wegrijdt (rechts rijden). Twee banen hinderen elkaar als ze naar dezelfde arm
+// gaan of als hun lijnen elkaar snijden.
+const ARM_NR = { n: 0, o: 1, z: 2, w: 3 };
+function doelArm(w) { return w.naar === 'rd' ? TEGENOVER[w.van] : w.naar === 'r' ? RECHTS_VAN[w.van] : TEGENOVER[RECHTS_VAN[w.van]]; }
+function hinderen(a, b) {
+  const da = doelArm(a), db = doelArm(b);
+  if (da === db) return true;
+  const p = [ARM_NR[a.van] * 2, ARM_NR[da] * 2 + 1], q = [ARM_NR[b.van] * 2, ARM_NR[db] * 2 + 1];
+  const tussen = x => { const [l, h] = p[0] < p[1] ? p : [p[1], p[0]]; return x > l && x < h; };
+  return tussen(q[0]) !== tussen(q[1]);
+}
 function voorrangPaar(k, a, b) {
   // 1. Uitrit of onverharde weg: wie daar vandaan komt, laat iedereen voorgaan
   const uit = w => k.uitrit === w.van || k.onverhard === w.van;
@@ -22,6 +34,8 @@ function voorrangPaar(k, a, b) {
     if (ra && rb) return null;
     if (k.haaientanden !== false) return null; // twee mensen die de rotonde op willen, hinderen elkaar niet
   }
+  // Banen die elkaar niet raken: allebei tegelijk rijden mag, dus geen volgordevraag (niet bij een uitrit, die wacht altijd)
+  if (k.soort !== 'rotonde' && !a.opRotonde && !b.opRotonde && !hinderen(a, b)) return null;
   // 3. Voorrangsweg: wie op de voorrangsweg rijdt, gaat voor
   if (k.soort === 'voorrang') { const ha = opHoofdweg(k, a), hb = opHoofdweg(k, b); if (ha !== hb) return [ha ? a : b, 'hoofdweg']; }
   // 4. Tram gaat voor (behalve als de tram zelf voorrang moet geven: dat is hierboven al geregeld)
@@ -89,7 +103,7 @@ function maakVoorrangVragen(opties) {
   const { zaad, aantal, ld, vormen, soorten, n = [2, 3], prefix } = opties;
   const rnd = zaadRnd(zaad), kies = a => a[Math.floor(rnd() * a.length)];
   const uit = [], gezien = new Set();
-  let pogingen = 0;
+  let pogingen = 0, drie = 0;
   while (uit.length < aantal && pogingen++ < 20000) {
     const vorm = kies(vormen);
     const k = { soort: vorm === 'rotonde' || vorm === 'rotonde-zonder' ? 'rotonde' : vorm === 'voorrang' || vorm === 'voorrang-t' ? 'voorrang' : 'gelijk', wie: [] };
@@ -145,8 +159,8 @@ function maakVoorrangVragen(opties) {
     if (k.soort === 'rotonde') {
       if (variant === 1) uit.push(Object.assign(basis, { t: 'klik', v: 'Wie mag als eerste? Tik erop.', wat: 'wie als eerste mag', o: labels, a: labels.indexOf(eerste.l) }));
       else uit.push(Object.assign(basis, { t: 'mk', v: vraag, o: labels, a: labels.indexOf(eerste.l) }));
-    } else if (variant === 1 || k.wie.length < 3) uit.push(Object.assign(basis, { t: 'klik', v: 'Wie mag als eerste? Tik erop.', wat: 'wie als eerste mag', o: labels, a: labels.indexOf(eerste.l) }));
-    else if (variant === 2) uit.push(Object.assign(basis, { t: 'volg', v: 'Zet ze in de goede volgorde: wie eerst, wie daarna?', o: res.volgorde.map(w => w.l + ': ' + (SOORTNAAM[w.soort] || w.soort)) }));
+    } else if (k.wie.length < 3 || (drie % 3 === 1 && ++drie)) uit.push(Object.assign(basis, { t: 'klik', v: 'Wie mag als eerste? Tik erop.', wat: 'wie als eerste mag', o: labels, a: labels.indexOf(eerste.l) }));
+    else if (drie++ % 3 === 2) uit.push(Object.assign(basis, { t: 'volg', v: 'Zet ze in de goede volgorde: wie eerst, wie daarna?', o: res.volgorde.map(w => w.l + ': ' + (SOORTNAAM[w.soort] || w.soort)) }));
     else uit.push(Object.assign(basis, { t: 'mk', v: vraag, o: opties2, a: opties2.indexOf(goed) }));
   }
   return uit;

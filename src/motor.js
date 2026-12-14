@@ -146,11 +146,15 @@ const TWEELINGEN = [
   ['1B1-x2', '1B1-s-waarschuwing'], ['2B1-x3', '2B1-s-verbod'],
   ['2F2-a', '2F2-y1', '2F2-film-linksaf-hand-n1'], ['2F2-d', '2F2-x3'],
   ['3F1-c', '3F1-x2'], ['3S1-b', '3S1-film-dode-hoek-n3'], ['3S1-e', '3S1-film-dode-hoek-2-n3'],
-  ['5S2-b', '5S2-y2'], ['5B1-a', '5B1-x1'], ['5B1-d', '5B1-x2'], ['5F1-b', '5F1-x3', '5F1-y1', '5F1-y3'],
+  ['5S2-b', '5S2-y2'], ['5B1-a', '5B1-x1', '5B1-b-bebouwde-kom'], ['5B1-d', '5B1-x2'], ['5F1-b', '5F1-x3', '5F1-y1', '5F1-y3'],
   ['6M1-a', '6M1-x1'], ['6M1-c', '6S1-y3'], ['6M1-x2', '6M2-d'], ['6M2-e', '6M2-x1'], ['6M2-f', '6M2-x2'],
-  ['6S1-a', '6S1-x1'], ['6M3-a', '6M3-x2'], ['6M3-b', '6M3-x1'],
-  ['2F1-c', '2F1-x2', '2S1-y3'], ['2S1-x2', '2S1-y2'], ['3F1-d', '3F1-y3'], ['5F1-x1', '5F1-y2'],
+  ['6S1-a', '6S1-x1'], ['6M3-a', '6M3-x2', '6M3-x4'], ['6M3-b', '6M3-x1'],
+  ['2F1-c', '2F1-x2', '2S1-y3'], ['2S1-x2', '2S1-y2'], ['3F1-d', '3F1-y3'], ['5F1-x1', '5F1-y2', '5F1-a', '5F1-d'],
   ['5S2-e', '5S2-x2'], ['6M1-f', '6M1-x3'],
+  ['1L1-b', '1L1-e', '1L1-x1'], ['1L2-c', '1L2-x2'], ['1S2-b', '1S2-x2'], ['1S2-a', '1S2-x1'], ['1F1-c', '1F1-x2'], ['1F1-d', '1F1-x3'],
+  ['2F2-c', '2F2-y3'], ['3S2-a', '3S2-e', '3S2-x1', '3S2-y1'], ['3F1-x3', '3F1-y2'], ['3S1-c', '3S1-x2'], ['3L1-a', '3L1-x1'],
+  ['1L1-g4', '1L1-d'], ['1S1-y1', '1S1-a'], ['3L1-y3', '3L1-y4'], ['4S2-z4', '4S2-z5'], ['5S3-x2', '5S3-b', '5S3-y1', '5S3-y2'],
+  ['5S1-c', '5S1-y5'], ['5S2-a', '5S2-x1'], ['5S4-d', '5S4-y4'], ['6M2-b', '6M2-x3'], ['6S1-b', '6S1-x2', '6M1-z3'],
 ];
 const TWEELING = {}; TWEELINGEN.forEach((g, i) => g.forEach(id => { TWEELING[id] = i; }));
 // de vraag zelf plus de vragen na een filmpje: die komen altijd mee
@@ -256,6 +260,8 @@ function tijdWoorden(h, m) {
   if (m < 45) return (m - 30) + ' over half ' + u(v);
   return (60 - m) + ' voor ' + u(v);
 }
+// zet een punt achter een stukje voorleestekst zonder leesteken, zodat de stem er een pauze houdt
+function zinEind(x) { x = String(x).trim(); return /[.!?]$/.test(x) ? x : x + '.'; }
 function uitspraak(t) {
   return String(t)
     .replace(/\b([01]?\d|2[0-3])\.([0-5]\d)(?: uur)?\b/g, (x, h, m) => tijdWoorden(+h, +m))

@@ -13,7 +13,7 @@ const nivVan = ld => (A.LD[ld] && A.LD[ld].n) || 6;
 for (const q of Object.values(A.VRAGEN)) {
   if (q.t === 'film') continue;   // filmpjes hebben eigen opgenomen stem
   const t = q.t || 'mk', niv = nivVan(q.ld);
-  voeg([q.v, q.sub || '', SOORT[t] || ''].join(' '), niv);
+  voeg([q.v, q.sub || '', SOORT[t] || ''].filter(Boolean).map(A.zinEind).join(' '), niv);
   // keuzes worden met ". " aan elkaar voorgelezen; de laatste keuze heeft geen punt. De app schudt, dus beide vormen.
   if (t !== 'in' && t !== 'klik') for (const o of q.o || []) if (!String(o).startsWith('bord:')) { voeg(o, niv); voeg(o + '.', niv); }
   if (q.u) voeg(q.u, niv);   // dyslexiemodus leest ook de uitleg voor

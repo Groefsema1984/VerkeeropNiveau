@@ -18,7 +18,7 @@ const VARIA = {
   ],
   '1L3': [
     { k: 'x1', t: 'wn', v: 'Auto\'s moeten stoppen bij een zebrapad. Dus je hoeft niet te kijken.', a: false, u: 'Auto\'s moeten stoppen, maar niet iedereen doet het. Kijk altijd eerst of ze echt stoppen.' },
-    { k: 'x2', t: 'mm', v: 'Wie moeten jou laten oversteken op een zebrapad?', o: ['Auto\'s', 'Fietsers', 'Brommers', 'Een tram'], a: [0, 1, 2], u: 'Auto\'s, fietsers en brommers moeten stoppen. Een tram hoeft dat niet. Die kan niet snel stoppen. Pas dus extra op bij trams.' },
+    { k: 'x2', t: 'mm', v: 'Wie moeten jou laten oversteken op een zebrapad?', o: ['Auto\'s', 'Fietsers', 'Een tram', 'Niemand'], a: [0, 1, 2], u: 'Auto\'s, fietsers en trams moeten stoppen. Ook brommers en bussen. Maar een tram remt slecht. Pas dus extra op bij trams.' },
     { k: 'x3', t: 'in', v: 'Je mag oversteken. Welke kleur heeft het voetgangerslicht?', a: ['groen'], getal: false, u: 'Bij groen mag je oversteken. Kijk dan toch of afslaande auto\'s stoppen.' },
   ],
   '1S1': [
@@ -144,7 +144,7 @@ const VARIA = {
   '5S2': [
     { k: 'x1', t: 'in', v: 'Hoeveel promille alcohol mag je hoogstens in je bloed hebben op de fiets?', eenheid: 'promille', a: ['0,5', '0.5'], u: 'Op de fiets is de grens 0,5 promille. Maar ook minder maakt je al trager.' },
     { k: 'x2', t: 'in', v: 'Vanaf welke leeftijd mag je alcohol kopen?', eenheid: 'jaar', a: ['18'], u: 'Onder de 18 mag je geen alcohol kopen.' },
-    { k: 'x3', t: 'wn', v: 'Na het gebruik van drugs mag je gewoon fietsen. Het verbod geldt alleen voor auto\'s.', a: false, u: 'Met drugs mag je helemaal niet aan het verkeer deelnemen als bestuurder. Ook niet op de fiets.' },
+    { k: 'x3', t: 'wn', v: 'Na het gebruik van drugs mag je gewoon fietsen. Het verbod geldt alleen voor auto\'s.', a: false, u: 'Rijden met drugs op is verboden als je daardoor niet goed kunt rijden. Dat geldt ook op de fiets.' },
   ],
   '5S3': [
     { k: 'x1', t: 'volg', v: 'Je ziet een ongeluk met een gewonde. Zet in de goede volgorde.', o: ['Zorg dat je zelf veilig bent', 'Bel 112', 'Stel de gewonde gerust en houd hem warm', 'Wissel namen en adressen uit'], u: 'Eerst je eigen veiligheid, dan hulp inschakelen, dan helpen. Gegevens uitwisselen komt later.' },

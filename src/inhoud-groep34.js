@@ -29,7 +29,7 @@ const GROEP34 = {
     { k: 'g4', t: 'wn', v: 'Wacht je bij een zebrapad? Dan sta je op de stoep. Nog niet op de strepen.', a: true, u: 'Op de stoep ben je veilig. Stoppen de auto\'s? Dan loop je de strepen op.' },
     { k: 'g5', t: 'wn', v: 'Je hebt groen licht. Een auto die afslaat, moet jou laten oversteken.', a: true, u: 'Afslaande auto\'s moeten wachten tot jij over bent. Kijk wel altijd of ze dat ook doen.' },
     { k: 'g6', t: 'wn', v: 'Je staat bij het zebrapad op de stoep. Een auto moet jou dan al laten gaan.', a: true, u: 'Wil je oversteken? Dan moet een auto al stoppen. Maar kijk eerst of hij het echt doet.' },
-    { k: 'g7', t: 'wn', v: 'Een bus stopt voor iemand op het zebrapad.', a: true, u: 'Een bus moet stoppen, net als een auto. Alleen een tram hoeft dat niet.' },
+    { k: 'g7', t: 'wn', v: 'Een bus stopt voor iemand op het zebrapad.', a: true, u: 'Een bus moet stoppen, net als een auto. Een tram moet ook stoppen.' },
   ],
   '1S1': [
     { k: 'g1', t: 'wn', v: 'Een chauffeur ziet niet alles rond zijn vrachtwagen.', a: true, u: 'Naast en voor de wagen ziet hij weinig. Blijf daar ver vandaan.' },
