@@ -66,7 +66,7 @@ Object.assign(VRAGENLIJST, {
     ['d', 'Een auto voor je bij een uitrit staat stil met zijn neus een beetje op de weg. Je hebt voorrang. Wat doe je?', ['Gas los, klaar om te remmen', 'Doorrijden, jij hebt voorrang', 'Toeteren, en dan doorrijden'], 'Je hebt voorrang, maar weet niet zeker of hij jou ziet. Gas los en remklaar.'],
     ['e', 'Je rijdt op een lege, rechte weg en ziet niets bijzonders. Wat doe je?', ['Niets, gewoon rijden', 'Gas loslaten voor de zekerheid', 'Remmen tot je 30 rijdt'], 'Er is geen gevaar en niets wijst erop. Dan hoef je niets te doen.'],
     ['f', 'Wat is gevaarherkenning?', ['Op tijd gevaar zien en vertragen', 'Altijd hard remmen bij gevaar', 'Alleen letten op de borden'], 'Wie vooruit kijkt en vroeg ziet wat er kan gebeuren, hoeft minder vaak hard te remmen.'],
-    ['g', 'Bij regen is je remweg...', ['langer', 'korter', 'even lang'], 'Op een natte weg hebben je banden minder grip. Houd meer afstand.'],
+    ['g', 'Bij regen is je remweg …', ['langer', 'korter', 'even lang'], 'Op een natte weg hebben je banden minder grip. Houd meer afstand.'],
   ],
   '6S1': [
     ['a', 'Hoeveel alcohol mag een beginnende bestuurder (eerste vijf jaar) in zijn bloed hebben?', ['Niet meer dan 0,2 promille', 'Niet meer dan 0,5 promille', 'Niet meer dan 1 promille'], 'Voor beginnende bestuurders geldt 0,2 promille. Dat is in de praktijk: niet drinken als je rijdt.'],

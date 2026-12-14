@@ -111,7 +111,7 @@ const VRAGENLIJST = {
     ['e', 'Je loopt in de mist. Wat is slim?', ['Iets met reflectie of een lampje', 'Een warme jas en een muts', 'Snel lopen, dan ben je er gauw'], 'In mist zien bestuurders je pas heel laat. Reflectie of een lampje helpt.'],
   ],
   '1S2': [
-    ['a', 'Je zit in de auto. Je zit in de auto. Wanneer doe je je gordel om?', ['Altijd, ook bij een kort ritje', 'Alleen als je voorin zit', 'Alleen als de auto hard gaat'], 'De meeste ongelukken gebeuren dicht bij huis. Doe je gordel dus altijd om, ook achterin.'],
+    ['a', 'Je zit in de auto. Wanneer doe je je gordel om?', ['Altijd, ook bij een kort ritje', 'Alleen als je voorin zit', 'Alleen als de auto hard gaat'], 'De meeste ongelukken gebeuren dicht bij huis. Doe je gordel dus altijd om, ook achterin.'],
     ['b', 'Je bent kleiner dan 1,35 meter. Waar zit je in de auto?', ['Op een stoeltje of zitverhoger', 'Op de achterbank met een gordel', 'Voorin naast de bestuurder'], 'Met een zitverhoger zit de gordel goed. Hij loopt over je schouder, niet je nek.'],
     ['c', 'Aan welke kant stap je uit de auto?', ['Aan de kant van de stoep', 'Aan de kant van de straat', 'Aan de kant waar je zit'], 'Aan de stoepkant stap je niet op straat.'],
     ['d', 'Je zit in de bus. Wanneer sta je op om uit te stappen?', ['Als de bus stilstaat', 'Een halte van tevoren al', 'Als de deur opengaat, snel eruit'], 'Een bus kan hard remmen. Blijf zitten of houd je goed vast.'],
@@ -185,7 +185,7 @@ const VRAGENLIJST = {
     ['b', 'Een auto slaat af en jij steekt de straat over waar hij in rijdt. Wie gaat voor?', ['Jij, de voetganger', 'De auto, die is groter', 'Wie het eerst is'], 'Wie afslaat, moet voetgangers laten gaan die de weg oversteken waar hij in rijdt. Kijk wel of hij je ziet.'],
     ['c', 'Je loopt op het fietspad, want er is geen stoep. Wat doe je als er een fietser aankomt?', ['Opzij gaan', 'In het midden blijven lopen', 'Stil blijven staan op het pad'], 'Is er geen stoep? Dan mag je op het fietspad lopen. Houd wel rekening met fietsers.'],
     ['d', 'Je zit achterop bij een vriend. Mag dat?', ['Ja, als er een goede zitplaats is', 'Nee, dat mag alleen bij een volwassene', 'Ja, staand op de bagagedrager'], 'Achterop meerijden mag, als dat veilig kan. Zit stil en houd je voeten weg van het wiel.'],
-    ['e', 'Waar wacht je op de bus?', ['Bij de halte, uit de stoeprand', 'Op de stoeprand, dan ziet hij je', 'Op het fietspad naast de halte'], 'Wacht op een veilige plek bij de halte. De bus komt vlak langs de stoeprand.'],
+    ['e', 'Waar wacht je op de bus?', ['Bij de halte, weg van de rand', 'Op de stoeprand, dan ziet hij je', 'Op het fietspad naast de halte'], 'Wacht op een veilige plek bij de halte. De bus komt vlak langs de stoeprand.'],
   ],
   '4F1': [
     ['a', 'Welke route naar je nieuwe school is het beste?', ['De veiligste, ook als die langer is', 'De kortste, dan ben je er snel', 'De route die je vrienden nemen'], 'Een paar minuten langer fietsen op fietspaden en rustige wegen is vaak veel veiliger.'],
@@ -206,7 +206,7 @@ const VRAGENLIJST = {
     ['a', 'Mag je op de fiets je telefoon vasthouden?', ['Nee, dat is verboden', 'Ja, als je langzaam gaat', 'Ja, op het fietspad'], 'Een telefoon (of ander apparaat) vasthouden tijdens het fietsen is verboden. Je let dan niet op.'],
     ['b', 'Je krijgt een berichtje terwijl je fietst. Wat doe je?', ['Stoppen op een veilige plek', 'Snel lezen bij een rustig stuk', 'Lezen als je stilstaat voor rood'], 'Een berichtje kan wachten. Stop op een veilige plek als het echt moet.'],
     ['c', 'Wat is het gevaar van muziek in allebei je oren?', ['Je hoort het verkeer slecht', 'Je fietst er langzamer door', 'Je let beter op door de muziek'], 'Je hoort dan geen bel, toeter of sirene. Houd het zacht of laat één oor vrij.'],
-    ['d', 'Hoelang kijk je niet naar de weg als je een berichtje leest?', ['Tientallen meters blind', 'Hooguit een meter of twee', 'Niets, je ziet de weg nog wel'], 'Bij 18 km per uur fiets je 5 meter per seconde. Drie seconden lezen is 15 meter zonder kijken.'],
+    ['d', 'Hoelang kijk je niet naar de weg als je een berichtje leest?', ['Al snel 15 meter of meer', 'Hooguit een meter of twee', 'Niets, je ziet de weg nog wel'], 'Bij 18 km per uur fiets je 5 meter per seconde. Drie seconden lezen is 15 meter zonder kijken.'],
     ['e', 'Mag je route-uitleg op je telefoon gebruiken als die vastzit aan je stuur?', ['Ja, in een houder, niet vasthouden', 'Nee, ook niet in een houder', 'Ja, en ook typen als het rustig is'], 'In een houder op je stuur mag je even kijken. Vasthouden mag niet. Let vooral op de weg.'],
   ],
   '4S2': [
