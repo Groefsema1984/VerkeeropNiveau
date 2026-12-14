@@ -83,6 +83,8 @@ console.log('filmpjes: ' + films.length + ' filmvragen in orde');
 // elke les heeft genoeg vragen om gevarieerd te herhalen (verbeterronde 4)
 for (const l of A.LEERDOELEN) assert.ok(l.items.length >= 12, l.id + ': maar ' + l.items.length + ' vragen (minstens 12)');
 console.log('lessen: elke les minstens 12 vragen');
+for (const l of A.LEERDOELEN.filter(l => l.n === 1)) assert.ok(l.items.filter(i => !A.VRAGEN[i].bij).length >= 20, l.id + ': groep 3-4 heeft minstens 20 vragen per les nodig');
+console.log('groep 3-4: elke les minstens 20 vragen');
 
 // proefexamens volgen een toetsmatrijs: juiste aantal vragen, genoeg vragen per les
 for (const [k, ex] of Object.entries(A.EXAMENS)) { if (!ex.matrijs) continue; const som = Object.values(ex.matrijs).reduce((a, b) => a + b, 0); assert.strictEqual(som, ex.aantal, k + ': matrijs telt ' + som);
