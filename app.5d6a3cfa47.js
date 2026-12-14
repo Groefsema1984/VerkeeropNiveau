@@ -1,4 +1,4 @@
-const BOUW = '1bef676592';
+const BOUW = '5d6a3cfa47';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -2885,7 +2885,33 @@ function kiesStem() { try { const v = speechSynthesis.getVoices(); STEM = v.find
 try { speechSynthesis.onvoiceschanged = kiesStem; kiesStem(); } catch (e) { }
 // voorlezen met de stem Aoede (aoede.js, via de server van Op Niveau), met meeloopbalk; lukt dat niet, dan de stem van het apparaat.
 // alleenApparaat: tekst met iets persoonlijks (zoals de naam van het kind) gaat nooit naar de server.
+// Uitspraak voor de voorleesstem: de tekst op het scherm blijft gelijk, alleen wat Aoede hoort verandert
+// (afkortingen, telefoonnummers, tijden en rekentekens). tools/stem-zinnen.js gebruikt dezelfde functie.
+const UUR_WOORD = ['twaalf', 'een', 'twee', 'drie', 'vier', 'vijf', 'zes', 'zeven', 'acht', 'negen', 'tien', 'elf', 'twaalf'];
+function tijdWoorden(h, m) {
+  const u = x => UUR_WOORD[x % 12], v = h + 1;
+  if (m === 0) return u(h) + ' uur';
+  if (m === 15) return 'kwart over ' + u(h);
+  if (m === 30) return 'half ' + u(v);
+  if (m === 45) return 'kwart voor ' + u(v);
+  if (m < 15) return m + ' over ' + u(h);
+  if (m < 30) return (30 - m) + ' voor half ' + u(v);
+  if (m < 45) return (m - 30) + ' over half ' + u(v);
+  return (60 - m) + ' voor ' + u(v);
+}
+function uitspraak(t) {
+  return String(t)
+    .replace(/\b([01]?\d|2[0-3])\.([0-5]\d)(?: uur)?\b/g, (x, h, m) => tijdWoorden(+h, +m))
+    .replace(/(\d) × (\d)/g, '$1 keer $2').replace(/(\d) : (\d)/g, '$1 gedeeld door $2').replace(/(\d) = (\d)/g, '$1 is $2')
+    .replace(/\b0900-8844\b/g, 'nul negenhonderd, achtentachtig vierenveertig')
+    .replace(/\b112\b/g, 'één, één, twee')
+    .replace(/\bkm\b/g, 'kilometer')
+    .replace(/\bAM\b/g, 'aa-em').replace(/\bWA\b/g, 'wee-aa').replace(/\bov-pas/g, 'oo-vee-pas')
+    .replace(/\(brom\)fietsers/g, 'fietsers en bromfietsers').replace(/\(fat\)bike/g, 'fiets of fatbike')
+    .replace(/\bNIET\b/g, 'niet');
+}
 function zeg(t, alleenApparaat) { if (!S.stem) return;
+  t = uitspraak(t);
   if (!alleenApparaat && typeof aoedeLees === 'function') { aoedeLees([{ taal: 'nl', t }], { tempo: .92, aoedeTempo: 1, stem: () => STEM }); return; }
   try { aoedeStop(); } catch (e) { } try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'nl-NL'; if (STEM) u.voice = STEM; u.rate = .92; speechSynthesis.speak(u); } catch (e) { } }
 function piep(s) { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const t = AC.currentTime, n = s === 'goed' ? [660, 990] : s === 'ster' ? [523, 659, 784, 1047] : s === 'tik' ? [880] : [300, 220]; n.forEach((f, i) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = s === 'fout' ? 'triangle' : 'sine'; o.frequency.value = f; g.gain.setValueAtTime(.0001, t + i * .08); g.gain.exponentialRampToValueAtTime(.14, t + i * .08 + .02); g.gain.exponentialRampToValueAtTime(.0001, t + i * .08 + .2); o.connect(g); g.connect(AC.destination); o.start(t + i * .08); o.stop(t + i * .08 + .22); }); } catch (e) { } }
