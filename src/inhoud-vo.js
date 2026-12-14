@@ -53,7 +53,7 @@ Object.assign(VRAGENLIJST, {
   ],
   '6M2': [
     ['a', 'Waar rijdt een snorfiets?', ['Op het fietspad', 'Altijd op de rijbaan', 'Op de stoep'], 'Een snorfiets hoort op het fietspad, net als een fiets (tenzij een bord het verbiedt).'],
-    ['b', 'Waar rijdt een bromfiets binnen de bebouwde kom als er alleen een fietspad is (rond blauw bord met alleen een fiets)?', ['Op de rijbaan', 'Op het fietspad', 'Op de stoep'], 'Een bromfiets mag niet op een gewoon verplicht fietspad. Alleen als er een brommer op het bord staat.', { bord: 'fietspad' }],
+    ['b', 'Binnen de bebouwde kom is er alleen een fietspad. Op het ronde blauwe bord staat alleen een fiets. Waar rijdt een bromfiets?', ['Op de rijbaan', 'Op het fietspad', 'Op de stoep'], 'Een bromfiets mag niet op een gewoon verplicht fietspad. Alleen als er een brommer op het bord staat.', { bord: 'fietspad' }],
     ['c', 'Er staat dit bord. Waar rijdt de bromfiets?', ['Op het fiets- en bromfietspad', 'Op de rijbaan', 'Hij mag hier niet komen'], 'Dit bord zegt: fietsers en bromfietsers moeten hier het fietspad gebruiken.', { bord: 'fiets-bromfietspad' }],
     ['d', 'Hoe hard mag een bromfiets binnen de bebouwde kom op de rijbaan?', ['45 km per uur', '30 km per uur', '50 km per uur'], 'Op de rijbaan binnen de bebouwde kom mag een bromfiets 45.'],
     ['e', 'Hoe hard mag een bromfiets binnen de bebouwde kom op het fiets- en bromfietspad?', ['30 km per uur', '45 km per uur', '25 km per uur'], 'Op het fiets- en bromfietspad binnen de bebouwde kom is het maximaal 30, vanwege de fietsers.'],
@@ -66,7 +66,7 @@ Object.assign(VRAGENLIJST, {
     ['d', 'Een auto voor je bij een uitrit staat stil met zijn neus een beetje op de weg. Je hebt voorrang. Wat doe je?', ['Gas los, klaar om te remmen', 'Doorrijden, jij hebt voorrang', 'Toeteren, en dan doorrijden'], 'Je hebt voorrang, maar weet niet zeker of hij jou ziet. Gas los en remklaar.'],
     ['e', 'Je rijdt op een lege, rechte weg en ziet niets bijzonders. Wat doe je?', ['Niets, gewoon rijden', 'Gas loslaten voor de zekerheid', 'Remmen tot je 30 rijdt'], 'Er is geen gevaar en niets wijst erop. Dan hoef je niets te doen.'],
     ['f', 'Wat is gevaarherkenning?', ['Op tijd gevaar zien en vertragen', 'Altijd hard remmen bij gevaar', 'Alleen letten op de borden'], 'Wie vooruit kijkt en vroeg ziet wat er kan gebeuren, hoeft minder vaak hard te remmen.'],
-    ['g', 'Bij regen is je remweg...', ['langer', 'korter', 'even lang'], 'Op een natte weg hebben je banden minder grip. Houd meer afstand.'],
+    ['g', 'Bij regen is je remweg …', ['langer', 'korter', 'even lang'], 'Op een natte weg hebben je banden minder grip. Houd meer afstand.'],
   ],
   '6S1': [
     ['a', 'Hoeveel alcohol mag een beginnende bestuurder (eerste vijf jaar) in zijn bloed hebben?', ['Niet meer dan 0,2 promille', 'Niet meer dan 0,5 promille', 'Niet meer dan 1 promille'], 'Voor beginnende bestuurders geldt 0,2 promille. Dat is in de praktijk: niet drinken als je rijdt.'],

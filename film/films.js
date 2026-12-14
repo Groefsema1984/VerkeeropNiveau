@@ -90,7 +90,7 @@ const FILMS = {
     },
     na: [
       { t: 'mk', v: 'Auto B kwam van rechts. Waarom moest auto B toch wachten?', o: ['Voor auto B lagen haaientanden', 'Fietsers gaan altijd voor', 'Auto B reed te hard'], a: 0, u: 'Haaientanden gaan voor de regel rechts gaat voor. Wie haaientanden heeft, laat iedereen voorgaan.' },
-      { t: 'wn', v: 'Liggen er haaientanden voor jou? Dan geldt rechts gaat voor niet.', a: true, u: 'Klopt. Met haaientanden laat je iedereen op de voorrangsweg voorgaan, van links en van rechts.' },
+      { t: 'wn', v: 'Liggen er haaientanden voor jou? Dan geldt rechts gaat voor niet.', a: true, u: 'Klopt. Met haaientanden laat je iedereen op de voorrangsweg voorgaan. Dat geldt voor verkeer van links en van rechts.' },
       { t: 'volg', v: 'Er liggen haaientanden voor jou. Zet in de goede volgorde.', o: ['Je remt af', 'Je kijkt links en rechts', 'Je laat het verkeer op de voorrangsweg gaan', 'Je rijdt verder als de weg vrij is'], u: 'Eerst afremmen en kijken. Dan laat je het verkeer gaan. Is de weg vrij? Dan rijd je verder.' },
     ],
   },
@@ -180,7 +180,7 @@ const FILMS = {
     },
     na: [
       { t: 'mk', v: 'Auto B kwam van rechts. Waarom moest auto B toch wachten?', o: ['Auto B had rood licht', 'Fietsers gaan altijd voor', 'Auto B reed te hard'], a: 0, u: 'Verkeerslichten gaan voor de regel rechts gaat voor.' },
-      { t: 'wn', v: 'Doen de verkeerslichten het niet? Dan kijk je naar de borden en de haaientanden.', a: true, u: 'Klopt. Zijn er ook geen borden of haaientanden, dan gaat verkeer van rechts voor.' },
+      { t: 'wn', v: 'Doen de verkeerslichten het niet? Dan kijk je naar de borden en de haaientanden.', a: true, u: 'Klopt. Zijn er ook geen borden of haaientanden? Dan gaat verkeer van rechts voor.' },
       { t: 'volg', v: 'Wat gaat voor? Zet ze van belangrijkst naar minst belangrijk.', o: ['Een agent die het verkeer regelt', 'Verkeerslichten', 'Borden en haaientanden', 'Rechts gaat voor'], u: 'Eerst de agent, dan de lichten, dan borden en haaientanden. Is er niets van dat alles? Dan gaat rechts voor.' },
     ],
   },
@@ -246,9 +246,9 @@ const FILMS = {
       eind: ['Nu jij! Drie vragen over dit filmpje.'],
     },
     na: [
-      { t: 'mk', v: 'Hoe steek je de straat over?', o: ['Recht over, in één keer', 'Schuin over de weg', 'Rennend tussen auto\'s door'], a: 0, u: 'Steek recht over. Dan ben je zo snel mogelijk aan de overkant.' },
-      { t: 'wn', v: 'In het filmpje wachtte het kind tot de auto voorbij was.', a: true, u: 'Ja. Er was geen zebrapad. Dus wacht je tot de weg vrij is.' },
-      { t: 'volg', v: 'Zet in de goede volgorde: zo kijk je voor je oversteekt.', o: ['Kijk naar links', 'Kijk naar rechts', 'Kijk weer naar links'], u: 'Links, rechts en weer links. Dan weet je zeker dat de weg vrij is.' },
+      { t: 'mk', v: 'Hoe steek je de straat over?', o: ['Recht over, in één keer', 'Schuin over de weg', 'Rennend tussen auto\'s door'], a: 0, u: 'Steek recht over. Dan ben je snel aan de overkant.' },
+      { t: 'wn', v: 'Het kind wachtte tot de auto voorbij was.', a: true, u: 'Ja. Er was geen zebrapad. Dus wacht je tot de weg vrij is.' },
+      { t: 'volg', v: 'Zet in de goede volgorde. Zo kijk je voor je oversteekt.', o: ['Kijk naar links', 'Kijk naar rechts', 'Kijk weer naar links'], u: 'Links, rechts en weer links. Dan weet je zeker: de weg is vrij.' },
     ],
   },
   'zebrapad': {
@@ -269,9 +269,9 @@ const FILMS = {
       eind: ['Nu jij! Drie vragen over dit filmpje.'],
     },
     na: [
-      { t: 'wn', v: 'Op het zebrapad moet de auto stoppen voor wie oversteekt.', a: true, u: 'Ja. Op het zebrapad laat de auto de voetganger voorgaan.' },
+      { t: 'wn', v: 'Bij het zebrapad moet de auto stoppen.', a: true, u: 'Ja. De auto laat de voetganger voorgaan.' },
       { t: 'mk', v: 'Je wilt oversteken op het zebrapad. Wat doe je eerst?', o: ['Kijken of de auto echt stopt', 'Snel de weg op rennen', 'Je ogen dichtdoen'], a: 0, u: 'Kijk eerst of de auto echt stopt. Pas dan steek je over.' },
-      { t: 'volg', v: 'Zet in de goede volgorde: oversteken op het zebrapad.', o: ['Stop bij de stoeprand', 'Kijk of de auto stopt', 'Steek recht over'], u: 'Eerst stoppen, dan kijken, dan recht oversteken.' },
+      { t: 'volg', v: 'Oversteken op het zebrapad. Zet in de goede volgorde.', o: ['Stop bij de stoeprand', 'Kijk of de auto stopt', 'Steek recht over'], u: 'Eerst stoppen, dan kijken, dan recht oversteken.' },
     ],
   },
   'oversteken-fiets': {
@@ -292,9 +292,9 @@ const FILMS = {
       eind: ['Nu jij! Drie vragen over dit filmpje.'],
     },
     na: [
-      { t: 'wn', v: 'In het filmpje wachtte het kind tot de fietser voorbij was.', a: true, u: 'Ja. Er was geen zebrapad. Dus wacht je tot de weg vrij is, ook voor een fietser.' },
+      { t: 'wn', v: 'Het kind wachtte tot de fietser voorbij was.', a: true, u: 'Ja. Er was geen zebrapad. Wacht dus tot de weg vrij is. Ook een fietser moet voorbij zijn.' },
       { t: 'mk', v: 'Waarom zie je een fietser soms te laat?', o: ['Je hoort hem bijna niet', 'Fietsers rijden altijd heel langzaam', 'Fietsers gaan nooit over straat'], a: 0, u: 'Een fietser maakt bijna geen geluid. Daarom kijk je extra goed.' },
-      { t: 'mm', v: 'Op wie let je als je oversteekt? Kies alles wat klopt.', o: ['Auto\'s', 'Fietsers', 'Brommers', 'Vogels in de lucht'], a: [0, 1, 2], u: 'Let op alles wat over de weg rijdt: auto\'s, fietsers en brommers.' },
+      { t: 'mm', v: 'Op wie let je als je oversteekt? Kies alles wat klopt.', o: ['Auto\'s', 'Fietsers', 'Brommers', 'Vogels in de lucht'], a: [0, 1, 2], u: 'Let op auto\'s, fietsers en brommers.' },
     ],
   },
   'zebrapad-vrachtwagen': {
@@ -315,9 +315,9 @@ const FILMS = {
       eind: ['Nu jij! Drie vragen over dit filmpje.'],
     },
     na: [
-      { t: 'wn', v: 'De chauffeur van een vrachtwagen zit hoog. Een klein kind ziet hij daardoor slecht.', a: true, u: 'Ja. Vlak voor en naast de vrachtwagen ziet hij bijna niets. Blijf daar uit de buurt.' },
+      { t: 'wn', v: 'De chauffeur van een vrachtwagen zit hoog. Een klein kind ziet hij daardoor slecht.', a: true, u: 'Ja. Naast en voor zijn wagen ziet hij weinig. Blijf daar uit de buurt.' },
       { t: 'mk', v: 'Hoe weet je dat de chauffeur jou ziet?', o: ['Hij kijkt je aan en staat stil', 'Je hoort de motor van zijn wagen', 'Je ziet de vrachtwagen van ver'], a: 0, u: 'Kijk de chauffeur aan. Staat hij echt stil? Dan pas loop je.' },
-      { t: 'volg', v: 'Zet in de goede volgorde: een vrachtwagen bij het zebrapad.', o: ['Stop bij de stoeprand', 'Kijk de chauffeur aan', 'Wacht tot de vrachtwagen stilstaat', 'Steek recht over'], u: 'Eerst stoppen en de chauffeur aankijken. Staat hij stil? Steek dan recht over.' },
+      { t: 'volg', v: 'Een vrachtwagen bij het zebrapad. Zet in de goede volgorde.', o: ['Stop bij de stoeprand', 'Kijk de chauffeur aan', 'Wacht tot de vrachtwagen stilstaat', 'Steek recht over'], u: 'Eerst stoppen en de chauffeur aankijken. Staat hij stil? Steek dan recht over.' },
     ],
   },
   'vrachtwagen-rechts': {
@@ -338,7 +338,7 @@ const FILMS = {
     },
     na: [
       { t: 'wn', v: 'In het filmpje kwam de vrachtwagen van rechts, gezien vanuit de fietser.', a: true, u: 'De fietser rijdt naar boven. De vrachtwagen komt van de rechterkant. Rechts gaat voor.' },
-      { t: 'mk', v: 'Waarom wacht je met ruim afstand achter de stopstreep van een kruispunt als er een vrachtwagen komt?', o: ['Hij is lang en draait wijd', 'Hij rijdt altijd heel hard', 'Hij mag over het fietspad'], a: 0, u: 'Een vrachtwagen is lang. In een bocht komt de achterkant dicht langs de stoep.' },
+      { t: 'mk', v: 'Er komt een vrachtwagen bij het kruispunt. Waarom wacht je ruim achter de stopstreep?', o: ['Hij is lang en draait wijd', 'Hij rijdt altijd heel hard', 'Hij mag over het fietspad'], a: 0, u: 'Een vrachtwagen is lang. In een bocht komt de achterkant dicht langs de stoep.' },
       { t: 'wn', v: 'Een vrachtwagen gaat altijd voor, omdat hij groot is.', a: false, u: 'Groot of klein maakt niet uit. Hier ging hij voor omdat hij van rechts kwam.' },
     ],
   },

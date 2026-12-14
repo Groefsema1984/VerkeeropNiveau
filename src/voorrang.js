@@ -59,14 +59,14 @@ function voorrangVolgorde(k) {
   return { volgorde: volg, paren };
 }
 const REDEN = {
-  uitrit: 'wie uit een uitrit komt, laat al het andere verkeer voorgaan',
-  onverhard: 'wie van een onverharde weg komt, laat het verkeer op de verharde weg voorgaan',
-  rotonde: 'op deze rotonde staan haaientanden: wie al op de rotonde rijdt, gaat voor',
-  'rotonde-rechts': 'deze rotonde heeft geen haaientanden; dan geldt gewoon: verkeer van rechts gaat voor',
-  hoofdweg: 'wie op de voorrangsweg rijdt, gaat voor; bij de haaientanden moet je voorrang verlenen',
-  tram: 'de tram gaat voor',
-  afslaan: 'afslaand verkeer laat tegemoetkomend verkeer dat rechtdoor gaat voor',
-  rechts: 'verkeer van rechts gaat voor',
+  uitrit: 'Wie uit een uitrit komt, laat al het andere verkeer voorgaan',
+  onverhard: 'Wie van een onverharde weg komt, laat de verharde weg voorgaan',
+  rotonde: 'Op deze rotonde staan haaientanden. Wie al op de rotonde rijdt, gaat voor',
+  'rotonde-rechts': 'Deze rotonde heeft geen haaientanden. Dan gaat verkeer van rechts voor',
+  hoofdweg: 'Wie op de voorrangsweg rijdt, gaat voor. Bij haaientanden verleen je voorrang',
+  tram: 'De tram gaat voor',
+  afslaan: 'Afslaand verkeer laat tegemoetkomend verkeer dat rechtdoor gaat voor',
+  rechts: 'Verkeer van rechts gaat voor',
 };
 function wieNaam(w) { return w.l + ' (' + (SOORTNAAM[w.soort] || w.soort) + ')'; }
 function voorrangUitleg(k, res) {
@@ -74,8 +74,8 @@ function voorrangUitleg(k, res) {
   const zinnen = [];
   for (let i = 0; i < st.length - 1; i++) {
     const a = st[i], b = st[i + 1]; const p = res.paren.find(([win, ver]) => win === a && ver === b);
-    if (p) zinnen.push(a.l + ' gaat voor ' + b.l + ': ' + REDEN[p[2]] + '.');
-    else { const q = res.paren.find(([win, ver]) => ver === b && st.indexOf(win) <= i); if (q) zinnen.push(q[0].l + ' gaat voor ' + b.l + ': ' + REDEN[q[2]] + '.'); }
+    if (p) zinnen.push(a.l + ' gaat voor ' + b.l + '. ' + REDEN[p[2]] + '.');
+    else { const q = res.paren.find(([win, ver]) => ver === b && st.indexOf(win) <= i); if (q) zinnen.push(q[0].l + ' gaat voor ' + b.l + '. ' + REDEN[q[2]] + '.'); }
   }
   return zinnen.join(' ');
 }
@@ -140,7 +140,7 @@ function maakVoorrangVragen(opties) {
     const wieTekst = k.wie.map(w => w.l + ' ' + (SOORTNAAM[w.soort] || w.soort).replace(/^de /, '') + (w.opRotonde ? ' rijdt al op de rotonde' : ' gaat ' + NAARNAAM[w.naar])).join(', ');
     // afwisseling: meerkeuze (alleen bij drie of meer), tik op wie eerst mag, of zet ze in de goede volgorde
     const variant = uit.length % 3, labels = k.wie.map(w => w.l).sort(), eerste = res.volgorde[0];
-    const uitleg = voorrangUitleg(k, res) || (k.soort === 'rotonde' ? eerste.l + ' gaat voor: ' + REDEN[k.haaientanden === false ? 'rotonde-rechts' : 'rotonde'] + '.' : '');
+    const uitleg = voorrangUitleg(k, res) || (k.soort === 'rotonde' ? eerste.l + ' gaat voor. ' + REDEN[k.haaientanden === false ? 'rotonde-rechts' : 'rotonde'] + '.' : '');
     const basis = { id, ld, sub: wieTekst + '.', beeld: { kruis: k }, u: uitleg };
     if (k.soort === 'rotonde') {
       if (variant === 1) uit.push(Object.assign(basis, { t: 'klik', v: 'Wie mag als eerste? Tik erop.', wat: 'wie als eerste mag', o: labels, a: labels.indexOf(eerste.l) }));

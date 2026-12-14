@@ -7,6 +7,7 @@ MORFOLOGIK_RULE_NL_NL | Dyslexiemodus | > Dyslexiemodus (extra leessteun)
 MORFOLOGIK_RULE_NL_NL | Dyslexiemodus | Dyslexiemodus staat
 MORFOLOGIK_RULE_NL_NL | Niveauop-niveau | © 2026 Op Niveau · Verkeer op Niveauop-niveau.nlPrivacyAlle tekeningen: eigen werk · regels: RVV 1990
 MORFOLOGIK_RULE_NL_NL | Terugtypen | Terugtypen met één hand
+MORFOLOGIK_RULE_NL_NL | Topo-overhoring | Topo-overhoring oefenen
 MORFOLOGIK_RULE_NL_NL | controls | " playsinline controls
 MORFOLOGIK_RULE_NL_NL | dyslexiemodus | 7. Voorlezen en dyslexiemodus
 MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Elke vraag kan worden voorgelezen. Met de dyslexiemodus gebeurt dat vanzelf, ook bij de uitleg. Er komt meer ruimte tussen letters, woorden en regels, en bij he
@@ -29,10 +30,12 @@ STRAAT_HL | voorrangsweg | Haaientanden en voorrangsweg
 STRAAT_HL | voorrangsweg | Haaientanden gaan voor de regel rechts gaat voor. Ook als het verkeer op de voorrangsweg afslaat.
 STRAAT_HL | voorrangsweg | Je laat het verkeer op de voorrangsweg gaan
 STRAAT_HL | voorrangsweg | Klopt. Met haaientanden laat je iedereen op de voorrangsweg voorgaan, van links en van rechts.
+STRAAT_HL | voorrangsweg | Klopt. Met haaientanden laat je iedereen op de voorrangsweg voorgaan. Dat geldt voor verkeer van links en van rechts.
 STRAAT_HL | voorrangsweg | Klopt. Wie op de voorrangsweg rijdt, gaat voor op de zijweg. Rechtdoor of afslaand.
 STRAAT_HL | voorrangsweg | Linksaf op de voorrangsweg
 STRAAT_HL | voorrangsweg | Linksaf op de voorrangsweg.
 STRAAT_HL | voorrangsweg | Op de voorrangsweg mag je ook bij het afslaan voorgaan op verkeer van de zijweg.
+STRAAT_HL | voorrangsweg | Wie op de voorrangsweg rijdt, gaat voor. Bij haaientanden verleen je voorrang
 ZN | z'n | Je mag met z'n tweeën naast elkaar fietsen, als je anderen niet hindert. Met drie naast elkaar mag niet.
 ZN | z'n | Je vrienden willen met z'n vieren naast elkaar fietsen. Wat kun je doen?
 ZN | z'n | Met z'n drieën naast elkaar fietsen

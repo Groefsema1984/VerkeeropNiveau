@@ -66,7 +66,7 @@ const BORDEN = {
   'let-op-bocht': ['Gevaarlijke bocht', 'waarschuwing', bordDriehoek(PICTO.bocht())],
   'let-op-drempel': ['Drempel of verkeersdrempel', 'waarschuwing', bordDriehoek(PICTO.drempel())],
   'let-op-versmalling': ['De weg wordt smaller', 'waarschuwing', bordDriehoek(PICTO.versmalling())],
-  'erf': ['Woonerf: stapvoets rijden, kinderen mogen op straat spelen', 'aanwijzing', `<rect x="2" y="18" width="96" height="64" rx="5" fill="#fff"/><rect x="5" y="21" width="90" height="58" rx="4" fill="${BLAUW}"/><path d="M14 56 L28 44 L42 56 L42 70 L14 70 Z" fill="#fff"/><g transform="translate(36 22) scale(.5)">${wit(PICTO.kinderen())}</g><g transform="translate(58 34) scale(.42)">${wit(PICTO.auto())}</g><rect x="10" y="71" width="80" height="3" fill="#fff"/>`],
+  'erf': ['Woonerf', 'aanwijzing', `<rect x="2" y="18" width="96" height="64" rx="5" fill="#fff"/><rect x="5" y="21" width="90" height="58" rx="4" fill="${BLAUW}"/><path d="M14 56 L28 44 L42 56 L42 70 L14 70 Z" fill="#fff"/><g transform="translate(36 22) scale(.5)">${wit(PICTO.kinderen())}</g><g transform="translate(58 34) scale(.42)">${wit(PICTO.auto())}</g><rect x="10" y="71" width="80" height="3" fill="#fff"/>`],
   'einde-erf': ['Einde woonerf', 'aanwijzing', `<rect x="2" y="18" width="96" height="64" rx="5" fill="#fff"/><rect x="5" y="21" width="90" height="58" rx="4" fill="${BLAUW}"/><path d="M14 56 L28 44 L42 56 L42 70 L14 70 Z" fill="#fff"/><g transform="translate(36 22) scale(.5)">${wit(PICTO.kinderen())}</g><g transform="translate(58 34) scale(.42)">${wit(PICTO.auto())}</g><path d="M8 76 L92 24" stroke="${ROOD}" stroke-width="7"/>`],
   'bebouwde-kom': ['Begin bebouwde kom (hier geldt 50 km per uur, tenzij anders aangegeven)', 'aanwijzing', `<rect x="2" y="26" width="96" height="48" rx="5" fill="#fff"/><rect x="5" y="29" width="90" height="42" rx="4" fill="${BLAUW}"/><text x="50" y="57" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="20" fill="#fff">Velstad</text>`],
   'einde-bebouwde-kom': ['Einde bebouwde kom', 'aanwijzing', `<rect x="2" y="26" width="96" height="48" rx="5" fill="#fff"/><rect x="5" y="29" width="90" height="42" rx="4" fill="${BLAUW}"/><text x="50" y="57" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="20" fill="#fff">Velstad</text><path d="M8 72 L92 28" stroke="${ROOD}" stroke-width="6"/>`],
@@ -79,6 +79,7 @@ const BORDEN = {
 if (typeof RVV !== "undefined") for (const k in RVV) if (BORDEN[k]) BORDEN[k][2] = RVV[k];
 // Het echte bord toont de naam van een plaats (hier Helmond). Uitleg erbij, zodat kinderen niet denken dat het om die ene plaats gaat.
 BORDEN["bebouwde-kom"][3] = "Op het bord staat de naam van de plaats. Hier is dat Helmond, maar elke plaats heeft zo'n bord met de eigen naam.";
+BORDEN.erf[3] = "In een woonerf rijdt iedereen stapvoets. Kinderen mogen er op straat spelen.";
 BORDEN["einde-bebouwde-kom"][3] = "De rode streep door de plaatsnaam betekent: je gaat die plaats uit. Hier is dat Helmond.";
 const BORDSOORT = { verbod: 'Verbodsbord', gebod: 'Gebodsbord', waarschuwing: 'Waarschuwingsbord', voorrang: 'Voorrangsbord', aanwijzing: 'Aanwijzingsbord', parkeren: 'Parkeerbord', snelheid: 'Snelheidsbord' };
 function bordSvg(id, grootte) {

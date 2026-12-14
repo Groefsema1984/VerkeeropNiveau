@@ -1,0 +1,4 @@
+/* Verkeer: alleen wat de gedeelde uitlegstijl (site.css + voorpagina.css, gelijk aan Geschiedenis) niet heeft. */
+.verhaal .duo{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:700px){.verhaal .duo{grid-template-columns:1fr}}
+.verhaal .duo figure{margin:0 0 1rem}
