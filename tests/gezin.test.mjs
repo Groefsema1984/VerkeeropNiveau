@@ -74,7 +74,8 @@ ok((await page.textContent('#gzMelding')).includes('klopt niet'), 'verkeerde cod
   await p2.waitForFunction(() => document.body.dataset.scherm === 'home');
   ok(await p2.evaluate(() => stap('1L1-a') === 2 && S.pt === 40 && !S.pin), 'tweede apparaat: zelfde voortgang (zonder pincode)');
   await p2.evaluate(() => { noteer('1L1-c', true); bewaar(); return sync(); });
-  await page.evaluate(() => sync());
+  await page.evaluate(() => { document.querySelector('#app').insertAdjacentHTML('beforeend', '<i id="oudmerk"></i>'); return sync(); });
+  ok(await page.evaluate(() => SCHERM === 'home' && !document.querySelector('#oudmerk')), 'startscherm opnieuw getekend na binnengekomen voortgang');
   ok(await page.evaluate(() => stap('1L1-c') === 1 && stap('1L1-a') === 2 && S.pin === '1234'), 'eerste apparaat haalt de nieuwe voortgang op');
   await ctx2.close();
 
