@@ -399,5 +399,89 @@ const STEMDUUR = {
  "Zonder haaientanden geldt rechts gaat voor.": {
   "bestand": "z72.mp3",
   "duur": 2.66
+ },
+ "Let op de fietser.": {
+  "bestand": "z100.mp3",
+  "duur": 1.7
+ },
+ "Hier is geen zebrapad. Fietser A komt eraan.": {
+  "bestand": "z101.mp3",
+  "duur": 4.06
+ },
+ "A: de fietser. Of B: het kind?": {
+  "bestand": "z102.mp3",
+  "duur": 3.05
+ },
+ "Een fietser maakt bijna geen geluid.": {
+  "bestand": "z103.mp3",
+  "duur": 2.5
+ },
+ "Kijk dus goed, en wacht tot de weg vrij is.": {
+  "bestand": "z104.mp3",
+  "duur": 3.1
+ },
+ "Ziet de chauffeur je?": {
+  "bestand": "z105.mp3",
+  "duur": 1.54
+ },
+ "Vrachtwagen A komt eraan.": {
+  "bestand": "z106.mp3",
+  "duur": 2.02
+ },
+ "A: de vrachtwagen. Of B: het kind?": {
+  "bestand": "z107.mp3",
+  "duur": 4.18
+ },
+ "Maar een chauffeur zit hoog en ziet een kind niet goed.": {
+  "bestand": "z108.mp3",
+  "duur": 3.29
+ },
+ "Kijk hem aan, en loop pas als hij echt stilstaat.": {
+  "bestand": "z109.mp3",
+  "duur": 3.29
+ },
+ "Een vrachtwagen van rechts.": {
+  "bestand": "z110.mp3",
+  "duur": 1.97
+ },
+ "Fietser A en vrachtwagen B komen tegelijk aan.": {
+  "bestand": "z111.mp3",
+  "duur": 3.53
+ },
+ "A: de fietser. Of B: de vrachtwagen?": {
+  "bestand": "z112.mp3",
+  "duur": 4.73
+ },
+ "De vrachtwagen gaat eerst.": {
+  "bestand": "z113.mp3",
+  "duur": 2.06
+ },
+ "Hij komt van rechts, en rechts gaat voor.": {
+  "bestand": "z114.mp3",
+  "duur": 2.33
+ },
+ "Wacht met ruim afstand. Een vrachtwagen is lang.": {
+  "bestand": "z115.mp3",
+  "duur": 4.1
+ },
+ "Linksaf op de voorrangsweg.": {
+  "bestand": "z116.mp3",
+  "duur": 2.14
+ },
+ "Auto A gaat linksaf.": {
+  "bestand": "z117.mp3",
+  "duur": 2.38
+ },
+ "Fietser B komt van rechts.": {
+  "bestand": "z118.mp3",
+  "duur": 2.14
+ },
+ "Voor fietser B liggen haaientanden.": {
+  "bestand": "z119.mp3",
+  "duur": 2.3
+ },
+ "Dan wacht hij, ook als de auto afslaat.": {
+  "bestand": "z120.mp3",
+  "duur": 2.98
  }
 };

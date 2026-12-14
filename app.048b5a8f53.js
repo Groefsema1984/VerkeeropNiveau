@@ -1,4 +1,4 @@
-const BOUW = '2bfca6ec9a';
+const BOUW = '048b5a8f53';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -960,6 +960,96 @@ const FILMS = {
       { t: 'volg', v: 'Zet in de goede volgorde: oversteken op het zebrapad.', o: ['Stop bij de stoeprand', 'Kijk of de auto stopt', 'Steek recht over'], u: 'Eerst stoppen, dan kijken, dan recht oversteken.' },
     ],
   },
+  'oversteken-fiets': {
+    ld: '1L2', les: 'Oversteken', groep: 'Groep 3 – 4',
+    titel: 'Let op de fietser', ondertitel: 'Kijk goed. Wie gaat als eerste?',
+    kruis: { soort: 'gelijk' },
+    wie: [{ l: 'A', soort: 'fiets', kleur: '#2F6FB3', van: 'z', naar: 'rd', stop: 258 }, { l: 'B', soort: 'voetganger', kleur: '#E0322F', van: 'o', naar: 'rd', stop: 214, x: 83 }],
+    volgorde: ['A', 'B'], goed: 'A', // geen zebrapad: het kind wacht tot de fietser voorbij is
+    intro: ['Ook een fietser', 'Kind B wil oversteken. Fietser A komt eraan.'],
+    vraag: 'Wie gaat als eerste?', opties: [['A', 'De fietser'], ['B', 'Het kind']],
+    antwoord: 'De fietser gaat eerst', regel: ['Let ook op fietsers.', 'Een fietser is stil en kan snel zijn. Wacht tot de weg vrij is.'],
+    hint: { soort: 'geen' },
+    zeg: {
+      titel: ['Let op de fietser.', 'Kijk goed. Wie gaat als eerste?'],
+      kijk: ['Kind B wil oversteken.', 'Hier is geen zebrapad. Fietser A komt eraan.'],
+      vraag: VRAAG_AB('de fietser', 'het kind'),
+      antwoord: ['De fietser gaat eerst.', 'Een fietser maakt bijna geen geluid.', 'Kijk dus goed, en wacht tot de weg vrij is.'],
+      eind: ['Nu jij! Drie vragen over dit filmpje.'],
+    },
+    na: [
+      { t: 'wn', v: 'In het filmpje wachtte het kind tot de fietser voorbij was.', a: true, u: 'Ja. Er was geen zebrapad. Dus wacht je tot de weg vrij is, ook voor een fietser.' },
+      { t: 'mk', v: 'Waarom zie je een fietser soms te laat?', o: ['Je hoort hem bijna niet', 'Fietsers rijden altijd heel langzaam', 'Fietsers gaan nooit over straat'], a: 0, u: 'Een fietser maakt bijna geen geluid. Daarom kijk je extra goed.' },
+      { t: 'mm', v: 'Op wie let je als je oversteekt? Kies alles wat klopt.', o: ['Auto\'s', 'Fietsers', 'Brommers', 'Vogels in de lucht'], a: [0, 1, 2], u: 'Let op alles wat over de weg rijdt: auto\'s, fietsers en brommers.' },
+    ],
+  },
+  'zebrapad-vrachtwagen': {
+    ld: '1S1', les: 'Zien en gezien worden', groep: 'Groep 3 – 4',
+    titel: 'Ziet de chauffeur je?', ondertitel: 'Kijk goed. Wie mag als eerste?',
+    kruis: { soort: 'gelijk', zebra: ['z'] },
+    wie: [{ l: 'A', soort: 'vrachtwagen', kleur: '#B73A3A', van: 'z', naar: 'rd', stop: 296 }, { l: 'B', soort: 'voetganger', kleur: '#E0322F', van: 'o', naar: 'rd', stop: 214, x: 83 }],
+    volgorde: ['B', 'A'], goed: 'B', // op het zebrapad laat de vrachtwagen de voetganger voorgaan
+    intro: ['Een grote vrachtwagen', 'Vrachtwagen A komt eraan. Kind B wil oversteken op het zebrapad.'],
+    vraag: 'Wie mag als eerste?', opties: [['A', 'De vrachtwagen'], ['B', 'Het kind']],
+    antwoord: 'Het kind gaat eerst', regel: ['Op het zebrapad gaat de voetganger voor.', 'Kijk de chauffeur aan. Loop pas als hij echt stilstaat.'],
+    hint: { soort: 'zebra', arm: 'z' },
+    zeg: {
+      titel: ['Ziet de chauffeur je?', 'Kijk goed. Wie mag als eerste?'],
+      kijk: ['Vrachtwagen A komt eraan.', 'Kind B wil oversteken op het zebrapad.'],
+      vraag: VRAAG_AB('de vrachtwagen', 'het kind'),
+      antwoord: ['Het kind gaat eerst.', 'Maar een chauffeur zit hoog en ziet een kind niet goed.', 'Kijk hem aan, en loop pas als hij echt stilstaat.'],
+      eind: ['Nu jij! Drie vragen over dit filmpje.'],
+    },
+    na: [
+      { t: 'wn', v: 'De chauffeur van een vrachtwagen zit hoog. Een klein kind ziet hij daardoor slecht.', a: true, u: 'Ja. Vlak voor en naast de vrachtwagen ziet hij bijna niets. Blijf daar uit de buurt.' },
+      { t: 'mk', v: 'Hoe weet je dat de chauffeur jou ziet?', o: ['Hij kijkt je aan en staat stil', 'Je hoort de motor van zijn wagen', 'Je ziet de vrachtwagen van ver'], a: 0, u: 'Kijk de chauffeur aan. Staat hij echt stil? Dan pas loop je.' },
+      { t: 'volg', v: 'Zet in de goede volgorde: een vrachtwagen bij het zebrapad.', o: ['Stop bij de stoeprand', 'Kijk de chauffeur aan', 'Wacht tot de vrachtwagen stilstaat', 'Steek recht over'], u: 'Eerst stoppen en de chauffeur aankijken. Staat hij stil? Steek dan recht over.' },
+    ],
+  },
+  'vrachtwagen-rechts': {
+    ld: '4S3', les: 'Grote voertuigen', groep: 'Groep 8',
+    titel: 'Een vrachtwagen van rechts', ondertitel: 'Kijk goed naar het kruispunt. Wie mag als eerste?',
+    kruis: { soort: 'gelijk' },
+    wie: [{ l: 'A', soort: 'fiets', kleur: '#E0322F', van: 'z', naar: 'rd', stop: 206 }, { l: 'B', soort: 'vrachtwagen', kleur: '#B73A3A', van: 'o', naar: 'rd', stop: 234 }],
+    intro: ['Een kruispunt zonder borden', 'Fietser A en vrachtwagen B komen tegelijk aan. Er staan geen borden en geen haaientanden.'],
+    vraag: 'Wie mag als eerste?', opties: [['A', 'De fietser'], ['B', 'De vrachtwagen']],
+    antwoord: 'De vrachtwagen gaat eerst', regel: ['Rechts gaat voor, ook voor een vrachtwagen.', 'Houd ruim afstand. Een vrachtwagen is lang en heeft veel ruimte nodig.'],
+    hint: { soort: 'rechts', van: 'A' },
+    zeg: {
+      titel: ['Een vrachtwagen van rechts.', 'Kijk goed naar het kruispunt. Wie mag als eerste?'],
+      kijk: ['Fietser A en vrachtwagen B komen tegelijk aan.', 'Er staan geen borden en geen haaientanden.'],
+      vraag: VRAAG_AB('de fietser', 'de vrachtwagen'),
+      antwoord: ['De vrachtwagen gaat eerst.', 'Hij komt van rechts, en rechts gaat voor.', 'Wacht met ruim afstand. Een vrachtwagen is lang.'],
+      eind: ['Nu jij! Drie vragen over dit filmpje.'],
+    },
+    na: [
+      { t: 'wn', v: 'In het filmpje kwam de vrachtwagen van rechts, gezien vanuit de fietser.', a: true, u: 'De fietser rijdt naar boven. De vrachtwagen komt van de rechterkant. Rechts gaat voor.' },
+      { t: 'mk', v: 'Waarom wacht je met ruim afstand achter de stopstreep van een kruispunt als er een vrachtwagen komt?', o: ['Hij is lang en draait wijd', 'Hij rijdt altijd heel hard', 'Hij mag over het fietspad'], a: 0, u: 'Een vrachtwagen is lang. In een bocht komt de achterkant dicht langs de stoep.' },
+      { t: 'wn', v: 'Een vrachtwagen gaat altijd voor, omdat hij groot is.', a: false, u: 'Groot of klein maakt niet uit. Hier ging hij voor omdat hij van rechts kwam.' },
+    ],
+  },
+  'voorrangsweg-linksaf': {
+    ld: '4V1', les: 'Voorrang: alles door elkaar', groep: 'Groep 8',
+    titel: 'Linksaf op de voorrangsweg', ondertitel: 'Kijk goed naar de weg. Wie mag als eerste?',
+    kruis: { soort: 'voorrang', hoofd: 'nz' },
+    wie: [{ l: 'A', soort: 'auto', kleur: '#2F6FB3', van: 'z', naar: 'l', stop: 214 }, { l: 'B', soort: 'fiets', kleur: '#E0322F', van: 'o', naar: 'rd', stop: 206 }],
+    intro: ['Kijk goed op de weg', 'Auto A gaat linksaf. Fietser B komt van rechts.'],
+    vraag: 'Wie mag als eerste?', opties: [['A', 'De auto'], ['B', 'De fietser']],
+    antwoord: 'De auto gaat eerst', regel: ['Haaientanden gaan voor rechts.', 'Voor fietser B liggen haaientanden. Dan wacht hij, ook als de auto linksaf gaat.'],
+    hint: { soort: 'haaientanden', arm: 'o' },
+    zeg: {
+      titel: ['Linksaf op de voorrangsweg.', 'Kijk goed naar de weg. Wie mag als eerste?'],
+      kijk: ['Auto A gaat linksaf.', 'Fietser B komt van rechts.'],
+      vraag: VRAAG_AB('de auto', 'de fietser'),
+      antwoord: ['De auto gaat eerst.', 'Voor fietser B liggen haaientanden.', 'Dan wacht hij, ook als de auto afslaat.'],
+      eind: ['Nu jij! Drie vragen over dit filmpje.'],
+    },
+    na: [
+      { t: 'mk', v: 'Fietser B kwam van rechts. Waarom moest hij toch wachten?', o: ['Voor hem lagen haaientanden', 'Auto\'s gaan altijd voor', 'De auto was groter'], a: 0, u: 'Haaientanden gaan voor de regel rechts gaat voor. Ook als het verkeer op de voorrangsweg afslaat.' },
+      { t: 'wn', v: 'Op de voorrangsweg mag je ook bij het afslaan voorgaan op verkeer van de zijweg.', a: true, u: 'Klopt. Wie op de voorrangsweg rijdt, gaat voor op de zijweg. Rechtdoor of afslaand.' },
+      { t: 'in', v: 'Hoe heten de witte driehoeken op de weg die zeggen: voorrang geven?', sub: 'Typ één woord.', a: ['haaientanden', 'haaientand'], getal: false, u: 'Dat zijn haaientanden. Wie ze voor zich heeft, laat het verkeer op de andere weg voorgaan.' },
+    ],
+  },
   'dode-hoek': {
     ld: '3S1', les: 'De dode hoek', groep: 'Groep 7',
     titel: 'De dode hoek', ondertitel: 'Waar wacht je het veiligst?',
@@ -1474,6 +1564,90 @@ const STEMDUUR = {
  "Zonder haaientanden geldt rechts gaat voor.": {
   "bestand": "z72.mp3",
   "duur": 2.66
+ },
+ "Let op de fietser.": {
+  "bestand": "z100.mp3",
+  "duur": 1.7
+ },
+ "Hier is geen zebrapad. Fietser A komt eraan.": {
+  "bestand": "z101.mp3",
+  "duur": 4.06
+ },
+ "A: de fietser. Of B: het kind?": {
+  "bestand": "z102.mp3",
+  "duur": 3.05
+ },
+ "Een fietser maakt bijna geen geluid.": {
+  "bestand": "z103.mp3",
+  "duur": 2.5
+ },
+ "Kijk dus goed, en wacht tot de weg vrij is.": {
+  "bestand": "z104.mp3",
+  "duur": 3.1
+ },
+ "Ziet de chauffeur je?": {
+  "bestand": "z105.mp3",
+  "duur": 1.54
+ },
+ "Vrachtwagen A komt eraan.": {
+  "bestand": "z106.mp3",
+  "duur": 2.02
+ },
+ "A: de vrachtwagen. Of B: het kind?": {
+  "bestand": "z107.mp3",
+  "duur": 4.18
+ },
+ "Maar een chauffeur zit hoog en ziet een kind niet goed.": {
+  "bestand": "z108.mp3",
+  "duur": 3.29
+ },
+ "Kijk hem aan, en loop pas als hij echt stilstaat.": {
+  "bestand": "z109.mp3",
+  "duur": 3.29
+ },
+ "Een vrachtwagen van rechts.": {
+  "bestand": "z110.mp3",
+  "duur": 1.97
+ },
+ "Fietser A en vrachtwagen B komen tegelijk aan.": {
+  "bestand": "z111.mp3",
+  "duur": 3.53
+ },
+ "A: de fietser. Of B: de vrachtwagen?": {
+  "bestand": "z112.mp3",
+  "duur": 4.73
+ },
+ "De vrachtwagen gaat eerst.": {
+  "bestand": "z113.mp3",
+  "duur": 2.06
+ },
+ "Hij komt van rechts, en rechts gaat voor.": {
+  "bestand": "z114.mp3",
+  "duur": 2.33
+ },
+ "Wacht met ruim afstand. Een vrachtwagen is lang.": {
+  "bestand": "z115.mp3",
+  "duur": 4.1
+ },
+ "Linksaf op de voorrangsweg.": {
+  "bestand": "z116.mp3",
+  "duur": 2.14
+ },
+ "Auto A gaat linksaf.": {
+  "bestand": "z117.mp3",
+  "duur": 2.38
+ },
+ "Fietser B komt van rechts.": {
+  "bestand": "z118.mp3",
+  "duur": 2.14
+ },
+ "Voor fietser B liggen haaientanden.": {
+  "bestand": "z119.mp3",
+  "duur": 2.3
+ },
+ "Dan wacht hij, ook als de auto afslaat.": {
+  "bestand": "z120.mp3",
+  "duur": 2.98
  }
 };
 
