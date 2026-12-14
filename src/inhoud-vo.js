@@ -53,7 +53,7 @@ Object.assign(VRAGENLIJST, {
   ],
   '6M2': [
     ['a', 'Waar rijdt een snorfiets?', ['Op het fietspad', 'Altijd op de rijbaan', 'Op de stoep'], 'Een snorfiets hoort op het fietspad, net als een fiets (tenzij een bord het verbiedt).'],
-    ['b', 'Waar rijdt een bromfiets binnen de bebouwde kom als er alleen een fietspad is (rond blauw bord met alleen een fiets)?', ['Op de rijbaan', 'Op het fietspad', 'Op de stoep'], 'Een bromfiets mag niet op een gewoon verplicht fietspad. Alleen als er een brommer op het bord staat.', { bord: 'fietspad' }],
+    ['b', 'Binnen de bebouwde kom is er alleen een fietspad. Op het ronde blauwe bord staat alleen een fiets. Waar rijdt een bromfiets?', ['Op de rijbaan', 'Op het fietspad', 'Op de stoep'], 'Een bromfiets mag niet op een gewoon verplicht fietspad. Alleen als er een brommer op het bord staat.', { bord: 'fietspad' }],
     ['c', 'Er staat dit bord. Waar rijdt de bromfiets?', ['Op het fiets- en bromfietspad', 'Op de rijbaan', 'Hij mag hier niet komen'], 'Dit bord zegt: fietsers en bromfietsers moeten hier het fietspad gebruiken.', { bord: 'fiets-bromfietspad' }],
     ['d', 'Hoe hard mag een bromfiets binnen de bebouwde kom op de rijbaan?', ['45 km per uur', '30 km per uur', '50 km per uur'], 'Op de rijbaan binnen de bebouwde kom mag een bromfiets 45.'],
     ['e', 'Hoe hard mag een bromfiets binnen de bebouwde kom op het fiets- en bromfietspad?', ['30 km per uur', '45 km per uur', '25 km per uur'], 'Op het fiets- en bromfietspad binnen de bebouwde kom is het maximaal 30, vanwege de fietsers.'],

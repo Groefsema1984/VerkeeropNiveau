@@ -47,7 +47,7 @@ const GEVAAR = {
   '2B2': [
     { k: 'g1', v: 'Zie jij het gevaar? Jij hebt groen en fietst rechtdoor.', hint: 'Wie heeft ook groen, en gaat er voor jou langs?',
       beeld: { kruis: { soort: 'gelijk', lichten: { z: 'groen', n: 'groen', w: 'rood', o: 'rood' }, wie: [{ soort: 'fiets', van: 'z', naar: 'rd', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', van: 'n', naar: 'l', kleur: '#6544B8' }, { l: 'B', soort: 'auto', van: 'w', naar: 'rd', kleur: '#127F76' }, { l: 'C', soort: 'voetganger', van: 'o' }] } },
-      a: 'A', u: 'Auto A heeft ook groen en slaat linksaf. Hij moet jou voor laten gaan, maar kijk of hij dat echt doet. Auto B wacht voor het rode licht.' },
+      a: 'A', u: 'Auto A heeft ook groen en slaat linksaf. Hij moet jou voor laten gaan. Kijk wel of hij dat echt doet. Auto B wacht voor het rode licht.' },
   ],
   '2S1': [
     { k: 'g1', v: 'Zie jij het gevaar? De bus staat bij de halte.', hint: 'Wie kan er vlak voor de bus de weg op lopen?',

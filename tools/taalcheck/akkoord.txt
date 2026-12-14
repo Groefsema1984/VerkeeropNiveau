@@ -29,10 +29,12 @@ STRAAT_HL | voorrangsweg | Haaientanden en voorrangsweg
 STRAAT_HL | voorrangsweg | Haaientanden gaan voor de regel rechts gaat voor. Ook als het verkeer op de voorrangsweg afslaat.
 STRAAT_HL | voorrangsweg | Je laat het verkeer op de voorrangsweg gaan
 STRAAT_HL | voorrangsweg | Klopt. Met haaientanden laat je iedereen op de voorrangsweg voorgaan, van links en van rechts.
+STRAAT_HL | voorrangsweg | Klopt. Met haaientanden laat je iedereen op de voorrangsweg voorgaan. Dat geldt voor verkeer van links en van rechts.
 STRAAT_HL | voorrangsweg | Klopt. Wie op de voorrangsweg rijdt, gaat voor op de zijweg. Rechtdoor of afslaand.
 STRAAT_HL | voorrangsweg | Linksaf op de voorrangsweg
 STRAAT_HL | voorrangsweg | Linksaf op de voorrangsweg.
 STRAAT_HL | voorrangsweg | Op de voorrangsweg mag je ook bij het afslaan voorgaan op verkeer van de zijweg.
+STRAAT_HL | voorrangsweg | Wie op de voorrangsweg rijdt, gaat voor. Bij haaientanden verleen je voorrang
 ZN | z'n | Je mag met z'n tweeën naast elkaar fietsen, als je anderen niet hindert. Met drie naast elkaar mag niet.
 ZN | z'n | Je vrienden willen met z'n vieren naast elkaar fietsen. Wat kun je doen?
 ZN | z'n | Met z'n drieën naast elkaar fietsen

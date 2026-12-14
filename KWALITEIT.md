@@ -36,6 +36,8 @@ Loop deze lijst na voordat een vraag in de app komt. Dat geldt voor Claude en vo
 | 5-6 | groep 7-8 | hooguit 15 woorden | vaktermen met uitleg |
 | 7-12 | vo | hooguit 20 woorden | vaktaal van het vak |
 
+In Verkeer bewaakt `node tools/leesnorm.js` dit per zin in vraag, uitleg en les (Verkeer-niveau 1 = groep 3-4, 2 = groep 5-6, 3-4 = groep 7-8, 5-6 = klas en brommer). De check draait in `npm test` en dus in de automatische controle.
+
 Leesteksten mogen langer zijn. De vraag zelf moet kort en eenduidig blijven, zodat het kind de stof oefent en niet het lezen van de vraag.
 
 ## 4. Vaste termen

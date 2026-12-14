@@ -3,7 +3,7 @@
    antwoorden en volgorde. Zelfde opbouw als VARIA (zie inhoud-varia.js). Feiten: RVV 1990, ProRail, VVN. */
 const GROEP8 = {
   '4F1': [
-    { k: 'z1', t: 'wn', v: 'Een fietstunnel of een kruispunt met verkeerslichten is vaak veiliger dan een druk kruispunt zonder lichten.', a: true, u: 'Bij lichten of in een tunnel hoef je niet zelf een gat in het verkeer te zoeken. Dat is veiliger, ook als het iets omfietsen is.' },
+    { k: 'z1', t: 'wn', v: 'Een fietstunnel of kruispunt met verkeerslichten is vaak veiliger dan een druk kruispunt zonder lichten.', a: true, u: 'Bij lichten of in een tunnel zoek je zelf geen gat in het verkeer. Dat is veiliger, ook als het iets omfietsen is.' },
     { k: 'z2', t: 'in', v: 'Je fietst in het donker naar school. Wat moet er voor en achter op je fiets aan?', sub: 'Typ één woord.', a: ['licht', 'lampen', 'lampjes', 'verlichting', 'je licht', 'fietslampen', 'de lampen'], getal: false, u: 'Je licht moet aan: voor een witte of gele lamp, achter een rode.' },
     { k: 'z3', t: 'mm', v: 'Je fietst met een vriend naar school. Wat mag? Kies alles wat klopt.', o: ['Met zijn tweeën naast elkaar fietsen', 'Even stoppen op een veilige plek', 'Met zijn drieën naast elkaar fietsen', 'Bellen met je telefoon in je hand'], a: [0, 1], u: 'Met twee naast elkaar mag, met drie niet. Een telefoon in je hand op de fiets is verboden.' },
     { k: 'z4', t: 'wn', v: 'In de spits is het drukker. Dan is het slim om iets eerder weg te gaan.', a: true, u: 'Met wat extra tijd hoef je niet te haasten. Wie haast heeft, neemt meer risico.' },

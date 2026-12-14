@@ -11,19 +11,19 @@ function bordVragen(ld) {
     const zelfde = lijst.filter(x => x !== b && BORDEN[x][1] === soort), rest = Object.keys(BORDEN).filter(x => x !== b && !zelfde.includes(x) && BORDEN[x][0] !== naam);
     const pak = (pool, n) => { pool = pool.slice(); const u = []; while (u.length < n && pool.length) u.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]); return u; };
     let fout = pak(zelfde, 2); if (fout.length < 2) fout = fout.concat(pak(rest.filter(x => BORDEN[x][1] === soort), 2 - fout.length)); if (fout.length < 2) fout = fout.concat(pak(rest, 2 - fout.length));
-    const kl = t => t.charAt(0).toLowerCase() + t.slice(1), extra = BORDEN[b][3] ? ' ' + BORDEN[b][3] : '', uitleg = 'Dit is een ' + BORDSOORT[soort].toLowerCase() + ': ' + kl(naam) + '.' + extra;
+    const kl = t => t.charAt(0).toLowerCase() + t.slice(1), extra = BORDEN[b][3] ? ' ' + BORDEN[b][3] : '', uitleg = 'Dit is een ' + BORDSOORT[soort].toLowerCase() + '. Het betekent: ' + kl(naam) + '.' + extra;
     // Kwaliteitsslag stap 3 (minder meerkeuze): bij de helft van de borden wordt "Wat betekent dit bord?" een waar/niet waar-vraag.
     // Bij "niet waar" staat de betekenis van een bord dat erop lijkt (zelfde soort) in de zin.
     if ((lijst.indexOf(b) % 2 === 1 || lijst.indexOf(b) % 8 === 4)) { const echt = rnd() < .5; uit.push({ id: ld.id + '-b-' + b, ld: ld.id, t: 'wn', v: 'Dit bord betekent: ' + kl(echt ? naam : BORDEN[fout[0]][0]) + '.', beeld: { bord: b }, o: ['Waar', 'Niet waar'], a: echt ? 0 : 1, u: (echt ? '' : 'Niet waar. ') + uitleg, bordId: b }); }
     else uit.push({ id: ld.id + '-b-' + b, ld: ld.id, t: 'mk', v: 'Wat betekent dit bord?', beeld: { bord: b }, o: [naam].concat(fout.map(x => BORDEN[x][0])), a: 0, u: uitleg, bordId: b });
-    uit.push({ id: ld.id + '-w-' + b, ld: ld.id, t: 'mk', v: 'Welk bord betekent: ' + naam.charAt(0).toLowerCase() + naam.slice(1) + '?', o: ['bord:' + b].concat(fout.map(x => 'bord:' + x)), a: 0, u: 'Dit is het goede bord: ' + naam.charAt(0).toLowerCase() + naam.slice(1) + '. Let op de vorm en de kleur.' + extra, bordId: b });
+    uit.push({ id: ld.id + '-w-' + b, ld: ld.id, t: 'mk', v: 'Welk bord betekent: ' + naam.charAt(0).toLowerCase() + naam.slice(1) + '?', o: ['bord:' + b].concat(fout.map(x => 'bord:' + x)), a: 0, u: 'Dit is het goede bord. Het betekent: ' + naam.charAt(0).toLowerCase() + naam.slice(1) + '. Let op de vorm en de kleur.' + extra, bordId: b });
   }
   // soorten borden herkennen aan vorm en kleur: "Welke borden …? Kies ze allemaal." (meer goede antwoorden)
   // Alleen soorten met een duidelijke vorm en kleur; snelheids- en parkeerborden en het voetpadbord doen niet mee.
   const SOORTVRAAG = {
     verbod: ['Welke borden zeggen wat niet mag? Kies ze allemaal.', 'Een verbodsbord is rond en heeft rood. Het zegt wat niet mag.'],
     gebod: ['Welke borden zeggen wat je moet doen? Kies ze allemaal.', 'Een gebodsbord is rond en blauw. Het zegt wat je moet doen.'],
-    waarschuwing: ['Welke borden waarschuwen je? Kies ze allemaal.', 'Een waarschuwingsbord is een driehoek met een rode rand. Het zegt: let op!'],
+    waarschuwing: ['Welke borden waarschuwen je? Kies ze allemaal.', 'Een waarschuwingsbord is een driehoek met rode rand. Het zegt: let op!'],
   };
   const mee = b => BORDEN[b] && SOORTVRAAG[BORDEN[b][1]] && b !== 'voetpad';
   for (const soort of Object.keys(SOORTVRAAG)) {

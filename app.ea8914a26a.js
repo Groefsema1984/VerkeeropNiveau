@@ -1,4 +1,4 @@
-const BOUW = 'b9d0f33840';
+const BOUW = 'ea8914a26a';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -289,7 +289,7 @@ const BORDEN = {
   'let-op-bocht': ['Gevaarlijke bocht', 'waarschuwing', bordDriehoek(PICTO.bocht())],
   'let-op-drempel': ['Drempel of verkeersdrempel', 'waarschuwing', bordDriehoek(PICTO.drempel())],
   'let-op-versmalling': ['De weg wordt smaller', 'waarschuwing', bordDriehoek(PICTO.versmalling())],
-  'erf': ['Woonerf: stapvoets rijden, kinderen mogen op straat spelen', 'aanwijzing', `<rect x="2" y="18" width="96" height="64" rx="5" fill="#fff"/><rect x="5" y="21" width="90" height="58" rx="4" fill="${BLAUW}"/><path d="M14 56 L28 44 L42 56 L42 70 L14 70 Z" fill="#fff"/><g transform="translate(36 22) scale(.5)">${wit(PICTO.kinderen())}</g><g transform="translate(58 34) scale(.42)">${wit(PICTO.auto())}</g><rect x="10" y="71" width="80" height="3" fill="#fff"/>`],
+  'erf': ['Woonerf', 'aanwijzing', `<rect x="2" y="18" width="96" height="64" rx="5" fill="#fff"/><rect x="5" y="21" width="90" height="58" rx="4" fill="${BLAUW}"/><path d="M14 56 L28 44 L42 56 L42 70 L14 70 Z" fill="#fff"/><g transform="translate(36 22) scale(.5)">${wit(PICTO.kinderen())}</g><g transform="translate(58 34) scale(.42)">${wit(PICTO.auto())}</g><rect x="10" y="71" width="80" height="3" fill="#fff"/>`],
   'einde-erf': ['Einde woonerf', 'aanwijzing', `<rect x="2" y="18" width="96" height="64" rx="5" fill="#fff"/><rect x="5" y="21" width="90" height="58" rx="4" fill="${BLAUW}"/><path d="M14 56 L28 44 L42 56 L42 70 L14 70 Z" fill="#fff"/><g transform="translate(36 22) scale(.5)">${wit(PICTO.kinderen())}</g><g transform="translate(58 34) scale(.42)">${wit(PICTO.auto())}</g><path d="M8 76 L92 24" stroke="${ROOD}" stroke-width="7"/>`],
   'bebouwde-kom': ['Begin bebouwde kom (hier geldt 50 km per uur, tenzij anders aangegeven)', 'aanwijzing', `<rect x="2" y="26" width="96" height="48" rx="5" fill="#fff"/><rect x="5" y="29" width="90" height="42" rx="4" fill="${BLAUW}"/><text x="50" y="57" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="20" fill="#fff">Velstad</text>`],
   'einde-bebouwde-kom': ['Einde bebouwde kom', 'aanwijzing', `<rect x="2" y="26" width="96" height="48" rx="5" fill="#fff"/><rect x="5" y="29" width="90" height="42" rx="4" fill="${BLAUW}"/><text x="50" y="57" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="20" fill="#fff">Velstad</text><path d="M8 72 L92 28" stroke="${ROOD}" stroke-width="6"/>`],
@@ -302,6 +302,7 @@ const BORDEN = {
 if (typeof RVV !== "undefined") for (const k in RVV) if (BORDEN[k]) BORDEN[k][2] = RVV[k];
 // Het echte bord toont de naam van een plaats (hier Helmond). Uitleg erbij, zodat kinderen niet denken dat het om die ene plaats gaat.
 BORDEN["bebouwde-kom"][3] = "Op het bord staat de naam van de plaats. Hier is dat Helmond, maar elke plaats heeft zo'n bord met de eigen naam.";
+BORDEN.erf[3] = "In een woonerf rijdt iedereen stapvoets. Kinderen mogen er op straat spelen.";
 BORDEN["einde-bebouwde-kom"][3] = "De rode streep door de plaatsnaam betekent: je gaat die plaats uit. Hier is dat Helmond.";
 const BORDSOORT = { verbod: 'Verbodsbord', gebod: 'Gebodsbord', waarschuwing: 'Waarschuwingsbord', voorrang: 'Voorrangsbord', aanwijzing: 'Aanwijzingsbord', parkeren: 'Parkeerbord', snelheid: 'Snelheidsbord' };
 function bordSvg(id, grootte) {
@@ -597,14 +598,14 @@ function voorrangVolgorde(k) {
   return { volgorde: volg, paren };
 }
 const REDEN = {
-  uitrit: 'wie uit een uitrit komt, laat al het andere verkeer voorgaan',
-  onverhard: 'wie van een onverharde weg komt, laat het verkeer op de verharde weg voorgaan',
-  rotonde: 'op deze rotonde staan haaientanden: wie al op de rotonde rijdt, gaat voor',
-  'rotonde-rechts': 'deze rotonde heeft geen haaientanden; dan geldt gewoon: verkeer van rechts gaat voor',
-  hoofdweg: 'wie op de voorrangsweg rijdt, gaat voor; bij de haaientanden moet je voorrang verlenen',
-  tram: 'de tram gaat voor',
-  afslaan: 'afslaand verkeer laat tegemoetkomend verkeer dat rechtdoor gaat voor',
-  rechts: 'verkeer van rechts gaat voor',
+  uitrit: 'Wie uit een uitrit komt, laat al het andere verkeer voorgaan',
+  onverhard: 'Wie van een onverharde weg komt, laat de verharde weg voorgaan',
+  rotonde: 'Op deze rotonde staan haaientanden. Wie al op de rotonde rijdt, gaat voor',
+  'rotonde-rechts': 'Deze rotonde heeft geen haaientanden. Dan gaat verkeer van rechts voor',
+  hoofdweg: 'Wie op de voorrangsweg rijdt, gaat voor. Bij haaientanden verleen je voorrang',
+  tram: 'De tram gaat voor',
+  afslaan: 'Afslaand verkeer laat tegemoetkomend verkeer dat rechtdoor gaat voor',
+  rechts: 'Verkeer van rechts gaat voor',
 };
 function wieNaam(w) { return w.l + ' (' + (SOORTNAAM[w.soort] || w.soort) + ')'; }
 function voorrangUitleg(k, res) {
@@ -612,8 +613,8 @@ function voorrangUitleg(k, res) {
   const zinnen = [];
   for (let i = 0; i < st.length - 1; i++) {
     const a = st[i], b = st[i + 1]; const p = res.paren.find(([win, ver]) => win === a && ver === b);
-    if (p) zinnen.push(a.l + ' gaat voor ' + b.l + ': ' + REDEN[p[2]] + '.');
-    else { const q = res.paren.find(([win, ver]) => ver === b && st.indexOf(win) <= i); if (q) zinnen.push(q[0].l + ' gaat voor ' + b.l + ': ' + REDEN[q[2]] + '.'); }
+    if (p) zinnen.push(a.l + ' gaat voor ' + b.l + '. ' + REDEN[p[2]] + '.');
+    else { const q = res.paren.find(([win, ver]) => ver === b && st.indexOf(win) <= i); if (q) zinnen.push(q[0].l + ' gaat voor ' + b.l + '. ' + REDEN[q[2]] + '.'); }
   }
   return zinnen.join(' ');
 }
@@ -678,7 +679,7 @@ function maakVoorrangVragen(opties) {
     const wieTekst = k.wie.map(w => w.l + ' ' + (SOORTNAAM[w.soort] || w.soort).replace(/^de /, '') + (w.opRotonde ? ' rijdt al op de rotonde' : ' gaat ' + NAARNAAM[w.naar])).join(', ');
     // afwisseling: meerkeuze (alleen bij drie of meer), tik op wie eerst mag, of zet ze in de goede volgorde
     const variant = uit.length % 3, labels = k.wie.map(w => w.l).sort(), eerste = res.volgorde[0];
-    const uitleg = voorrangUitleg(k, res) || (k.soort === 'rotonde' ? eerste.l + ' gaat voor: ' + REDEN[k.haaientanden === false ? 'rotonde-rechts' : 'rotonde'] + '.' : '');
+    const uitleg = voorrangUitleg(k, res) || (k.soort === 'rotonde' ? eerste.l + ' gaat voor. ' + REDEN[k.haaientanden === false ? 'rotonde-rechts' : 'rotonde'] + '.' : '');
     const basis = { id, ld, sub: wieTekst + '.', beeld: { kruis: k }, u: uitleg };
     if (k.soort === 'rotonde') {
       if (variant === 1) uit.push(Object.assign(basis, { t: 'klik', v: 'Wie mag als eerste? Tik erop.', wat: 'wie als eerste mag', o: labels, a: labels.indexOf(eerste.l) }));
@@ -782,7 +783,7 @@ const FILMS = {
     },
     na: [
       { t: 'mk', v: 'Auto B kwam van rechts. Waarom moest auto B toch wachten?', o: ['Voor auto B lagen haaientanden', 'Fietsers gaan altijd voor', 'Auto B reed te hard'], a: 0, u: 'Haaientanden gaan voor de regel rechts gaat voor. Wie haaientanden heeft, laat iedereen voorgaan.' },
-      { t: 'wn', v: 'Liggen er haaientanden voor jou? Dan geldt rechts gaat voor niet.', a: true, u: 'Klopt. Met haaientanden laat je iedereen op de voorrangsweg voorgaan, van links en van rechts.' },
+      { t: 'wn', v: 'Liggen er haaientanden voor jou? Dan geldt rechts gaat voor niet.', a: true, u: 'Klopt. Met haaientanden laat je iedereen op de voorrangsweg voorgaan. Dat geldt voor verkeer van links en van rechts.' },
       { t: 'volg', v: 'Er liggen haaientanden voor jou. Zet in de goede volgorde.', o: ['Je remt af', 'Je kijkt links en rechts', 'Je laat het verkeer op de voorrangsweg gaan', 'Je rijdt verder als de weg vrij is'], u: 'Eerst afremmen en kijken. Dan laat je het verkeer gaan. Is de weg vrij? Dan rijd je verder.' },
     ],
   },
@@ -872,7 +873,7 @@ const FILMS = {
     },
     na: [
       { t: 'mk', v: 'Auto B kwam van rechts. Waarom moest auto B toch wachten?', o: ['Auto B had rood licht', 'Fietsers gaan altijd voor', 'Auto B reed te hard'], a: 0, u: 'Verkeerslichten gaan voor de regel rechts gaat voor.' },
-      { t: 'wn', v: 'Doen de verkeerslichten het niet? Dan kijk je naar de borden en de haaientanden.', a: true, u: 'Klopt. Zijn er ook geen borden of haaientanden, dan gaat verkeer van rechts voor.' },
+      { t: 'wn', v: 'Doen de verkeerslichten het niet? Dan kijk je naar de borden en de haaientanden.', a: true, u: 'Klopt. Zijn er ook geen borden of haaientanden? Dan gaat verkeer van rechts voor.' },
       { t: 'volg', v: 'Wat gaat voor? Zet ze van belangrijkst naar minst belangrijk.', o: ['Een agent die het verkeer regelt', 'Verkeerslichten', 'Borden en haaientanden', 'Rechts gaat voor'], u: 'Eerst de agent, dan de lichten, dan borden en haaientanden. Is er niets van dat alles? Dan gaat rechts voor.' },
     ],
   },
@@ -938,9 +939,9 @@ const FILMS = {
       eind: ['Nu jij! Drie vragen over dit filmpje.'],
     },
     na: [
-      { t: 'mk', v: 'Hoe steek je de straat over?', o: ['Recht over, in één keer', 'Schuin over de weg', 'Rennend tussen auto\'s door'], a: 0, u: 'Steek recht over. Dan ben je zo snel mogelijk aan de overkant.' },
-      { t: 'wn', v: 'In het filmpje wachtte het kind tot de auto voorbij was.', a: true, u: 'Ja. Er was geen zebrapad. Dus wacht je tot de weg vrij is.' },
-      { t: 'volg', v: 'Zet in de goede volgorde: zo kijk je voor je oversteekt.', o: ['Kijk naar links', 'Kijk naar rechts', 'Kijk weer naar links'], u: 'Links, rechts en weer links. Dan weet je zeker dat de weg vrij is.' },
+      { t: 'mk', v: 'Hoe steek je de straat over?', o: ['Recht over, in één keer', 'Schuin over de weg', 'Rennend tussen auto\'s door'], a: 0, u: 'Steek recht over. Dan ben je snel aan de overkant.' },
+      { t: 'wn', v: 'Het kind wachtte tot de auto voorbij was.', a: true, u: 'Ja. Er was geen zebrapad. Dus wacht je tot de weg vrij is.' },
+      { t: 'volg', v: 'Zet in de goede volgorde. Zo kijk je voor je oversteekt.', o: ['Kijk naar links', 'Kijk naar rechts', 'Kijk weer naar links'], u: 'Links, rechts en weer links. Dan weet je zeker: de weg is vrij.' },
     ],
   },
   'zebrapad': {
@@ -961,9 +962,9 @@ const FILMS = {
       eind: ['Nu jij! Drie vragen over dit filmpje.'],
     },
     na: [
-      { t: 'wn', v: 'Op het zebrapad moet de auto stoppen voor wie oversteekt.', a: true, u: 'Ja. Op het zebrapad laat de auto de voetganger voorgaan.' },
+      { t: 'wn', v: 'Bij het zebrapad moet de auto stoppen.', a: true, u: 'Ja. De auto laat de voetganger voorgaan.' },
       { t: 'mk', v: 'Je wilt oversteken op het zebrapad. Wat doe je eerst?', o: ['Kijken of de auto echt stopt', 'Snel de weg op rennen', 'Je ogen dichtdoen'], a: 0, u: 'Kijk eerst of de auto echt stopt. Pas dan steek je over.' },
-      { t: 'volg', v: 'Zet in de goede volgorde: oversteken op het zebrapad.', o: ['Stop bij de stoeprand', 'Kijk of de auto stopt', 'Steek recht over'], u: 'Eerst stoppen, dan kijken, dan recht oversteken.' },
+      { t: 'volg', v: 'Oversteken op het zebrapad. Zet in de goede volgorde.', o: ['Stop bij de stoeprand', 'Kijk of de auto stopt', 'Steek recht over'], u: 'Eerst stoppen, dan kijken, dan recht oversteken.' },
     ],
   },
   'oversteken-fiets': {
@@ -984,9 +985,9 @@ const FILMS = {
       eind: ['Nu jij! Drie vragen over dit filmpje.'],
     },
     na: [
-      { t: 'wn', v: 'In het filmpje wachtte het kind tot de fietser voorbij was.', a: true, u: 'Ja. Er was geen zebrapad. Dus wacht je tot de weg vrij is, ook voor een fietser.' },
+      { t: 'wn', v: 'Het kind wachtte tot de fietser voorbij was.', a: true, u: 'Ja. Er was geen zebrapad. Wacht dus tot de weg vrij is. Ook een fietser moet voorbij zijn.' },
       { t: 'mk', v: 'Waarom zie je een fietser soms te laat?', o: ['Je hoort hem bijna niet', 'Fietsers rijden altijd heel langzaam', 'Fietsers gaan nooit over straat'], a: 0, u: 'Een fietser maakt bijna geen geluid. Daarom kijk je extra goed.' },
-      { t: 'mm', v: 'Op wie let je als je oversteekt? Kies alles wat klopt.', o: ['Auto\'s', 'Fietsers', 'Brommers', 'Vogels in de lucht'], a: [0, 1, 2], u: 'Let op alles wat over de weg rijdt: auto\'s, fietsers en brommers.' },
+      { t: 'mm', v: 'Op wie let je als je oversteekt? Kies alles wat klopt.', o: ['Auto\'s', 'Fietsers', 'Brommers', 'Vogels in de lucht'], a: [0, 1, 2], u: 'Let op auto\'s, fietsers en brommers.' },
     ],
   },
   'zebrapad-vrachtwagen': {
@@ -1007,9 +1008,9 @@ const FILMS = {
       eind: ['Nu jij! Drie vragen over dit filmpje.'],
     },
     na: [
-      { t: 'wn', v: 'De chauffeur van een vrachtwagen zit hoog. Een klein kind ziet hij daardoor slecht.', a: true, u: 'Ja. Vlak voor en naast de vrachtwagen ziet hij bijna niets. Blijf daar uit de buurt.' },
+      { t: 'wn', v: 'De chauffeur van een vrachtwagen zit hoog. Een klein kind ziet hij daardoor slecht.', a: true, u: 'Ja. Naast en voor zijn wagen ziet hij weinig. Blijf daar uit de buurt.' },
       { t: 'mk', v: 'Hoe weet je dat de chauffeur jou ziet?', o: ['Hij kijkt je aan en staat stil', 'Je hoort de motor van zijn wagen', 'Je ziet de vrachtwagen van ver'], a: 0, u: 'Kijk de chauffeur aan. Staat hij echt stil? Dan pas loop je.' },
-      { t: 'volg', v: 'Zet in de goede volgorde: een vrachtwagen bij het zebrapad.', o: ['Stop bij de stoeprand', 'Kijk de chauffeur aan', 'Wacht tot de vrachtwagen stilstaat', 'Steek recht over'], u: 'Eerst stoppen en de chauffeur aankijken. Staat hij stil? Steek dan recht over.' },
+      { t: 'volg', v: 'Een vrachtwagen bij het zebrapad. Zet in de goede volgorde.', o: ['Stop bij de stoeprand', 'Kijk de chauffeur aan', 'Wacht tot de vrachtwagen stilstaat', 'Steek recht over'], u: 'Eerst stoppen en de chauffeur aankijken. Staat hij stil? Steek dan recht over.' },
     ],
   },
   'vrachtwagen-rechts': {
@@ -1030,7 +1031,7 @@ const FILMS = {
     },
     na: [
       { t: 'wn', v: 'In het filmpje kwam de vrachtwagen van rechts, gezien vanuit de fietser.', a: true, u: 'De fietser rijdt naar boven. De vrachtwagen komt van de rechterkant. Rechts gaat voor.' },
-      { t: 'mk', v: 'Waarom wacht je met ruim afstand achter de stopstreep van een kruispunt als er een vrachtwagen komt?', o: ['Hij is lang en draait wijd', 'Hij rijdt altijd heel hard', 'Hij mag over het fietspad'], a: 0, u: 'Een vrachtwagen is lang. In een bocht komt de achterkant dicht langs de stoep.' },
+      { t: 'mk', v: 'Er komt een vrachtwagen bij het kruispunt. Waarom wacht je ruim achter de stopstreep?', o: ['Hij is lang en draait wijd', 'Hij rijdt altijd heel hard', 'Hij mag over het fietspad'], a: 0, u: 'Een vrachtwagen is lang. In een bocht komt de achterkant dicht langs de stoep.' },
       { t: 'wn', v: 'Een vrachtwagen gaat altijd voor, omdat hij groot is.', a: false, u: 'Groot of klein maakt niet uit. Hier ging hij voor omdat hij van rechts kwam.' },
     ],
   },
@@ -1683,43 +1684,43 @@ const DOMNAAM = Object.fromEntries(DOMEINEN);
 // borden: verkeersborden waar automatisch vragen bij komen; voorrang: instellingen voor nagerekende kruispuntvragen.
 const LEERDOELEN = [
   // ---------- Niveau 1: groep 3 en 4 ----------
-  { id: '1L1', n: 1, d: 'L', naam: 'Stoep en straat', les: ['Lopen doe je op de stoep. De straat is voor auto\'s, fietsen en brommers.', 'Is er geen stoep? Loop dan aan de kant van de weg. Het liefst links, dan zie je de auto\'s aankomen.', 'Spelen doe je niet op straat, maar op het plein, in de tuin of in een speeltuin. Alleen in een woonerf mag je op straat spelen.'] },
-  { id: '1L2', n: 1, d: 'L', naam: 'Oversteken', les: ['Zoek een plek waar je goed kunt kijken. Dus niet tussen geparkeerde auto\'s en niet vlak bij een bocht.', 'Stop bij de stoeprand. Kijk naar links, naar rechts en nog een keer naar links. Luister ook goed.', 'Is de weg vrij? Steek dan recht over. Loop door, ren niet en blijf kijken.'] },
-  { id: '1L3', n: 1, d: 'L', naam: 'Zebrapad en voetgangerslicht', les: ['Op een zebrapad moeten auto\'s en fietsers jou laten oversteken. Maar kijk altijd eerst of ze ook echt stoppen.', 'Staat er een verkeerslicht voor voetgangers? Dan luister je naar het licht. Bij rood wacht je, bij groen mag je oversteken.', 'Ook bij groen kijk je eerst goed. Een auto die afslaat moet jou laten gaan, maar let goed op of hij dat ook doet.'] },
-  { id: '1S1', n: 1, d: 'S', naam: 'Zien en gezien worden', les: ['In het donker zien auto\'s jou slecht. Draag lichte kleren of een fluorescerend hesje en reflectoren.', 'Een hesje valt overdag goed op. Reflectoren lichten op als er licht van een lamp op schijnt, dus in het donker.', 'Zelf kijken is net zo belangrijk: kijk de bestuurder aan, dan weet je of hij jou heeft gezien.'] },
-  { id: '1S2', n: 1, d: 'S', naam: 'Meerijden in de auto en de bus', les: ['In de auto doe je altijd je gordel om, ook op de achterbank en ook bij een kort ritje.', 'Ben je kleiner dan 1,35 meter? Dan zit je op een kinderzitje of zitverhoger.', 'Uitstappen doe je aan de kant van de stoep. In de bus blijf je zitten tot de bus stilstaat, of je houdt je goed vast.'] },
-  { id: '1F1', n: 1, d: 'F', naam: 'Je fiets in orde', les: ['Een veilige fiets heeft een bel en remmen die het goed doen.', 'Voor zit een witte of gele lamp, achter een rode lamp en een rode reflector. In het donker moeten je lampen aan.', 'Op de trappers zitten gele reflectoren, en in de wielen reflectoren of een witte streep op de banden. Zo zien anderen je van opzij.'] },
-  { id: '1B1', n: 1, d: 'B', naam: 'Je eerste borden', les: ['Ronde borden met een rode rand zeggen wat niet mag. Ronde blauwe borden zeggen wat wel moet.', 'Driehoekige borden met een rode rand waarschuwen je: let op!', 'Een blauw vierkant bord met een zebra erop wijst je de oversteekplaats.'], borden: ['voetpad', 'fietspad', 'verboden-fietsers', 'verboden-voetgangers', 'oversteekplaats', 'let-op-kinderen', 'let-op-zebra', 'erf'] },
+  { id: '1L1', n: 1, d: 'L', naam: 'Stoep en straat', les: ['Lopen doe je op de stoep. De straat is voor auto\'s, fietsen en brommers.', 'Is er geen stoep? Loop dan aan de kant van de weg. Loop het liefst links. Dan zie je de auto\'s aankomen.', 'Speel niet op straat. Speel op het plein of in de speeltuin. Alleen in een woonerf mag het wel.'] },
+  { id: '1L2', n: 1, d: 'L', naam: 'Oversteken', les: ['Zoek een plek waar je goed kunt kijken. Dus niet tussen geparkeerde auto\'s. En niet vlak bij een bocht.', 'Stop bij de stoeprand. Kijk links, rechts en dan weer links. Luister ook goed.', 'Is de weg vrij? Steek dan recht over. Loop door, ren niet en blijf kijken.'] },
+  { id: '1L3', n: 1, d: 'L', naam: 'Zebrapad en voetgangerslicht', les: ['Op een zebrapad moeten auto\'s en fietsers stoppen. Kijk wel eerst of ze echt stoppen.', 'Staat er een verkeerslicht voor voetgangers? Dan luister je naar het licht. Bij rood wacht je. Bij groen mag je oversteken.', 'Ook bij groen kijk je eerst goed. Een auto die afslaat, moet jou laten gaan. Let goed op of hij dat doet.'] },
+  { id: '1S1', n: 1, d: 'S', naam: 'Zien en gezien worden', les: ['In het donker zien auto\'s jou slecht. Draag lichte kleren, een fel hesje en reflectoren.', 'Een hesje valt overdag goed op. Een lamp laat reflectoren oplichten in het donker.', 'Zelf kijken is net zo belangrijk. Kijk de bestuurder aan. Dan weet je of hij jou ziet.'] },
+  { id: '1S2', n: 1, d: 'S', naam: 'Meerijden in de auto en de bus', les: ['Doe in de auto altijd je gordel om. Ook achterin en bij een kort ritje.', 'Ben je kleiner dan 1,35 meter? Dan zit je op een kinderzitje of zitverhoger.', 'Uitstappen doe je aan de stoepkant. Blijf in de bus zitten tot hij stilstaat. Of houd je goed vast.'] },
+  { id: '1F1', n: 1, d: 'F', naam: 'Je fiets in orde', les: ['Een veilige fiets heeft een bel. Ook de remmen moeten goed zijn.', 'Voor zit een witte of gele lamp. Achter zit een rode lamp met rode reflector. In het donker moeten je lampen aan.', 'Op de trappers zitten gele reflectoren. In de wielen zitten ook reflectoren. Of je banden hebben een witte streep. Zo zien anderen je van opzij.'] },
+  { id: '1B1', n: 1, d: 'B', naam: 'Je eerste borden', les: ['Rond met een rode rand: dat mag niet. Ronde blauwe borden zeggen wat wel moet.', 'Een driehoek met rode rand zegt: let op!', 'Een blauw vierkant bord wijst het zebrapad aan.'], borden: ['voetpad', 'fietspad', 'verboden-fietsers', 'verboden-voetgangers', 'oversteekplaats', 'let-op-kinderen', 'let-op-zebra', 'erf'] },
 
   // ---------- Niveau 2: groep 5 en 6 ----------
-  { id: '2F1', n: 2, d: 'F', naam: 'Waar fiets je?', les: ['Is er een fietspad? Dan fiets je daar. Is er geen fietspad, dan fiets je op de rijbaan, aan de rechterkant.', 'Je mag met z\'n tweeën naast elkaar fietsen, als je anderen niet hindert. Met drie naast elkaar mag niet.', 'Op de stoep fietsen mag niet. De stoep is voor voetgangers.'] },
-  { id: '2F2', n: 2, d: 'F', naam: 'Richting aangeven en afslaan', les: ['Ga je afslaan? Steek dan op tijd je hand uit naar de kant waar je heen gaat.', 'Kijk eerst achterom of er niemand aankomt. Pak dan je stuur weer met twee handen voordat je afslaat.', 'Linksaf is lastig: steek je linkerhand uit, kijk achterom en ga een stukje naar het midden van de weg. Laat tegemoetkomend verkeer dat rechtdoor gaat eerst gaan.'] },
-  { id: '2B1', n: 2, d: 'B', naam: 'Borden: wat mag niet en wat moet?', les: ['Rond met een rode rand: dat mag niet (een verbodsbord). Een getal erin is de hoogste snelheid.', 'Rond en blauw: dat moet (een gebodsbord), zoals een verplicht fietspad of verplicht rechtdoor.', 'Een rood bord met een witte streep betekent: hier mag je niet in. Het is een eenrichtingsweg.'], borden: ['verboden-fietsers', 'verboden-brommers', 'verboden-vrachtauto', 'gesloten', 'inrijden-verboden', 'eenrichtingsweg', 'fietspad', 'fiets-bromfietspad', 'voetpad', 'rechtdoor', 'rechtsaf', 'max30', 'max50', 'parkeerverbod', 'parkeren'] },
-  { id: '2B2', n: 2, d: 'B', naam: 'Verkeerslichten', les: ['Rood: stop voor de streep. Groen: je mag gaan, als het veilig is.', 'Oranje (geel): stop, behalve als je al zo dichtbij bent dat je niet meer veilig kunt stoppen.', 'Knippert het oranje licht? Dan let je extra goed op. De gewone voorrangsregels gelden dan.', 'Is er een apart licht met een fiets erop? Dan is dat licht voor jou als fietser.'] },
-  { id: '2V1', n: 2, d: 'V', naam: 'Rechts gaat voor', les: ['Op een kruispunt zonder borden, haaientanden of lichten heet het een gelijkwaardig kruispunt.', 'Daar gaat verkeer van rechts voor. Een fietser van rechts gaat dus ook voor een auto.', 'Komt er iemand van links? Dan mag jij eerst, maar kijk altijd of hij jou ook laat gaan.'], voorrang: { vormen: ['gelijk'], soorten: ['auto', 'fiets'], n: [2], aantal: 14 } },
+  { id: '2F1', n: 2, d: 'F', naam: 'Waar fiets je?', les: ['Is er een fietspad? Dan fiets je daar. Is er geen fietspad? Dan fiets je rechts op de rijbaan.', 'Je mag met twee naast elkaar fietsen. Maar je mag anderen niet hinderen. Met drie naast elkaar mag niet.', 'Op de stoep fietsen mag niet. De stoep is voor voetgangers.'] },
+  { id: '2F2', n: 2, d: 'F', naam: 'Richting aangeven en afslaan', les: ['Ga je afslaan? Steek dan op tijd je hand uit naar die kant.', 'Kijk eerst achterom of er niemand aankomt. Pak dan je stuur weer met twee handen voordat je afslaat.', 'Linksaf is lastig. Kijk achterom en steek je linkerhand uit. Ga dan een stukje naar het midden van de weg. Laat tegemoetkomend verkeer dat rechtdoor gaat eerst gaan.'] },
+  { id: '2B1', n: 2, d: 'B', naam: 'Borden: wat mag niet en wat moet?', les: ['Rond met een rode rand: dat mag niet (een verbodsbord). Een getal erin is de hoogste snelheid.', 'Rond en blauw: dat moet. Dat heet een gebodsbord, bijvoorbeeld voor een verplicht fietspad.', 'Rood met een witte streep: hier mag je niet in. Het is een eenrichtingsweg.'], borden: ['verboden-fietsers', 'verboden-brommers', 'verboden-vrachtauto', 'gesloten', 'inrijden-verboden', 'eenrichtingsweg', 'fietspad', 'fiets-bromfietspad', 'voetpad', 'rechtdoor', 'rechtsaf', 'max30', 'max50', 'parkeerverbod', 'parkeren'] },
+  { id: '2B2', n: 2, d: 'B', naam: 'Verkeerslichten', les: ['Rood: stop voor de streep. Groen: je mag gaan, als het veilig is.', 'Oranje (geel): stop. Ben je al te dichtbij om veilig te stoppen? Ga dan door.', 'Knippert het oranje licht? Dan let je extra goed op. De gewone voorrangsregels gelden dan.', 'Is er een apart licht met een fiets erop? Dan is dat licht voor jou als fietser.'] },
+  { id: '2V1', n: 2, d: 'V', naam: 'Rechts gaat voor', les: ['Een kruispunt zonder borden, haaientanden of lichten heet gelijkwaardig.', 'Daar gaat verkeer van rechts voor. Een fietser van rechts gaat dus ook voor een auto.', 'Komt er iemand van links? Dan mag jij eerst. Kijk wel of hij jou ook laat gaan.'], voorrang: { vormen: ['gelijk'], soorten: ['auto', 'fiets'], n: [2], aantal: 14 } },
   { id: '2V2', n: 2, d: 'V', naam: 'Haaientanden en voorrangsweg', les: ['Haaientanden zijn witte driehoekjes op de weg. De punten wijzen naar jou: jij moet voorrang verlenen.', 'Bij haaientanden staat vaak het bord met de omgekeerde driehoek.', 'De weg zonder haaientanden is de voorrangsweg. Wie daar rijdt, gaat voor. Ook als hij van links komt.'], borden: ['voorrang-geven', 'stop', 'voorrangsweg'], voorrang: { vormen: ['voorrang', 'voorrang-t'], soorten: ['auto', 'fiets'], n: [2], aantal: 14 } },
-  { id: '2S1', n: 2, d: 'S', naam: 'Fietsen met de klas', les: ['Fiets je met een groep? Dan fiets je met twee naast elkaar, niet meer.', 'Houd afstand van de fiets voor je, zodat je kunt remmen.', 'De begeleider zegt wat de groep doet. Bij een kruispunt blijf je bij elkaar, maar je let ook zelf op het verkeer.'] },
+  { id: '2S1', n: 2, d: 'S', naam: 'Fietsen met de klas', les: ['Fiets je met een groep? Dan fiets je met twee naast elkaar, niet meer.', 'Houd afstand van de fiets voor je, zodat je kunt remmen.', 'De begeleider zegt wat de groep doet. Bij een kruispunt blijf je bij elkaar. Je let ook zelf op het verkeer.'] },
 
   // ---------- Niveau 3: groep 7 (verkeersexamen) ----------
   { id: '3B1', n: 3, d: 'B', naam: 'Alle borden voor het examen', les: ['Waarschuwingsborden zijn driehoekig met een rode rand. Ze vertellen wat er verderop komt, zoals een kruispunt of overstekende kinderen.', 'Het bord met de omgekeerde driehoek en het stopbord zeggen: voorrang verlenen. Bij het stopbord moet je ook echt stilstaan.', 'Blauwe rechthoekige borden geven informatie: een eenrichtingsweg, een woonerf, een doodlopende weg of een bushalte.'], borden: ['kruispunt', 'kruispunt-voorrangsweg', 'zijweg', 'voorrang-geven', 'stop', 'voorrangsweg', 'einde-voorrangsweg', 'rotonde', 'let-op-verkeerslichten', 'let-op-fietsers', 'let-op-tram', 'let-op-bocht', 'let-op-drempel', 'let-op-versmalling', 'inhaalverbod', 'stopverbod', 'erf', 'einde-erf', 'doodlopend', 'bushalte', 'onverplicht-fietspad', 'bebouwde-kom'] },
   { id: '3V1', n: 3, d: 'V', naam: 'Kruispunten met drie weggebruikers', les: ['Kijk eerst: is het een voorrangskruispunt (haaientanden) of een gelijkwaardig kruispunt?', 'Bij haaientanden: eerst het verkeer op de voorrangsweg, daarna de rest.', 'Op een gelijkwaardig kruispunt: verkeer van rechts gaat voor. Komen twee mensen recht tegenover elkaar? Dan gaat rechtdoor voor linksaf.', 'Een tram gaat bijna altijd voor.'], voorrang: { vormen: ['gelijk', 'gelijk', 'voorrang', 'tram'], soorten: ['auto', 'fiets', 'brommer', 'vrachtwagen'], n: [3], aantal: 18 } },
-  { id: '3V2', n: 3, d: 'V', naam: 'Rotonde, uitrit en bijzondere situaties', les: ['Op de meeste rotondes staan haaientanden. Dan gaat het verkeer op de rotonde voor. Zonder haaientanden geldt: rechts gaat voor.', 'Kom je uit een uitrit (een inrit over de stoep, van een huis, garage of parkeerplaats)? Dan laat je iedereen voorgaan.', 'Een ambulance, brandweer of politie met blauw zwaailicht en sirene laat je altijd voorgaan.', 'Binnen de bebouwde kom geef je een bus ruimte die bij de halte wil wegrijden.'], voorrang: { vormen: ['rotonde', 'rotonde', 'rotonde-zonder', 'uitrit', 'onverhard'], soorten: ['auto', 'fiets', 'brommer'], n: [2], aantal: 16 } },
+  { id: '3V2', n: 3, d: 'V', naam: 'Rotonde, uitrit en bijzondere situaties', les: ['Op de meeste rotondes staan haaientanden. Dan gaat het verkeer op de rotonde voor. Zonder haaientanden geldt: rechts gaat voor.', 'Kom je uit een uitrit? Dat is een inrit over de stoep, van een huis, garage of parkeerplaats. Dan laat je iedereen voorgaan.', 'Een ambulance, brandweer of politie met blauw zwaailicht en sirene laat je altijd voorgaan.', 'Binnen de bebouwde kom geef je een bus ruimte die bij de halte wil wegrijden.'], voorrang: { vormen: ['rotonde', 'rotonde', 'rotonde-zonder', 'uitrit', 'onverhard'], soorten: ['auto', 'fiets', 'brommer'], n: [2], aantal: 16 } },
   { id: '3S1', n: 3, d: 'S', naam: 'De dode hoek', les: ['Een vrachtwagen of bus heeft plekken waar de chauffeur jou niet kan zien. Dat heet de dode hoek. De grootste is rechts naast en vlak voor de vrachtwagen.', 'Ga dus nooit rechts naast een vrachtwagen staan bij een kruispunt. Blijf erachter, met ruimte.', 'Kun jij de chauffeur niet zien in zijn spiegel? Dan ziet hij jou ook niet.'] },
   { id: '3S2', n: 3, d: 'S', naam: 'Wie bepaalt wat je doet?', les: ['Een verkeersregelaar of agent gaat altijd voor. Daarna komen de verkeerslichten, dan de borden en dan de gewone verkeersregels.', 'Steekt de verkeersregelaar een arm omhoog? Dan stopt iedereen, behalve wie al op het kruispunt rijdt.', 'Een verkeersbrigadier bij school helpt kinderen oversteken. Ook naar hem of haar luister je.'] },
-  { id: '3F1', n: 3, d: 'F', naam: 'Inhalen en bijzondere bewegingen', les: ['Inhalen doe je links. Kijk eerst achterom, geef je richting aan en houd ruimte.', 'Niet inhalen vlak voor een kruispunt of een oversteekplaats, en niet als je niet ver genoeg vooruit kunt kijken.', 'Ga je keren, achteruit, of wegrijden van de stoep of uit een uitrit? Dan laat je al het andere verkeer eerst gaan.'] },
-  { id: '3L1', n: 3, d: 'L', naam: 'Voetganger en passagier', les: ['Ook als voetganger doe je mee aan het examen: oversteken, zebrapad, voetgangerslicht en lopen waar geen stoep is.', 'Stap je uit de bus? Wacht tot de bus weg is voordat je oversteekt. Dan kun je de weg goed zien.', 'Als passagier op de fiets (achterop) houd je je voeten weg van de spaken en zit je stil.'] },
+  { id: '3F1', n: 3, d: 'F', naam: 'Inhalen en bijzondere bewegingen', les: ['Inhalen doe je links. Kijk eerst achterom, geef je richting aan en houd ruimte.', 'Haal niet in vlak voor een kruispunt of een oversteekplaats. Ook niet als je niet ver genoeg vooruit kunt kijken.', 'Ga je keren, achteruit, of wegrijden van de stoep of uit een uitrit? Dan laat je al het andere verkeer eerst gaan.'] },
+  { id: '3L1', n: 3, d: 'L', naam: 'Voetganger en passagier', les: ['Ook als voetganger doe je mee aan het examen. Denk aan oversteken, zebrapad, voetgangerslicht en lopen waar geen stoep is.', 'Stap je uit de bus? Wacht tot de bus weg is voordat je oversteekt. Dan kun je de weg goed zien.', 'Zit je achterop de fiets? Houd je voeten weg van de spaken en zit stil.'] },
 
   // ---------- Niveau 4: groep 8 ----------
   { id: '4F1', n: 4, d: 'F', naam: 'Je nieuwe schoolroute', les: ['De snelste route is niet altijd de veiligste. Kies liever fietspaden, rustige wegen en kruispunten met verkeerslichten.', 'Fiets de route samen met je ouder voordat school begint. Bekijk de lastige punten.', 'Ga op tijd weg. Wie haast heeft, neemt meer risico.'] },
-  { id: '4F2', n: 4, d: 'F', naam: 'Donker, regen en gladheid', les: ['In het donker en bij slecht zicht (mist, regen) moeten je lampen aan. Ze mogen niet knipperen.', 'Een lamp mag ook aan je jas of tas, als hij goed te zien is en de goede kant op schijnt.', 'Bij regen of gladheid rem je eerder en rustiger, en houd je meer afstand. Let op natte bladeren, tramrails en witte strepen.'] },
+  { id: '4F2', n: 4, d: 'F', naam: 'Donker, regen en gladheid', les: ['In het donker en bij slecht zicht (mist, regen) moeten je lampen aan. Ze mogen niet knipperen.', 'Een lamp mag ook aan je jas of tas. Hij moet dan goed te zien zijn en de goede kant op schijnen.', 'Bij regen of gladheid rem je eerder en rustiger, en houd je meer afstand. Let op natte bladeren, tramrails en witte strepen.'] },
   { id: '4S1', n: 4, d: 'S', naam: 'Afleiding onderweg', les: ['Tijdens het fietsen een telefoon vasthouden is verboden. Even een bericht lezen kan al gevaarlijk zijn.', 'Moet je iets op je telefoon doen? Stop dan op een veilige plek.', 'Met muziek in allebei je oren hoor je het verkeer slecht. Houd het geluid zacht of laat één oor vrij.'] },
-  { id: '4S2', n: 4, d: 'S', naam: 'Met de bus, tram en trein', les: ['Bij de halte en op het perron wacht je op een veilige afstand. Op het perron blijf je achter de lijn.', 'Laat eerst mensen uitstappen, stap daarna in. Check in en uit met je pas.', 'Kijk in de dienstregeling of reisplanner hoe laat je bus of trein gaat, zodat je niet hoeft te rennen.'] },
+  { id: '4S2', n: 4, d: 'S', naam: 'Met de bus, tram en trein', les: ['Bij de halte en op het perron wacht je op een veilige afstand. Op het perron blijf je achter de lijn.', 'Laat eerst mensen uitstappen, stap daarna in. Check in en uit met je pas.', 'Kijk in de dienstregeling of reisplanner hoe laat je bus of trein gaat. Dan hoef je niet te rennen.'] },
   { id: '4S3', n: 4, d: 'S', naam: 'Grote voertuigen', les: ['Vrachtwagens en bussen hebben een lange remweg en een grote dode hoek.', 'Een vrachtwagen die rechtsaf gaat, maakt een grote bocht. Hij komt soms eerst naar links. Blijf dus achter hem.', 'Fiets je naast een geparkeerde vrachtwagen of bus? Houd ruimte: mensen kunnen ervoor of erachter vandaan komen.'] },
   { id: '4V1', n: 4, d: 'V', naam: 'Voorrang: alles door elkaar', les: ['Elke situatie begin je met dezelfde vragen: welk soort kruispunt is dit? Zijn er haaientanden, een tram, een uitrit?', 'Daarna kijk je per paar: wie komt van rechts, wie gaat rechtdoor?', 'Twijfel je in het echt? Ga dan niet. Oogcontact helpt.'], voorrang: { vormen: ['gelijk', 'voorrang', 'voorrang-t', 't', 'tram', 'rotonde', 'uitrit'], soorten: ['auto', 'fiets', 'brommer', 'vrachtwagen', 'bus'], n: [2, 3], aantal: 18 } },
 
   // ---------- Niveau 5: klas 1 en 2 ----------
-  { id: '5F1', n: 5, d: 'F', naam: 'E-bike, speedpedelec en fatbike', les: ['Een e-bike helpt je trappen tot 25 km per uur. Voor de wet is dat een gewone fiets.', 'Een speedpedelec helpt tot 45 km per uur. Dat is een bromfiets: je moet 16 zijn, een rijbewijs AM hebben, een helm dragen en hij heeft een geel kenteken.', 'Kan een fiets ook rijden zonder dat je trapt, bijvoorbeeld met een gashendel? Dan is het geen fiets maar een brommer, en zonder kenteken en rijbewijs mag je er niet mee de weg op. Opvoeren mag ook niet.'] },
-  { id: '5S1', n: 5, d: 'S', naam: 'Groepsdruk en keuzes', les: ['In een groep doe je sneller dingen die je alleen niet zou doen, zoals door rood fietsen of met vieren naast elkaar.', 'Jongeren tussen 12 en 17 jaar hebben vaker een ongeluk op de fiets dan kinderen op de basisschool. Ze fietsen verder, sneller en vaker in groepen.', 'Je mag altijd je eigen keuze maken. Een echte vriend wacht wel even bij het rode licht.'] },
+  { id: '5F1', n: 5, d: 'F', naam: 'E-bike, speedpedelec en fatbike', les: ['Een e-bike helpt je trappen tot 25 km per uur. Voor de wet is dat een gewone fiets.', 'Een speedpedelec helpt tot 45 km per uur. Dat is een bromfiets: je moet 16 zijn, een rijbewijs AM hebben en een helm dragen. Hij heeft een geel kenteken.', 'Kan een fiets ook rijden zonder dat je trapt, bijvoorbeeld met een gashendel? Dan is het geen fiets maar een brommer. Zonder kenteken en rijbewijs mag je er niet mee de weg op. Opvoeren mag ook niet.'] },
+  { id: '5S1', n: 5, d: 'S', naam: 'Groepsdruk en keuzes', les: ['In een groep doe je sneller dingen die je alleen niet zou doen. Denk aan door rood fietsen of met vieren naast elkaar.', 'Jongeren tussen 12 en 17 jaar hebben vaker een ongeluk op de fiets dan kinderen op de basisschool. Ze fietsen verder, sneller en vaker in groepen.', 'Je mag altijd je eigen keuze maken. Een echte vriend wacht wel even bij het rode licht.'] },
   { id: '5S2', n: 5, d: 'S', naam: 'Alcohol, drugs en verkeer', les: ['Alcohol en drugs maken je trager en je ziet gevaar slechter. Ook op de fiets.', 'Op de fiets mag je niet meer dan 0,5 promille alcohol in je bloed hebben. Met drugs mag je helemaal niet aan het verkeer deelnemen als bestuurder.', 'Onder de 18 mag je geen alcohol kopen. Stap niet achterop bij iemand die gedronken heeft.'] },
   { id: '5S3', n: 5, d: 'S', naam: 'Bij een ongeluk', les: ['Ben je bij een ongeluk betrokken? Dan mag je niet doorrijden. Blijf staan en help.', 'Zorg eerst dat je zelf veilig bent. Bel 112 als iemand gewond is of als het gevaarlijk is.', 'Stel een gewonde gerust, beweeg hem niet als het niet nodig is en houd hem warm. Wissel daarna namen en adressen uit.'] },
   { id: '5S4', n: 5, d: 'S', naam: 'Samen in het verkeer', les: ['Verkeersregels zijn afspraken waardoor iedereen weet wat de ander gaat doen. Zo blijft het voor iedereen veilig.', 'Voetgangers, fietsers, ouderen en kinderen zijn kwetsbaar: bij een botsing raken zij het snelst gewond. Houd daar rekening mee.', 'Nederland wil dat er niemand meer omkomt in het verkeer. Daar helpt iedereen aan mee, ook jij.'] },
@@ -1728,10 +1729,10 @@ const LEERDOELEN = [
   // ---------- Niveau 6: klas 3 en 4 (brommer) ----------
   { id: '6M1', n: 6, d: 'M', naam: 'Snorfiets, bromfiets en rijbewijs AM', les: ['Een snorfiets mag maximaal 25 km per uur en heeft een blauw kenteken. Een bromfiets mag maximaal 45 km per uur en heeft een geel kenteken.', 'Voor allebei heb je een rijbewijs AM nodig. Het theorie-examen mag je doen vanaf 15,5 jaar, rijden mag vanaf 16 jaar.', 'Elke brommer of snorfiets moet verzekerd zijn (WA). Een helm is verplicht, op de bromfiets en sinds 1 januari 2023 ook op de snorfiets.'] },
   { id: '6M2', n: 6, d: 'M', naam: 'Plaats op de weg en snelheid', les: ['Een snorfiets rijdt op het fietspad. Een bromfiets rijdt op de rijbaan, tenzij er een bord voor een fiets- en bromfietspad staat.', 'Binnen de bebouwde kom mag een bromfiets op de rijbaan 45 km per uur, op het fiets- en bromfietspad 30.', 'Buiten de bebouwde kom mag een bromfiets op het fiets- en bromfietspad 40 km per uur.'], borden: ['fietspad', 'fiets-bromfietspad', 'onverplicht-fietspad', 'verboden-brommers', 'bebouwde-kom'] },
-  { id: '6V1', n: 6, d: 'V', naam: 'Voorrang voor gevorderden', les: ['De volgorde van denken: verkeersregelaar, verkeerslichten, borden en haaientanden, dan de regels.', 'Bijzondere bewegingen (keren, achteruit, wegrijden van een parkeerplaats, uit een uitrit komen) maak je pas als niemand er last van heeft.', 'Fietsers en bromfietsers die rechtdoor gaan op een fietspad naast de weg, laat je voorgaan als je afslaat.'], voorrang: { vormen: ['gelijk', 'voorrang', 'voorrang-t', 't', 'tram', 'rotonde', 'rotonde-zonder', 'uitrit', 'onverhard'], soorten: ['auto', 'fiets', 'brommer', 'vrachtwagen', 'bus'], n: [2, 3], aantal: 20 } },
+  { id: '6V1', n: 6, d: 'V', naam: 'Voorrang voor gevorderden', les: ['De volgorde van denken: verkeersregelaar, verkeerslichten, borden en haaientanden, dan de regels.', 'Bijzondere bewegingen zijn keren, achteruitrijden, wegrijden van een parkeerplaats en uit een uitrit komen. Die maak je pas als niemand er last van heeft.', 'Fietsers en bromfietsers die rechtdoor gaan op een fietspad naast de weg, laat je voorgaan als je afslaat.'], voorrang: { vormen: ['gelijk', 'voorrang', 'voorrang-t', 't', 'tram', 'rotonde', 'rotonde-zonder', 'uitrit', 'onverhard'], soorten: ['auto', 'fiets', 'brommer', 'vrachtwagen', 'bus'], n: [2, 3], aantal: 20 } },
   { id: '6B1', n: 6, d: 'B', naam: 'Borden en strepen op de weg', les: ['Een doorgetrokken streep mag je niet over. Een onderbroken streep wel, als het veilig is.', 'Haaientanden betekenen: voorrang verlenen. Een stopstreep met stopbord: eerst helemaal stilstaan.', 'Een inhaalverbod geldt voor het inhalen van motorvoertuigen. Let ook op borden die verderop gelden, zoals een waarschuwing voor een bocht of een versmalling.'], borden: ['inhaalverbod', 'stop', 'voorrang-geven', 'voorrangsweg', 'einde-voorrangsweg', 'kruispunt-voorrangsweg', 'zijweg', 'kruispunt', 'stopverbod', 'parkeerverbod', 'let-op-bocht', 'let-op-versmalling', 'let-op-drempel', 'autoweg', 'autosnelweg'] },
   { id: '6M3', n: 6, d: 'M', naam: 'Veilig rijden en gevaar zien', les: ['Hoe harder je rijdt, hoe langer je remweg. Bij twee keer zo hard is je remweg ongeveer vier keer zo lang.', 'Houd minstens twee seconden afstand tot je voorganger. Bij regen meer.', 'Zie je mogelijk gevaar? Laat dan alvast je gas los. Is het gevaar echt? Rem dan.'] },
-  { id: '6S1', n: 6, d: 'S', naam: 'Wetten en verantwoordelijkheid', les: ['Als beginnende bestuurder (de eerste vijf jaar na je rijbewijs) mag je niet meer dan 0,2 promille alcohol in je bloed hebben.', 'Opvoeren van een snorfiets of bromfiets is verboden. Dan klopt je kenteken niet meer en ben je niet goed verzekerd.', 'Iemand meenemen achterop mag alleen als de brommer daarvoor is ingericht, met een zitplaats en voetsteunen.'] },
+  { id: '6S1', n: 6, d: 'S', naam: 'Wetten en verantwoordelijkheid', les: ['Ben je een beginnende bestuurder (de eerste vijf jaar na je rijbewijs)? Dan mag je niet meer dan 0,2 promille alcohol in je bloed hebben.', 'Opvoeren van een snorfiets of bromfiets is verboden. Dan klopt je kenteken niet meer en ben je niet goed verzekerd.', 'Iemand meenemen achterop mag alleen als de brommer daarvoor is ingericht, met een zitplaats en voetsteunen.'] },
 ];
 
 // ---------- vragen ----------
@@ -1739,51 +1740,51 @@ const LEERDOELEN = [
 const VRAGENLIJST = {
   '1L1': [
     ['a', 'Waar loop je als er een stoep is?', ['Op de stoep', 'Op de straat', 'Op het fietspad'], 'De stoep is voor voetgangers. Daar ben je veilig voor auto\'s en fietsen.', { weg: { fietspad: true, wie: [{ l: 'A', soort: 'voetganger', x: 120, baan: 'stoep', richting: 'o' }, { soort: 'auto', x: 280, baan: 'rechts' }] } }],
-    ['b', 'Er is geen stoep en geen fietspad. Waar loop je?', ['Aan de kant, het liefst links', 'Aan de kant, het liefst rechts', 'In het midden, daar zien ze je'], 'Loop zo veel mogelijk aan de kant. Links lopen is het fijnst: dan zie je de auto\'s die naar je toe komen.'],
-    ['c', 'Waar mag je op straat spelen?', ['In een woonerf', 'Op een drukke weg met een fietspad', 'Op een kruispunt'], 'In een woonerf rijden auto\'s stapvoets en mogen kinderen op straat spelen. Op andere straten speel je niet op de weg.', { bord: 'erf' }],
-    ['d', 'Je bal rolt de straat op. Wat doe je?', ['Stoppen bij de stoeprand en kijken', 'Er snel achteraan, voor er iets komt', 'Roepen dat de auto\'s moeten stoppen'], 'Een bal is te vervangen, jij niet. Stop bij de stoeprand en kijk of de weg vrij is voordat je hem pakt.'],
-    ['e', 'Waarom loop je liever links als er geen stoep is?', ['Dan zie je de auto\'s aankomen', 'Dan lopen de auto\'s achter je', 'Dan rijden de auto\'s langzamer'], 'Aan de linkerkant kijk je het verkeer aan dat dicht langs jou rijdt. Zo kun je op tijd opzij gaan.'],
-    ['f', 'Je loopt met je kleine broertje langs de weg. Waar loopt hij het veiligst?', ['Aan de kant van de huizen', 'Aan de kant van de straat', 'Een stukje voor je uit'], 'Wie het kleinst is, loopt het verst van de auto\'s af. Jij loopt aan de kant van de straat.'],
+    ['b', 'Er is geen stoep en geen fietspad. Waar loop je?', ['Aan de kant, het liefst links', 'Aan de kant, het liefst rechts', 'In het midden, daar zien ze je'], 'Loop zo veel mogelijk aan de kant. Loop het liefst links. Dan zie je de auto\'s aankomen.'],
+    ['c', 'Waar mag je op straat spelen?', ['In een woonerf', 'Op een drukke weg met een fietspad', 'Op een kruispunt'], 'In een woonerf rijden auto\'s stapvoets. Daar mogen kinderen op straat spelen. Op een gewone straat speel je niet.', { bord: 'erf' }],
+    ['d', 'Je bal rolt de straat op. Wat doe je?', ['Stoppen bij de stoeprand en kijken', 'Er snel achteraan, voor er iets komt', 'Roepen dat de auto\'s moeten stoppen'], 'Een bal is te vervangen, jij niet. Stop bij de stoeprand. Kijk of de weg vrij is. Pak je bal pas daarna.'],
+    ['e', 'Er is geen stoep. Waarom loop je liever links?', ['Dan zie je de auto\'s aankomen', 'Dan lopen de auto\'s achter je', 'Dan rijden de auto\'s langzamer'], 'Links zie je de auto\'s aankomen. Zo kun je op tijd opzij gaan.'],
+    ['f', 'Je loopt met je broertje langs de weg. Waar loopt hij het veiligst?', ['Aan de kant van de huizen', 'Aan de kant van de straat', 'Een stukje voor je uit'], 'De kleinste loopt het verst van de auto\'s. Jij loopt aan de kant van de straat.'],
   ],
   '1L2': [
     ['a', 'Wat doe je eerst als je wilt oversteken?', ['Stoppen bij de stoeprand', 'Meteen gaan rennen', 'Je ogen dichtdoen en luisteren'], 'Altijd eerst stoppen bij de stoeprand. Daarna kijk en luister je.'],
-    ['b', 'In welke volgorde kijk je bij het oversteken?', ['Links, rechts, nog een keer links', 'Rechts, links, nog een keer rechts', 'Alleen naar de kant van de auto\'s'], 'Verkeer van links komt het dichtst bij jou langs. Daarom kijk je links, rechts en nog een keer links.'],
-    ['c', 'Waar steek je NIET over?', ['Tussen twee geparkeerde auto\'s', 'Bij een zebrapad', 'Op een plek waar je ver kunt kijken'], 'Tussen geparkeerde auto\'s zie jij het verkeer niet goed, en zien auto\'s jou niet.', { weg: { parkeren: true, wie: [{ soort: 'auto', x: 140, baan: 'parkeer', kleur: '#6544B8' }, { soort: 'auto', x: 210, baan: 'parkeer', kleur: '#127F76' }, { l: 'A', soort: 'voetganger', x: 175, baan: 'stoep', richting: 'n' }, { soort: 'auto', x: 330, baan: 'rechts', richting: 'w' }] } }],
-    ['d', 'Hoe steek je over als de weg vrij is?', ['Lopend, recht over, en blijf kijken', 'Rennend, zo ben je er snel overheen', 'Schuin over, dan is de weg korter'], 'Recht oversteken is de kortste weg. Lopen is veiliger dan rennen: dan struikel je niet.'],
-    ['e', 'Je wilt oversteken vlak na een bocht. Is dat een goede plek?', ['Nee, auto\'s zien jou te laat', 'Ja, in een bocht rijden ze langzaam', 'Ja, als je eerst goed luistert'], 'Zoek een plek waar je goed kunt kijken en waar anderen jou goed zien. Na een bocht kan dat niet.'],
-    ['f', 'Er staat een ijscowagen aan de overkant. Wat doe je?', ['Eerst stoppen en kijken', 'Snel gaan, voor hij wegrijdt', 'Oversteken achter de ijscowagen langs'], 'Als je iets leuks ziet, vergeet je snel te kijken. Juist dan stop je eerst.'],
-    ['g', 'Je hoort een auto, maar je ziet hem niet. Wat doe je?', ['Wachten tot hij voorbij is', 'Snel oversteken, hij is nog ver', 'Oversteken als je hem niet ziet'], 'Luisteren hoort bij oversteken. Hoor je iets, maar zie je het niet? Wacht dan even.'],
+    ['b', 'In welke volgorde kijk je bij het oversteken?', ['Links, rechts, nog een keer links', 'Rechts, links, nog een keer rechts', 'Alleen naar de kant van de auto\'s'], 'Verkeer van links rijdt het dichtst langs jou. Daarom kijk je links, rechts en weer links.'],
+    ['c', 'Waar steek je NIET over?', ['Tussen twee geparkeerde auto\'s', 'Bij een zebrapad', 'Op een plek waar je ver kunt kijken'], 'Tussen geparkeerde auto\'s zie je het verkeer slecht. En de auto\'s zien jou niet.', { weg: { parkeren: true, wie: [{ soort: 'auto', x: 140, baan: 'parkeer', kleur: '#6544B8' }, { soort: 'auto', x: 210, baan: 'parkeer', kleur: '#127F76' }, { l: 'A', soort: 'voetganger', x: 175, baan: 'stoep', richting: 'n' }, { soort: 'auto', x: 330, baan: 'rechts', richting: 'w' }] } }],
+    ['d', 'De weg is vrij. Hoe steek je over?', ['Lopend, recht over, en blijf kijken', 'Rennend, zo ben je er snel overheen', 'Schuin over, dan is de weg korter'], 'Recht oversteken is de kortste weg. Lopen is veiliger dan rennen. Dan struikel je niet.'],
+    ['e', 'Je wilt oversteken vlak na een bocht. Is dat een goede plek?', ['Nee, auto\'s zien jou te laat', 'Ja, in een bocht rijden ze langzaam', 'Ja, als je eerst goed luistert'], 'Zoek een plek waar je ver kunt kijken. Daar zien anderen jou ook goed. Na een bocht kan dat niet.'],
+    ['f', 'Er staat een ijscowagen aan de overkant. Wat doe je?', ['Eerst stoppen en kijken', 'Snel gaan, voor hij wegrijdt', 'Oversteken achter de ijscowagen langs'], 'Zie je iets leuks? Dan vergeet je snel te kijken. Juist dan stop je eerst.'],
+    ['g', 'Je hoort een auto, maar ziet hem niet. Wat doe je?', ['Wachten tot hij voorbij is', 'Snel oversteken, hij is nog ver', 'Oversteken als je hem niet ziet'], 'Luisteren hoort bij oversteken. Hoor je iets, maar zie je het niet? Wacht dan even.'],
   ],
   '1L3': [
-    ['a', 'Je staat bij een zebrapad. Wie moet stoppen?', ['De auto\'s en fietsers', 'Jij, want auto\'s zijn groter', 'Wie het langzaamst gaat'], 'Bij een zebrapad laten auto\'s, brommers en fietsers voetgangers oversteken. Maar kijk wel of ze echt stoppen.', { weg: { zebra: 200, wie: [{ l: 'A', soort: 'voetganger', x: 200, baan: 'stoep', richting: 'n' }, { soort: 'auto', x: 90, baan: 'rechts' }] } }],
-    ['b', 'Het voetgangerslicht is rood. Wat doe je?', ['Wachten', 'Oversteken als er niets aankomt', 'Rennen'], 'Bij rood wacht je, ook als er even niets aankomt. Zo zien andere kinderen ook het goede voorbeeld.', { licht: { kleur: 'rood', soort: 'voetganger' } }],
-    ['c', 'Het voetgangerslicht is groen. Wat doe je?', ['Eerst kijken, dan oversteken', 'Meteen gaan, groen is veilig', 'Rennen, voor het weer rood wordt'], 'Groen betekent dat je mag. Kijk toch even, want een auto kan afslaan of door rood rijden.', { licht: { kleur: 'groen', soort: 'voetganger' } }],
-    ['d', 'Een auto rijdt hard naar het zebrapad. Wat doe je?', ['Wachten tot hij stopt of voorbij is', 'Gewoon oversteken, want jij hebt voorrang', 'Je hand opsteken en lopen'], 'Je hebt voorrang op het zebrapad, maar dat helpt niet als de auto niet kan stoppen. Eerst zeker weten.'],
+    ['a', 'Je staat bij een zebrapad. Wie moet stoppen?', ['De auto\'s en fietsers', 'Jij, want auto\'s zijn groter', 'Wie het langzaamst gaat'], 'Bij een zebrapad moeten auto\'s en fietsers stoppen. Maar kijk wel of ze echt stoppen.', { weg: { zebra: 200, wie: [{ l: 'A', soort: 'voetganger', x: 200, baan: 'stoep', richting: 'n' }, { soort: 'auto', x: 90, baan: 'rechts' }] } }],
+    ['b', 'Het voetgangerslicht is rood. Wat doe je?', ['Wachten', 'Oversteken als er niets aankomt', 'Rennen'], 'Bij rood wacht je altijd. Ook als het rustig is. Zo zien andere kinderen ook het goede voorbeeld.', { licht: { kleur: 'rood', soort: 'voetganger' } }],
+    ['c', 'Het voetgangerslicht is groen. Wat doe je?', ['Eerst kijken, dan oversteken', 'Meteen gaan, groen is veilig', 'Rennen, voor het weer rood wordt'], 'Groen betekent dat je mag. Kijk toch eerst. Een auto kan afslaan of door rood rijden.', { licht: { kleur: 'groen', soort: 'voetganger' } }],
+    ['d', 'Een auto rijdt hard naar het zebrapad. Wat doe je?', ['Wachten tot hij stopt of voorbij is', 'Gewoon oversteken, want jij hebt voorrang', 'Je hand opsteken en lopen'], 'Je hebt voorrang op het zebrapad. Maar een snelle auto stopt niet op tijd. Eerst zeker weten.'],
     ['e', 'Hoe heet dit bord?', ['Oversteekplaats voetgangers', 'Speelplaats voor kinderen', 'Hier mag je niet lopen'], 'Dit blauwe bord staat bij een zebrapad.', { bord: 'oversteekplaats' }],
     ['f', 'Bij school staat een verkeersbrigadier. Wat doe je?', ['Doen wat de brigadier zegt', 'Zelf oversteken waar je wilt', 'Wachten tot de brigadier weg is'], 'De verkeersbrigadier zorgt dat jij veilig kunt oversteken. Wacht op het teken.'],
   ],
   '1S1': [
-    ['a', 'Wat draag je het beste als het donker is?', ['Lichte kleren met reflectoren', 'Donkere kleren met een muts', 'Een zwarte jas met een sjaal'], 'Lichte kleren en reflectoren vallen op in het licht van koplampen. Een donkere jas zie je bijna niet.'],
-    ['b', 'Wanneer helpt een reflector?', ['Als er licht op schijnt', 'Ook in het donker zonder licht', 'Alleen als het regent'], 'Een reflector kaatst het licht terug, bijvoorbeeld van een koplamp. Dus vooral in het donker.'],
-    ['c', 'Waarom draag je overdag een fluorescerend hesje?', ['De felle kleur valt overdag op', 'Het geeft zelf licht in het donker', 'Dan mag je overal oversteken'], 'Fluorescerend geel of oranje valt overdag heel goed op. In het donker helpen reflecterende strepen.'],
-    ['d', 'Hoe weet je of een bestuurder jou ziet?', ['Je kijkt de bestuurder aan', 'Je steekt je hand op', 'Je wacht tot de auto toetert'], 'Als je de bestuurder aankijkt en hij kijkt terug, weet je bijna zeker dat hij je ziet.'],
+    ['a', 'Het is donker. Wat draag je het beste?', ['Lichte kleren met reflectoren', 'Donkere kleren met een muts', 'Een zwarte jas met een sjaal'], 'Koplampen laten lichte kleren en reflectoren opvallen. Een donkere jas zie je bijna niet.'],
+    ['b', 'Wanneer helpt een reflector?', ['Als er licht op schijnt', 'Ook in het donker zonder licht', 'Alleen als het regent'], 'Een reflector kaatst licht van koplampen terug. Dus vooral in het donker.'],
+    ['c', 'Waarom draag je overdag een fluorescerend hesje?', ['De felle kleur valt overdag op', 'Het geeft zelf licht in het donker', 'Dan mag je overal oversteken'], 'Fel geel of oranje valt overdag goed op. In het donker helpen reflecterende strepen.'],
+    ['d', 'Hoe weet je of een bestuurder jou ziet?', ['Je kijkt de bestuurder aan', 'Je steekt je hand op', 'Je wacht tot de auto toetert'], 'Kijk de bestuurder aan. Kijkt hij terug? Dan ziet hij je bijna zeker.'],
     ['e', 'Je loopt in de mist. Wat is slim?', ['Iets met reflectie of een lampje', 'Een warme jas en een muts', 'Snel lopen, dan ben je er gauw'], 'In mist zien bestuurders je pas heel laat. Reflectie of een lampje helpt.'],
   ],
   '1S2': [
-    ['a', 'Wanneer doe je de gordel om in de auto?', ['Altijd, ook bij een kort ritje', 'Alleen als je voorin zit', 'Alleen als de auto hard gaat'], 'De meeste ongelukken gebeuren dicht bij huis. Doe je gordel dus altijd om, ook achterin.'],
-    ['b', 'Je bent kleiner dan 1,35 meter. Waar zit je in de auto?', ['Op een stoeltje of zitverhoger', 'Op de achterbank met een gordel', 'Voorin naast de bestuurder'], 'Met een zitverhoger loopt de gordel over je schouder en niet over je nek.'],
-    ['c', 'Aan welke kant stap je uit de auto?', ['Aan de kant van de stoep', 'Aan de kant van de straat', 'Aan de kant waar je zit'], 'Aan de stoepkant stap je niet in het verkeer.'],
+    ['a', 'Je zit in de auto. Je zit in de auto. Wanneer doe je je gordel om?', ['Altijd, ook bij een kort ritje', 'Alleen als je voorin zit', 'Alleen als de auto hard gaat'], 'De meeste ongelukken gebeuren dicht bij huis. Doe je gordel dus altijd om, ook achterin.'],
+    ['b', 'Je bent kleiner dan 1,35 meter. Waar zit je in de auto?', ['Op een stoeltje of zitverhoger', 'Op de achterbank met een gordel', 'Voorin naast de bestuurder'], 'Met een zitverhoger zit de gordel goed. Hij loopt over je schouder, niet je nek.'],
+    ['c', 'Aan welke kant stap je uit de auto?', ['Aan de kant van de stoep', 'Aan de kant van de straat', 'Aan de kant waar je zit'], 'Aan de stoepkant stap je niet op straat.'],
     ['d', 'Je zit in de bus. Wanneer sta je op om uit te stappen?', ['Als de bus stilstaat', 'Een halte van tevoren al', 'Als de deur opengaat, snel eruit'], 'Een bus kan hard remmen. Blijf zitten of houd je goed vast.'],
     ['e', 'Je zit achterop de fiets bij je ouder. Wat is belangrijk?', ['Stilzitten, voeten weg van de spaken', 'Je benen lekker laten bungelen naar buiten', 'Meesturen met je handen'], 'Een voet tussen de spaken doet veel pijn. Een fietszitje met voetsteunen helpt.'],
   ],
   '1F1': [
-    ['a', 'Wat moet er aan een veilige fiets zitten?', ['Een bel die werkt', 'Een spiegel aan je stuur', 'Een toeter op je stuur'], 'Een fiets moet een bel hebben die je goed hoort.', { fiets: { nadruk: 'bel' } }],
-    ['b', 'Welke kleur heeft het licht aan de voorkant van je fiets?', ['Wit of geel', 'Rood of oranje', 'Blauw of groen'], 'Voor wit of geel, achter rood. Zo weten anderen welke kant je op rijdt.', { fiets: { nadruk: 'voorlicht' } }],
+    ['a', 'Wat moet er aan een veilige fiets zitten?', ['Een bel die werkt', 'Een spiegel aan je stuur', 'Een toeter op je stuur'], 'Een fiets moet een goede bel hebben.', { fiets: { nadruk: 'bel' } }],
+    ['b', 'Welke kleur heeft je voorlamp?', ['Wit of geel', 'Rood of oranje', 'Blauw of groen'], 'Voor wit of geel, achter rood. Zo weten anderen welke kant je op rijdt.', { fiets: { nadruk: 'voorlicht' } }],
     ['c', 'Welke kleur heeft het licht aan de achterkant?', ['Rood', 'Wit', 'Groen'], 'Achter zit een rode lamp. Daaronder zit ook een rode reflector.', { fiets: { nadruk: 'achterlicht' } }],
     ['d', 'Wat zit er op je trappers?', ['Gele reflectoren', 'Rode reflectoren', 'Kleine lampjes'], 'Pedaalreflectoren bewegen als je trapt. Daardoor val je goed op.', { fiets: { nadruk: 'pedaalreflectoren' } }],
-    ['e', 'Waarvoor zijn de reflectoren in de wielen?', ['Zodat ze je van opzij zien', 'Zodat je wielen beter draaien', 'Zodat ze je van voren zien'], 'Van opzij ziet een auto in het donker vooral je wielen. Spaakreflectoren of witte strepen op je banden helpen dan.', { fiets: { nadruk: 'spaakreflectoren' } }],
-    ['f', 'Je remmen doen het slecht. Wat doe je?', ['Laten maken voor je weer fietst', 'Fietsen en remmen met je voeten', 'Gewoon heel langzaam fietsen'], 'Met slechte remmen kun je niet op tijd stoppen. Eerst laten maken.', { fiets: { nadruk: 'remmen' } }],
-    ['g', 'Wanneer moeten je fietslampen aan?', ['Als het donker is of slecht zicht', 'Alleen als het echt nacht is', 'Alleen in de winter'], 'In het donker en bij slecht zicht, zoals mist of hevige regen, moeten je lampen aan.'],
+    ['e', 'Waarvoor zijn de reflectoren in de wielen?', ['Zodat ze je van opzij zien', 'Zodat je wielen beter draaien', 'Zodat ze je van voren zien'], 'Van opzij ziet een auto vooral je wielen. Wielreflectoren of witte banden helpen dan.', { fiets: { nadruk: 'spaakreflectoren' } }],
+    ['f', 'Je remmen doen het slecht. Wat doe je?', ['Laten maken voor je weer fietst', 'Fietsen en remmen met je voeten', 'Gewoon heel langzaam fietsen'], 'Met slechte remmen stop je niet op tijd. Eerst laten maken.', { fiets: { nadruk: 'remmen' } }],
+    ['g', 'Wanneer moeten je fietslampen aan?', ['Als het donker is of slecht zicht', 'Alleen als het echt nacht is', 'Alleen in de winter'], 'In het donker moeten je lampen aan. Ook bij mist of hevige regen.'],
   ],
   '2F1': [
     ['a', 'Er is een fietspad naast de weg. Waar fiets je?', ['Op het fietspad', 'Op de rijbaan, rechts', 'Op de stoep, als het rustig is'], 'Is er een fietspad met een blauw bord? Dan moet je daar fietsen.', { weg: { fietspad: true, borden: [{ id: 'fietspad', x: 40 }], wie: [{ l: 'A', soort: 'fiets', x: 150, baan: 'fietspad' }, { soort: 'auto', x: 260, baan: 'rechts' }] } }],
@@ -1791,7 +1792,7 @@ const VRAGENLIJST = {
     ['c', 'Hoeveel fietsers mogen naast elkaar fietsen?', ['Twee', 'Drie', 'Zoveel als er passen'], 'Met z\'n tweeën naast elkaar mag, als je anderen niet hindert. Komt er iemand aan? Ga dan achter elkaar.'],
     ['d', 'Mag je op de stoep fietsen?', ['Nee, de stoep is voor lopen', 'Ja, als je langzaam fietst', 'Ja, als je jonger bent dan 10'], 'Fietsen op de stoep mag niet. Je kunt voetgangers raken die er niet op rekenen.'],
     ['e', 'Je fietst met een vriend naast je. Er komt een auto van achteren op een smalle weg. Wat doen jullie?', ['Achter elkaar gaan fietsen', 'Naast elkaar blijven fietsen', 'Allebei de stoep op gaan'], 'Naast elkaar mag alleen als je anderen niet hindert. Op een smalle weg ga je achter elkaar.'],
-    ['f', 'Aan welke kant van het fietspad fiets je?', ['Rechts', 'Links', 'In het midden'], 'Ook op het fietspad houd je rechts, zodat tegenliggers en inhalers ruimte hebben.'],
+    ['f', 'Aan welke kant van het fietspad fiets je?', ['Rechts', 'Links', 'In het midden'], 'Ook op het fietspad houd je rechts. Dan hebben tegenliggers en inhalers ruimte.'],
   ],
   '2F2': [
     ['a', 'Je wilt linksaf. Welke hand steek je uit?', ['Je linkerhand', 'Je rechterhand', 'Allebei'], 'Je steekt de hand uit naar de kant waar je heen gaat.', { hand: 'links' }],
@@ -1803,7 +1804,7 @@ const VRAGENLIJST = {
   ],
   '2B2': [
     ['a', 'Het licht is oranje en je bent nog ver van de streep. Wat doe je?', ['Stoppen', 'Harder fietsen', 'Doorrijden, oranje is bijna groen'], 'Oranje betekent: stop, als dat nog veilig kan. Ben je nog ver weg? Dan stop je.', { licht: { kleur: 'oranje' } }],
-    ['b', 'Het licht knippert oranje. Wat betekent dat?', ['Opletten, gewone regels gelden', 'Je hebt altijd voorrang', 'Je moet altijd stoppen'], 'Een knipperend oranje licht doet niet mee: je kijkt naar de borden en de gewone regels.', { licht: { kleur: 'knipper' } }],
+    ['b', 'Het licht knippert oranje. Wat betekent dat?', ['Opletten, gewone regels gelden', 'Je hebt altijd voorrang', 'Je moet altijd stoppen'], 'Een knipperend oranje licht doet niet mee. Je kijkt naar de borden en de gewone regels.', { licht: { kleur: 'knipper' } }],
     ['c', 'Er is een verkeerslicht met een fietsje erop. Voor wie is dat licht?', ['Fietsers en bromfietsers', 'Alleen voor kinderen op de fiets', 'Auto\'s die een fietser zien'], 'Een licht met een fietsje is voor (brom)fietsers.', { licht: { kleur: 'rood', soort: 'fiets' } }],
     ['d', 'Het fietslicht is groen. Mag je dan zonder kijken gaan?', ['Nee, je kijkt eerst', 'Ja, bij groen is het altijd veilig', 'Ja, als niemand anders groen heeft'], 'Groen betekent dat je mag, niet dat het veilig is. Iemand kan door rood rijden.', { licht: { kleur: 'groen', soort: 'fiets' } }],
     ['e', 'Waar stop je bij een rood licht?', ['Voor de stopstreep', 'Midden op het kruispunt', 'Na het licht'], 'Je stopt voor de witte streep, zodat je het kruispunt vrijlaat.'],
@@ -1811,7 +1812,7 @@ const VRAGENLIJST = {
     ['g', 'Wat zie je bij dit bord?', ['Er komen verkeerslichten', 'Er komt een spoorwegovergang', 'Je moet hier altijd stoppen'], 'Dit waarschuwingsbord zegt: verderop staan verkeerslichten.', { bord: 'let-op-verkeerslichten' }],
   ],
   '2S1': [
-    ['a', 'Je fietst met de klas naar het bos. Hoe fietsen jullie?', ['Hooguit twee naast elkaar', 'Met drie naast elkaar', 'In een dichte groep, kop aan kop'], 'Ook in een groep: hooguit twee naast elkaar, zodat ander verkeer erlangs kan.'],
+    ['a', 'Je fietst met de klas naar het bos. Hoe fietsen jullie?', ['Hooguit twee naast elkaar', 'Met drie naast elkaar', 'In een dichte groep, kop aan kop'], 'Ook in een groep fiets je hooguit met twee naast elkaar. Dan kan ander verkeer erlangs.'],
     ['b', 'Waarom houd je afstand van de fiets voor je?', ['Zodat je op tijd kunt remmen', 'Om te laten zien dat je sneller bent', 'Dat hoeft niet'], 'Remt de fietser voor je? Dan heb je met afstand de tijd om ook te remmen.'],
     ['c', 'De begeleider is al over het kruispunt. Er komt een auto aan. Wat doe jij?', ['Zelf kijken en wachten', 'Snel de groep achterna fietsen', 'Gaan, de begeleider zorgt voor je'], 'Je let altijd zelf op. Ook als de groep al verder is.'],
     ['d', 'Iemand in de groep zwiept met zijn fiets. Wat is het gevaar?', ['Dat jullie elkaar raken en vallen', 'Dat jullie daardoor te langzaam gaan', 'Dat de groep te breed wordt op de weg'], 'In een groep fiets je dicht bij elkaar. Rustig en rechtuit fietsen voorkomt vallen.'],
@@ -1829,7 +1830,7 @@ const VRAGENLIJST = {
     ['b', 'Het licht is groen, maar de agent steekt een arm omhoog. Wat doe je?', ['Stoppen', 'Doorrijden, want het is groen', 'Toeteren'], 'De agent gaat voor het verkeerslicht. Een arm omhoog betekent: stop.', { agent: { houding: 'arm-omhoog' } }],
     ['c', 'Het verkeerslicht is rood, maar het bord zegt dat jij voorrang hebt. Wat geldt?', ['Het rode licht', 'Het bord', 'Rechts gaat voor'], 'Een verkeerslicht gaat voor een bord. Bij rood stop je.'],
     ['d', 'Je staat al op het kruispunt als de agent zijn arm omhoog doet. Wat doe je?', ['Rustig verder het kruispunt af', 'Midden op het kruispunt stoppen', 'Achteruit gaan'], 'Wie al op het kruispunt is, rijdt rustig door zodat het kruispunt vrij komt.'],
-    ['e', 'Wat is de goede volgorde, van belangrijk naar minder belangrijk?', ['Regelaar, lichten, borden, regels', 'Borden, lichten, regelaar, regels', 'Regels, borden, lichten, regelaar'], 'Onthoud: een mens gaat voor een licht, een licht gaat voor een bord, een bord gaat voor een regel.'],
+    ['e', 'Wat is de goede volgorde, van belangrijk naar minder belangrijk?', ['Regelaar, lichten, borden, regels', 'Borden, lichten, regelaar, regels', 'Regels, borden, lichten, regelaar'], 'Onthoud: een mens gaat voor een licht. Een licht gaat voor een bord. Een bord gaat voor een regel.'],
   ],
   '3F1': [
     ['a', 'Aan welke kant haal je een andere fietser in?', ['Links', 'Rechts', 'Maakt niet uit'], 'Inhalen doe je links. Kijk eerst achterom en houd ruimte.'],
@@ -1840,7 +1841,7 @@ const VRAGENLIJST = {
     ['f', 'Je wilt keren op een rustige weg. Wanneer mag dat?', ['Als niemand er last van heeft', 'Altijd, ook als er een auto aankomt', 'Alleen op een kruispunt'], 'Keren is een bijzondere beweging. Je laat al het andere verkeer voorgaan.'],
   ],
   '3L1': [
-    ['a', 'Je stapt uit de bus en wilt oversteken. Wat doe je?', ['Wachten tot de bus weg is', 'Voor de bus langs oversteken', 'Achter de bus langs rennen'], 'Zolang de bus er staat, zie je de weg niet goed en zien auto\'s jou niet.', { weg: { bushalte: 220, stoep: true, wie: [{ soort: 'bus', x: 250, baan: 'rechts', kleur: '#127F76' }, { l: 'A', soort: 'voetganger', x: 300, baan: 'stoep', richting: 'n' }] } }],
+    ['a', 'Je stapt uit de bus en wilt oversteken. Wat doe je?', ['Wachten tot de bus weg is', 'Voor de bus langs oversteken', 'Achter de bus langs rennen'], 'Zolang de bus er staat, zie je de weg niet goed. En auto\'s zien jou niet.', { weg: { bushalte: 220, stoep: true, wie: [{ soort: 'bus', x: 250, baan: 'rechts', kleur: '#127F76' }, { l: 'A', soort: 'voetganger', x: 300, baan: 'stoep', richting: 'n' }] } }],
     ['b', 'Een auto slaat af en jij steekt de straat over waar hij in rijdt. Wie gaat voor?', ['Jij, de voetganger', 'De auto, die is groter', 'Wie het eerst is'], 'Wie afslaat, moet voetgangers laten gaan die de weg oversteken waar hij in rijdt. Kijk wel of hij je ziet.'],
     ['c', 'Je loopt op het fietspad, want er is geen stoep. Wat doe je als er een fietser aankomt?', ['Opzij gaan', 'In het midden blijven lopen', 'Stil blijven staan op het pad'], 'Is er geen stoep? Dan mag je op het fietspad lopen. Houd wel rekening met fietsers.'],
     ['d', 'Je zit achterop bij een vriend. Mag dat?', ['Ja, als er een goede zitplaats is', 'Nee, dat mag alleen bij een volwassene', 'Ja, staand op de bagagedrager'], 'Achterop meerijden mag, als dat veilig kan. Zit stil en houd je voeten weg van het wiel.'],
@@ -1848,7 +1849,7 @@ const VRAGENLIJST = {
   ],
   '4F1': [
     ['a', 'Welke route naar je nieuwe school is het beste?', ['De veiligste, ook als die langer is', 'De kortste, dan ben je er snel', 'De route die je vrienden nemen'], 'Een paar minuten langer fietsen op fietspaden en rustige wegen is vaak veel veiliger.'],
-    ['b', 'Wanneer oefen je je nieuwe route?', ['Voordat school begint', 'Op de eerste schooldag, met vrienden', 'Pas als je de weg kwijt bent'], 'Als je de route al kent, weet je waar de lastige punten zijn en heb je minder stress.'],
+    ['b', 'Wanneer oefen je je nieuwe route?', ['Voordat school begint', 'Op de eerste schooldag, met vrienden', 'Pas als je de weg kwijt bent'], 'Ken je de route al? Dan weet je waar de lastige punten zijn en heb je minder stress.'],
     ['c', 'Je bent te laat. Wat is het gevaar?', ['Dat je risico\'s gaat nemen', 'Dat je te moe wordt om te fietsen', 'Dat je de weg niet meer weet'], 'Haast maakt dat je slechter oplet. Ga liever op tijd weg.'],
     ['d', 'Op je route ligt een druk kruispunt zonder lichten. Wat kun je doen?', ['Een route met lichten of een tunnel', 'Er altijd zo snel mogelijk over', 'Wachten tot iemand je erover helpt'], 'Kruispunten met lichten, tunnels of bruggen zijn vaak veiliger om over te steken.'],
     ['e', 'Hoe kun je vinden welke punten op je route gevaarlijk zijn?', ['De route samen fietsen en bespreken', 'Alleen goed kijken op een kaart of app', 'Vragen hoe lang de route ongeveer duurt'], 'Samen fietsen laat je zien waar je extra op moet letten: drukke kruispunten, uitritten, bushaltes.'],
@@ -1856,7 +1857,7 @@ const VRAGENLIJST = {
   '4F2': [
     ['a', 'Mag je fietslamp knipperen?', ['Nee, hij moet blijven branden', 'Ja, dan val je beter op', 'Alleen de achterlamp mag knipperen'], 'Knipperende fietsverlichting mag niet: anderen kunnen dan slecht inschatten waar je bent.'],
     ['b', 'Mag je fietslamp aan je jas of tas?', ['Ja, als hij goed zichtbaar is', 'Nee, alleen vast aan de fiets', 'Alleen een rode lamp'], 'Verlichting mag ook op je lichaam of kleding, als hij goed zichtbaar is.'],
-    ['c', 'Het regent hard en het is schemerig. Moeten je lampen aan?', ['Ja, bij slecht zicht ook', 'Nee, het is nog niet donker', 'Alleen de voorlamp is genoeg'], 'Niet alleen in het donker, ook bij slecht zicht (mist, hevige regen, sneeuw) doe je je lampen aan.'],
+    ['c', 'Het regent hard en het is schemerig. Moeten je lampen aan?', ['Ja, bij slecht zicht ook', 'Nee, het is nog niet donker', 'Alleen de voorlamp is genoeg'], 'Niet alleen in het donker doe je je lampen aan. Ook bij slecht zicht, zoals mist, hevige regen of sneeuw.'],
     ['d', 'Het is glad. Hoe rem je?', ['Eerder en rustig, met allebei', 'Laat en hard, met je voorrem', 'Alleen met je achterrem, hard'], 'Op een gladde weg glijdt je wiel snel weg als je hard remt. Rem dus vroeg en rustig.'],
     ['e', 'Waar is het extra glad als het nat is?', ['Op bladeren, rails en strepen', 'Op nieuw, zwart asfalt', 'Op een fietspad van stenen'], 'Bladeren, rails, putdeksels en wegverf worden spekglad als ze nat zijn.'],
     ['f', 'Er staat harde wind van opzij. Wat doe je?', ['Rustig, stuur stevig vast', 'Harder trappen, dan sta je stabiel', 'Dicht bij de stoeprand gaan'], 'Een windvlaag kan je opzij duwen. Houd je stuur stevig vast en houd ruimte.'],
@@ -1881,7 +1882,7 @@ const VRAGENLIJST = {
     ['c', 'Er staat een bus bij de halte. Jij fietst erlangs. Waar let je op?', ['Overstekers en de bus die wegrijdt', 'Alleen op de chauffeur', 'Op de bus die achteruit kan rijden'], 'Rond een bus kunnen mensen plotseling tevoorschijn komen. En de bus wil misschien wegrijden.'],
     ['d', 'Binnen de bebouwde kom wil een bus wegrijden bij de halte. Wat doe je?', ['De bus ruimte geven', 'Snel erlangs, voor hij wegrijdt', 'Bellen, zodat de bus blijft staan'], 'Binnen de bebouwde kom geef je een bus die wil wegrijden bij de halte ruimte.'],
     ['e', 'Een vrachtwagen rijdt achteruit een inrit in en piept. Wat doe je?', ['Ruim afstand houden en wachten', 'Er snel achterlangs fietsen', 'Ernaast gaan staan om te kijken'], 'Een chauffeur die achteruitrijdt ziet bijna niets achter zich. Het piepen waarschuwt jou: blijf weg.'],
-    ['f', 'Waar wacht je het veiligst achter een vrachtwagen bij een rood licht?', ['Een flink stuk erachter', 'Vlak tegen de achterkant', 'Rechts naast de cabine'], 'Met afstand erachter ben je uit de dode hoek en kun je zien wat de vrachtwagen doet.'],
+    ['f', 'Waar wacht je het veiligst achter een vrachtwagen bij een rood licht?', ['Een flink stuk erachter', 'Vlak tegen de achterkant', 'Rechts naast de cabine'], 'Met afstand erachter ben je uit de dode hoek. Dan zie je ook wat de vrachtwagen doet.'],
   ],
 };
 
@@ -1940,7 +1941,7 @@ Object.assign(VRAGENLIJST, {
   ],
   '6M2': [
     ['a', 'Waar rijdt een snorfiets?', ['Op het fietspad', 'Altijd op de rijbaan', 'Op de stoep'], 'Een snorfiets hoort op het fietspad, net als een fiets (tenzij een bord het verbiedt).'],
-    ['b', 'Waar rijdt een bromfiets binnen de bebouwde kom als er alleen een fietspad is (rond blauw bord met alleen een fiets)?', ['Op de rijbaan', 'Op het fietspad', 'Op de stoep'], 'Een bromfiets mag niet op een gewoon verplicht fietspad. Alleen als er een brommer op het bord staat.', { bord: 'fietspad' }],
+    ['b', 'Binnen de bebouwde kom is er alleen een fietspad. Op het ronde blauwe bord staat alleen een fiets. Waar rijdt een bromfiets?', ['Op de rijbaan', 'Op het fietspad', 'Op de stoep'], 'Een bromfiets mag niet op een gewoon verplicht fietspad. Alleen als er een brommer op het bord staat.', { bord: 'fietspad' }],
     ['c', 'Er staat dit bord. Waar rijdt de bromfiets?', ['Op het fiets- en bromfietspad', 'Op de rijbaan', 'Hij mag hier niet komen'], 'Dit bord zegt: fietsers en bromfietsers moeten hier het fietspad gebruiken.', { bord: 'fiets-bromfietspad' }],
     ['d', 'Hoe hard mag een bromfiets binnen de bebouwde kom op de rijbaan?', ['45 km per uur', '30 km per uur', '50 km per uur'], 'Op de rijbaan binnen de bebouwde kom mag een bromfiets 45.'],
     ['e', 'Hoe hard mag een bromfiets binnen de bebouwde kom op het fiets- en bromfietspad?', ['30 km per uur', '45 km per uur', '25 km per uur'], 'Op het fiets- en bromfietspad binnen de bebouwde kom is het maximaal 30, vanwege de fietsers.'],
@@ -1992,40 +1993,40 @@ const WEG_DODEHOEK = { weg: { fietspad: true, dodehoek: true, wie: [{ soort: 'vr
 const VARIA = {
   // ---------- niveau 1 ----------
   '1L1': [
-    { k: 'x1', t: 'wn', v: 'Is er geen stoep? Dan loop je het liefst aan de linkerkant van de weg.', a: true, u: 'Links lopen is het fijnst: dan zie je de auto\'s die naar je toe komen.' },
-    { k: 'x2', t: 'mm', v: 'Waar mag je spelen?', o: ['Op het schoolplein', 'In een woonerf', 'In de speeltuin', 'Op een drukke straat'], a: [0, 1, 2], u: 'Op een drukke straat speel je niet. In een woonerf rijdt iedereen stapvoets, daar mag het wel.' },
-    { k: 'x3', t: 'klik', v: 'Tik op het kind dat op de goede plek loopt.', wat: 'het goede kind', beeld: { weg: { wie: [{ l: 'A', soort: 'voetganger', x: 110, baan: 'stoep', richting: 'o' }, { l: 'B', soort: 'voetganger', x: 260, baan: 'rechts', richting: 'o' }, { soort: 'auto', x: 340, baan: 'links', richting: 'w' }] } }, a: 'A', u: 'A loopt op de stoep. B loopt op de straat, tussen de auto\'s. Dat is gevaarlijk.' },
+    { k: 'x1', t: 'wn', v: 'Is er geen stoep? Dan loop je het liefst links.', a: true, u: 'Loop het liefst links. Dan zie je de auto\'s aankomen.' },
+    { k: 'x2', t: 'mm', v: 'Waar mag je spelen?', o: ['Op het schoolplein', 'In een woonerf', 'In de speeltuin', 'Op een drukke straat'], a: [0, 1, 2], u: 'Op een drukke straat speel je niet. In een woonerf mag het wel. Daar rijdt iedereen stapvoets.' },
+    { k: 'x3', t: 'klik', v: 'Tik op het kind dat goed loopt.', wat: 'het goede kind', beeld: { weg: { wie: [{ l: 'A', soort: 'voetganger', x: 110, baan: 'stoep', richting: 'o' }, { l: 'B', soort: 'voetganger', x: 260, baan: 'rechts', richting: 'o' }, { soort: 'auto', x: 340, baan: 'links', richting: 'w' }] } }, a: 'A', u: 'A loopt op de stoep. B loopt op de straat, tussen de auto\'s. Dat is gevaarlijk.' },
   ],
   '1L2': [
-    { k: 'x1', t: 'volg', v: 'Zet de stappen voor het oversteken in de goede volgorde.', o: ['Zoek een plek waar je goed kunt kijken', 'Stop bij de stoeprand', 'Kijk links, rechts en weer links', 'Steek recht over en blijf kijken'], u: 'Eerst een goede plek, dan stoppen, dan kijken en luisteren. Pas als de weg vrij is, steek je recht over.' },
-    { k: 'x2', t: 'wn', v: 'Tussen twee geparkeerde auto\'s mag je best oversteken, als je maar goed kijkt.', a: false, u: 'Tussen geparkeerde auto\'s zie jij het verkeer niet goed, en de auto\'s zien jou niet. Zoek een betere plek.' },
-    { k: 'x3', t: 'in', v: 'Bij de stoeprand kijk je eerst naar links, dan naar rechts en dan nog een keer naar …', a: ['links'], getal: false, u: 'Links, rechts en weer links. Het verkeer van links komt het dichtst bij jou langs.' },
-    { k: 'x4', t: 'klik', v: 'Tik op het kind dat op een gevaarlijke plek wil oversteken.', wat: 'het kind op de gevaarlijke plek', beeld: { weg: { parkeren: true, wie: [{ soort: 'auto', x: 140, baan: 'parkeer', kleur: '#6544B8' }, { soort: 'auto', x: 210, baan: 'parkeer', kleur: '#127F76' }, { l: 'A', soort: 'voetganger', x: 175, baan: 'stoep', richting: 'n' }, { l: 'B', soort: 'voetganger', x: 340, baan: 'stoep', richting: 'n' }] } }, a: 'A', u: 'A staat tussen geparkeerde auto\'s. B staat op een plek waar hij alles goed kan zien.' },
+    { k: 'x1', t: 'volg', v: 'Oversteken: zet de stappen in de goede volgorde.', o: ['Zoek een plek waar je goed kunt kijken', 'Stop bij de stoeprand', 'Kijk links, rechts en weer links', 'Steek recht over en blijf kijken'], u: 'Eerst een goede plek. Dan stoppen, kijken en luisteren. Is de weg vrij? Steek dan recht over.' },
+    { k: 'x2', t: 'wn', v: 'Kijk je goed? Dan mag je tussen geparkeerde auto\'s oversteken.', a: false, u: 'Tussen geparkeerde auto\'s zie je het verkeer slecht. En de auto\'s zien jou niet. Zoek een betere plek.' },
+    { k: 'x3', t: 'in', v: 'Je kijkt links, rechts en dan weer …', a: ['links'], getal: false, u: 'Links, rechts en weer links. Verkeer van links rijdt het dichtst langs jou.' },
+    { k: 'x4', t: 'klik', v: 'Tik op het kind op een gevaarlijke plek.', wat: 'het kind op de gevaarlijke plek', beeld: { weg: { parkeren: true, wie: [{ soort: 'auto', x: 140, baan: 'parkeer', kleur: '#6544B8' }, { soort: 'auto', x: 210, baan: 'parkeer', kleur: '#127F76' }, { l: 'A', soort: 'voetganger', x: 175, baan: 'stoep', richting: 'n' }, { l: 'B', soort: 'voetganger', x: 340, baan: 'stoep', richting: 'n' }] } }, a: 'A', u: 'A staat tussen geparkeerde auto\'s. B kan vanaf zijn plek alles goed zien.' },
   ],
   '1L3': [
-    { k: 'x1', t: 'wn', v: 'Op een zebrapad kun je zonder kijken oversteken, want de auto\'s moeten stoppen.', a: false, u: 'Auto\'s moeten stoppen, maar niet iedereen doet het. Kijk altijd eerst of ze echt stoppen.' },
-    { k: 'x2', t: 'mm', v: 'Wie moeten jou laten oversteken op een zebrapad?', o: ['Auto\'s', 'Fietsers', 'Brommers', 'Een tram'], a: [0, 1, 2], u: 'Auto\'s, fietsers en brommers moeten stoppen. Een tram hoeft dat niet: die kan niet snel stoppen. Pas dus extra op bij trams.' },
-    { k: 'x3', t: 'in', v: 'Welke kleur heeft het voetgangerslicht als je mag oversteken?', a: ['groen'], getal: false, u: 'Bij groen mag je oversteken. Kijk ook dan eerst of afslaande auto\'s jou laten gaan.' },
+    { k: 'x1', t: 'wn', v: 'Auto\'s moeten stoppen bij een zebrapad. Dus je hoeft niet te kijken.', a: false, u: 'Auto\'s moeten stoppen, maar niet iedereen doet het. Kijk altijd eerst of ze echt stoppen.' },
+    { k: 'x2', t: 'mm', v: 'Wie moeten jou laten oversteken op een zebrapad?', o: ['Auto\'s', 'Fietsers', 'Brommers', 'Een tram'], a: [0, 1, 2], u: 'Auto\'s, fietsers en brommers moeten stoppen. Een tram hoeft dat niet. Die kan niet snel stoppen. Pas dus extra op bij trams.' },
+    { k: 'x3', t: 'in', v: 'Je mag oversteken. Welke kleur heeft het voetgangerslicht?', a: ['groen'], getal: false, u: 'Bij groen mag je oversteken. Kijk dan toch of afslaande auto\'s stoppen.' },
   ],
   '1S1': [
-    { k: 'x1', t: 'wn', v: 'Reflectoren lichten overdag in de zon het beste op.', a: false, u: 'Reflectoren lichten op als er licht van een lamp op schijnt. Ze werken dus in het donker.' },
-    { k: 'x2', t: 'mm', v: 'Wat helpt om in het donker gezien te worden?', o: ['Reflectoren', 'Lichte kleren', 'Een hesje met reflecterende strepen', 'Een zwarte jas'], a: [0, 1, 2], u: 'Licht en reflecterend valt op. Een zwarte jas zie je in het donker bijna niet.' },
-    { k: 'x3', t: 'klik', v: 'Het is donker. Tik op de fietser die het slechtst te zien is.', wat: 'de fietser die je slecht ziet', beeld: { weg: { nacht: true, fietspad: true, wie: [{ l: 'A', soort: 'fiets', x: 110, baan: 'fietspad', licht: true }, { l: 'B', soort: 'fiets', x: 270, baan: 'fietspad' }] } }, a: 'B', u: 'B heeft geen licht aan. In het donker zien auto\'s hem bijna niet.' },
+    { k: 'x1', t: 'wn', v: 'Reflectoren lichten in de zon het best op.', a: false, u: 'Een lamp laat reflectoren oplichten. Ze werken dus in het donker.' },
+    { k: 'x2', t: 'mm', v: 'Hoe word je in het donker goed gezien?', o: ['Reflectoren', 'Lichte kleren', 'Een hesje met reflecterende strepen', 'Een zwarte jas'], a: [0, 1, 2], u: 'Licht en reflecterend valt op. Een zwarte jas valt in het donker weg.' },
+    { k: 'x3', t: 'klik', v: 'Het is donker. Tik op de fietser die het minst opvalt.', wat: 'de fietser die je slecht ziet', beeld: { weg: { nacht: true, fietspad: true, wie: [{ l: 'A', soort: 'fiets', x: 110, baan: 'fietspad', licht: true }, { l: 'B', soort: 'fiets', x: 270, baan: 'fietspad' }] } }, a: 'B', u: 'B heeft geen licht aan. In het donker zien auto\'s hem bijna niet.' },
   ],
   '1S2': [
-    { k: 'x1', t: 'wn', v: 'Op de achterbank hoef je geen gordel om.', a: false, u: 'Ook op de achterbank doe je altijd je gordel om, ook bij een kort ritje.' },
-    { k: 'x2', t: 'in', v: 'Tot welke lengte zit je in de auto op een kinderzitje of zitverhoger?', sub: 'Tot … meter', eenheid: 'meter', a: ['1,35', '1.35'], u: 'Ben je kleiner dan 1,35 meter? Dan zit je op een kinderzitje of zitverhoger. Dan zit de gordel goed.' },
-    { k: 'x3', t: 'volg', v: 'Je gaat met de auto naar school. Zet in de goede volgorde.', o: ['Instappen aan de kant van de stoep', 'Je gordel omdoen', 'Wachten tot de auto stilstaat bij school', 'Uitstappen aan de kant van de stoep'], u: 'De gordel gaat om voordat jullie wegrijden. Uitstappen doe je pas als de auto stilstaat, aan de kant van de stoep.' },
+    { k: 'x1', t: 'wn', v: 'Op de achterbank hoef je geen gordel om.', a: false, u: 'Ook achterin doe je altijd je gordel om. Ook bij een kort ritje.' },
+    { k: 'x2', t: 'in', v: 'Tot welke lengte zit je op een zitverhoger?', sub: 'Tot … meter', eenheid: 'meter', a: ['1,35', '1.35'], u: 'Ben je kleiner dan 1,35 meter? Dan zit je op een kinderzitje of zitverhoger. Dan zit de gordel goed.' },
+    { k: 'x3', t: 'volg', v: 'Je gaat met de auto naar school. Zet in de goede volgorde.', o: ['Instappen aan de kant van de stoep', 'Je gordel omdoen', 'Wachten tot de auto stilstaat bij school', 'Uitstappen aan de kant van de stoep'], u: 'De gordel gaat om voordat jullie wegrijden. Stap pas uit als de auto stilstaat. Doe dat aan de kant van de stoep.' },
   ],
   '1F1': [
-    { k: 'x1', t: 'mm', v: 'Wat moet er op je fiets zitten?', o: ['Een bel', 'Remmen die het goed doen', 'Een rode reflector achter', 'Een toeter'], a: [0, 1, 2], u: 'Een bel, goede remmen en reflectoren horen op elke fiets. Een toeter hoeft niet.' },
-    { k: 'x2', t: 'in', v: 'Welke kleur heeft de lamp achter op je fiets?', a: ['rood'], getal: false, u: 'Achter zit een rode lamp. Voor zit een witte of gele lamp.' },
-    { k: 'x3', t: 'wn', v: 'Op je trappers zitten gele reflectoren.', a: true, u: 'Gele reflectoren op de trappers zie je van voren en van achteren goed als je fietst.' },
+    { k: 'x1', t: 'mm', v: 'Wat moet er op je fiets zitten?', o: ['Een bel', 'Remmen die het goed doen', 'Een rode reflector achter', 'Een toeter'], a: [0, 1, 2], u: 'Een bel, goede remmen en reflectoren zijn verplicht. Een toeter hoeft niet.' },
+    { k: 'x2', t: 'in', v: 'Welke kleur heeft je achterlamp?', a: ['rood'], getal: false, u: 'Achter zit een rode lamp. Voor zit een witte of gele lamp.' },
+    { k: 'x3', t: 'wn', v: 'Op je trappers zitten gele reflectoren.', a: true, u: 'Gele reflectoren op je trappers vallen goed op.' },
   ],
   '1B1': [
-    { k: 'x1', t: 'wn', v: 'Een rond blauw bord zegt wat je moet doen.', a: true, u: 'Rond en blauw: dat moet. Rond met een rode rand: dat mag niet.' },
+    { k: 'x1', t: 'wn', v: 'Een rond blauw bord zegt wat moet.', a: true, u: 'Rond en blauw: dat moet. Rond met een rode rand: dat mag niet.' },
     { k: 'x2', t: 'mm', v: 'Welke borden waarschuwen je? Kies ze allemaal.', o: ['bord:let-op-kinderen', 'bord:let-op-zebra', 'bord:fietspad', 'bord:verboden-fietsers'], a: [0, 1], u: 'Waarschuwingsborden zijn driehoekig met een rode rand.' },
-    { k: 'x3', t: 'in', v: 'Welke vorm heeft een bord dat je waarschuwt?', a: ['driehoek', 'driehoekig', 'een driehoek', 'driehoeken'], getal: false, u: 'Een driehoek met een rode rand zegt: let op!' },
+    { k: 'x3', t: 'in', v: 'Welke vorm heeft een bord dat je waarschuwt?', a: ['driehoek', 'driehoekig', 'een driehoek', 'driehoeken'], getal: false, u: 'Een driehoek met rode rand zegt: let op!' },
   ],
   // ---------- niveau 2 ----------
   '2F1': [
@@ -2034,12 +2035,12 @@ const VARIA = {
     { k: 'x3', t: 'klik', v: 'Er is een fietspad. Tik op de fietser die op de goede plek fietst.', wat: 'de goede fietser', beeld: { weg: { fietspad: true, borden: [{ id: 'fietspad', x: 30 }], wie: [{ l: 'A', soort: 'fiets', x: 120, baan: 'fietspad' }, { l: 'B', soort: 'fiets', x: 230, baan: 'rechts', dy: 10 }, { l: 'C', soort: 'fiets', x: 330, baan: 'stoep' }] } }, a: 'A', u: 'Met het blauwe bord moet je op het fietspad fietsen. Op de rijbaan en de stoep hoor je niet.' },
   ],
   '2F2': [
-    { k: 'x1', t: 'volg', v: 'Je gaat linksaf. Zet in de goede volgorde.', o: ['Achterom kijken', 'Je linkerhand uitsteken', 'Een stukje naar het midden van de weg gaan', 'Tegemoetkomend verkeer dat rechtdoor gaat laten gaan', 'Met twee handen aan het stuur afslaan'], u: 'Eerst kijken, dan je hand uit, voorsorteren, verkeer laten gaan en met twee handen afslaan.' },
+    { k: 'x1', t: 'volg', v: 'Je gaat linksaf. Zet in de goede volgorde.', o: ['Achterom kijken', 'Je linkerhand uitsteken', 'Een stukje naar het midden van de weg gaan', 'Tegemoetkomend verkeer dat rechtdoor gaat laten gaan', 'Met twee handen aan het stuur afslaan'], u: 'Eerst kijken, dan je hand uit en voorsorteren. Laat het verkeer gaan en sla af met twee handen.' },
     { k: 'x2', t: 'wn', v: 'Je houdt je hand uit terwijl je de bocht maakt.', a: false, u: 'Voordat je afslaat, pak je je stuur weer met twee handen. Dan heb je je fiets goed onder controle.' },
     { k: 'x3', t: 'mm', v: 'Wat doe je voordat je rechtsaf slaat?', o: ['Achterom kijken', 'Je rechterhand uitsteken', 'Je linkerhand uitsteken', 'Hard bellen'], a: [0, 1], u: 'Rechtsaf: je kijkt achterom en steekt je rechterhand uit.' },
   ],
   '2B1': [
-    { k: 'x1', t: 'in', v: 'Hoe hard mag je hier hoogstens?', beeld: { bord: 'max30' }, eenheid: 'km per uur', a: ['30'], u: 'Het getal in een rond bord met een rode rand is de hoogste snelheid.' },
+    { k: 'x1', t: 'in', v: 'Hoe hard mag je hier hoogstens?', beeld: { bord: 'max30' }, eenheid: 'km per uur', a: ['30'], u: 'Het getal op dit bord is de hoogste snelheid.' },
     { k: 'x2', t: 'wn', v: 'Een rond bord met een rode rand vertelt wat je moet doen.', a: false, u: 'Rond met een rode rand betekent: dat mag niet. Blauwe ronde borden zeggen wat moet.' },
     { k: 'x3', t: 'mm', v: 'Welke borden zeggen wat niet mag? Kies ze allemaal.', o: ['bord:verboden-fietsers', 'bord:inrijden-verboden', 'bord:fietspad', 'bord:rechtdoor'], a: [0, 1], u: 'Verbodsborden hebben rood. Blauwe ronde borden zijn gebodsborden: dat moet.' },
   ],
@@ -2049,15 +2050,15 @@ const VARIA = {
     { k: 'x3', t: 'klik', v: 'Tik op wie nu mag rijden.', wat: 'wie mag rijden', beeld: { kruis: { soort: 'gelijk', lichten: { z: 'rood', n: 'rood', w: 'groen', o: 'groen' }, wie: [{ l: 'A', soort: 'auto', van: 'z', naar: 'rd', kleur: '#2F6FB3' }, { l: 'B', soort: 'fiets', van: 'w', naar: 'rd', kleur: '#E0322F' }] } }, a: 'B', u: 'B heeft groen licht. A heeft rood en wacht voor de streep.' },
   ],
   '2V1': [
-    { k: 'x1', t: 'wn', v: 'Op een gelijkwaardig kruispunt gaat een fietser van rechts voor een auto.', a: true, u: 'Rechts gaat voor geldt voor iedereen: ook een fietser van rechts gaat voor.' },
+    { k: 'x1', t: 'wn', v: 'Op een gelijkwaardig kruispunt gaat een fietser van rechts voor een auto.', a: true, u: 'Rechts gaat voor geldt voor iedereen. Ook een fietser van rechts gaat voor.' },
     { k: 'x2', t: 'in', v: 'Op een kruispunt zonder borden, haaientanden of lichten gaat verkeer van … voor.', a: ['rechts'], getal: false, u: 'Op een gelijkwaardig kruispunt gaat verkeer van rechts voor.' },
   ],
   '2V2': [
     { k: 'x1', t: 'wn', v: 'De punten van de haaientanden wijzen naar wie voorrang moet geven.', a: true, u: 'Wijzen de punten naar jou? Dan moet jij voorrang geven.' },
-    { k: 'x2', t: 'mm', v: 'Waaraan zie je dat jij voorrang moet geven?', o: ['Haaientanden voor je op de weg', 'Een bord met een omgekeerde driehoek', 'Een stopbord', 'Een blauw bord met een fiets'], a: [0, 1, 2], u: 'Haaientanden, het bord met de omgekeerde driehoek en het stopbord betekenen allemaal: voorrang geven.' },
+    { k: 'x2', t: 'mm', v: 'Waaraan zie je dat jij voorrang moet geven?', o: ['Haaientanden voor je op de weg', 'Een bord met een omgekeerde driehoek', 'Een stopbord', 'Een blauw bord met een fiets'], a: [0, 1, 2], u: 'Haaientanden, een omgekeerde driehoek en een stopbord zeggen allemaal: voorrang geven.' },
   ],
   '2S1': [
-    { k: 'x1', t: 'wn', v: 'Als je met de klas fietst, let alleen de begeleider op het verkeer.', a: false, u: 'De begeleider zegt wat de groep doet, maar je let ook zelf op het verkeer.' },
+    { k: 'x1', t: 'wn', v: 'Fiets je met de klas? Dan let alleen de begeleider op het verkeer.', a: false, u: 'De begeleider zegt wat de groep doet. Maar je let ook zelf op het verkeer.' },
     { k: 'x2', t: 'mm', v: 'Wat doe je als je met de klas fietst?', o: ['Twee naast elkaar fietsen', 'Afstand houden van de fiets voor je', 'Luisteren naar de begeleider', 'Met z\'n drieën naast elkaar fietsen'], a: [0, 1, 2], u: 'Twee naast elkaar, afstand houden en luisteren. Drie naast elkaar mag niet.' },
   ],
   // ---------- niveau 3 ----------
@@ -2085,7 +2086,7 @@ const VARIA = {
   '3F1': [
     { k: 'x1', t: 'wn', v: 'Inhalen doe je aan de rechterkant.', a: false, u: 'Inhalen doe je links.' },
     { k: 'x2', t: 'mm', v: 'Wanneer haal je NIET in?', o: ['Vlak voor een kruispunt', 'Vlak voor een oversteekplaats', 'Als je niet ver genoeg vooruit kunt kijken', 'Op een recht, rustig fietspad'], a: [0, 1, 2], u: 'Op een recht, rustig fietspad kan inhalen veilig. Bij kruispunten, oversteekplaatsen en slecht zicht niet.' },
-    { k: 'x3', t: 'volg', v: 'Je haalt een fietser in. Zet in de goede volgorde.', o: ['Achterom kijken', 'Richting aangeven', 'Links inhalen met ruimte', 'Weer rechts gaan fietsen'], u: 'Kijk eerst, geef je richting aan, haal links in met ruimte en ga daarna weer rechts fietsen.' },
+    { k: 'x3', t: 'volg', v: 'Je haalt een fietser in. Zet in de goede volgorde.', o: ['Achterom kijken', 'Richting aangeven', 'Links inhalen met ruimte', 'Weer rechts gaan fietsen'], u: 'Kijk eerst en geef je richting aan. Haal links in met ruimte en ga daarna weer rechts fietsen.' },
   ],
   '3L1': [
     { k: 'x1', t: 'wn', v: 'Je stapt uit de bus. Je steekt meteen voor de bus langs over.', a: false, u: 'Wacht tot de bus weg is. Dan kun je de weg goed zien en zien anderen jou.' },
@@ -2107,7 +2108,7 @@ const VARIA = {
   ],
   '4S2': [
     { k: 'x1', t: 'volg', v: 'Je gaat met de bus. Zet in de goede volgorde.', o: ['Op tijd bij de halte zijn', 'Wachten op een veilige afstand', 'Mensen eerst laten uitstappen', 'Instappen en inchecken'], u: 'Op tijd zijn, veilig wachten, eerst uitstappen laten en dan instappen.' },
-    { k: 'x2', t: 'wn', v: 'Op het perron mag je over de lijn staan, zolang de trein er nog niet is.', a: false, u: 'Je blijft altijd achter de lijn. Een trein komt snel en zuigt lucht mee.' },
+    { k: 'x2', t: 'wn', v: 'Is de trein er nog niet? Dan mag je op het perron over de lijn staan.', a: false, u: 'Je blijft altijd achter de lijn. Een trein komt snel en zuigt lucht mee.' },
   ],
   '4S3': [
     { k: 'x1', t: 'wn', v: 'Een vrachtwagen die rechtsaf gaat, komt soms eerst een stukje naar links.', a: true, u: 'Hij maakt een grote bocht. Blijf achter hem en ga er niet rechts naast staan.' },
@@ -2186,33 +2187,33 @@ const VARIA = {
 const EXTRA = {
   // ---------- niveau 1: groep 3 en 4 ----------
   '1L1': [
-    { k: 'y1', t: 'wn', v: 'Op de stoep ben je veiliger dan op de straat.', a: true, u: 'De stoep ligt hoger en is voor voetgangers. Auto\'s rijden daar niet.' },
+    { k: 'y1', t: 'wn', v: 'De stoep is veiliger dan de straat.', a: true, u: 'De stoep ligt hoger en is voor voetgangers. Auto\'s rijden daar niet.' },
     { k: 'y2', t: 'in', v: 'Je loopt op de stoep. Voor wie is de stoep?', sub: 'Typ één woord.', a: ['voetgangers', 'voetganger', 'lopers', 'mensen die lopen'], getal: false, u: 'De stoep is voor voetgangers: mensen die lopen.' },
-    { k: 'y3', t: 'mk', v: 'Een auto rijdt een uitrit uit, over de stoep. Wat doe je?', o: ['Wachten tot hij weg is', 'Snel langs de voorkant lopen', 'Zwaaien en doorlopen'], a: 0, u: 'Een bestuurder die achteruit of uit een uitrit rijdt, ziet jou soms niet. Wacht even.' },
+    { k: 'y3', t: 'mk', v: 'Een auto komt uit een uitrit. Hij rijdt over de stoep. Wat doe je?', o: ['Wachten tot hij weg is', 'Snel langs de voorkant lopen', 'Zwaaien en doorlopen'], a: 0, u: 'Een bestuurder in een uitrit ziet je slecht. Wacht even.' },
   ],
   '1L3': [
     { k: 'y1', t: 'volg', v: 'Je steekt over bij een zebrapad. Zet in de goede volgorde.', o: ['Stoppen bij de stoeprand', 'Kijken of de auto\'s stoppen', 'Oversteken en blijven kijken'], u: 'Eerst stoppen. Dan kijken of de auto\'s echt stoppen. Pas dan steek je over.' },
-    { k: 'y2', t: 'wn', v: 'Het voetgangerslicht springt op rood als je halverwege bent. Dan loop je rustig door.', a: true, u: 'Ben je al op weg? Loop dan rustig door naar de overkant. Ga niet terug en ga niet rennen.' },
-    { k: 'y3', t: 'mk', v: 'Bij het voetgangerslicht zit een knop. Waarvoor is die?', o: ['Zodat het licht weet dat je er bent', 'Zodat de auto\'s harder gaan', 'Zodat het licht altijd groen blijft'], a: 0, u: 'Met de knop laat je weten dat je wilt oversteken. Wacht daarna op groen.' },
+    { k: 'y2', t: 'wn', v: 'Je bent halverwege en het licht wordt rood. Dan loop je rustig door.', a: true, u: 'Ben je al op weg? Loop dan rustig door naar de overkant. Ga niet terug en ga niet rennen.' },
+    { k: 'y3', t: 'mk', v: 'Bij het voetgangerslicht zit een knop. Waarvoor is die?', o: ['Zodat het licht weet dat je er bent', 'Zodat de auto\'s harder gaan', 'Zodat het licht altijd groen blijft'], a: 0, u: 'Met de knop zeg je: ik wil oversteken. Wacht daarna op groen.' },
   ],
   '1L2': [
-    { k: 'y1', t: 'mm', v: 'Waar steek je veilig over? Kies alles wat klopt.', o: ['Bij een zebrapad', 'Bij een voetgangerslicht', 'Op een plek waar je ver kunt kijken', 'Vlak na een bocht'], a: [0, 1, 2], u: 'Een zebrapad, een voetgangerslicht of een plek waar je ver kijkt. Na een bocht zien auto\'s je te laat.' },
+    { k: 'y1', t: 'mm', v: 'Waar steek je veilig over? Kies alles wat klopt.', o: ['Bij een zebrapad', 'Bij een voetgangerslicht', 'Op een plek waar je ver kunt kijken', 'Vlak na een bocht'], a: [0, 1, 2], u: 'Bij een zebrapad of een voetgangerslicht. Of waar je ver kunt kijken. Na een bocht zien auto\'s je te laat.' },
   ],
   '1F1': [
-    { k: 'y1', t: 'wn', v: 'Een fiets zonder bel mag gewoon op de weg.', a: false, u: 'Een fiets moet een bel hebben die je goed hoort.' },
+    { k: 'y1', t: 'wn', v: 'Een fiets zonder bel mag de weg op.', a: false, u: 'Een fiets moet een goede bel hebben.' },
     { k: 'y2', t: 'mm', v: 'Wat controleer je voor je gaat fietsen? Kies alles wat klopt.', o: ['Je remmen', 'Je lampen', 'Je banden', 'De kleur van je fiets'], a: [0, 1, 2], u: 'Remmen, lampen en banden moeten in orde zijn. De kleur maakt niet uit.' },
   ],
   '1S1': [
     { k: 'y1', t: 'in', v: 'Het is donker. Wat draag je, zodat auto\'s je goed zien?', sub: 'Typ één woord.', a: ['reflectoren', 'reflector', 'reflectie', 'hesje', 'een hesje', 'lichte kleren', 'licht'], getal: false, u: 'Reflectoren, lichte kleren of een hesje met strepen. Dan zien bestuurders je op tijd.' },
-    { k: 'y2', t: 'wn', v: 'Als jij een auto ziet, ziet de bestuurder jou ook altijd.', a: false, u: 'Jij ziet de grote auto wel, maar een bestuurder kan jou missen. Kijk of hij je echt ziet.' },
-    { k: 'y3', t: 'mm', v: 'Wanneer zien bestuurders jou slecht? Kies alles wat klopt.', o: ['In het donker', 'In de mist', 'Als je tussen auto\'s staat', 'Op een zonnige, lege stoep'], a: [0, 1, 2], u: 'In het donker, in mist en tussen geparkeerde auto\'s ben je slecht te zien.' },
-    { k: 'y4', t: 'mk', v: 'Je bent klein en staat achter een busje. Kan de bestuurder je zien?', o: ['Nee, het busje staat ervoor', 'Ja, bestuurders zitten hoog', 'Ja, als je stilstaat'], a: 0, u: 'Achter een busje of auto ben je onzichtbaar. Ga op een plek staan waar je ver kunt kijken.' },
+    { k: 'y2', t: 'wn', v: 'Zie jij een auto? Dan ziet de bestuurder jou altijd.', a: false, u: 'Een auto is groot en makkelijk te zien. Jij bent klein, dus hij kan jou missen. Kijk of hij je echt ziet.' },
+    { k: 'y3', t: 'mm', v: 'Wanneer zien bestuurders jou slecht? Kies alles wat klopt.', o: ['In het donker', 'In de mist', 'Als je tussen auto\'s staat', 'Op een zonnige, lege stoep'], a: [0, 1, 2], u: 'In donker en mist val je slecht op. Tussen geparkeerde auto\'s ook.' },
+    { k: 'y4', t: 'mk', v: 'Je bent klein en staat achter een busje. Kan de bestuurder je zien?', o: ['Nee, het busje staat ervoor', 'Ja, bestuurders zitten hoog', 'Ja, als je stilstaat'], a: 0, u: 'Achter een busje of auto ben je onzichtbaar. Ga staan waar je ver kunt kijken.' },
   ],
   '1S2': [
-    { k: 'y1', t: 'wn', v: 'Je stapt uit de auto aan de kant van de stoep.', a: true, u: 'Aan de kant van de stoep stap je veilig uit. Aan de andere kant rijden auto\'s en fietsers langs.' },
-    { k: 'y2', t: 'mk', v: 'Hoe zit de gordel goed?', o: ['Over je schouder en heup', 'Onder je arm en over je buik', 'Over je nek en je buik'], a: 0, u: 'De gordel loopt over je schouder en laag over je heup. Niet langs je nek.' },
-    { k: 'y3', t: 'wn', v: 'In de bus houd je je vast als je staat.', a: true, u: 'Een bus kan hard remmen of een bocht maken. Houd je dus goed vast.' },
-    { k: 'y4', t: 'mm', v: 'Wat doe je in de auto? Kies alles wat klopt.', o: ['Je gordel om', 'Rustig blijven zitten', 'Niet aan de bestuurder trekken', 'Je hoofd uit het raam'], a: [0, 1, 2], u: 'Met je gordel om en rustig zitten ben je veilig. De bestuurder moet goed kunnen opletten.' },
+    { k: 'y1', t: 'wn', v: 'Je stapt uit aan de stoepkant.', a: true, u: 'Aan de stoepkant stap je veilig uit. Aan de andere kant rijdt het verkeer.' },
+    { k: 'y2', t: 'mk', v: 'Hoe zit de gordel goed?', o: ['Over je schouder en heup', 'Onder je arm en over je buik', 'Over je nek en je buik'], a: 0, u: 'De gordel loopt over je schouder. Onderaan zit hij laag op je heup. Niet langs je nek.' },
+    { k: 'y3', t: 'wn', v: 'Sta je in de bus? Houd je dan vast.', a: true, u: 'Een bus kan hard remmen of draaien. Houd je dus goed vast.' },
+    { k: 'y4', t: 'mm', v: 'Wat doe je in de auto? Kies alles wat klopt.', o: ['Je gordel om', 'Rustig blijven zitten', 'Niet aan de bestuurder trekken', 'Je hoofd uit het raam'], a: [0, 1, 2], u: 'Doe je gordel om en zit rustig. De bestuurder moet goed kunnen opletten.' },
   ],
   // ---------- niveau 2: groep 5 en 6 ----------
   '2F1': [
@@ -2226,7 +2227,7 @@ const EXTRA = {
     { k: 'y3', t: 'mk', v: 'Wanneer steek je je hand uit?', o: ['Op tijd, voor de bocht', 'Pas in de bocht zelf', 'Als je al bent afgeslagen'], a: 0, u: 'Steek je hand op tijd uit. Dan weet iedereen wat je gaat doen voordat je het doet.' },
   ],
   '2S1': [
-    { k: 'y1', t: 'wn', v: 'In een groep let je alleen op de fietser voor je.', a: false, u: 'Je let op de fietser voor je, maar ook op het verkeer om je heen.' },
+    { k: 'y1', t: 'wn', v: 'In een groep let je alleen op de fietser voor je.', a: false, u: 'Je let op de fietser voor je. Je let ook op het verkeer om je heen.' },
     { k: 'y2', t: 'mm', v: 'Wat doe je als je met de klas fietst? Kies alles wat klopt.', o: ['Hooguit twee naast elkaar', 'Afstand houden', 'Luisteren naar de begeleider', 'Inhalen in de bocht'], a: [0, 1, 2], u: 'Twee naast elkaar, afstand houden en luisteren. Inhalen in een bocht is gevaarlijk.' },
     { k: 'y3', t: 'in', v: 'Met hoeveel mensen mag je in een groep hoogstens naast elkaar fietsen?', a: ['2', 'twee'], u: 'Ook in een groep: hooguit twee naast elkaar.' },
     { k: 'y4', t: 'volg', v: 'De groep steekt een drukke weg over. Zet in de goede volgorde.', o: ['Iedereen stopt aan de kant', 'De begeleider kijkt of het veilig is', 'De groep steekt samen over'], u: 'Eerst stoppen, dan kijkt de begeleider. Pas als het veilig is, steekt de hele groep over.' },
@@ -2235,7 +2236,7 @@ const EXTRA = {
   ],
   // ---------- niveau 3: groep 7 ----------
   '3S2': [
-    { k: 'y1', t: 'volg', v: 'Wat gaat voor? Zet van belangrijkst naar minst belangrijk.', o: ['Een verkeersregelaar of agent', 'Verkeerslichten', 'Verkeersborden', 'De gewone regels'], u: 'Eerst de agent of verkeersregelaar, dan de lichten, dan de borden en dan de gewone regels.' },
+    { k: 'y1', t: 'volg', v: 'Wat gaat voor? Zet van belangrijkst naar minst belangrijk.', o: ['Een verkeersregelaar of agent', 'Verkeerslichten', 'Verkeersborden', 'De gewone regels'], u: 'Eerst de agent of verkeersregelaar, dan de lichten. Daarna de borden en dan de gewone regels.' },
     { k: 'y2', t: 'wn', v: 'Een agent steekt zijn hand op terwijl jij groen hebt. Dan stop je.', a: true, u: 'De aanwijzing van een agent gaat voor het verkeerslicht.' },
     { k: 'y3', t: 'mk', v: 'De lichten zijn uit. Er liggen haaientanden voor jou. Wat geldt?', o: ['De haaientanden', 'Rechts gaat voor', 'Wie het eerst is'], a: 0, u: 'Werken de lichten niet? Dan kijk je naar de borden en haaientanden.' },
     { k: 'y4', t: 'in', v: 'Wie gaat voor op een kruispunt zonder borden, lichten of agent? Verkeer van …', sub: 'Typ links of rechts.', a: ['rechts'], getal: false, u: 'Zonder borden, lichten of agent geldt: rechts gaat voor.' },
@@ -2278,7 +2279,7 @@ const EXTRA = {
     { k: 'y2', t: 'volg', v: 'Je reist met de bus. Zet in de goede volgorde.', o: ['Inchecken met je pas', 'Gaan zitten of je vasthouden', 'Op de knop drukken voor je halte', 'Uitchecken als je uitstapt'], u: 'Inchecken, zitten of vasthouden, op tijd op de knop drukken en uitchecken bij het uitstappen.' },
     { k: 'y3', t: 'mk', v: 'Je stapt uit de bus en wilt oversteken. Waar steek je over?', o: ['Als de bus is weggereden', 'Vlak voor de bus langs, hij staat stil', 'Vlak achter de bus langs, daar is ruimte'], a: 0, u: 'Wacht tot de bus weg is. Dan zie jij het verkeer en ziet het verkeer jou.' },
     { k: 'y4', t: 'mm', v: 'Wat doe je bij een spoorwegovergang? Kies alles wat klopt.', o: ['Stoppen als de lichten knipperen', 'Wachten tot de bomen open zijn', 'Na een trein kijken of er een tweede komt', 'Snel onder de bomen door'], a: [0, 1, 2], u: 'Knipperen de lichten? Dan stop je. Ook als de bomen nog open zijn. Er kan ook een tweede trein komen.' },
-    { k: 'y5', t: 'in', v: 'Hoe heet de lijn op het perron waarachter je wacht? De … lijn', sub: 'Typ de kleur.', a: ['witte', 'wit', 'gele', 'geel'], getal: false, u: 'Je wacht achter de lijn (vaak wit of geel), ver van de rand van het perron.' },
+    { k: 'y5', t: 'in', v: 'Hoe heet de lijn op het perron waarachter je wacht? De … lijn', sub: 'Typ de kleur.', a: ['witte', 'wit', 'gele', 'geel'], getal: false, u: 'Je wacht achter de lijn, ver van de rand van het perron. Die lijn is vaak wit of geel.' },
   ],
   '4S3': [
     { k: 'y1', t: 'wn', v: 'Een trekker rijdt langzaam. Toch kan inhalen gevaarlijk zijn, omdat hij zomaar linksaf kan slaan.', a: true, u: 'Een trekker slaat vaak af naar een weiland of erf. Kijk of hij knippert en haal pas in als je zeker weet wat hij doet.' },
@@ -2383,7 +2384,7 @@ const GEVAAR = {
   '2B2': [
     { k: 'g1', v: 'Zie jij het gevaar? Jij hebt groen en fietst rechtdoor.', hint: 'Wie heeft ook groen, en gaat er voor jou langs?',
       beeld: { kruis: { soort: 'gelijk', lichten: { z: 'groen', n: 'groen', w: 'rood', o: 'rood' }, wie: [{ soort: 'fiets', van: 'z', naar: 'rd', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', van: 'n', naar: 'l', kleur: '#6544B8' }, { l: 'B', soort: 'auto', van: 'w', naar: 'rd', kleur: '#127F76' }, { l: 'C', soort: 'voetganger', van: 'o' }] } },
-      a: 'A', u: 'Auto A heeft ook groen en slaat linksaf. Hij moet jou voor laten gaan, maar kijk of hij dat echt doet. Auto B wacht voor het rode licht.' },
+      a: 'A', u: 'Auto A heeft ook groen en slaat linksaf. Hij moet jou voor laten gaan. Kijk wel of hij dat echt doet. Auto B wacht voor het rode licht.' },
   ],
   '2S1': [
     { k: 'g1', v: 'Zie jij het gevaar? De bus staat bij de halte.', hint: 'Wie kan er vlak voor de bus de weg op lopen?',
@@ -2513,7 +2514,7 @@ for (const [ld, lijst] of Object.entries(GEVAAR)) VARIA[ld] = (VARIA[ld] || []).
    antwoorden en volgorde. Zelfde opbouw als VARIA (zie inhoud-varia.js). Feiten: RVV 1990, ProRail, VVN. */
 const GROEP8 = {
   '4F1': [
-    { k: 'z1', t: 'wn', v: 'Een fietstunnel of een kruispunt met verkeerslichten is vaak veiliger dan een druk kruispunt zonder lichten.', a: true, u: 'Bij lichten of in een tunnel hoef je niet zelf een gat in het verkeer te zoeken. Dat is veiliger, ook als het iets omfietsen is.' },
+    { k: 'z1', t: 'wn', v: 'Een fietstunnel of kruispunt met verkeerslichten is vaak veiliger dan een druk kruispunt zonder lichten.', a: true, u: 'Bij lichten of in een tunnel zoek je zelf geen gat in het verkeer. Dat is veiliger, ook als het iets omfietsen is.' },
     { k: 'z2', t: 'in', v: 'Je fietst in het donker naar school. Wat moet er voor en achter op je fiets aan?', sub: 'Typ één woord.', a: ['licht', 'lampen', 'lampjes', 'verlichting', 'je licht', 'fietslampen', 'de lampen'], getal: false, u: 'Je licht moet aan: voor een witte of gele lamp, achter een rode.' },
     { k: 'z3', t: 'mm', v: 'Je fietst met een vriend naar school. Wat mag? Kies alles wat klopt.', o: ['Met zijn tweeën naast elkaar fietsen', 'Even stoppen op een veilige plek', 'Met zijn drieën naast elkaar fietsen', 'Bellen met je telefoon in je hand'], a: [0, 1], u: 'Met twee naast elkaar mag, met drie niet. Een telefoon in je hand op de fiets is verboden.' },
     { k: 'z4', t: 'wn', v: 'In de spits is het drukker. Dan is het slim om iets eerder weg te gaan.', a: true, u: 'Met wat extra tijd hoef je niet te haasten. Wie haast heeft, neemt meer risico.' },
@@ -2581,37 +2582,37 @@ for (const [ld, lijst] of Object.entries(GROEP8)) VARIA[ld] = (VARIA[ld] || []).
 const GROEP34 = {
   '1L1': [
     { k: 'g1', t: 'wn', v: 'Een auto met witte lampen achter gaat achteruitrijden.', a: true, u: 'Witte lampen achter betekenen: deze auto rijdt achteruit. Blijf er ver vandaan.' },
-    { k: 'g2', t: 'volg', v: 'Er staat een auto helemaal op de stoep. Zet in de goede volgorde.', o: ['Stop vlak voor de auto', 'Kijk of er verkeer aankomt', 'Loop er met een boog omheen', 'Ga meteen weer op de stoep'], u: 'Eerst stoppen en kijken. Is het veilig? Loop dan met een boog om de auto en ga snel terug naar de stoep.' },
+    { k: 'g2', t: 'volg', v: 'Er staat een auto helemaal op de stoep. Zet in de goede volgorde.', o: ['Stop vlak voor de auto', 'Kijk of er verkeer aankomt', 'Loop er met een boog omheen', 'Ga meteen weer op de stoep'], u: 'Eerst stoppen en kijken. Is het veilig? Loop met een boog om de auto. Ga dan snel terug naar de stoep.' },
     { k: 'g3', t: 'mm', v: 'Wie horen er op de stoep? Kies alles wat klopt.', o: ['Een moeder met een kinderwagen', 'Een man met zijn hond', 'Een kind dat naar school loopt', 'Een auto die hard rijdt'], a: [0, 1, 2], u: 'De stoep is voor mensen die lopen. Auto\'s rijden op de straat.' },
-    { k: 'g4', t: 'in', v: 'De rand tussen de stoep en de straat heet de …', sub: 'Typ één woord.', a: ['stoeprand'], getal: false, u: 'Dat is de stoeprand. Daar stop je altijd voordat je de straat op gaat.' },
-    { k: 'g5', t: 'wn', v: 'Bij een drukke straat geef je een grote mens een hand.', a: true, u: 'Met een hand blijf je dicht bij elkaar. Zo loop je niet per ongeluk de straat op.' },
-    { k: 'g6', t: 'wn', v: 'Op een voetpad mogen auto\'s rijden.', a: false, u: 'Een voetpad is alleen voor mensen die lopen. Er staat een blauw rond bord met een voetganger bij.' },
-    { k: 'g7', t: 'klik', v: 'Er is een fietspad. Tik op het kind dat goed loopt.', wat: 'het kind dat goed loopt', beeld: { weg: { fietspad: true, wie: [{ l: 'A', soort: 'voetganger', x: 250, baan: 'fietspad', richting: 'w' }, { l: 'B', soort: 'voetganger', x: 120, baan: 'stoep', richting: 'o' }, { soort: 'fiets', x: 60, baan: 'fietspad', richting: 'o' }] } }, a: 'B', u: 'B loopt op de stoep. A loopt op het fietspad, en daar komt een fietser aan.' },
-    { k: 'g8', t: 'wn', v: 'Is de stoep smal? Dan loop je met een vriendje achter elkaar.', a: true, u: 'Zo past iedereen op de stoep en loopt niemand op de straat.' },
+    { k: 'g4', t: 'in', v: 'De rand tussen stoep en straat heet de …', sub: 'Typ één woord.', a: ['stoeprand'], getal: false, u: 'Dat is de stoeprand. Daar stop je altijd voor je oversteekt.' },
+    { k: 'g5', t: 'wn', v: 'Is de straat druk? Geef dan een grote mens een hand.', a: true, u: 'Met een hand blijf je dicht bij elkaar. Zo loop je niet zomaar de straat op.' },
+    { k: 'g6', t: 'wn', v: 'Op een voetpad mogen auto\'s rijden.', a: false, u: 'Een voetpad is alleen voor mensen die lopen. Er staat een blauw bord met een voetganger.' },
+    { k: 'g7', t: 'klik', v: 'Er is een fietspad. Tik op het kind dat goed loopt.', wat: 'het kind dat goed loopt', beeld: { weg: { fietspad: true, wie: [{ l: 'A', soort: 'voetganger', x: 250, baan: 'fietspad', richting: 'w' }, { l: 'B', soort: 'voetganger', x: 120, baan: 'stoep', richting: 'o' }, { soort: 'fiets', x: 60, baan: 'fietspad', richting: 'o' }] } }, a: 'B', u: 'B loopt op de stoep. A loopt op het fietspad. Daar komt een fietser aan.' },
+    { k: 'g8', t: 'wn', v: 'Is de stoep smal? Dan loop je met een vriendje achter elkaar.', a: true, u: 'Zo past iedereen op de stoep. Niemand loopt dan op straat.' },
   ],
   '1L2': [
-    { k: 'g1', t: 'wn', v: 'Een auto die hard rijdt, kan altijd snel stoppen.', a: false, u: 'Hoe harder een auto rijdt, hoe langer hij nodig heeft om te stoppen. Wacht tot hij voorbij is.' },
+    { k: 'g1', t: 'wn', v: 'Een snelle auto kan altijd snel stoppen.', a: false, u: 'Rijdt een auto hard? Dan stopt hij pas laat. Wacht tot hij voorbij is.' },
     { k: 'g2', t: 'wn', v: 'Bij het oversteken let je alleen op auto\'s.', a: false, u: 'Let ook op fietsers en brommers. Een fietser kan heel snel zijn.' },
-    { k: 'g3', t: 'wn', v: 'Op je telefoon kijken tijdens het oversteken is niet erg.', a: false, u: 'Dan let je niet op het verkeer. Bij het oversteken stop je je telefoon weg.' },
-    { k: 'g4', t: 'in', v: 'Je wilt oversteken. Je kijkt goed en je … of er iets aankomt.', sub: 'Typ één woord.', a: ['luistert', 'luister'], getal: false, u: 'Kijken én luisteren. Soms hoor je een auto eerder dan je hem ziet.' },
-    { k: 'g5', t: 'wn', v: 'Een grote vrachtwagen rijdt voorbij. Daarachter kan nog een auto komen.', a: true, u: 'Achter een vrachtwagen zie je niet wat er komt. Wacht tot hij weg is en kijk opnieuw.' },
+    { k: 'g3', t: 'wn', v: 'Oversteken en op je telefoon kijken mag.', a: false, u: 'Dan let je niet op het verkeer. Bij het oversteken stop je je telefoon weg.' },
+    { k: 'g4', t: 'in', v: 'Je wilt oversteken. Je kijkt en je … of er iets komt.', sub: 'Typ één woord.', a: ['luistert', 'luister'], getal: false, u: 'Kijken én luisteren. Soms hoor je een auto al eerder.' },
+    { k: 'g5', t: 'wn', v: 'Een grote vrachtwagen rijdt voorbij. Daarachter kan nog een auto komen.', a: true, u: 'Achter een vrachtwagen zie je niets aankomen. Wacht tot hij weg is en kijk opnieuw.' },
     { k: 'g6', t: 'wn', v: 'Een auto knippert met een oranje lampje. Hij gaat misschien afslaan.', a: true, u: 'Het oranje knipperlicht betekent: ik ga afslaan. Let extra goed op die auto.' },
-    { k: 'g7', t: 'wn', v: 'Een elektrische auto hoor je bijna niet aankomen.', a: true, u: 'Elektrische auto\'s maken weinig geluid. Kijk dus altijd goed, ook als je niets hoort.' },
+    { k: 'g7', t: 'wn', v: 'Een elektrische auto hoor je bijna niet aankomen.', a: true, u: 'Elektrische auto\'s maken weinig geluid. Kijk dus goed, ook als je niets hoort.' },
   ],
   '1L3': [
-    { k: 'g1', t: 'wn', v: 'Een zebrapad herken je aan witte strepen op de weg.', a: true, u: 'De witte strepen lijken op een zebra. Daarom heet het zebrapad.' },
-    { k: 'g2', t: 'volg', v: 'Je steekt over bij een voetgangerslicht. Zet in de goede volgorde.', o: ['Druk op de knop', 'Wacht tot het licht groen is', 'Kijk of de auto\'s stoppen', 'Steek over'], u: 'Eerst op de knop drukken en wachten op groen. Kijk dan of de auto\'s echt stoppen. Pas dan steek je over.' },
-    { k: 'g3', t: 'wn', v: 'Er zijn twee rijstroken. Eén auto stopt voor het zebrapad. Je kijkt ook naar de andere strook.', a: true, u: 'Op de andere strook kan nog een auto komen die jou niet ziet.' },
-    { k: 'g4', t: 'wn', v: 'Wacht je bij een zebrapad? Dan sta je op de stoep, niet op de strepen.', a: true, u: 'Op de stoep ben je veilig. Pas als de auto\'s stoppen, loop je de strepen op.' },
+    { k: 'g1', t: 'wn', v: 'Een zebrapad heeft witte strepen op de weg.', a: true, u: 'De witte strepen lijken op een zebra. Daarom heet het zebrapad.' },
+    { k: 'g2', t: 'volg', v: 'Je steekt over bij een voetgangerslicht. Zet in de goede volgorde.', o: ['Druk op de knop', 'Wacht tot het licht groen is', 'Kijk of de auto\'s stoppen', 'Steek over'], u: 'Eerst op de knop drukken. Dan wachten op groen. Kijk dan of de auto\'s echt stoppen. Pas dan steek je over.' },
+    { k: 'g3', t: 'wn', v: 'Er zijn twee rijstroken. Eén auto stopt voor het zebrapad. Je kijkt ook naar de andere strook.', a: true, u: 'Op de andere strook komt misschien een auto. Die ziet jou soms niet.' },
+    { k: 'g4', t: 'wn', v: 'Wacht je bij een zebrapad? Dan sta je op de stoep. Nog niet op de strepen.', a: true, u: 'Op de stoep ben je veilig. Stoppen de auto\'s? Dan loop je de strepen op.' },
     { k: 'g5', t: 'wn', v: 'Je hebt groen licht. Een auto die afslaat, moet jou laten oversteken.', a: true, u: 'Afslaande auto\'s moeten wachten tot jij over bent. Kijk wel altijd of ze dat ook doen.' },
-    { k: 'g6', t: 'wn', v: 'Je wacht nog op de stoep bij het zebrapad. Een auto moet jou dan ook al laten gaan.', a: true, u: 'Wil je oversteken? Dan moet een auto al stoppen. Maar kijk eerst of hij het echt doet.' },
-    { k: 'g7', t: 'wn', v: 'Een bus moet stoppen voor iemand op het zebrapad.', a: true, u: 'Een bus moet stoppen, net als een auto. Alleen een tram hoeft dat niet.' },
+    { k: 'g6', t: 'wn', v: 'Je staat bij het zebrapad op de stoep. Een auto moet jou dan al laten gaan.', a: true, u: 'Wil je oversteken? Dan moet een auto al stoppen. Maar kijk eerst of hij het echt doet.' },
+    { k: 'g7', t: 'wn', v: 'Een bus stopt voor iemand op het zebrapad.', a: true, u: 'Een bus moet stoppen, net als een auto. Alleen een tram hoeft dat niet.' },
   ],
   '1S1': [
-    { k: 'g1', t: 'wn', v: 'Een vrachtwagenchauffeur kan niet alles om zijn wagen heen zien.', a: true, u: 'Naast en vlak voor een vrachtwagen zit een plek die hij niet ziet. Blijf daar ver vandaan.' },
-    { k: 'g2', t: 'wn', v: 'Met je capuchon op zie je opzij minder goed.', a: true, u: 'Een capuchon zit voor je oren en ogen. Draai je hoofd dus extra goed als je kijkt.' },
-    { k: 'g3', t: 'wn', v: 'Met muziek in je oren hoor je het verkeer goed.', a: false, u: 'Met muziek hoor je een auto of een fietsbel niet. Doe je oortjes uit in het verkeer.' },
-    { k: 'g4', t: 'mm', v: 'Wat kun je horen in het verkeer? Kies alles wat klopt.', o: ['Een sirene van een ambulance', 'Een fietsbel', 'Een auto die toetert', 'Een reflector'], a: [0, 1, 2], u: 'Een sirene, een bel en een toeter hoor je. Een reflector hoor je niet: die zie je.' },
+    { k: 'g1', t: 'wn', v: 'Een chauffeur ziet niet alles rond zijn vrachtwagen.', a: true, u: 'Naast en voor de wagen ziet hij weinig. Blijf daar ver vandaan.' },
+    { k: 'g2', t: 'wn', v: 'Met een capuchon op zie je opzij minder.', a: true, u: 'Een capuchon zit voor je oren en ogen. Draai je hoofd dus extra goed.' },
+    { k: 'g3', t: 'wn', v: 'Met muziek op hoor je het verkeer goed.', a: false, u: 'Dan hoor je geen auto of fietsbel. Doe je oortjes uit in het verkeer.' },
+    { k: 'g4', t: 'mm', v: 'Wat kun je horen in het verkeer? Kies alles wat klopt.', o: ['Een sirene van een ambulance', 'Een fietsbel', 'Een auto die toetert', 'Een reflector'], a: [0, 1, 2], u: 'Een sirene, bel en toeter hoor je. Een reflector hoor je niet: die zie je.' },
     { k: 'g5', t: 'volg', v: 'Je hoort een sirene. Zet in de goede volgorde.', o: ['Stop en blijf op de stoep', 'Kijk waar het geluid vandaan komt', 'Wacht tot de auto met zwaailicht voorbij is'], u: 'Eerst stoppen. Dan kijken waar het geluid is. Wacht tot de ambulance of brandweer voorbij is.' },
     { k: 'g6', t: 'wn', v: 'Een kind is kleiner dan een auto. Daardoor zien bestuurders een kind minder snel.', a: true, u: 'Kinderen zijn klein. Een bestuurder ziet jou daardoor soms pas laat.' },
     { k: 'g7', t: 'wn', v: 'Laag zonlicht kan een bestuurder verblinden. Dan ziet hij jou slecht.', a: true, u: 'Schijnt de zon in zijn ogen? Dan ziet de bestuurder bijna niets. Wacht dus extra goed.' },
@@ -2619,23 +2620,23 @@ const GROEP34 = {
   ],
   '1S2': [
     { k: 'g1', t: 'wn', v: 'Je schreeuwt niet in de auto. Zo kan de bestuurder goed opletten.', a: true, u: 'De bestuurder moet op de weg letten. Rustig zijn in de auto is veilig.' },
-    { k: 'g2', t: 'wn', v: 'Na het uitstappen uit de bus steek je meteen voor de bus over.', a: false, u: 'Voor of achter de bus zie je het verkeer niet. Wacht tot de bus weg is.' },
-    { k: 'g3', t: 'volg', v: 'Je gaat met de bus. Zet in de goede volgorde.', o: ['Wachten bij de halte', 'Instappen als de bus stilstaat', 'Gaan zitten of je vasthouden', 'Op de knop drukken voor je halte'], u: 'Je wacht bij de halte en stapt in als de bus stilstaat. Zit of houd je vast. Druk op tijd op de knop.' },
-    { k: 'g4', t: 'wn', v: 'Een autostoeltje moet passen bij jouw lengte en gewicht.', a: true, u: 'Een stoeltje dat te groot of te klein is, beschermt je niet goed.' },
-    { k: 'g5', t: 'mm', v: 'Je stapt uit de auto. Wat doe je? Kies alles wat klopt.', o: ['Eerst kijken of er een fietser aankomt', 'Wachten tot de auto stilstaat', 'De deur voorzichtig openen', 'De deur snel wijd openzwaaien'], a: [0, 1, 2], u: 'Een fietser kan zomaar tegen de deur aan rijden. Kijk eerst en open de deur rustig.' },
-    { k: 'g6', t: 'wn', v: 'In de auto mag je je gordel even losmaken om iets te pakken.', a: false, u: 'Je gordel blijft om zolang de auto rijdt. Vraag of iemand het voor je pakt.' },
-    { k: 'g7', t: 'wn', v: 'In de bus zet je je tas op je schoot of onder de stoel.', a: true, u: 'Een tas in het gangpad is gevaarlijk: iemand kan erover vallen.' },
-    { k: 'g8', t: 'wn', v: 'Losse spullen in de auto kunnen bij hard remmen door de auto vliegen.', a: true, u: 'Leg spullen in de kofferbak of zet ze goed vast. Dan kunnen ze niemand raken.' },
+    { k: 'g2', t: 'wn', v: 'Je stapt uit de bus. Je steekt meteen voor de bus over.', a: false, u: 'Voor of achter de bus zie je weinig. Wacht tot de bus weg is.' },
+    { k: 'g3', t: 'volg', v: 'Je gaat met de bus. Zet in de goede volgorde.', o: ['Wachten bij de halte', 'Instappen als de bus stilstaat', 'Gaan zitten of je vasthouden', 'Op de knop drukken voor je halte'], u: 'Wacht bij de halte. Stap in als de bus stilstaat. Zit of houd je vast. Druk op tijd op de knop.' },
+    { k: 'g4', t: 'wn', v: 'Een autostoeltje past bij je lengte en gewicht.', a: true, u: 'Is het stoeltje te groot of te klein? Dan beschermt het je slecht.' },
+    { k: 'g5', t: 'mm', v: 'Je stapt uit de auto. Wat doe je? Kies alles wat klopt.', o: ['Eerst kijken of er een fietser aankomt', 'Wachten tot de auto stilstaat', 'De deur voorzichtig openen', 'De deur snel wijd openzwaaien'], a: [0, 1, 2], u: 'Een fietser kan zomaar tegen de deur rijden. Kijk eerst en open de deur rustig.' },
+    { k: 'g6', t: 'wn', v: 'Je wilt iets pakken in de auto. Dan mag je gordel even los.', a: false, u: 'Je gordel blijft om zolang de auto rijdt. Vraag of iemand het voor je pakt.' },
+    { k: 'g7', t: 'wn', v: 'In de bus houd je je tas vast.', a: true, u: 'Een tas in het gangpad is gevaarlijk. Iemand kan erover vallen.' },
+    { k: 'g8', t: 'wn', v: 'Remt de auto hard? Dan vliegen losse spullen door de auto.', a: true, u: 'Leg spullen in de kofferbak. Of zet ze goed vast. Dan kunnen ze niemand raken.' },
   ],
   '1F1': [
-    { k: 'g1', t: 'wn', v: 'Je zadel staat goed als je met je tenen bij de grond kunt.', a: true, u: 'Kun je op je zadel met je tenen bij de grond? Dan kun je snel stoppen en staan.' },
-    { k: 'g2', t: 'wn', v: 'Met een lekke band kun je gewoon gaan fietsen.', a: false, u: 'Met een lekke band stuur en rem je slecht. Laat hem eerst maken.' },
-    { k: 'g3', t: 'wn', v: 'Een lange sjaal kan tussen je spaken of ketting komen.', a: true, u: 'Stop je sjaal goed weg. Anders kan hij vast komen te zitten en val je.' },
+    { k: 'g1', t: 'wn', v: 'Kun je met je tenen bij de grond? Dan staat je zadel goed.', a: true, u: 'Raken je tenen de grond vanaf je zadel? Dan kun je snel stoppen en staan.' },
+    { k: 'g2', t: 'wn', v: 'Met een lekke band kun je gewoon fietsen.', a: false, u: 'Met een lekke band stuur je slecht. Laat hem eerst maken.' },
+    { k: 'g3', t: 'wn', v: 'Een sjaal kan in je spaken komen.', a: true, u: 'Stop je sjaal goed weg. Anders raakt hij vast en val je.' },
     { k: 'g4', t: 'volg', v: 'Je gaat wegfietsen. Zet in de goede volgorde.', o: ['Naast je fiets staan', 'Kijken of er verkeer aankomt', 'Opstappen', 'Wegfietsen'], u: 'Eerst kijken, dan pas opstappen en wegrijden.' },
-    { k: 'g5', t: 'wn', v: 'Je tas zet je achterop, met snelbinders of in een fietstas.', a: true, u: 'Een tas aan je stuur kan in je wiel komen. Achterop is veilig.' },
+    { k: 'g5', t: 'wn', v: 'Je tas hoort achterop of in een fietstas.', a: true, u: 'Een tas aan je stuur raakt je wiel. Achterop is veilig.' },
     { k: 'g6', t: 'wn', v: 'Een fietshelm beschermt je hoofd als je valt.', a: true, u: 'Een helm vangt de klap op. Zet hem goed vast onder je kin.' },
     { k: 'g7', t: 'mm', v: 'Wat kan er kapotgaan aan je fiets? Kies alles wat klopt.', o: ['De band', 'De ketting', 'De remmen', 'De stoeprand'], a: [0, 1, 2], u: 'Band, ketting en remmen kunnen kapotgaan. De stoeprand hoort niet bij je fiets.' },
-    { k: 'g8', t: 'wn', v: 'Kun je niet goed bij de trappers? Dan is je fiets te groot.', a: true, u: 'Op een te grote fiets heb je weinig controle. Kies een fiets die bij je past.' },
+    { k: 'g8', t: 'wn', v: 'Kun je niet goed bij de trappers? Dan is je fiets te groot.', a: true, u: 'Een te grote fiets stuur je slecht. Kies een fiets die bij je past.' },
   ],
 };
 for (const [ld, lijst] of Object.entries(GROEP34)) VARIA[ld] = (VARIA[ld] || []).concat(lijst);
@@ -2653,19 +2654,19 @@ function bordVragen(ld) {
     const zelfde = lijst.filter(x => x !== b && BORDEN[x][1] === soort), rest = Object.keys(BORDEN).filter(x => x !== b && !zelfde.includes(x) && BORDEN[x][0] !== naam);
     const pak = (pool, n) => { pool = pool.slice(); const u = []; while (u.length < n && pool.length) u.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]); return u; };
     let fout = pak(zelfde, 2); if (fout.length < 2) fout = fout.concat(pak(rest.filter(x => BORDEN[x][1] === soort), 2 - fout.length)); if (fout.length < 2) fout = fout.concat(pak(rest, 2 - fout.length));
-    const kl = t => t.charAt(0).toLowerCase() + t.slice(1), extra = BORDEN[b][3] ? ' ' + BORDEN[b][3] : '', uitleg = 'Dit is een ' + BORDSOORT[soort].toLowerCase() + ': ' + kl(naam) + '.' + extra;
+    const kl = t => t.charAt(0).toLowerCase() + t.slice(1), extra = BORDEN[b][3] ? ' ' + BORDEN[b][3] : '', uitleg = 'Dit is een ' + BORDSOORT[soort].toLowerCase() + '. Het betekent: ' + kl(naam) + '.' + extra;
     // Kwaliteitsslag stap 3 (minder meerkeuze): bij de helft van de borden wordt "Wat betekent dit bord?" een waar/niet waar-vraag.
     // Bij "niet waar" staat de betekenis van een bord dat erop lijkt (zelfde soort) in de zin.
     if ((lijst.indexOf(b) % 2 === 1 || lijst.indexOf(b) % 8 === 4)) { const echt = rnd() < .5; uit.push({ id: ld.id + '-b-' + b, ld: ld.id, t: 'wn', v: 'Dit bord betekent: ' + kl(echt ? naam : BORDEN[fout[0]][0]) + '.', beeld: { bord: b }, o: ['Waar', 'Niet waar'], a: echt ? 0 : 1, u: (echt ? '' : 'Niet waar. ') + uitleg, bordId: b }); }
     else uit.push({ id: ld.id + '-b-' + b, ld: ld.id, t: 'mk', v: 'Wat betekent dit bord?', beeld: { bord: b }, o: [naam].concat(fout.map(x => BORDEN[x][0])), a: 0, u: uitleg, bordId: b });
-    uit.push({ id: ld.id + '-w-' + b, ld: ld.id, t: 'mk', v: 'Welk bord betekent: ' + naam.charAt(0).toLowerCase() + naam.slice(1) + '?', o: ['bord:' + b].concat(fout.map(x => 'bord:' + x)), a: 0, u: 'Dit is het goede bord: ' + naam.charAt(0).toLowerCase() + naam.slice(1) + '. Let op de vorm en de kleur.' + extra, bordId: b });
+    uit.push({ id: ld.id + '-w-' + b, ld: ld.id, t: 'mk', v: 'Welk bord betekent: ' + naam.charAt(0).toLowerCase() + naam.slice(1) + '?', o: ['bord:' + b].concat(fout.map(x => 'bord:' + x)), a: 0, u: 'Dit is het goede bord. Het betekent: ' + naam.charAt(0).toLowerCase() + naam.slice(1) + '. Let op de vorm en de kleur.' + extra, bordId: b });
   }
   // soorten borden herkennen aan vorm en kleur: "Welke borden …? Kies ze allemaal." (meer goede antwoorden)
   // Alleen soorten met een duidelijke vorm en kleur; snelheids- en parkeerborden en het voetpadbord doen niet mee.
   const SOORTVRAAG = {
     verbod: ['Welke borden zeggen wat niet mag? Kies ze allemaal.', 'Een verbodsbord is rond en heeft rood. Het zegt wat niet mag.'],
     gebod: ['Welke borden zeggen wat je moet doen? Kies ze allemaal.', 'Een gebodsbord is rond en blauw. Het zegt wat je moet doen.'],
-    waarschuwing: ['Welke borden waarschuwen je? Kies ze allemaal.', 'Een waarschuwingsbord is een driehoek met een rode rand. Het zegt: let op!'],
+    waarschuwing: ['Welke borden waarschuwen je? Kies ze allemaal.', 'Een waarschuwingsbord is een driehoek met rode rand. Het zegt: let op!'],
   };
   const mee = b => BORDEN[b] && SOORTVRAAG[BORDEN[b][1]] && b !== 'voetpad';
   for (const soort of Object.keys(SOORTVRAAG)) {
