@@ -1,4 +1,4 @@
-const BOUW = '1bef676592';
+const BOUW = '5bf3c6663c';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -550,6 +550,18 @@ function opHoofdweg(k, w) { return k.soort === 'voorrang' && (k.hoofd || 'nz').i
 function opRotonde(k, w) { return !!w.opRotonde; }
 // geeft [winnaar, reden] terug voor twee weggebruikers, of null als ze elkaar niet hinderen (mogen tegelijk)
 // of 'onduidelijk' als de app deze combinatie niet gebruikt
+// Rijden twee weggebruikers elkaar in de weg? Elke arm heeft op de rand van het kruispunt een punt waar je
+// binnenkomt en een punt waar je wegrijdt (rechts rijden). Twee banen hinderen elkaar als ze naar dezelfde arm
+// gaan of als hun lijnen elkaar snijden.
+const ARM_NR = { n: 0, o: 1, z: 2, w: 3 };
+function doelArm(w) { return w.naar === 'rd' ? TEGENOVER[w.van] : w.naar === 'r' ? RECHTS_VAN[w.van] : TEGENOVER[RECHTS_VAN[w.van]]; }
+function hinderen(a, b) {
+  const da = doelArm(a), db = doelArm(b);
+  if (da === db) return true;
+  const p = [ARM_NR[a.van] * 2, ARM_NR[da] * 2 + 1], q = [ARM_NR[b.van] * 2, ARM_NR[db] * 2 + 1];
+  const tussen = x => { const [l, h] = p[0] < p[1] ? p : [p[1], p[0]]; return x > l && x < h; };
+  return tussen(q[0]) !== tussen(q[1]);
+}
 function voorrangPaar(k, a, b) {
   // 1. Uitrit of onverharde weg: wie daar vandaan komt, laat iedereen voorgaan
   const uit = w => k.uitrit === w.van || k.onverhard === w.van;
@@ -561,6 +573,8 @@ function voorrangPaar(k, a, b) {
     if (ra && rb) return null;
     if (k.haaientanden !== false) return null; // twee mensen die de rotonde op willen, hinderen elkaar niet
   }
+  // Banen die elkaar niet raken: allebei tegelijk rijden mag, dus geen volgordevraag (niet bij een uitrit, die wacht altijd)
+  if (k.soort !== 'rotonde' && !a.opRotonde && !b.opRotonde && !hinderen(a, b)) return null;
   // 3. Voorrangsweg: wie op de voorrangsweg rijdt, gaat voor
   if (k.soort === 'voorrang') { const ha = opHoofdweg(k, a), hb = opHoofdweg(k, b); if (ha !== hb) return [ha ? a : b, 'hoofdweg']; }
   // 4. Tram gaat voor (behalve als de tram zelf voorrang moet geven: dat is hierboven al geregeld)
@@ -628,7 +642,7 @@ function maakVoorrangVragen(opties) {
   const { zaad, aantal, ld, vormen, soorten, n = [2, 3], prefix } = opties;
   const rnd = zaadRnd(zaad), kies = a => a[Math.floor(rnd() * a.length)];
   const uit = [], gezien = new Set();
-  let pogingen = 0;
+  let pogingen = 0, drie = 0;
   while (uit.length < aantal && pogingen++ < 20000) {
     const vorm = kies(vormen);
     const k = { soort: vorm === 'rotonde' || vorm === 'rotonde-zonder' ? 'rotonde' : vorm === 'voorrang' || vorm === 'voorrang-t' ? 'voorrang' : 'gelijk', wie: [] };
@@ -684,8 +698,8 @@ function maakVoorrangVragen(opties) {
     if (k.soort === 'rotonde') {
       if (variant === 1) uit.push(Object.assign(basis, { t: 'klik', v: 'Wie mag als eerste? Tik erop.', wat: 'wie als eerste mag', o: labels, a: labels.indexOf(eerste.l) }));
       else uit.push(Object.assign(basis, { t: 'mk', v: vraag, o: labels, a: labels.indexOf(eerste.l) }));
-    } else if (variant === 1 || k.wie.length < 3) uit.push(Object.assign(basis, { t: 'klik', v: 'Wie mag als eerste? Tik erop.', wat: 'wie als eerste mag', o: labels, a: labels.indexOf(eerste.l) }));
-    else if (variant === 2) uit.push(Object.assign(basis, { t: 'volg', v: 'Zet ze in de goede volgorde: wie eerst, wie daarna?', o: res.volgorde.map(w => w.l + ': ' + (SOORTNAAM[w.soort] || w.soort)) }));
+    } else if (k.wie.length < 3 || (drie % 3 === 1 && ++drie)) uit.push(Object.assign(basis, { t: 'klik', v: 'Wie mag als eerste? Tik erop.', wat: 'wie als eerste mag', o: labels, a: labels.indexOf(eerste.l) }));
+    else if (drie++ % 3 === 2) uit.push(Object.assign(basis, { t: 'volg', v: 'Zet ze in de goede volgorde: wie eerst, wie daarna?', o: res.volgorde.map(w => w.l + ': ' + (SOORTNAAM[w.soort] || w.soort)) }));
     else uit.push(Object.assign(basis, { t: 'mk', v: vraag, o: opties2, a: opties2.indexOf(goed) }));
   }
   return uit;
@@ -1716,12 +1730,12 @@ const LEERDOELEN = [
   { id: '4S1', n: 4, d: 'S', naam: 'Afleiding onderweg', les: ['Tijdens het fietsen een telefoon vasthouden is verboden. Even een bericht lezen kan al gevaarlijk zijn.', 'Moet je iets op je telefoon doen? Stop dan op een veilige plek.', 'Met muziek in allebei je oren hoor je het verkeer slecht. Houd het geluid zacht of laat één oor vrij.'] },
   { id: '4S2', n: 4, d: 'S', naam: 'Met de bus, tram en trein', les: ['Bij de halte en op het perron wacht je op een veilige afstand. Op het perron blijf je achter de lijn.', 'Laat eerst mensen uitstappen, stap daarna in. Check in en uit met je pas.', 'Kijk in de dienstregeling of reisplanner hoe laat je bus of trein gaat. Dan hoef je niet te rennen.'] },
   { id: '4S3', n: 4, d: 'S', naam: 'Grote voertuigen', les: ['Vrachtwagens en bussen hebben een lange remweg en een grote dode hoek.', 'Een vrachtwagen die rechtsaf gaat, maakt een grote bocht. Hij komt soms eerst naar links. Blijf dus achter hem.', 'Fiets je naast een geparkeerde vrachtwagen of bus? Houd ruimte: mensen kunnen ervoor of erachter vandaan komen.'] },
-  { id: '4V1', n: 4, d: 'V', naam: 'Voorrang: alles door elkaar', les: ['Elke situatie begin je met dezelfde vragen: welk soort kruispunt is dit? Zijn er haaientanden, een tram, een uitrit?', 'Daarna kijk je per paar: wie komt van rechts, wie gaat rechtdoor?', 'Twijfel je in het echt? Ga dan niet. Oogcontact helpt.'], voorrang: { vormen: ['gelijk', 'voorrang', 'voorrang-t', 't', 'tram', 'rotonde', 'uitrit'], soorten: ['auto', 'fiets', 'brommer', 'vrachtwagen', 'bus'], n: [2, 3], aantal: 18 } },
+  { id: '4V1', n: 4, d: 'V', naam: 'Voorrang: alles door elkaar', les: ['Elke situatie begin je met dezelfde vragen: welk soort kruispunt is dit? Zijn er haaientanden, een tram, een uitrit?', 'Daarna kijk je per paar: wie komt van rechts, wie gaat rechtdoor?', 'Twijfel je in het echt? Ga dan niet. Oogcontact helpt.'], voorrang: { vormen: ['gelijk', 'voorrang', 'voorrang-t', 't', 'tram', 'rotonde', 'uitrit'], soorten: ['auto', 'fiets', 'brommer', 'vrachtwagen', 'bus'], n: [2, 3, 3], aantal: 18 } },
 
   // ---------- Niveau 5: klas 1 en 2 ----------
   { id: '5F1', n: 5, d: 'F', naam: 'E-bike, speedpedelec en fatbike', les: ['Een e-bike helpt je trappen tot 25 km per uur. Voor de wet is dat een gewone fiets.', 'Een speedpedelec helpt tot 45 km per uur. Dat is een bromfiets: je moet 16 zijn, een rijbewijs AM hebben en een helm dragen. Hij heeft een geel kenteken.', 'Kan een fiets ook rijden zonder dat je trapt, bijvoorbeeld met een gashendel? Dan is het geen fiets maar een brommer. Zonder kenteken en rijbewijs mag je er niet mee de weg op. Opvoeren mag ook niet.'] },
   { id: '5S1', n: 5, d: 'S', naam: 'Groepsdruk en keuzes', les: ['In een groep doe je sneller dingen die je alleen niet zou doen. Denk aan door rood fietsen of met vieren naast elkaar.', 'Jongeren tussen 12 en 17 jaar hebben vaker een ongeluk op de fiets dan kinderen op de basisschool. Ze fietsen verder, sneller en vaker in groepen.', 'Je mag altijd je eigen keuze maken. Een echte vriend wacht wel even bij het rode licht.'] },
-  { id: '5S2', n: 5, d: 'S', naam: 'Alcohol, drugs en verkeer', les: ['Alcohol en drugs maken je trager en je ziet gevaar slechter. Ook op de fiets.', 'Op de fiets mag je niet meer dan 0,5 promille alcohol in je bloed hebben. Met drugs mag je helemaal niet aan het verkeer deelnemen als bestuurder.', 'Onder de 18 mag je geen alcohol kopen. Stap niet achterop bij iemand die gedronken heeft.'] },
+  { id: '5S2', n: 5, d: 'S', naam: 'Alcohol, drugs en verkeer', les: ['Alcohol en drugs maken je trager en je ziet gevaar slechter. Ook op de fiets.', 'Op de fiets mag je niet meer dan 0,5 promille alcohol in je bloed hebben. Rijden met drugs op is verboden als je daardoor niet goed kunt rijden. Ook op de fiets.', 'Onder de 18 mag je geen alcohol kopen. Stap niet achterop bij iemand die gedronken heeft.'] },
   { id: '5S3', n: 5, d: 'S', naam: 'Bij een ongeluk', les: ['Ben je bij een ongeluk betrokken? Dan mag je niet doorrijden. Blijf staan en help.', 'Zorg eerst dat je zelf veilig bent. Bel 112 als iemand gewond is of als het gevaarlijk is.', 'Stel een gewonde gerust, beweeg hem niet als het niet nodig is en houd hem warm. Wissel daarna namen en adressen uit.'] },
   { id: '5S4', n: 5, d: 'S', naam: 'Samen in het verkeer', les: ['Verkeersregels zijn afspraken waardoor iedereen weet wat de ander gaat doen. Zo blijft het voor iedereen veilig.', 'Voetgangers, fietsers, ouderen en kinderen zijn kwetsbaar: bij een botsing raken zij het snelst gewond. Houd daar rekening mee.', 'Nederland wil dat er niemand meer omkomt in het verkeer. Daar helpt iedereen aan mee, ook jij.'] },
   { id: '5B1', n: 5, d: 'B', naam: 'Wegen en snelheden', les: ['Binnen de bebouwde kom mag een auto meestal 50 km per uur. Steeds vaker is dat 30, dat staat dan op een bord.', 'In een woonerf rijdt iedereen stapvoets. Kinderen mogen daar op straat spelen.', 'Buiten de bebouwde kom is het meestal 80. Op een autoweg en een autosnelweg mogen fietsers en brommers niet komen.'], borden: ['bebouwde-kom', 'einde-bebouwde-kom', 'erf', 'einde-erf', 'max30', 'max50', 'autoweg', 'autosnelweg', 'doodlopend'] },
@@ -1729,7 +1743,7 @@ const LEERDOELEN = [
   // ---------- Niveau 6: klas 3 en 4 (brommer) ----------
   { id: '6M1', n: 6, d: 'M', naam: 'Snorfiets, bromfiets en rijbewijs AM', les: ['Een snorfiets mag maximaal 25 km per uur en heeft een blauw kenteken. Een bromfiets mag maximaal 45 km per uur en heeft een geel kenteken.', 'Voor allebei heb je een rijbewijs AM nodig. Het theorie-examen mag je doen vanaf 15,5 jaar, rijden mag vanaf 16 jaar.', 'Elke brommer of snorfiets moet verzekerd zijn (WA). Een helm is verplicht, op de bromfiets en sinds 1 januari 2023 ook op de snorfiets.'] },
   { id: '6M2', n: 6, d: 'M', naam: 'Plaats op de weg en snelheid', les: ['Een snorfiets rijdt op het fietspad. Een bromfiets rijdt op de rijbaan, tenzij er een bord voor een fiets- en bromfietspad staat.', 'Binnen de bebouwde kom mag een bromfiets op de rijbaan 45 km per uur, op het fiets- en bromfietspad 30.', 'Buiten de bebouwde kom mag een bromfiets op het fiets- en bromfietspad 40 km per uur.'], borden: ['fietspad', 'fiets-bromfietspad', 'onverplicht-fietspad', 'verboden-brommers', 'bebouwde-kom'] },
-  { id: '6V1', n: 6, d: 'V', naam: 'Voorrang voor gevorderden', les: ['De volgorde van denken: verkeersregelaar, verkeerslichten, borden en haaientanden, dan de regels.', 'Bijzondere bewegingen zijn keren, achteruitrijden, wegrijden van een parkeerplaats en uit een uitrit komen. Die maak je pas als niemand er last van heeft.', 'Fietsers en bromfietsers die rechtdoor gaan op een fietspad naast de weg, laat je voorgaan als je afslaat.'], voorrang: { vormen: ['gelijk', 'voorrang', 'voorrang-t', 't', 'tram', 'rotonde', 'rotonde-zonder', 'uitrit', 'onverhard'], soorten: ['auto', 'fiets', 'brommer', 'vrachtwagen', 'bus'], n: [2, 3], aantal: 20 } },
+  { id: '6V1', n: 6, d: 'V', naam: 'Voorrang voor gevorderden', les: ['De volgorde van denken: verkeersregelaar, verkeerslichten, borden en haaientanden, dan de regels.', 'Bijzondere bewegingen zijn keren, achteruitrijden, wegrijden van een parkeerplaats en uit een uitrit komen. Die maak je pas als niemand er last van heeft.', 'Fietsers en bromfietsers die rechtdoor gaan op een fietspad naast de weg, laat je voorgaan als je afslaat.'], voorrang: { vormen: ['gelijk', 'voorrang', 'voorrang-t', 't', 'tram', 'rotonde', 'rotonde-zonder', 'uitrit', 'onverhard'], soorten: ['auto', 'fiets', 'brommer', 'vrachtwagen', 'bus'], n: [2, 3, 3], aantal: 20 } },
   { id: '6B1', n: 6, d: 'B', naam: 'Borden en strepen op de weg', les: ['Een doorgetrokken streep mag je niet over. Een onderbroken streep wel, als het veilig is.', 'Haaientanden betekenen: voorrang verlenen. Een stopstreep met stopbord: eerst helemaal stilstaan.', 'Een inhaalverbod geldt voor het inhalen van motorvoertuigen. Let ook op borden die verderop gelden, zoals een waarschuwing voor een bocht of een versmalling.'], borden: ['inhaalverbod', 'stop', 'voorrang-geven', 'voorrangsweg', 'einde-voorrangsweg', 'kruispunt-voorrangsweg', 'zijweg', 'kruispunt', 'stopverbod', 'parkeerverbod', 'let-op-bocht', 'let-op-versmalling', 'let-op-drempel', 'autoweg', 'autosnelweg'] },
   { id: '6M3', n: 6, d: 'M', naam: 'Veilig rijden en gevaar zien', les: ['Hoe harder je rijdt, hoe langer je remweg. Bij twee keer zo hard is je remweg ongeveer vier keer zo lang.', 'Houd minstens twee seconden afstand tot je voorganger. Bij regen meer.', 'Zie je mogelijk gevaar? Laat dan alvast je gas los. Is het gevaar echt? Rem dan.'] },
   { id: '6S1', n: 6, d: 'S', naam: 'Wetten en verantwoordelijkheid', les: ['Ben je een beginnende bestuurder (de eerste vijf jaar na je rijbewijs)? Dan mag je niet meer dan 0,2 promille alcohol in je bloed hebben.', 'Opvoeren van een snorfiets of bromfiets is verboden. Dan klopt je kenteken niet meer en ben je niet goed verzekerd.', 'Iemand meenemen achterop mag alleen als de brommer daarvoor is ingericht, met een zitplaats en voetsteunen.'] },
@@ -1866,7 +1880,7 @@ const VRAGENLIJST = {
     ['a', 'Mag je op de fiets je telefoon vasthouden?', ['Nee, dat is verboden', 'Ja, als je langzaam gaat', 'Ja, op het fietspad'], 'Een telefoon (of ander apparaat) vasthouden tijdens het fietsen is verboden. Je let dan niet op.'],
     ['b', 'Je krijgt een berichtje terwijl je fietst. Wat doe je?', ['Stoppen op een veilige plek', 'Snel lezen bij een rustig stuk', 'Lezen als je stilstaat voor rood'], 'Een berichtje kan wachten. Stop op een veilige plek als het echt moet.'],
     ['c', 'Wat is het gevaar van muziek in allebei je oren?', ['Je hoort het verkeer slecht', 'Je fietst er langzamer door', 'Je let beter op door de muziek'], 'Je hoort dan geen bel, toeter of sirene. Houd het zacht of laat één oor vrij.'],
-    ['d', 'Hoelang kijk je niet naar de weg als je een berichtje leest?', ['Al snel 15 meter of meer', 'Hooguit een meter of twee', 'Niets, je ziet de weg nog wel'], 'Bij 18 km per uur fiets je 5 meter per seconde. Drie seconden lezen is 15 meter zonder kijken.'],
+    ['d', 'Hoe ver fiets je zonder naar de weg te kijken als je een berichtje leest?', ['Al snel 15 meter of meer', 'Hooguit een meter of twee', 'Geen meter, je ziet de weg nog wel'], 'Bij 18 km per uur fiets je 5 meter per seconde. Drie seconden lezen is 15 meter zonder kijken.'],
     ['e', 'Mag je route-uitleg op je telefoon gebruiken als die vastzit aan je stuur?', ['Ja, in een houder, niet vasthouden', 'Nee, ook niet in een houder', 'Ja, en ook typen als het rustig is'], 'In een houder op je stuur mag je even kijken. Vasthouden mag niet. Let vooral op de weg.'],
   ],
   '4S2': [
@@ -2005,7 +2019,7 @@ const VARIA = {
   ],
   '1L3': [
     { k: 'x1', t: 'wn', v: 'Auto\'s moeten stoppen bij een zebrapad. Dus je hoeft niet te kijken.', a: false, u: 'Auto\'s moeten stoppen, maar niet iedereen doet het. Kijk altijd eerst of ze echt stoppen.' },
-    { k: 'x2', t: 'mm', v: 'Wie moeten jou laten oversteken op een zebrapad?', o: ['Auto\'s', 'Fietsers', 'Brommers', 'Een tram'], a: [0, 1, 2], u: 'Auto\'s, fietsers en brommers moeten stoppen. Een tram hoeft dat niet. Die kan niet snel stoppen. Pas dus extra op bij trams.' },
+    { k: 'x2', t: 'mm', v: 'Wie moeten jou laten oversteken op een zebrapad?', o: ['Auto\'s', 'Fietsers', 'Een tram', 'Niemand'], a: [0, 1, 2], u: 'Auto\'s, fietsers en trams moeten stoppen. Ook brommers en bussen. Maar een tram remt slecht. Pas dus extra op bij trams.' },
     { k: 'x3', t: 'in', v: 'Je mag oversteken. Welke kleur heeft het voetgangerslicht?', a: ['groen'], getal: false, u: 'Bij groen mag je oversteken. Kijk dan toch of afslaande auto\'s stoppen.' },
   ],
   '1S1': [
@@ -2131,7 +2145,7 @@ const VARIA = {
   '5S2': [
     { k: 'x1', t: 'in', v: 'Hoeveel promille alcohol mag je hoogstens in je bloed hebben op de fiets?', eenheid: 'promille', a: ['0,5', '0.5'], u: 'Op de fiets is de grens 0,5 promille. Maar ook minder maakt je al trager.' },
     { k: 'x2', t: 'in', v: 'Vanaf welke leeftijd mag je alcohol kopen?', eenheid: 'jaar', a: ['18'], u: 'Onder de 18 mag je geen alcohol kopen.' },
-    { k: 'x3', t: 'wn', v: 'Na het gebruik van drugs mag je gewoon fietsen. Het verbod geldt alleen voor auto\'s.', a: false, u: 'Met drugs mag je helemaal niet aan het verkeer deelnemen als bestuurder. Ook niet op de fiets.' },
+    { k: 'x3', t: 'wn', v: 'Na het gebruik van drugs mag je gewoon fietsen. Het verbod geldt alleen voor auto\'s.', a: false, u: 'Rijden met drugs op is verboden als je daardoor niet goed kunt rijden. Dat geldt ook op de fiets.' },
   ],
   '5S3': [
     { k: 'x1', t: 'volg', v: 'Je ziet een ongeluk met een gewonde. Zet in de goede volgorde.', o: ['Zorg dat je zelf veilig bent', 'Bel 112', 'Stel de gewonde gerust en houd hem warm', 'Wissel namen en adressen uit'], u: 'Eerst je eigen veiligheid, dan hulp inschakelen, dan helpen. Gegevens uitwisselen komt later.' },
@@ -2278,7 +2292,7 @@ const EXTRA = {
     { k: 'y1', t: 'wn', v: 'Je mag over het spoor lopen als je geen trein ziet.', a: false, u: 'Over het spoor lopen is verboden en levensgevaarlijk. Een trein is stil en snel. Gebruik de overgang of tunnel.' },
     { k: 'y2', t: 'volg', v: 'Je reist met de bus. Zet in de goede volgorde.', o: ['Inchecken met je pas', 'Gaan zitten of je vasthouden', 'Op de knop drukken voor je halte', 'Uitchecken als je uitstapt'], u: 'Inchecken, zitten of vasthouden, op tijd op de knop drukken en uitchecken bij het uitstappen.' },
     { k: 'y3', t: 'mk', v: 'Je stapt uit de bus en wilt oversteken. Waar steek je over?', o: ['Als de bus is weggereden', 'Vlak voor de bus langs, hij staat stil', 'Vlak achter de bus langs, daar is ruimte'], a: 0, u: 'Wacht tot de bus weg is. Dan zie jij het verkeer en ziet het verkeer jou.' },
-    { k: 'y4', t: 'mm', v: 'Wat doe je bij een spoorwegovergang? Kies alles wat klopt.', o: ['Stoppen als de lichten knipperen', 'Wachten tot de bomen open zijn', 'Na een trein kijken of er een tweede komt', 'Snel onder de bomen door'], a: [0, 1, 2], u: 'Knipperen de lichten? Dan stop je. Ook als de bomen nog open zijn. Er kan ook een tweede trein komen.' },
+    { k: 'y4', t: 'mm', v: 'Wat doe je bij een spoorwegovergang? Kies alles wat klopt.', o: ['Stoppen als de lichten knipperen', 'Wachten tot de bomen open en de lichten uit zijn', 'Na een trein kijken of er een tweede komt', 'Snel onder de bomen door'], a: [0, 1, 2], u: 'Knipperen de lichten? Dan stop je. Ook als de bomen nog open zijn. Er kan ook een tweede trein komen.' },
     { k: 'y5', t: 'in', v: 'Hoe heet de lijn op het perron waarachter je wacht? De … lijn', sub: 'Typ de kleur.', a: ['witte', 'wit', 'gele', 'geel'], getal: false, u: 'Je wacht achter de lijn, ver van de rand van het perron. Die lijn is vaak wit of geel.' },
   ],
   '4S3': [
@@ -2314,7 +2328,7 @@ const EXTRA = {
   ],
   '5S4': [
     { k: 'y1', t: 'wn', v: 'Fietsers en voetgangers raken bij een botsing sneller gewond dan mensen in een auto.', a: true, u: 'Zij hebben geen kreukelzone. Daarom heten ze kwetsbare verkeersdeelnemers.' },
-    { k: 'y2', t: 'mm', v: 'Hoe houd je rekening met anderen? Kies alles wat klopt.', o: ['Ruimte geven aan een oudere voetganger', 'Bellen als je iemand inhaalt', 'Rustig blijven bij een fout van een ander', 'Op de stoep fietsen als het druk is'], a: [0, 1, 2], u: 'Ruimte geven, laten horen dat je eraan komt en rustig blijven. Op de stoep fietsen mag niet.' },
+    { k: 'y2', t: 'mm', v: 'Hoe houd je rekening met anderen? Kies alles wat klopt.', o: ['Ruimte geven aan een oudere voetganger', 'Bellen als iemand je niet hoort aankomen', 'Rustig blijven bij een fout van een ander', 'Op de stoep fietsen als het druk is'], a: [0, 1, 2], u: 'Ruimte geven, laten horen dat je eraan komt en rustig blijven. Op de stoep fietsen mag niet.' },
     { k: 'y3', t: 'mk', v: 'Een kind steekt plotseling over. Jij hebt voorrang. Wat doe je?', o: ['Remmen, ook al heb je voorrang', 'Doorfietsen, jij hebt voorrang', 'Bellen en doorfietsen'], a: 0, u: 'Voorrang krijg je, je neemt het niet. Bij gevaar rem je altijd.' },
     { k: 'y4', t: 'in', v: 'Hoeveel verkeersdoden wil Nederland uiteindelijk per jaar?', a: ['0', 'nul', 'geen'], getal: false, u: 'Het doel is nul verkeersdoden. Iedereen helpt daaraan mee.' },
     { k: 'y5', t: 'wn', v: 'Als jij voorrang hebt, hoef je niet meer op te letten.', a: false, u: 'Je blijft altijd opletten. Een ander kan een fout maken.' },
@@ -2606,7 +2620,7 @@ const GROEP34 = {
     { k: 'g4', t: 'wn', v: 'Wacht je bij een zebrapad? Dan sta je op de stoep. Nog niet op de strepen.', a: true, u: 'Op de stoep ben je veilig. Stoppen de auto\'s? Dan loop je de strepen op.' },
     { k: 'g5', t: 'wn', v: 'Je hebt groen licht. Een auto die afslaat, moet jou laten oversteken.', a: true, u: 'Afslaande auto\'s moeten wachten tot jij over bent. Kijk wel altijd of ze dat ook doen.' },
     { k: 'g6', t: 'wn', v: 'Je staat bij het zebrapad op de stoep. Een auto moet jou dan al laten gaan.', a: true, u: 'Wil je oversteken? Dan moet een auto al stoppen. Maar kijk eerst of hij het echt doet.' },
-    { k: 'g7', t: 'wn', v: 'Een bus stopt voor iemand op het zebrapad.', a: true, u: 'Een bus moet stoppen, net als een auto. Alleen een tram hoeft dat niet.' },
+    { k: 'g7', t: 'wn', v: 'Een bus stopt voor iemand op het zebrapad.', a: true, u: 'Een bus moet stoppen, net als een auto. Een tram moet ook stoppen.' },
   ],
   '1S1': [
     { k: 'g1', t: 'wn', v: 'Een chauffeur ziet niet alles rond zijn vrachtwagen.', a: true, u: 'Naast en voor de wagen ziet hij weinig. Blijf daar ver vandaan.' },
@@ -2789,11 +2803,15 @@ const TWEELINGEN = [
   ['1B1-x2', '1B1-s-waarschuwing'], ['2B1-x3', '2B1-s-verbod'],
   ['2F2-a', '2F2-y1', '2F2-film-linksaf-hand-n1'], ['2F2-d', '2F2-x3'],
   ['3F1-c', '3F1-x2'], ['3S1-b', '3S1-film-dode-hoek-n3'], ['3S1-e', '3S1-film-dode-hoek-2-n3'],
-  ['5S2-b', '5S2-y2'], ['5B1-a', '5B1-x1'], ['5B1-d', '5B1-x2'], ['5F1-b', '5F1-x3', '5F1-y1', '5F1-y3'],
+  ['5S2-b', '5S2-y2'], ['5B1-a', '5B1-x1', '5B1-b-bebouwde-kom'], ['5B1-d', '5B1-x2'], ['5F1-b', '5F1-x3', '5F1-y1', '5F1-y3'],
   ['6M1-a', '6M1-x1'], ['6M1-c', '6S1-y3'], ['6M1-x2', '6M2-d'], ['6M2-e', '6M2-x1'], ['6M2-f', '6M2-x2'],
-  ['6S1-a', '6S1-x1'], ['6M3-a', '6M3-x2'], ['6M3-b', '6M3-x1'],
-  ['2F1-c', '2F1-x2', '2S1-y3'], ['2S1-x2', '2S1-y2'], ['3F1-d', '3F1-y3'], ['5F1-x1', '5F1-y2'],
+  ['6S1-a', '6S1-x1'], ['6M3-a', '6M3-x2', '6M3-x4'], ['6M3-b', '6M3-x1'],
+  ['2F1-c', '2F1-x2', '2S1-y3'], ['2S1-x2', '2S1-y2'], ['3F1-d', '3F1-y3'], ['5F1-x1', '5F1-y2', '5F1-a', '5F1-d'],
   ['5S2-e', '5S2-x2'], ['6M1-f', '6M1-x3'],
+  ['1L1-b', '1L1-e', '1L1-x1'], ['1L2-c', '1L2-x2'], ['1S2-b', '1S2-x2'], ['1S2-a', '1S2-x1'], ['1F1-c', '1F1-x2'], ['1F1-d', '1F1-x3'],
+  ['2F2-c', '2F2-y3'], ['3S2-a', '3S2-e', '3S2-x1', '3S2-y1'], ['3F1-x3', '3F1-y2'], ['3S1-c', '3S1-x2'], ['3L1-a', '3L1-x1'],
+  ['1L1-g4', '1L1-d'], ['1S1-y1', '1S1-a'], ['3L1-y3', '3L1-y4'], ['4S2-z4', '4S2-z5'], ['5S3-x2', '5S3-b', '5S3-y1', '5S3-y2'],
+  ['5S1-c', '5S1-y5'], ['5S2-a', '5S2-x1'], ['5S4-d', '5S4-y4'], ['6M2-b', '6M2-x3'], ['6S1-b', '6S1-x2', '6M1-z3'],
 ];
 const TWEELING = {}; TWEELINGEN.forEach((g, i) => g.forEach(id => { TWEELING[id] = i; }));
 // de vraag zelf plus de vragen na een filmpje: die komen altijd mee
@@ -2885,7 +2903,35 @@ function kiesStem() { try { const v = speechSynthesis.getVoices(); STEM = v.find
 try { speechSynthesis.onvoiceschanged = kiesStem; kiesStem(); } catch (e) { }
 // voorlezen met de stem Aoede (aoede.js, via de server van Op Niveau), met meeloopbalk; lukt dat niet, dan de stem van het apparaat.
 // alleenApparaat: tekst met iets persoonlijks (zoals de naam van het kind) gaat nooit naar de server.
+// Uitspraak voor de voorleesstem: de tekst op het scherm blijft gelijk, alleen wat Aoede hoort verandert
+// (afkortingen, telefoonnummers, tijden en rekentekens). tools/stem-zinnen.js gebruikt dezelfde functie.
+const UUR_WOORD = ['twaalf', 'een', 'twee', 'drie', 'vier', 'vijf', 'zes', 'zeven', 'acht', 'negen', 'tien', 'elf', 'twaalf'];
+function tijdWoorden(h, m) {
+  const u = x => UUR_WOORD[x % 12], v = h + 1;
+  if (m === 0) return u(h) + ' uur';
+  if (m === 15) return 'kwart over ' + u(h);
+  if (m === 30) return 'half ' + u(v);
+  if (m === 45) return 'kwart voor ' + u(v);
+  if (m < 15) return m + ' over ' + u(h);
+  if (m < 30) return (30 - m) + ' voor half ' + u(v);
+  if (m < 45) return (m - 30) + ' over half ' + u(v);
+  return (60 - m) + ' voor ' + u(v);
+}
+// zet een punt achter een stukje voorleestekst zonder leesteken, zodat de stem er een pauze houdt
+function zinEind(x) { x = String(x).trim(); return /[.!?]$/.test(x) ? x : x + '.'; }
+function uitspraak(t) {
+  return String(t)
+    .replace(/\b([01]?\d|2[0-3])\.([0-5]\d)(?: uur)?\b/g, (x, h, m) => tijdWoorden(+h, +m))
+    .replace(/(\d) × (\d)/g, '$1 keer $2').replace(/(\d) : (\d)/g, '$1 gedeeld door $2').replace(/(\d) = (\d)/g, '$1 is $2')
+    .replace(/\b0900-8844\b/g, 'nul negenhonderd, achtentachtig vierenveertig')
+    .replace(/\b112\b/g, 'één, één, twee')
+    .replace(/\bkm\b/g, 'kilometer')
+    .replace(/\bAM\b/g, 'aa-em').replace(/\bWA\b/g, 'wee-aa').replace(/\bov-pas/g, 'oo-vee-pas')
+    .replace(/\(brom\)fietsers/g, 'fietsers en bromfietsers').replace(/\(fat\)bike/g, 'fiets of fatbike')
+    .replace(/\bNIET\b/g, 'niet');
+}
 function zeg(t, alleenApparaat) { if (!S.stem) return;
+  t = uitspraak(t);
   if (!alleenApparaat && typeof aoedeLees === 'function') { aoedeLees([{ taal: 'nl', t }], { tempo: .92, aoedeTempo: 1, stem: () => STEM }); return; }
   try { aoedeStop(); } catch (e) { } try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'nl-NL'; if (STEM) u.voice = STEM; u.rate = .92; speechSynthesis.speak(u); } catch (e) { } }
 function piep(s) { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const t = AC.currentTime, n = s === 'goed' ? [660, 990] : s === 'ster' ? [523, 659, 784, 1047] : s === 'tik' ? [880] : [300, 220]; n.forEach((f, i) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = s === 'fout' ? 'triangle' : 'sine'; o.frequency.value = f; g.gain.setValueAtTime(.0001, t + i * .08); g.gain.exponentialRampToValueAtTime(.14, t + i * .08 + .02); g.gain.exponentialRampToValueAtTime(.0001, t + i * .08 + .2); o.connect(g); g.connect(AC.destination); o.start(t + i * .08); o.stop(t + i * .08 + .22); }); } catch (e) { } }
@@ -3091,7 +3137,7 @@ function schSpel() {
   app().innerHTML = h;
   $('#stop').onclick = () => { R = null; go('home'); };
   // Voorleestekst: vraag, soortuitleg en antwoorden. Verkeersborden lezen we niet voor (dat is juist wat je moet herkennen).
-  const leesTekst = () => [q.v, q.sub || '', SOORTUITLEG[t] || '', t === 'in' || t === 'klik' ? '' : volg.map(k => q.o[k].startsWith('bord:') ? '' : q.o[k]).filter(Boolean).join('. ')].filter(Boolean).join(' ');
+  const leesTekst = () => [...[q.v, q.sub || '', SOORTUITLEG[t] || ''].filter(Boolean).map(zinEind), t === 'in' || t === 'klik' ? '' : volg.map(k => q.o[k].startsWith('bord:') ? '' : q.o[k]).filter(Boolean).join('. ')].filter(Boolean).join(' ');
   if ($('#lees')) $('#lees').onclick = () => { const was = S.stem; S.stem = true; zeg(leesTekst()); S.stem = was; };
   if (R.eind) { const tik = () => { const s = Math.max(0, Math.round((R.eind - Date.now()) / 1000)); const k = $('#klok'); if (k) k.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); if (!s) { clearInterval(R.klok); klaar(); } }; R.klok = setInterval(tik, 1000); tik(); }
   let beantwoord = false;

@@ -140,4 +140,16 @@ console.log('kerndoelen: ' + A.LEERDOELEN.length + ' leerdoelen gekoppeld');
     assert.strictEqual(A.zonderTweelingen(g).length, 1, 'zonderTweelingen laat er één over: ' + g.join(', ')); }
   for (const ex of Object.values(A.EXAMENS)) for (let k = 0; k < 30; k++) { const l = A.kiesExamen(ex), f = l.filter(id => id in A.TWEELING).map(id => A.TWEELING[id]);
     assert.strictEqual(new Set(f).size, f.length, 'proefexamen met tweelingvragen'); }
+  // verklappers: het antwoord van een invulvraag (getal, meer woorden of een lang woord) staat in de vraag of het
+  // goede antwoord van een andere vraag in dezelfde les. Die twee moeten in TWEELINGEN staan, of hieronder als nagekeken.
+  const NAGEKEKEN = new Set(['1S1-y1 1S1-b', '1S1-y1 1S1-e', '1S1-y1 1S1-x1', '1S1-y1 1S1-x2', '2B1-x1 2B1-w-max30', '5B1-x1 5B1-w-bebouwde-kom', '5B1-x1 5B1-b-max30', '5B1-x1 5B1-w-max50']);
+  const V = Object.values(A.VRAGEN).filter(q => q.t !== 'film' && !/-v-\d+$/.test(q.id) && !/-film-/.test(q.id)), verklap = [];
+  const esc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  for (const q of V) { if (q.t !== 'in') continue;
+    const antw = [].concat(q.a).map(x => String(x).toLowerCase()).filter(x => /\d/.test(x) && x.length >= 2 || x.length >= 9 || / /.test(x));
+    for (const r of V) { if (r === q || r.ld !== q.ld || (q.id in A.TWEELING && A.TWEELING[q.id] === A.TWEELING[r.id]) || NAGEKEKEN.has(q.id + ' ' + r.id)) continue;
+      const goed = r.t === 'mk' || !r.t ? [r.o[r.a]] : r.t === 'mm' ? r.a.map(i => r.o[i]) : [];
+      const tekst = [r.v, r.sub || '', ...goed].join(' ').toLowerCase();
+      if (antw.some(x => new RegExp('(^|[^a-z0-9,])' + esc(x) + '($|[^a-z0-9,])').test(tekst))) verklap.push(q.id + ' ' + r.id); } }
+  assert.deepStrictEqual(verklap, [], 'verklappers niet in TWEELINGEN (src/motor.js): ' + verklap.join(', '));
   console.log('tweelingvragen: ' + A.TWEELINGEN.length + ' groepen, nooit samen in toets of examen'); }
