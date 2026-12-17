@@ -154,7 +154,7 @@ const GEVAAR = {
       a: 'B', u: 'Brommer B komt snel van achteren. Kijk altijd achterom voor je linksaf gaat. Laat hem eerst voorbij.' },
     { k: 'g3', v: 'Zie jij het gevaar? Jij loopt op de stoep.', hint: 'Wie hoort niet op de stoep?',
       beeld: { weg: { fietspad: true, wie: [{ soort: 'voetganger', x: 250, baan: 'stoep', richting: 'w', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'fiets', x: 120, baan: 'stoep', kleur: '#3B4252', pijl: 'rd' }, { l: 'B', soort: 'fiets', x: 330, baan: 'fietspad', kleur: '#127F76' }, { l: 'C', soort: 'auto', x: 160, baan: 'rechts', kleur: '#6544B8' }] } },
-      a: 'A', u: 'Fatbike A rijdt hard over de stoep, recht op je af. Hij hoort op het fietspad. Ga opzij.' },
+      a: 'A', u: 'Fietser A rijdt hard over de stoep, recht op je af. Een fiets of fatbike hoort op het fietspad. Ga opzij.' },
   ],
   '5S3': [
     { k: 'g1', v: 'Zie jij het gevaar? Er is een fietser gevallen. Jij wilt helpen.', hint: 'Eerst je eigen veiligheid: wie komt er aan?',

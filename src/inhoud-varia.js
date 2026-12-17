@@ -64,7 +64,7 @@ const VARIA = {
   ],
   '2V1': [
     { k: 'x1', t: 'wn', v: 'Op een gelijkwaardig kruispunt gaat een fietser van rechts voor een auto.', a: true, u: 'Rechts gaat voor geldt voor iedereen. Ook een fietser van rechts gaat voor.' },
-    { k: 'x2', t: 'in', v: 'Er zijn geen borden, haaientanden of lichten. Verkeer van … gaat voor.', a: ['rechts'], getal: false, u: 'Op een gelijkwaardig kruispunt gaat verkeer van rechts voor.' },
+    { k: 'x2', t: 'in', v: 'Een kruispunt heeft geen borden, haaientanden of lichten. Verkeer van … gaat voor.', a: ['rechts'], getal: false, u: 'Op een gelijkwaardig kruispunt gaat verkeer van rechts voor.' },
   ],
   '2V2': [
     { k: 'x1', t: 'wn', v: 'De punten van de haaientanden wijzen naar wie voorrang moet geven.', a: true, u: 'Wijzen de punten naar jou? Dan moet jij voorrang geven.' },

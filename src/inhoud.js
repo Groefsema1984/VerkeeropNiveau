@@ -105,7 +105,7 @@ const VRAGENLIJST = {
   ],
   '1S1': [
     ['a', 'Het is donker. Wat draag je het beste?', ['Lichte kleren met reflectoren', 'Donkere kleren met een muts', 'Een zwarte jas met een sjaal'], 'Koplampen laten lichte kleren en reflectoren opvallen. Een donkere jas zie je bijna niet.'],
-    ['b', 'Wanneer helpt een reflector?', ['Als er licht op schijnt', 'Ook in het donker zonder licht', 'Alleen als het regent'], 'Een reflector kaatst licht van koplampen terug. Zonder licht erop zie je niets.'],
+    ['b', 'Wanneer helpt een reflector?', ['Als er licht op schijnt', 'Ook in het donker zonder licht', 'Alleen als het regent'], 'Een reflector kaatst licht van koplampen terug. Zonder licht erop doet hij niets.'],
     ['c', 'Waarom draag je overdag een fel geel hesje?', ['De felle kleur valt overdag op', 'Het geeft zelf licht in het donker', 'Dan mag je overal oversteken'], 'Fel geel of oranje valt overdag goed op. In het donker helpen reflecterende strepen.'],
     ['d', 'Hoe weet je of een bestuurder jou ziet?', ['Je kijkt de bestuurder aan', 'Je steekt je hand op', 'Je wacht tot de auto toetert'], 'Kijk de bestuurder aan. Kijkt hij terug? Dan ziet hij je bijna zeker.'],
     ['e', 'Je loopt in de mist. Wat is slim?', ['Iets met reflectie of een lampje', 'Een warme jas en een muts', 'Snel lopen, dan ben je er gauw'], 'In mist zien bestuurders je pas heel laat. Reflectie of een lampje helpt.'],
@@ -191,7 +191,7 @@ const VRAGENLIJST = {
     ['a', 'Welke route naar je nieuwe school is het beste?', ['De veiligste, ook als die langer is', 'De kortste, dan ben je er snel', 'De route die je vrienden nemen'], 'Een paar minuten langer fietsen op fietspaden en rustige wegen is vaak veel veiliger.'],
     ['b', 'Wanneer oefen je je nieuwe route?', ['Voordat school begint', 'Op de eerste schooldag, met vrienden', 'Pas als je de weg kwijt bent'], 'Ken je de route al? Dan weet je waar de lastige punten zijn en heb je minder stress.'],
     ['c', 'Je bent te laat. Wat is het gevaar?', ['Dat je risico\'s gaat nemen', 'Dat je te moe wordt om te fietsen', 'Dat je de weg niet meer weet'], 'Haast maakt dat je slechter oplet. Ga liever op tijd weg.'],
-    ['d', 'Op je route ligt een druk kruispunt zonder lichten. Wat kun je doen?', ['Een route kiezen met lichten of een tunnel', 'Er altijd zo snel mogelijk over', 'Wachten tot iemand je erover helpt'], 'Kruispunten met lichten, tunnels of bruggen zijn vaak veiliger om over te steken.'],
+    ['d', 'Op je route ligt een druk kruispunt zonder lichten. Wat kun je doen?', ['Een route kiezen met lichten of een tunnel', 'Er altijd zo snel mogelijk overheen gaan', 'Wachten tot iemand je erover helpt'], 'Kruispunten met lichten, tunnels of bruggen zijn vaak veiliger om over te steken.'],
     ['e', 'Hoe kun je vinden welke punten op je route gevaarlijk zijn?', ['De route samen fietsen en bespreken', 'Alleen goed kijken op een kaart of app', 'Vragen hoe lang de route ongeveer duurt'], 'Samen fietsen laat je zien waar je extra op moet letten: drukke kruispunten, uitritten, bushaltes.'],
   ],
   '4F2': [
@@ -200,7 +200,7 @@ const VRAGENLIJST = {
     ['c', 'Het regent hard en het is schemerig. Moeten je lampen aan?', ['Ja, bij slecht zicht ook', 'Nee, het is nog niet donker', 'Alleen de voorlamp is genoeg'], 'Niet alleen in het donker doe je je lampen aan. Ook bij slecht zicht, zoals mist, hevige regen of sneeuw.'],
     ['d', 'Het is glad. Hoe rem je?', ['Eerder en rustig, met allebei', 'Laat en hard, met je voorrem', 'Alleen met je achterrem, hard'], 'Op een gladde weg glijdt je wiel snel weg als je hard remt. Rem dus vroeg en rustig.'],
     ['e', 'Waar is het extra glad als het nat is?', ['Op bladeren, rails en strepen', 'Op nieuw, zwart asfalt', 'Op een fietspad van stenen'], 'Bladeren, rails, putdeksels en wegverf worden spekglad als ze nat zijn.'],
-    ['f', 'Er staat harde wind van opzij. Wat doe je?', ['Rustig fietsen en je stuur stevig vasthouden', 'Harder trappen, dan sta je stabiel', 'Dicht bij de stoeprand gaan'], 'Een windvlaag kan je opzij duwen. Houd je stuur stevig vast en houd ruimte.'],
+    ['f', 'Er staat harde wind van opzij. Wat doe je?', ['Rustig fietsen en je stuur stevig vasthouden', 'Harder trappen, dan sta je stabiel', 'Dicht bij de stoeprand gaan fietsen'], 'Een windvlaag kan je opzij duwen. Houd je stuur stevig vast en houd ruimte.'],
   ],
   '4S1': [
     ['a', 'Mag je op de fiets je telefoon vasthouden?', ['Nee, dat is verboden', 'Ja, als je langzaam gaat', 'Ja, op het fietspad'], 'Een telefoon (of ander apparaat) vasthouden tijdens het fietsen is verboden. Je let dan niet op.'],

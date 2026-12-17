@@ -154,7 +154,7 @@ const TWEELINGEN = [
   ['1L1-b', '1L1-e', '1L1-x1'], ['1L2-c', '1L2-x2'], ['1S2-b', '1S2-x2'], ['1S2-a', '1S2-x1'], ['1F1-c', '1F1-x2'], ['1F1-d', '1F1-x3'],
   ['2F2-c', '2F2-y3'], ['3S2-a', '3S2-e', '3S2-x1', '3S2-y1', '4V1-z5'], ['3F1-x3', '3F1-y2'], ['3S1-c', '3S1-x2'], ['3L1-a', '3L1-x1', '1S2-g2'],
   ['1L1-g4', '1L1-d'], ['1S1-y1', '1S1-a'], ['3L1-y3', '3L1-y4'], ['4S2-z4', '4S2-z5'], ['5S3-x2', '5S3-b', '5S3-y1', '5S3-y2'],
-  ['2F2-x2', '2F2-film-linksaf-hand-n2'], ['6S1-c', '6S1-x3'], ['4S1-a', '4S1-x1', '4S1-y1'], ['4F2-a', '4F2-x1'],
+  ['2F2-x2', '2F2-film-linksaf-hand-n2'], ['6S1-c', '6S1-x3'], ['4S1-a', '4S1-x1', '4S1-y1'], ['4F2-a', '4F2-x1', '4F2-z2'],
   ['5S1-c', '5S1-y5'], ['5S2-a', '5S2-x1'], ['5S4-d', '5S4-y4'], ['6M2-b', '6M2-x3'], ['6S1-b', '6S1-x2', '6M1-z3'],
 ];
 const TWEELING = {}; TWEELINGEN.forEach((g, i) => g.forEach(id => { TWEELING[id] = i; }));
@@ -214,7 +214,7 @@ function kiesExamen(ex) {
 // ---------- vraagsoorten ----------
 // mk meerkeuze · wn waar/niet waar · mm meer goede antwoorden · in invullen · volg goede volgorde · klik tik op de tekening
 const SOORTUITLEG = { mk: '', wn: 'Waar of niet waar?', mm: 'Er zijn meer goede antwoorden. Kies ze allemaal.', in: 'Typ het antwoord.', volg: 'Tik ze aan in de goede volgorde.', klik: 'Tik in de tekening.' };
-function normInvul(s) { return String(s).toLowerCase().replace(/km\/u|\bkm\b|promille|jaar|meter|\bm\b|%/g, '').replace(/,/g, '.').replace(/\s+/g, ' ').trim(); }
+function normInvul(s) { return String(s).replace(/[’‘`´]/g, "'").toLowerCase().replace(/km\/u|\bkm\b|promille|jaar|meter|\bm\b|%/g, '').replace(/,/g, '.').replace(/\s+/g, ' ').trim(); }
 function controleer(q, keuze) {
   const t = q.t || 'mk';
   if (t === 'mm') return Array.isArray(keuze) && keuze.slice().sort().join() === q.a.slice().sort().join();
