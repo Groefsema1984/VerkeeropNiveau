@@ -1,4 +1,4 @@
-const BOUW = '5bf3c6663c';
+const BOUW = 'cbf127eadb';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -172,14 +172,14 @@ try { if (typeof document !== 'undefined') ['pointerdown', 'touchend', 'keydown'
 
 // Officiële Nederlandse verkeersborden (RVV 1990, bijlage 1), tekeningen van Wikimedia Commons (publiek domein).
 // Code per bord: zie RVV_CODE. A1 (30) is gemaakt uit A1 130 (cijfer 1 weggelaten). Elk bord in een vlak van 100 x 100.
-const RVV_CODE = {"voorrang-geven": "B6", "stop": "B7", "voorrangsweg": "B1", "einde-voorrangsweg": "B2", "kruispunt-voorrangsweg": "B3", "zijweg": "B4", "kruispunt": "J8", "rotonde": "D1", "gesloten": "C1", "inrijden-verboden": "C2", "eenrichtingsweg": "C3", "verboden-fietsers": "C14", "verboden-voetgangers": "C16", "verboden-vrachtauto": "C7", "verboden-brommers": "C13", "verboden-auto": "C6", "inhaalverbod": "F1", "max30": "A1 (30)", "max50": "A1", "fietspad": "G11", "fiets-bromfietspad": "G12a", "onverplicht-fietspad": "G13", "voetpad": "G7", "rechtdoor": "D4", "rechtsaf": "D5", "parkeerverbod": "E1", "stopverbod": "E2", "parkeren": "E4", "oversteekplaats": "L2", "let-op-zebra": "J22", "let-op-kinderen": "J21", "let-op-fietsers": "J24", "let-op-verkeerslichten": "J32", "let-op-tram": "J14", "let-op-bocht": "J2", "let-op-drempel": "J38", "let-op-versmalling": "J17", "erf": "G5", "einde-erf": "G6", "bebouwde-kom": "H1", "einde-bebouwde-kom": "H2", "doodlopend": "L8", "bushalte": "L3", "autoweg": "G3", "autosnelweg": "G1"};
+const RVV_CODE = {"voorrang-geven": "B6", "stop": "B7", "voorrangsweg": "B1", "einde-voorrangsweg": "B2", "kruispunt-voorrangsweg": "B3", "zijweg": "B5", "kruispunt": "J8", "rotonde": "D1", "gesloten": "C1", "inrijden-verboden": "C2", "eenrichtingsweg": "C3", "verboden-fietsers": "C14", "verboden-voetgangers": "C16", "verboden-vrachtauto": "C7", "verboden-brommers": "C13", "verboden-auto": "C6", "inhaalverbod": "F1", "max30": "A1 (30)", "max50": "A1", "fietspad": "G11", "fiets-bromfietspad": "G12a", "onverplicht-fietspad": "G13", "voetpad": "G7", "rechtdoor": "D4", "rechtsaf": "D5", "parkeerverbod": "E1", "stopverbod": "E2", "parkeren": "E4", "oversteekplaats": "L2", "let-op-zebra": "J22", "let-op-kinderen": "J21", "let-op-fietsers": "J24", "let-op-verkeerslichten": "J32", "let-op-tram": "J14", "let-op-bocht": "J2", "let-op-drempel": "J38", "let-op-versmalling": "J17", "erf": "G5", "einde-erf": "G6", "bebouwde-kom": "H1", "einde-bebouwde-kom": "H2", "doodlopend": "L8", "bushalte": "L3", "autoweg": "G3", "autosnelweg": "G1"};
 const RVV = {
 "voorrang-geven": "<svg x=\"2\" y=\"2\" width=\"96\" height=\"96\" viewBox=\"0 0 350 300\" preserveAspectRatio=\"xMidYMid meet\"><path fill=\"#c1121c\" d=\"M 11,0 C 11,0 27.820331,0 11,0 C -3.9165388,0 3.7804912,16.14695 3.7804912,16.14695 L 164.90679,291.9255 C 164.90679,291.9255 161.40064,285.80923 164.90679,291.9255 C 171.16011,302.85324 179.31089,302.37209 185.11873,292.39849 L 346.21203,16.14695 C 346.21203,16.14695 353.91732,0 339,0 C 322.17219,0 339,0 339,0 L 11,0\" /> <path fill=\"#f7fbf5\" d=\"M 175.483,226.302 L 283.20852,40.42447 L 66.297261,40.42447 L 175.483,226.302\" /> </svg>",
 "stop": "<svg x=\"2\" y=\"2\" width=\"96\" height=\"96\" viewBox=\"0 0 1000.4 1000.4003\" preserveAspectRatio=\"xMidYMid meet\"><defs > </defs> <g transform=\"translate(1402.1878,1871.318)\"> <rect style=\"color:#000000;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.8735441;marker:none;visibility:visible;display:inline;overflow:visible\" width=\"0\" height=\"27.202072\" x=\"578.73834\" y=\"298.1684\" rx=\"249.48199\" ry=\"27.202072\" /> <path style=\"fill:#c1121c;fill-opacity:1;stroke:none\" d=\"m -1109.0945,-871.11783 -292.8933,-292.89317 1e-4,-414.2135 292.8931,-292.8935 414.2135,3e-4 292.8933,292.8932 -2e-4,414.2136 -292.8931,292.89317 z\" /> <path d=\"m -1105.5323,-879.71786 -287.8555,-287.85534 10e-5,-407.0891 287.8553,-287.8557 407.08905,4e-4 287.85555,287.8553 -2e-4,407.0892 -287.85535,287.85534 z\" style=\"fill:#ffffff;fill-opacity:1;stroke:none\" /> <path style=\"fill:#c1121c;fill-opacity:1;stroke:none\" d=\"m -1363.9878,-1179.7512 0,-382.7332 270.6332,-270.6333 382.73362,-3e-4 270.6331,270.6336 8e-5,382.7333 -270.6336,270.63334 -382.7331,-1.5e-4 z\" /> <path d=\"m -1298.8384,-1286.0149 c 13.928,32.4345 41.5113,45.4246 67.9225,45.4246 33.6342,0 57.8105,-22.5489 57.8105,-57.7611 0,-32.4616 -14.1732,-34.259 -43.6645,-52.9953 l -37.0412,-20.7243 c -16.708,-10.3212 -63.3434,-36.601 -68.6857,-75.762 -6.8958,-50.1903 26.3023,-94.4438 85.3938,-94.4438 57.2926,0 82.9407,29.0303 92.0988,59.9942 l -31.6173,19.4715 c -12.456,-28.6218 -38.1041,-38.8342 -60.4815,-38.8342 -20.742,0 -51.6233,16.2853 -42.7923,54.0302 3.7341,16.1764 28.2102,26.8244 42.5742,36.6011 l 46.8535,25.844 c 28.5373,18.3005 58.4646,34.5858 58.4646,86.165 0,77.0148 -56.7475,99.0462 -98.5858,99.0462 -45.2726,0 -65.1696,-15.8496 -76.0448,-28.9213 -10.3029,-12.4727 -18.8341,-22.4673 -22.4592,-36.1927 l 30.2544,-20.9421\" style=\"fill:#ffffff;stroke:none\" /> <path d=\"m -1127.8601,-1533.6712 183.24364,0 0,43.5182 -69.85774,0 0,281.5886 -43.5282,0 0,-281.5886 -69.8577,0 0,-43.5182\" style=\"fill:#ffffff;stroke:none\" /> <path d=\"m -831.01246,-1199.9588 c -79.0158,0 -103.1648,-100.9525 -103.1648,-171.159 0,-70.2065 24.149,-171.159 103.1648,-171.159 78.8795,0 103.0558,100.9525 103.0558,171.159 0,70.2065 -24.1763,171.159 -103.0558,171.159 z m 0,-304.8727 c -46.0085,0 -64.5428,57.2164 -64.5428,133.7137 0,76.579 18.5343,133.8227 64.5428,133.8227 45.8722,0 64.8426,-56.1816 64.8426,-132.6517 0,-76.6062 -18.9704,-134.8847 -64.8426,-134.8847\" style=\"fill:#ffffff;stroke:none\" /> <path d=\"m -637.02986,-1208.5644 -39.8214,0 0,-325.1068 117.12,0 c 42.16542,0 84.84865,38.9431 84.84865,91.4755 0,45.3428 -32.78925,99.8087 -84.84865,100.2171 l -77.2986,0 0,133.4142 z m 0,-177.0141 65.3604,0 c 31.5354,0 57.61965,-22.8756 57.51065,-56.1815 -0.10903,-32.1349 -27.06545,-49.0466 -56.12065,-49.0466 l -66.7504,0 0,105.2281\" style=\"fill:#ffffff;stroke:none\" /> </g> </svg>",
 "voorrangsweg": "<svg x=\"2\" y=\"2\" width=\"96\" height=\"96\" viewBox=\"0 0 300 300\" preserveAspectRatio=\"xMidYMid meet\"><path style=\"fill:#f7fbf5;stroke:#2a2d2f;stroke-width:8.38;fill-opacity:1\" d=\"M 292.43043,158.12034 C 296.93833,153.65636 296.93833,146.33474 292.43043,141.86189 L 158.14285,7.5699063 C 153.63495,3.0615563 146.35841,3.0615563 141.85051,7.5699063 L 7.5629237,141.86189 C 3.0638949,146.33474 3.0638949,153.65636 7.5629237,158.12034 L 141.85051,292.45669 C 146.35841,296.92954 153.63495,296.92954 158.14285,292.45669 L 292.43043,158.12034 z \" /> <path style=\"fill:#f0ca00;stroke:none;fill-opacity:1\" d=\"M 248,150 L 150,52 L 52,150 L 150,248 L 248,150\" /> </svg>",
 "einde-voorrangsweg": "<svg x=\"2\" y=\"2\" width=\"96\" height=\"96\" viewBox=\"0 0 300 300\" preserveAspectRatio=\"xMidYMid meet\"><path style=\"fill:#f7fbf5;stroke:#2a2d2f;stroke-width:8.38;fill-opacity:1\" d=\"M 292.43043,158.12034 C 296.93833,153.65636 296.93833,146.33474 292.43043,141.86189 L 158.14285,7.5699063 C 153.63495,3.0615563 146.35841,3.0615563 141.85051,7.5699063 L 7.5629237,141.86189 C 3.0638949,146.33474 3.0638949,153.65636 7.5629237,158.12034 L 141.85051,292.45669 C 146.35841,296.92954 153.63495,296.92954 158.14285,292.45669 L 292.43043,158.12034 z \" /> <path style=\"fill:#f0ca00;stroke:none;fill-opacity:1\" d=\"M 248,150 L 150,52 L 52,150 L 150,248 L 248,150\" /> <path style=\"fill:none;stroke:#2a2d2f;stroke-width:8.38\" d=\"M 236.44561,85.870235 L 85.874311,236.41147 M 225.31781,74.680575 L 74.711022,225.24843 M 214.1279,63.517545 L 63.547732,214.09428\" /> </svg>",
 "kruispunt-voorrangsweg": "<svg x=\"2\" y=\"2\" width=\"96\" height=\"96\" viewBox=\"0 0 350 300\" preserveAspectRatio=\"xMidYMid meet\"><path fill=\"#c1121c\" d=\"M 11,300 C 11,300 27.820331,300 11,300 C -3.9165388,300 3.7804912,283.85305 3.7804912,283.85305 L 164.90679,8.074496 C 164.90679,8.074496 161.40064,14.190767 164.90679,8.074496 C 171.16011,-2.85324 179.31089,-2.372093 185.11873,7.601505 L 346.21203,283.85305 C 346.21203,283.85305 353.91732,300 339,300 C 322.17219,300 339,300 339,300 L 11,300\" /> <path fill=\"#f7fbf5\" d=\"M 175.483,73.698 L 283.20852,259.57553 L 66.297261,259.57553 L 175.483,73.698\" /> <path fill=\"#2a2d2f\" d=\"M 175.12826,233.3245 L 193.04676,251.03722 L 193.04676,184.94072 L 226.72233,184.94072 L 226.72233,169.74791 L 193.04676,169.74791 L 193.04676,133.10737 L 175.12826,102.20797 L 157.20975,133.10737 L 157.20975,169.74791 L 123.53418,169.74791 L 123.53418,184.94072 L 157.20975,184.94072 L 157.20975,251.03722 L 175.12826,233.3245\" /> </svg>",
-"zijweg": "<svg x=\"2\" y=\"2\" width=\"96\" height=\"96\" viewBox=\"0 0 350 300\" preserveAspectRatio=\"xMidYMid meet\"><path fill=\"#c1121c\" d=\"M 11,300 C 11,300 27.820331,300 11,300 C -3.9165388,300 3.7804912,283.85305 3.7804912,283.85305 L 164.90679,8.074496 C 164.90679,8.074496 161.40064,14.190767 164.90679,8.074496 C 171.16011,-2.85324 179.31089,-2.372093 185.11873,7.601505 L 346.21203,283.85305 C 346.21203,283.85305 353.91732,300 339,300 C 322.17219,300 339,300 339,300 L 11,300\" /> <path fill=\"#f7fbf5\" d=\"M 175.483,73.698 L 283.20852,259.57553 L 66.297261,259.57553 L 175.483,73.698\" /> <path fill=\"#2a2d2f\" d=\"M 175.12808,233.3272 L 193.04152,251.0346 L 193.04152,133.12161 L 175.12808,102.20729 L 157.21383,133.12161 L 157.21383,169.71473 L 123.55245,169.71473 L 123.55245,184.93459 L 157.21383,184.93459 L 157.21383,251.0346 L 175.12808,233.3272\" /> </svg>",
+"zijweg": "<svg x=\"2\" y=\"2\" width=\"96\" height=\"96\" viewBox=\"0 0 350 300\" preserveAspectRatio=\"xMidYMid meet\"><g transform=\"translate(350,0) scale(-1,1)\"><path fill=\"#c1121c\" d=\"M 11,300 C 11,300 27.820331,300 11,300 C -3.9165388,300 3.7804912,283.85305 3.7804912,283.85305 L 164.90679,8.074496 C 164.90679,8.074496 161.40064,14.190767 164.90679,8.074496 C 171.16011,-2.85324 179.31089,-2.372093 185.11873,7.601505 L 346.21203,283.85305 C 346.21203,283.85305 353.91732,300 339,300 C 322.17219,300 339,300 339,300 L 11,300\" /> <path fill=\"#f7fbf5\" d=\"M 175.483,73.698 L 283.20852,259.57553 L 66.297261,259.57553 L 175.483,73.698\" /> <path fill=\"#2a2d2f\" d=\"M 175.12808,233.3272 L 193.04152,251.0346 L 193.04152,133.12161 L 175.12808,102.20729 L 157.21383,133.12161 L 157.21383,169.71473 L 123.55245,169.71473 L 123.55245,184.93459 L 157.21383,184.93459 L 157.21383,251.0346 L 175.12808,233.3272\" /> </g></svg>",
 "kruispunt": "<svg x=\"2\" y=\"2\" width=\"96\" height=\"96\" viewBox=\"0 0 350 300\" preserveAspectRatio=\"xMidYMid meet\"><path fill=\"#c1121c\" d=\"M 11,300 C 11,300 27.820331,300 11,300 C -3.9165388,300 3.7804912,283.85305 3.7804912,283.85305 L 164.90679,8.074496 C 164.90679,8.074496 161.40064,14.190767 164.90679,8.074496 C 171.16011,-2.85324 179.31089,-2.372093 185.11873,7.601505 L 346.21203,283.85305 C 346.21203,283.85305 353.91732,300 339,300 C 322.17219,300 339,300 339,300 L 11,300\" /> <path fill=\"#f7fbf5\" d=\"M 175.483,73.698 L 283.20852,259.57553 L 66.297261,259.57553 L 175.483,73.698\" /> <path fill=\"#2a2d2f\" d=\"M 224.48982,233.50727 L 144.88729,154.78941 L 127.14012,172.32368 L 206.74264,251.04982 L 224.48982,233.50727 z M 206.74264,154.78941 L 127.14012,233.50727 L 144.88729,251.04982 L 224.48982,172.32368 L 206.74264,154.78941\" /> </svg>",
 "rotonde": "<svg x=\"2\" y=\"2\" width=\"96\" height=\"96\" viewBox=\"0 0 300 300\" preserveAspectRatio=\"xMidYMid meet\"><circle cx=\"150\" cy=\"150\" r=\"150\" fill=\"#0e518d\" /> <circle cx=\"150\" cy=\"150\" r=\"141.942\" fill=\"none\" stroke=\"#f7fbf5\" stroke-width=\"6.736\" /> <g > <path fill=\"#f7fbf5\" d=\"M 125.8265,83.5365 C 103.47375,91.666214 86.4323,110.76959 81.22171,134.36995 L 81.25526,134.26926 L 98.69107,131.81107 C 104.06949,130.24217 107.93757,133.28768 104.55615,138.03625 L 67.65399,182.08235 C 64.33966,186.05063 61.84764,185.82419 59.26332,181.36077 L 30.70985,131.48384 C 28.22622,126.20667 32.54741,123.88273 37.56504,126.40805 L 51.88791,131.08958 L 51.85436,131.08958 C 58.44101,96.448346 82.925,68.132987 115.33816,56.144092 L 125.8265,83.5365\" /> <path fill=\"#f7fbf5\" d=\"M 104.91696,203.48451 C 123.10791,218.75386 148.2128,223.96391 171.22002,216.72349 L 171.16128,216.68993 L 160.31216,202.83016 C 156.24268,198.96248 156.96426,194.11322 162.77063,194.66688 L 219.37407,204.56678 C 224.45043,205.48132 225.49927,207.74654 222.91494,212.23502 L 194.00069,261.85186 C 190.66122,266.66763 186.49944,264.08352 186.17219,258.47922 L 183.09282,243.73004 L 183.09282,243.76361 C 149.79025,255.40023 113.01394,248.35278 86.4323,226.2627 L 104.91696,203.48451\" /> <path fill=\"#f7fbf5\" d=\"M 219.23983,161.63652 C 223.4016,138.20407 215.37174,113.88223 197.54154,97.564177 L 197.57511,97.664867 L 190.98844,113.98292 C 189.6795,119.42782 185.12335,121.22325 182.69846,115.94607 L 162.96361,61.974929 C 161.22673,57.125669 162.66993,55.061826 167.81342,55.061826 L 225.30629,55.288355 C 231.10423,55.783307 230.94481,60.699693 226.25442,63.778767 L 215.04449,73.804418 L 215.07805,73.770856 C 241.79394,96.809131 254.05272,132.17185 248.24637,166.22577 L 219.23983,161.63652\" /> </g> </svg>",
 "gesloten": "<svg x=\"2\" y=\"2\" width=\"96\" height=\"96\" viewBox=\"0 0 300 300\" preserveAspectRatio=\"xMidYMid meet\"><circle cx=\"150\" cy=\"150\" r=\"130.5\" fill=\"#f7fbf5\" stroke=\"#c1121c\" stroke-width=\"39\" /> </svg>",
@@ -340,7 +340,9 @@ function extraSvg(p) { // in het gedraaide assenstelsel van het voertuig: voorka
   return s;
 }
 const PIJLPUNT = '<defs><marker id="vp" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#0C1D48"/></marker></defs>';
-function labelSvg(t, x, y) { return `<g class="lbl"><circle class="raak" cx="${x}" cy="${y}" r="22" fill="transparent"/><circle cx="${x}" cy="${y}" r="10" fill="#fff" stroke="#0C1D48" stroke-width="2"/><text x="${x}" y="${y + 4.5}" text-anchor="middle" font-family="Lexend,Arial,sans-serif" font-weight="700" font-size="13" fill="#0C1D48">${t}</text></g>`; }
+// letters blijven altijd binnen de tekening (minstens 14 px van de rand)
+let LBL_W = 300, LBL_H = 300;
+function labelSvg(t, x, y) { x = Math.max(14, Math.min(LBL_W - 14, x)); y = Math.max(14, Math.min(LBL_H - 14, y)); return `<g class="lbl"><circle class="raak" cx="${x}" cy="${y}" r="22" fill="transparent"/><circle cx="${x}" cy="${y}" r="10" fill="#fff" stroke="#0C1D48" stroke-width="2"/><text x="${x}" y="${y + 4.5}" text-anchor="middle" font-family="Lexend,Arial,sans-serif" font-weight="700" font-size="13" fill="#0C1D48">${t}</text></g>`; }
 
 // ---------- kruispunt van bovenaf ----------
 // spec: { soort:'gelijk'|'voorrang'|'rotonde', armen:['n','o','z','w'], hoofd:'nz'|'wo' (de voorrangsweg),
@@ -349,7 +351,7 @@ function labelSvg(t, x, y) { return `<g class="lbl"><circle class="raak" cx="${x
 // Rechts rijden: wie uit het zuiden komt rijdt rechts van de middenstreep omhoog.
 const RICHTING = { z: 0, w: 90, n: 180, o: 270 }; // draaihoek: van 'z' rij je naar boven
 function draai(x, y, hoek) { const r = hoek * Math.PI / 180, c = Math.cos(r), s = Math.sin(r); return [150 + (x - 150) * c - (y - 150) * s, 150 + (x - 150) * s + (y - 150) * c]; }
-function kruispuntSvg(k) {
+function kruispuntSvg(k) { LBL_W = 300; LBL_H = 300;
   const armen = k.armen || ['n', 'o', 'z', 'w'];
   const B = 40; // halve wegbreedte
   const fp = !!k.fietspaden, F = 14;
@@ -402,7 +404,7 @@ function kruispuntSvg(k) {
       continue;
     }
     const h = RICHTING[w.van]; const fietser = w.soort === 'fiets' || w.soort === 'brommer' && w.fietspad; const voet = w.soort === 'voetganger';
-    let x = 150 + (fietser ? (fp ? B + 10 : 30) : 18), y = 150 + B + (w.soort === 'vrachtwagen' ? 62 : w.soort === 'bus' ? 58 : w.soort === 'tram' ? 84 : 32) + (k.soort === 'rotonde' ? 46 : 0) + (w.afstand || 0);
+    let x = 150 + (fietser ? (fp ? B + 10 : 30) : 18), y = 150 + B + (w.soort === 'vrachtwagen' ? 62 : w.soort === 'bus' ? 58 : w.soort === 'tram' ? 84 : 32) + (k.soort === 'rotonde' ? (w.soort === 'bus' ? 26 : 46) : 0) + (w.afstand || 0);
     if (w.soort === 'tram') x = 150;
     if (voet) { x = 150 + B + 4; y = 150 + B + 26 + (k.soort === 'rotonde' ? 46 : 0); }
     if (k.uitrit === w.van) { x = 150; y = 150 + B + 34; }
@@ -413,9 +415,9 @@ function kruispuntSvg(k) {
       let d;
       if (k.soort === 'rotonde') {
         const R = B + 6;
-        d = w.naar === 'r' ? `M${x} ${ly} Q${x} ${150 + R * .55} ${150 + R + 4} ${150 + 18}` : w.naar === 'rd' ? `M${x} ${ly} Q${150 + R} ${150 + R * .6} ${150 + R} 150 Q${150 + R} ${150 - R} ${150 + 18} ${150 - R - 10}` : `M${x} ${ly} Q${150 + R} ${150 + R * .6} ${150 + R} 150 A${R} ${R} 0 0 0 150 ${150 - R} A${R} ${R} 0 0 0 ${150 - R - 4} ${150 - 18}`;
+        d = w.naar === 'r' ? `M${x} ${ly} Q${x} ${150 + R * .55} ${Math.max(150 + R + 4, x + 30)} ${150 + 18}` : w.naar === 'rd' ? `M${x} ${ly} Q${150 + R} ${150 + R * .6} ${150 + R} 150 Q${150 + R} ${150 - R} ${150 + 18} ${150 - R - 10}` : `M${x} ${ly} Q${150 + R} ${150 + R * .6} ${150 + R} 150 A${R} ${R} 0 0 0 150 ${150 - R} A${R} ${R} 0 0 0 ${150 - R - 4} ${150 - 18}`;
       } else if (w.naar === 'rd') d = `M${x} ${ly} L${x} ${150 - B - 16}`;
-      else if (w.naar === 'r') d = `M${x} ${ly} L${x} ${150 + 22} Q${x} ${150 + 18 - 0} ${x + 10} ${150 + 18} L${150 + B + 14} ${150 + 18}`;
+      else if (w.naar === 'r') d = `M${x} ${ly} L${x} ${150 + 28} Q${x} ${150 + 18} ${x + 10} ${150 + 18} L${Math.max(150 + B + 14, x + 34)} ${150 + 18}`;
       else d = `M${x} ${ly} L${x} ${150 + 6} Q${x} ${150 - 18} ${150 - 8} ${150 - 18} L${150 - B - 16} ${150 - 18}`;
       pijl = `<g transform="rotate(${h} 150 150)"><path d="${d}" fill="none" stroke="#0C1D48" stroke-width="3.2" stroke-dasharray="7 5" stroke-linecap="round" marker-end="url(#vp)" opacity=".85"/></g>`;
     }
@@ -434,7 +436,7 @@ function kruispuntSvg(k) {
 // ---------- rechte weg van bovenaf (links naar rechts) ----------
 // spec: { fietspad:true|'beide', stoep:true, zebra:x, bushalte:x, parkeren:true, middenstreep:'onderbroken'|'doorgetrokken', bebouwd, nacht,
 //         wie:[{ l, soort, x, baan:'rechts'|'links'|'fietspad'|'stoep'|'parkeer'|'fietspad-boven', richting:'o'|'w', kleur, deur:true }], borden:[{id,x}] }
-function wegSvg(w) {
+function wegSvg(w) { LBL_W = 400; LBL_H = 220;
   const H = 220, fp = w.fietspad;
   let s = `<rect width="400" height="${H}" fill="${w.nacht ? '#22303F' : '#CFE3BF'}"/>`;
   // van boven naar beneden: stoep, fietspad, rijbaan (2 stroken), [parkeerstrook], fietspad, stoep
@@ -489,14 +491,14 @@ function fietsSvg(f) {
   s += '<g fill="none" stroke="#9AA3B2" stroke-width="2">' + Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4; return `<path d="M110 160 l${(48 * Math.cos(a)).toFixed(1)} ${(48 * Math.sin(a)).toFixed(1)} M292 160 l${(48 * Math.cos(a)).toFixed(1)} ${(48 * Math.sin(a)).toFixed(1)}"/>`; }).join('') + '</g>';
   s += '<circle cx="205" cy="160" r="12" fill="#2B3445"/><path d="M60 96 L118 96" stroke="#2B3445" stroke-width="6" stroke-linecap="round"/>';
   const delen = {
-    voorlicht: `<g data-n><rect x="292" y="70" width="18" height="12" rx="3" fill="#fff" stroke="#2B3445" stroke-width="2"/><path d="M312 70 L350 58 L350 94 L312 82Z" fill="rgba(255,240,170,.7)"/></g>`,
-    achterlicht: `<g data-n><rect x="54" y="88" width="14" height="10" rx="2" fill="#E0322F" stroke="#2B3445" stroke-width="2"/></g>`,
-    reflector: `<g data-n><rect x="58" y="102" width="16" height="10" rx="2" fill="#C8102E" stroke="#2B3445" stroke-width="1.5"/></g>`,
-    spaakreflectoren: `<g data-n><rect x="128" y="130" width="6" height="16" fill="#F2B21B" transform="rotate(-35 131 138)"/><rect x="310" y="130" width="6" height="16" fill="#F2B21B" transform="rotate(-35 313 138)"/></g>`,
-    pedaalreflectoren: `<g data-n><rect x="196" y="170" width="20" height="8" rx="2" fill="#F2B21B" stroke="#2B3445" stroke-width="1.5"/></g>`,
-    bel: `<g data-n><circle cx="276" cy="52" r="7" fill="#C9CFD8" stroke="#2B3445" stroke-width="2"/></g>`,
-    remmen: `<g data-n><path d="M282 44 L296 40" stroke="#2B3445" stroke-width="4" stroke-linecap="round"/><path d="M286 104 L298 108" stroke="#E0322F" stroke-width="5"/></g>`,
-    witte_reflector: `<g data-n><rect x="296" y="86" width="10" height="8" fill="#fff" stroke="#2B3445" stroke-width="1.5"/></g>`,
+    voorlicht: `<g data-n=""><rect x="292" y="70" width="18" height="12" rx="3" fill="#fff" stroke="#2B3445" stroke-width="2"/><path d="M312 70 L350 58 L350 94 L312 82Z" fill="rgba(255,240,170,.7)"/></g>`,
+    achterlicht: `<g data-n=""><rect x="54" y="88" width="14" height="10" rx="2" fill="#E0322F" stroke="#2B3445" stroke-width="2"/></g>`,
+    reflector: `<g data-n=""><rect x="58" y="102" width="16" height="10" rx="2" fill="#C8102E" stroke="#2B3445" stroke-width="1.5"/></g>`,
+    spaakreflectoren: `<g data-n=""><rect x="128" y="130" width="6" height="16" fill="#F2B21B" transform="rotate(-35 131 138)"/><rect x="310" y="130" width="6" height="16" fill="#F2B21B" transform="rotate(-35 313 138)"/></g>`,
+    pedaalreflectoren: `<g data-n=""><rect x="196" y="170" width="20" height="8" rx="2" fill="#F2B21B" stroke="#2B3445" stroke-width="1.5"/></g>`,
+    bel: `<g data-n=""><circle cx="276" cy="52" r="7" fill="#C9CFD8" stroke="#2B3445" stroke-width="2"/></g>`,
+    remmen: `<g data-n=""><path d="M282 44 L296 40" stroke="#2B3445" stroke-width="4" stroke-linecap="round"/><path d="M286 104 L298 108" stroke="#E0322F" stroke-width="5"/></g>`,
+    witte_reflector: `<g data-n=""><rect x="296" y="86" width="10" height="8" fill="#fff" stroke="#2B3445" stroke-width="1.5"/></g>`,
   };
   for (const k in delen) s += n(k, delen[k]);
   if (f.labels) for (const [k, x, y, t] of [['voorlicht', 330, 40, 'A'], ['achterlicht', 42, 72, 'B'], ['spaakreflectoren', 140, 116, 'C'], ['pedaalreflectoren', 232, 194, 'D'], ['bel', 262, 30, 'E']]) if (!f.labels.length || f.labels.includes(k)) s += labelSvg(t, x, y);
@@ -515,8 +517,8 @@ function lichtSvg(l) {
 }
 function agentSvg(a) {
   // a: { houding:'armen-uit'|'arm-omhoog' , zicht:'voor'|'zij' }  (jij kijkt naar de agent)
-  const armen = a.houding === 'arm-omhoog' ? '<path d="M100 92 L100 36" stroke="#1F3B73" stroke-width="14" stroke-linecap="round"/><path d="M100 92 L132 130" stroke="#1F3B73" stroke-width="14" stroke-linecap="round"/>' : a.zicht === 'zij' ? '<path d="M100 96 L40 96 M100 96 L160 96" stroke="#1F3B73" stroke-width="14" stroke-linecap="round"/>' : '<path d="M100 96 L80 150 M100 96 L120 150" stroke="#1F3B73" stroke-width="14" stroke-linecap="round"/>';
-  return `<svg class="scene klein" viewBox="0 0 200 240" role="img" aria-label="Verkeersregelaar"><rect width="200" height="240" rx="12" fill="#EEF2F7"/>${armen}<rect x="80" y="80" width="40" height="80" rx="10" fill="#1F3B73"/><rect x="80" y="100" width="40" height="10" fill="#F2C230"/><path d="M88 160 L84 216 M112 160 L116 216" stroke="#1b1f2a" stroke-width="14" stroke-linecap="round"/><circle cx="100" cy="60" r="18" fill="#f1c9a5" stroke="#1b1f2a" stroke-width="1.5"/><rect x="80" y="38" width="40" height="12" rx="4" fill="#1F3B73"/>${a.zicht === 'zij' ? '<text x="100" y="232" text-anchor="middle" font-family="Lexend,Arial" font-size="12" fill="#596278">je ziet de zijkant</text>' : '<text x="100" y="232" text-anchor="middle" font-family="Lexend,Arial" font-size="12" fill="#596278">je ziet de voor- of achterkant</text>'}</svg>`;
+  const armen = a.houding === 'arm-omhoog' ? '<path d="M114 90 L136 22" stroke="#1F3B73" stroke-width="14" stroke-linecap="round"/><circle cx="137" cy="18" r="8" fill="#f1c9a5"/><path d="M86 92 L72 146" stroke="#1F3B73" stroke-width="14" stroke-linecap="round"/>' : a.zicht === 'zij' ? '<path d="M100 96 L40 96 M100 96 L160 96" stroke="#1F3B73" stroke-width="14" stroke-linecap="round"/>' : '<path d="M100 96 L80 150 M100 96 L120 150" stroke="#1F3B73" stroke-width="14" stroke-linecap="round"/>';
+  return `<svg class="scene klein" viewBox="0 0 200 240" role="img" aria-label="Verkeersregelaar"><rect width="200" height="240" rx="12" fill="#EEF2F7"/><rect x="80" y="80" width="40" height="80" rx="10" fill="#1F3B73"/>${armen}<rect x="80" y="100" width="40" height="10" fill="#F2C230"/><path d="M88 160 L84 216 M112 160 L116 216" stroke="#1b1f2a" stroke-width="14" stroke-linecap="round"/><circle cx="100" cy="60" r="18" fill="#f1c9a5" stroke="#1b1f2a" stroke-width="1.5"/><rect x="80" y="38" width="40" height="12" rx="4" fill="#1F3B73"/>${a.houding === 'arm-omhoog' ? '<text x="100" y="232" text-anchor="middle" font-family="Lexend,Arial" font-size="12" fill="#596278">een arm omhoog</text>' : a.zicht === 'zij' ? '<text x="100" y="232" text-anchor="middle" font-family="Lexend,Arial" font-size="12" fill="#596278">je ziet de zijkant</text>' : '<text x="100" y="232" text-anchor="middle" font-family="Lexend,Arial" font-size="12" fill="#596278">je ziet de voor- of achterkant</text>'}</svg>`;
 }
 function handSvg(h) {
   // h: 'links' | 'rechts' — fietser van achteren gezien steekt een arm uit
@@ -752,7 +754,7 @@ const FILMS = {
       eind: ['Nu jij! Drie vragen over dit filmpje.'],
     },
     na: [
-      { t: 'mk', v: 'Waarom mocht de auto in het filmpje eerst?', o: ['Voor de fietser kwam de auto van rechts', 'Auto\'s gaan altijd voor', 'De auto reed harder'], a: 0, u: 'Rechts gaat voor. Voor de fietser kwam de auto van rechts.' },
+      { t: 'mk', v: 'Waarom mocht de auto in het filmpje eerst?', o: ['Vanuit de fietser gezien kwam de auto van rechts', 'Auto\'s gaan altijd voor', 'De auto reed harder'], a: 0, u: 'Rechts gaat voor. Vanuit de fietser gezien kwam de auto van rechts.' },
       { t: 'wn', v: 'Een fietser gaat altijd voor op een auto.', a: false, u: 'Nee. Zonder borden gaat verkeer van rechts voor. Dat kan een auto zijn of een fietser.' },
       { t: 'klik', v: 'Weer een kruispunt zonder borden. Tik op wie als eerste mag.', wat: 'wie als eerste mag', beeld: { kruis: { soort: 'gelijk', wie: [{ l: 'A', soort: 'fiets', van: 'o', naar: 'rd', kleur: '#E0322F' }, { l: 'B', soort: 'auto', van: 'n', naar: 'rd', kleur: '#2F6FB3' }] } }, a: 'B', u: 'Voor fietser A komt auto B van rechts. Dus B mag eerst.' },
     ],
@@ -1000,7 +1002,7 @@ const FILMS = {
     },
     na: [
       { t: 'wn', v: 'Het kind wachtte tot de fietser voorbij was.', a: true, u: 'Ja. Er was geen zebrapad. Wacht dus tot de weg vrij is. Ook een fietser moet voorbij zijn.' },
-      { t: 'mk', v: 'Waarom zie je een fietser soms te laat?', o: ['Je hoort hem bijna niet', 'Fietsers rijden altijd heel langzaam', 'Fietsers gaan nooit over straat'], a: 0, u: 'Een fietser maakt bijna geen geluid. Daarom kijk je extra goed.' },
+      { t: 'mk', v: 'Waarom merk je een fietser laat op?', o: ['Je hoort hem bijna niet', 'Fietsers rijden altijd heel langzaam', 'Fietsers gaan nooit over straat'], a: 0, u: 'Een fietser maakt bijna geen geluid. Daarom kijk je extra goed.' },
       { t: 'mm', v: 'Op wie let je als je oversteekt? Kies alles wat klopt.', o: ['Auto\'s', 'Fietsers', 'Brommers', 'Vogels in de lucht'], a: [0, 1, 2], u: 'Let op auto\'s, fietsers en brommers.' },
     ],
   },
@@ -1156,7 +1158,7 @@ const FILMS = {
       eind: ['Nu jij! Drie vragen over dit filmpje.'],
     },
     na: [
-      { t: 'mk', v: 'Waarom mocht de auto in dit filmpje eerst?', o: ['Er lagen geen haaientanden, dus rechts gaat voor', 'Auto\'s gaan altijd voor', 'De auto was het snelst'], a: 0, u: 'Zonder haaientanden is de rotonde een gewoon kruispunt. Voor de fietser kwam de auto van rechts.' },
+      { t: 'mk', v: 'Waarom mocht de auto in dit filmpje eerst?', o: ['Er lagen geen haaientanden, dus rechts gaat voor', 'Auto\'s gaan altijd voor', 'De auto was het snelst'], a: 0, u: 'Zonder haaientanden is de rotonde een gewoon kruispunt. Vanuit de fietser gezien kwam de auto van rechts.' },
       { t: 'wn', v: 'Op elke rotonde gaat het verkeer op de rotonde voor.', a: false, u: 'Alleen als er haaientanden liggen. Zonder haaientanden gaat verkeer van rechts voor.' },
       { t: 'in', v: 'Liggen er geen haaientanden bij een rotonde? Dan gaat verkeer van … voor.', a: ['rechts'], getal: false, u: 'Dan is de rotonde een gewoon kruispunt: rechts gaat voor.' },
     ],
@@ -1779,8 +1781,8 @@ const VRAGENLIJST = {
   ],
   '1S1': [
     ['a', 'Het is donker. Wat draag je het beste?', ['Lichte kleren met reflectoren', 'Donkere kleren met een muts', 'Een zwarte jas met een sjaal'], 'Koplampen laten lichte kleren en reflectoren opvallen. Een donkere jas zie je bijna niet.'],
-    ['b', 'Wanneer helpt een reflector?', ['Als er licht op schijnt', 'Ook in het donker zonder licht', 'Alleen als het regent'], 'Een reflector kaatst licht van koplampen terug. Dus vooral in het donker.'],
-    ['c', 'Waarom draag je overdag een fluorescerend hesje?', ['De felle kleur valt overdag op', 'Het geeft zelf licht in het donker', 'Dan mag je overal oversteken'], 'Fel geel of oranje valt overdag goed op. In het donker helpen reflecterende strepen.'],
+    ['b', 'Wanneer helpt een reflector?', ['Als er licht op schijnt', 'Ook in het donker zonder licht', 'Alleen als het regent'], 'Een reflector kaatst licht van koplampen terug. Zonder licht erop doet hij niets.'],
+    ['c', 'Waarom draag je overdag een fel geel hesje?', ['De felle kleur valt overdag op', 'Het geeft zelf licht in het donker', 'Dan mag je overal oversteken'], 'Fel geel of oranje valt overdag goed op. In het donker helpen reflecterende strepen.'],
     ['d', 'Hoe weet je of een bestuurder jou ziet?', ['Je kijkt de bestuurder aan', 'Je steekt je hand op', 'Je wacht tot de auto toetert'], 'Kijk de bestuurder aan. Kijkt hij terug? Dan ziet hij je bijna zeker.'],
     ['e', 'Je loopt in de mist. Wat is slim?', ['Iets met reflectie of een lampje', 'Een warme jas en een muts', 'Snel lopen, dan ben je er gauw'], 'In mist zien bestuurders je pas heel laat. Reflectie of een lampje helpt.'],
   ],
@@ -1865,7 +1867,7 @@ const VRAGENLIJST = {
     ['a', 'Welke route naar je nieuwe school is het beste?', ['De veiligste, ook als die langer is', 'De kortste, dan ben je er snel', 'De route die je vrienden nemen'], 'Een paar minuten langer fietsen op fietspaden en rustige wegen is vaak veel veiliger.'],
     ['b', 'Wanneer oefen je je nieuwe route?', ['Voordat school begint', 'Op de eerste schooldag, met vrienden', 'Pas als je de weg kwijt bent'], 'Ken je de route al? Dan weet je waar de lastige punten zijn en heb je minder stress.'],
     ['c', 'Je bent te laat. Wat is het gevaar?', ['Dat je risico\'s gaat nemen', 'Dat je te moe wordt om te fietsen', 'Dat je de weg niet meer weet'], 'Haast maakt dat je slechter oplet. Ga liever op tijd weg.'],
-    ['d', 'Op je route ligt een druk kruispunt zonder lichten. Wat kun je doen?', ['Een route met lichten of een tunnel', 'Er altijd zo snel mogelijk over', 'Wachten tot iemand je erover helpt'], 'Kruispunten met lichten, tunnels of bruggen zijn vaak veiliger om over te steken.'],
+    ['d', 'Op je route ligt een druk kruispunt zonder lichten. Wat kun je doen?', ['Een route kiezen met lichten of een tunnel', 'Er altijd zo snel mogelijk overheen gaan', 'Wachten tot iemand je erover helpt'], 'Kruispunten met lichten, tunnels of bruggen zijn vaak veiliger om over te steken.'],
     ['e', 'Hoe kun je vinden welke punten op je route gevaarlijk zijn?', ['De route samen fietsen en bespreken', 'Alleen goed kijken op een kaart of app', 'Vragen hoe lang de route ongeveer duurt'], 'Samen fietsen laat je zien waar je extra op moet letten: drukke kruispunten, uitritten, bushaltes.'],
   ],
   '4F2': [
@@ -1874,7 +1876,7 @@ const VRAGENLIJST = {
     ['c', 'Het regent hard en het is schemerig. Moeten je lampen aan?', ['Ja, bij slecht zicht ook', 'Nee, het is nog niet donker', 'Alleen de voorlamp is genoeg'], 'Niet alleen in het donker doe je je lampen aan. Ook bij slecht zicht, zoals mist, hevige regen of sneeuw.'],
     ['d', 'Het is glad. Hoe rem je?', ['Eerder en rustig, met allebei', 'Laat en hard, met je voorrem', 'Alleen met je achterrem, hard'], 'Op een gladde weg glijdt je wiel snel weg als je hard remt. Rem dus vroeg en rustig.'],
     ['e', 'Waar is het extra glad als het nat is?', ['Op bladeren, rails en strepen', 'Op nieuw, zwart asfalt', 'Op een fietspad van stenen'], 'Bladeren, rails, putdeksels en wegverf worden spekglad als ze nat zijn.'],
-    ['f', 'Er staat harde wind van opzij. Wat doe je?', ['Rustig, stuur stevig vast', 'Harder trappen, dan sta je stabiel', 'Dicht bij de stoeprand gaan'], 'Een windvlaag kan je opzij duwen. Houd je stuur stevig vast en houd ruimte.'],
+    ['f', 'Er staat harde wind van opzij. Wat doe je?', ['Rustig fietsen en je stuur stevig vasthouden', 'Harder trappen, dan sta je stabiel', 'Dicht bij de stoeprand gaan fietsen'], 'Een windvlaag kan je opzij duwen. Houd je stuur stevig vast en houd ruimte.'],
   ],
   '4S1': [
     ['a', 'Mag je op de fiets je telefoon vasthouden?', ['Nee, dat is verboden', 'Ja, als je langzaam gaat', 'Ja, op het fietspad'], 'Een telefoon (of ander apparaat) vasthouden tijdens het fietsen is verboden. Je let dan niet op.'],
@@ -1887,7 +1889,7 @@ const VRAGENLIJST = {
     ['a', 'Waar wacht je op het perron?', ['Achter de lijn', 'Op de rand van het perron', 'Vooraan, zodat je snel instapt'], 'Een trein komt hard langs en zuigt lucht mee. Blijf achter de lijn.'],
     ['b', 'De bus komt aan. Wie gaat eerst: de mensen die uitstappen of jij?', ['Eerst uitstappen, dan instappen', 'Eerst instappen, dan uitstappen', 'Wie het snelst is'], 'Laat eerst mensen uitstappen. Dan gaat het sneller en veiliger.'],
     ['c', 'Hoe weet je hoe laat je bus gaat?', ['In de reisplanner', 'Bij de chauffeur van een andere bus', 'Dat staat op je ov-pas'], 'Met de dienstregeling of een reisplanner weet je wanneer je moet gaan. Dan hoef je niet te rennen.'],
-    ['d', 'Je ziet de bus al bij de halte en je bent te laat. Wat doe je?', ['Niet zomaar oversteken', 'Snel voor de bus langs lopen', 'Rennen, de bus wacht toch'], 'Er komt altijd een volgende bus. Een ongeluk is veel erger.'],
+    ['d', 'Je ziet de bus al bij de halte en je bent te laat. Wat doe je?', ['Rustig blijven en veilig oversteken', 'Snel voor de bus langs lopen', 'Rennen, de bus wacht toch'], 'Er komt altijd een volgende bus. Een ongeluk is veel erger.'],
     ['e', 'Waarom check je in en uit met je ov-pas?', ['Zodat je de goede prijs betaalt', 'Zodat de bus weet waar je bent', 'Zodat de deur opengaat'], 'Inchecken en uitchecken hoort bij reizen met bus, tram en trein.'],
   ],
   '4S3': [
@@ -1964,7 +1966,7 @@ Object.assign(VRAGENLIJST, {
   '6M3': [
     ['a', 'Je rijdt twee keer zo hard. Wat gebeurt er met je remweg?', ['Vier keer zo lang', 'Twee keer zo lang', 'Hij blijft gelijk'], 'De remweg groeit met het kwadraat van de snelheid: twee keer zo hard is ongeveer vier keer zo lang.'],
     ['b', 'Hoeveel afstand houd je minstens tot je voorganger?', ['Twee seconden', 'Een halve seconde', 'Eén meter'], 'Kies een punt langs de weg. Tel "eenentwintig, tweeëntwintig" als je voorganger het passeert. Ben je er eerder? Dan zit je te dicht.'],
-    ['c', 'Je ziet een bal de straat op rollen tussen geparkeerde auto\'s. Wat doe je?', ['Remmen', 'Gas loslaten', 'Niets'], 'Achter een bal komt vaak een kind aan. Hier is het gevaar echt: je remt.', { weg: { parkeren: true, wie: [{ soort: 'auto', x: 160, baan: 'parkeer', kleur: '#6544B8' }, { soort: 'auto', x: 230, baan: 'parkeer', kleur: '#127F76' }, { l: 'A', soort: 'brommer', x: 60, baan: 'rechts' }] } }],
+    ['c', 'Er rolt een bal tussen geparkeerde auto\'s de straat op. Er rent een kind achteraan. Wat doe je?', ['Remmen', 'Gas loslaten', 'Niets'], 'Het kind komt de straat op. Het gevaar is echt: je remt.', { weg: { parkeren: true, wie: [{ soort: 'auto', x: 160, baan: 'parkeer', kleur: '#6544B8' }, { soort: 'auto', x: 240, baan: 'parkeer', kleur: '#127F76' }, { soort: 'bal', x: 200, baan: 'rechts' }, { soort: 'voetganger', x: 200, baan: 'parkeer', richting: 'n' }, { soort: 'brommer', x: 60, baan: 'rechts', jij: true, kleur: '#C8651A' }] } }],
     ['d', 'Een auto voor je bij een uitrit staat stil met zijn neus een beetje op de weg. Je hebt voorrang. Wat doe je?', ['Gas los, klaar om te remmen', 'Doorrijden, jij hebt voorrang', 'Toeteren, en dan doorrijden'], 'Je hebt voorrang, maar weet niet zeker of hij jou ziet. Gas los en remklaar.'],
     ['e', 'Je rijdt op een lege, rechte weg en ziet niets bijzonders. Wat doe je?', ['Niets, gewoon rijden', 'Gas loslaten voor de zekerheid', 'Remmen tot je 30 rijdt'], 'Er is geen gevaar en niets wijst erop. Dan hoef je niets te doen.'],
     ['f', 'Wat is gevaarherkenning?', ['Op tijd gevaar zien en vertragen', 'Altijd hard remmen bij gevaar', 'Alleen letten op de borden'], 'Wie vooruit kijkt en vroeg ziet wat er kan gebeuren, hoeft minder vaak hard te remmen.'],
@@ -2009,7 +2011,7 @@ const VARIA = {
   '1L1': [
     { k: 'x1', t: 'wn', v: 'Is er geen stoep? Dan loop je het liefst links.', a: true, u: 'Loop het liefst links. Dan zie je de auto\'s aankomen.' },
     { k: 'x2', t: 'mm', v: 'Waar mag je spelen?', o: ['Op het schoolplein', 'In een woonerf', 'In de speeltuin', 'Op een drukke straat'], a: [0, 1, 2], u: 'Op een drukke straat speel je niet. In een woonerf mag het wel. Daar rijdt iedereen stapvoets.' },
-    { k: 'x3', t: 'klik', v: 'Tik op het kind dat goed loopt.', wat: 'het goede kind', beeld: { weg: { wie: [{ l: 'A', soort: 'voetganger', x: 110, baan: 'stoep', richting: 'o' }, { l: 'B', soort: 'voetganger', x: 260, baan: 'rechts', richting: 'o' }, { soort: 'auto', x: 340, baan: 'links', richting: 'w' }] } }, a: 'A', u: 'A loopt op de stoep. B loopt op de straat, tussen de auto\'s. Dat is gevaarlijk.' },
+    { k: 'x3', t: 'klik', v: 'Tik op het kind dat goed loopt.', wat: 'het goede kind', beeld: { weg: { wie: [{ l: 'A', soort: 'voetganger', x: 110, baan: 'stoep', richting: 'o' }, { l: 'B', soort: 'voetganger', x: 260, baan: 'rechts', richting: 'o' }, { soort: 'auto', x: 340, baan: 'links', richting: 'w' }] } }, a: 'A', u: 'A loopt op de stoep. B loopt midden op de straat. Daar rijden de auto\'s.' },
   ],
   '1L2': [
     { k: 'x1', t: 'volg', v: 'Oversteken: zet de stappen in de goede volgorde.', o: ['Zoek een plek waar je goed kunt kijken', 'Stop bij de stoeprand', 'Kijk links, rechts en weer links', 'Steek recht over en blijf kijken'], u: 'Eerst een goede plek. Dan stoppen, kijken en luisteren. Is de weg vrij? Steek dan recht over.' },
@@ -2029,7 +2031,7 @@ const VARIA = {
   ],
   '1S2': [
     { k: 'x1', t: 'wn', v: 'Op de achterbank hoef je geen gordel om.', a: false, u: 'Ook achterin doe je altijd je gordel om. Ook bij een kort ritje.' },
-    { k: 'x2', t: 'in', v: 'Tot welke lengte zit je op een zitverhoger?', sub: 'Tot … meter', eenheid: 'meter', a: ['1,35', '1.35'], u: 'Ben je kleiner dan 1,35 meter? Dan zit je op een kinderzitje of zitverhoger. Dan zit de gordel goed.' },
+    { k: 'x2', t: 'in', v: 'Tot welke lengte zit je op een zitverhoger?', sub: 'Tot … meter', eenheid: 'meter', a: ['1,35', '1.35', '1,35 m', '1,35m'], u: 'Ben je kleiner dan 1,35 meter? Dan zit je op een kinderzitje of zitverhoger. Dan zit de gordel goed.' },
     { k: 'x3', t: 'volg', v: 'Je gaat met de auto naar school. Zet in de goede volgorde.', o: ['Instappen aan de kant van de stoep', 'Je gordel omdoen', 'Wachten tot de auto stilstaat bij school', 'Uitstappen aan de kant van de stoep'], u: 'De gordel gaat om voordat jullie wegrijden. Stap pas uit als de auto stilstaat. Doe dat aan de kant van de stoep.' },
   ],
   '1F1': [
@@ -2065,7 +2067,7 @@ const VARIA = {
   ],
   '2V1': [
     { k: 'x1', t: 'wn', v: 'Op een gelijkwaardig kruispunt gaat een fietser van rechts voor een auto.', a: true, u: 'Rechts gaat voor geldt voor iedereen. Ook een fietser van rechts gaat voor.' },
-    { k: 'x2', t: 'in', v: 'Op een kruispunt zonder borden, haaientanden of lichten gaat verkeer van … voor.', a: ['rechts'], getal: false, u: 'Op een gelijkwaardig kruispunt gaat verkeer van rechts voor.' },
+    { k: 'x2', t: 'in', v: 'Een kruispunt heeft geen borden, haaientanden of lichten. Verkeer van … gaat voor.', a: ['rechts'], getal: false, u: 'Op een gelijkwaardig kruispunt gaat verkeer van rechts voor.' },
   ],
   '2V2': [
     { k: 'x1', t: 'wn', v: 'De punten van de haaientanden wijzen naar wie voorrang moet geven.', a: true, u: 'Wijzen de punten naar jou? Dan moet jij voorrang geven.' },
@@ -2218,7 +2220,7 @@ const EXTRA = {
     { k: 'y2', t: 'mm', v: 'Wat controleer je voor je gaat fietsen? Kies alles wat klopt.', o: ['Je remmen', 'Je lampen', 'Je banden', 'De kleur van je fiets'], a: [0, 1, 2], u: 'Remmen, lampen en banden moeten in orde zijn. De kleur maakt niet uit.' },
   ],
   '1S1': [
-    { k: 'y1', t: 'in', v: 'Het is donker. Wat draag je, zodat auto\'s je goed zien?', sub: 'Typ één woord.', a: ['reflectoren', 'reflector', 'reflectie', 'hesje', 'een hesje', 'lichte kleren', 'licht'], getal: false, u: 'Reflectoren, lichte kleren of een hesje met strepen. Dan zien bestuurders je op tijd.' },
+    { k: 'y1', t: 'in', v: 'Het is donker. Wat draag je, zodat auto\'s je goed zien?', sub: 'Typ één woord.', a: ['reflectoren', 'reflector', 'fluohesje', 'reflectievest', 'een reflectievest', 'veiligheidshesje', 'veiligheidsvest', 'een veiligheidsvest', 'hesjes', 'lichte kleding', 'reflectie', 'hesje', 'een hesje', 'lichte kleren', 'licht'], getal: false, u: 'Reflectoren, lichte kleren of een hesje met strepen. Dan zien bestuurders je op tijd.' },
     { k: 'y2', t: 'wn', v: 'Zie jij een auto? Dan ziet de bestuurder jou altijd.', a: false, u: 'Een auto is groot en makkelijk te zien. Jij bent klein, dus hij kan jou missen. Kijk of hij je echt ziet.' },
     { k: 'y3', t: 'mm', v: 'Wanneer zien bestuurders jou slecht? Kies alles wat klopt.', o: ['In het donker', 'In de mist', 'Als je tussen auto\'s staat', 'Op een zonnige, lege stoep'], a: [0, 1, 2], u: 'In donker en mist val je slecht op. Tussen geparkeerde auto\'s ook.' },
     { k: 'y4', t: 'mk', v: 'Je bent klein en staat achter een busje. Kan de bestuurder je zien?', o: ['Nee, het busje staat ervoor', 'Ja, bestuurders zitten hoog', 'Ja, als je stilstaat'], a: 0, u: 'Achter een busje of auto ben je onzichtbaar. Ga staan waar je ver kunt kijken.' },
@@ -2273,7 +2275,7 @@ const EXTRA = {
     { k: 'y1', t: 'wn', v: 'Een rotonde met een fietspad eromheen is vaak veiliger dan een gewoon kruispunt.', a: true, u: 'Op een rotonde rijdt iedereen langzaam en in één richting. Daardoor gebeuren er minder ernstige ongelukken.' },
     { k: 'y2', t: 'mm', v: 'Welke plekken op je route zijn lastig? Kies alles wat klopt.', o: ['Een druk kruispunt', 'Een uitrit van een bedrijf', 'Een bushalte', 'Een rustig fietspad door het park'], a: [0, 1, 2], u: 'Bij kruispunten, uitritten en bushaltes kan veel tegelijk gebeuren. Daar let je extra op.' },
     { k: 'y3', t: 'mk', v: 'Hoe vaak fiets je de nieuwe route samen, voor school begint?', o: ['Een paar keer, ook in de spits', 'Eén keer, op een rustige zondag', 'Niet nodig, je hebt een kaart in je app'], a: 0, u: 'In de spits is het drukker dan op zondag. Fiets de route dus ook eens op een schoolochtend.' },
-    { k: 'y4', t: 'in', v: 'Je vertrekt later. Wat neem je dan sneller? Risico\'s of tijd?', sub: 'Typ één woord.', a: ['risico\'s', 'risicos', 'risico'], getal: false, u: 'Met haast neem je sneller risico\'s. Ga dus op tijd weg.' },
+    { k: 'y4', t: 'in', v: 'Je bent laat vertrokken en hebt haast. Typ het woord dat ontbreekt.', sub: 'Met haast neem je sneller r…', a: ['risico\'s', 'risicos', 'risico'], getal: false, u: 'Met haast neem je sneller risico\'s. Ga dus op tijd weg.' },
   ],
   '4F2': [
     { k: 'y1', t: 'wn', v: 'Bij mist doe je je fietslampen aan, ook overdag.', a: true, u: 'Bij slecht zicht, zoals mist, moeten je lampen aan. Ook als het licht is.' },
@@ -2365,7 +2367,7 @@ const GEVAAR = {
       beeld: { weg: { fietspad: true, wie: [{ soort: 'fiets', x: 50, baan: 'fietspad', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'voetganger', x: 150, baan: 'stoep', richting: 'o' }, { soort: 'bal', x: 248, baan: 'fietspad' }, { l: 'B', soort: 'voetganger', x: 268, baan: 'stoep', richting: 'n', kleur: '#E0322F' }, { l: 'C', soort: 'auto', x: 350, baan: 'rechts', kleur: '#2F6FB3' }] } },
       a: 'B', u: 'Er rolt een bal over het fietspad. Kind B rent er zo achteraan. Rem af en let goed op.' },
     { k: 'g3', v: 'Zie jij het gevaar? Jij fietst door een straat met huizen.', hint: 'Wie rijdt er achteruit?',
-      beeld: { weg: { zijweg: [{ x: 220, kant: 'boven', uitrit: true }], wie: [{ soort: 'fiets', x: 70, baan: 'rechts', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'voetganger', x: 330, baan: 'stoep', richting: 'o' }, { l: 'B', soort: 'auto', x: 220, y: 10, richting: 'n', kleur: '#127F76', pijl: 'achter' }, { l: 'C', soort: 'fiets', x: 120, baan: 'links', richting: 'w' }] } },
+      beeld: { weg: { zijweg: [{ x: 220, kant: 'boven', uitrit: true }], wie: [{ soort: 'fiets', x: 70, baan: 'rechts', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'voetganger', x: 330, baan: 'stoep', richting: 'o' }, { l: 'B', soort: 'auto', x: 220, y: 30, richting: 'n', kleur: '#127F76', pijl: 'achter' }, { l: 'C', soort: 'fiets', x: 120, baan: 'links', richting: 'w' }] } },
       a: 'B', u: 'Auto B rijdt achteruit de uitrit uit. De bestuurder ziet jou slecht. Hij moet jou voor laten gaan, maar let zelf ook op.' },
     { k: 'g4', v: 'Zie jij het gevaar? Jij fietst op het fietspad.', hint: 'Kijk naar wat er naast het fietspad loopt.',
       beeld: { weg: { fietspad: true, wie: [{ soort: 'fiets', x: 60, baan: 'fietspad', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'voetganger', x: 190, baan: 'stoep-boven', richting: 'o' }, { l: 'B', soort: 'hond', x: 235, baan: 'stoep', richting: 'n' }, { l: 'C', soort: 'fiets', x: 340, baan: 'fietspad', richting: 'o' }] } },
@@ -2397,7 +2399,7 @@ const GEVAAR = {
   ],
   '2B2': [
     { k: 'g1', v: 'Zie jij het gevaar? Jij hebt groen en fietst rechtdoor.', hint: 'Wie heeft ook groen, en gaat er voor jou langs?',
-      beeld: { kruis: { soort: 'gelijk', lichten: { z: 'groen', n: 'groen', w: 'rood', o: 'rood' }, wie: [{ soort: 'fiets', van: 'z', naar: 'rd', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', van: 'n', naar: 'l', kleur: '#6544B8' }, { l: 'B', soort: 'auto', van: 'w', naar: 'rd', kleur: '#127F76' }, { l: 'C', soort: 'voetganger', van: 'o' }] } },
+      beeld: { kruis: { soort: 'gelijk', lichten: { z: 'groen', n: 'groen', w: 'rood', o: 'rood' }, wie: [{ soort: 'fiets', van: 'z', naar: 'rd', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', van: 'n', naar: 'l', kleur: '#6544B8' }, { l: 'B', soort: 'auto', van: 'w', kleur: '#127F76' }, { l: 'C', soort: 'voetganger', van: 'o' }] } },
       a: 'A', u: 'Auto A heeft ook groen en slaat linksaf. Hij moet jou voor laten gaan. Kijk wel of hij dat echt doet. Auto B wacht voor het rode licht.' },
   ],
   '2S1': [
@@ -2449,7 +2451,7 @@ const GEVAAR = {
   // ---------- groep 8 ----------
   '4F1': [
     { k: 'g1', v: 'Zie jij het gevaar? Jij fietst naar school.', hint: 'Wie rijdt er zo over het fietspad?',
-      beeld: { weg: { fietspad: 'beide', zijweg: [{ x: 210, kant: 'boven', uitrit: true }], wie: [{ soort: 'fiets', x: 320, baan: 'fietspad-boven', richting: 'w', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'fiets', x: 90, baan: 'fietspad', kleur: '#127F76' }, { l: 'B', soort: 'auto', x: 210, y: 14, richting: 's', kleur: '#6544B8' }, { l: 'C', soort: 'voetganger', x: 330, baan: 'stoep', richting: 'w' }] } },
+      beeld: { weg: { fietspad: 'beide', zijweg: [{ x: 210, kant: 'boven', uitrit: true }], wie: [{ soort: 'fiets', x: 320, baan: 'fietspad-boven', richting: 'w', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'fiets', x: 90, baan: 'fietspad', kleur: '#127F76' }, { l: 'B', soort: 'auto', x: 210, y: 30, richting: 's', kleur: '#6544B8' }, { l: 'C', soort: 'voetganger', x: 330, baan: 'stoep', richting: 'w' }] } },
       a: 'B', u: 'Auto B rijdt een uitrit uit, over jouw fietspad. Hij moet jou voor laten gaan, maar ziet jou misschien laat.' },
     { k: 'g2', v: 'Zie jij het gevaar? Jij fietst op het fietspad.', hint: 'Wie kijkt niet waar hij loopt?',
       beeld: { weg: { fietspad: true, wie: [{ soort: 'fiets', x: 70, baan: 'fietspad', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'voetganger', x: 230, baan: 'stoep', richting: 'n', telefoon: true, kleur: '#6544B8' }, { l: 'B', soort: 'voetganger', x: 300, baan: 'stoep', richting: 'o' }, { l: 'C', soort: 'fiets', x: 375, baan: 'fietspad' }] } },
@@ -2484,7 +2486,7 @@ const GEVAAR = {
       beeld: { kruis: { soort: 'gelijk', tram: 'wo', wie: [{ soort: 'fiets', van: 'z', naar: 'rd', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'tram', van: 'w', naar: 'rd' }, { l: 'B', soort: 'voetganger', van: 'n' }, { l: 'C', soort: 'auto', van: 'n', naar: 'rd', kleur: '#127F76' }] } },
       a: 'A', u: 'Tram A heeft op een gewoon kruispunt voorrang, ook als hij van links komt. Een tram kan niet uitwijken en remt slecht.' },
     { k: 'g2', v: 'Zie jij het gevaar? Jij stapt uit de bus en wilt oversteken.', hint: 'Wie kun je niet zien zolang de bus er staat?',
-      beeld: { weg: { bushalte: 160, wie: [{ soort: 'voetganger', x: 240, baan: 'stoep', richting: 'n', jij: true, kleur: '#C8651A' }, { soort: 'bus', x: 165, baan: 'rechts', kleur: '#2F6FB3' }, { l: 'A', soort: 'auto', x: 360, baan: 'links', richting: 'w', kleur: '#6544B8' }, { l: 'B', soort: 'voetganger', x: 80, baan: 'stoep', richting: 'w' }, { l: 'C', soort: 'fiets', x: 60, baan: 'links', richting: 'w', kleur: '#127F76' }] } },
+      beeld: { weg: { bushalte: 160, wie: [{ soort: 'voetganger', x: 105, baan: 'stoep', richting: 'n', jij: true, kleur: '#C8651A' }, { soort: 'bus', x: 165, baan: 'rechts', kleur: '#2F6FB3' }, { l: 'A', soort: 'auto', x: 360, baan: 'links', richting: 'w', kleur: '#6544B8' }, { l: 'B', soort: 'voetganger', x: 30, baan: 'stoep', richting: 'w' }, { l: 'C', soort: 'fiets', x: 50, baan: 'links', richting: 'w', kleur: '#127F76' }] } },
       a: 'A', u: 'Auto A komt aanrijden. Zolang de bus er staat, zie jij hem niet en hij jou ook niet. Wacht tot de bus weg is.' },
   ],
   '4S3': [
@@ -2505,7 +2507,7 @@ const GEVAAR = {
       a: 'B', u: 'Brommer B komt snel van achteren. Kijk altijd achterom voor je linksaf gaat. Laat hem eerst voorbij.' },
     { k: 'g3', v: 'Zie jij het gevaar? Jij loopt op de stoep.', hint: 'Wie hoort niet op de stoep?',
       beeld: { weg: { fietspad: true, wie: [{ soort: 'voetganger', x: 250, baan: 'stoep', richting: 'w', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'fiets', x: 120, baan: 'stoep', kleur: '#3B4252', pijl: 'rd' }, { l: 'B', soort: 'fiets', x: 330, baan: 'fietspad', kleur: '#127F76' }, { l: 'C', soort: 'auto', x: 160, baan: 'rechts', kleur: '#6544B8' }] } },
-      a: 'A', u: 'Fietser A rijdt hard over de stoep, recht op je af. Een (fat)bike hoort op het fietspad. Ga opzij.' },
+      a: 'A', u: 'Fietser A rijdt hard over de stoep, recht op je af. Een fiets of fatbike hoort op het fietspad. Ga opzij.' },
   ],
   '5S3': [
     { k: 'g1', v: 'Zie jij het gevaar? Er is een fietser gevallen. Jij wilt helpen.', hint: 'Eerst je eigen veiligheid: wie komt er aan?',
@@ -2537,7 +2539,7 @@ const GROEP8 = {
   ],
   '4F2': [
     { k: 'z1', t: 'wn', v: 'Reflecterende kleding helpt pas als er licht op schijnt.', a: true, u: 'Een reflector geeft zelf geen licht. Hij kaatst het licht van koplampen terug. Daarom heb je ook een lamp nodig.' },
-    { k: 'z2', t: 'mm', v: 'Wat moet er op je fiets zitten? Kies alles wat klopt.', o: ['Een witte of gele lamp voor', 'Een rode lamp achter', 'Een rode reflector achter', 'Een knipperende lamp'], a: [0, 1, 2], u: 'Voor wit of geel licht, achter rood licht en een rode reflector. Een lamp die knippert mag niet.' },
+    { k: 'z2', t: 'mm', v: 'Wat moet je in het donker hebben als je fietst? Kies alles wat klopt.', o: ['Een witte of gele lamp voor', 'Een rode lamp achter', 'Een rode reflector achter', 'Een knipperende lamp'], a: [0, 1, 2], u: 'Voor wit of geel licht, achter rood licht en een rode reflector. Een lamp die knippert mag niet.' },
     { k: 'z3', t: 'in', v: 'Het vriest en de weg is nat. Wat kan er dan op de weg liggen?', sub: 'Typ één woord.', a: ['ijs', 'ijzel', 'gladheid', 'rijp', 'een laagje ijs'], getal: false, u: 'Als het vriest, wordt nat wegdek ijs. Dan is het spiegelglad, vooral op bruggen.' },
     { k: 'z4', t: 'wn', v: 'Op nat blad rem je net zo goed als op droog asfalt.', a: false, u: 'Nat blad is glad. Je remweg wordt veel langer. Rem eerder en rustiger.' },
     { k: 'z5', t: 'in', v: 'Op een droge weg is je remweg 5 meter. Op een gladde weg is hij twee keer zo lang. Hoeveel meter is dat?', eenheid: 'meter', a: ['10'], u: 'Twee keer 5 meter is 10 meter. Houd bij gladheid dus veel meer afstand.' },
@@ -2565,7 +2567,7 @@ const GROEP8 = {
     { k: 'z1', t: 'in', v: 'Naast een vrachtwagen is een plek waar de chauffeur jou niet kan zien. Hoe heet die plek? De dode …', a: ['hoek'], getal: false, u: 'Dat is de dode hoek. Rechts naast en vlak voor de cabine ziet de chauffeur jou niet.' },
     { k: 'z2', t: 'wn', v: 'Zie jij de spiegels van de chauffeur? Dan ziet de chauffeur jou ook zeker.', a: false, u: 'Ook als jij de spiegels ziet, kan de chauffeur jou missen. Blijf uit de dode hoek, achter de vrachtwagen.' },
     { k: 'z3', t: 'volg', v: 'Je staat bij rood. Een vrachtwagen komt naast je staan. Zet in de goede volgorde.', o: ['Achter de vrachtwagen gaan staan', 'Wachten tot hij de bocht heeft gemaakt', 'Pas daarna verder fietsen'], u: 'Achter de vrachtwagen ben je uit de dode hoek. Laat hem eerst gaan.' },
-    { k: 'z4', t: 'in', v: 'Een vrachtwagen met aanhanger is soms wel 18 meter lang. Hoeveel fietsen van 2 meter is dat achter elkaar?', eenheid: 'fietsen', a: ['9'], u: '18 : 2 = 9. Zo lang is een vrachtwagen. Daarom heeft hij in een bocht zoveel ruimte nodig.' },
+    { k: 'z4', t: 'in', v: 'Een vrachtwagen met aanhanger is soms wel 18 meter lang. Hoeveel fietsen van 2 meter is dat achter elkaar?', eenheid: 'fietsen', a: ['9'], u: '18 : 2 = 9. Een vrachtwagen is dus zo lang als 9 fietsen achter elkaar. Daarom heeft hij in een bocht zoveel ruimte nodig.' },
     { k: 'z5', t: 'mm', v: 'Je fietst langs een vuilniswagen die stilstaat. Waar let je op? Kies alles wat klopt.', o: ['Mensen die achter de wagen lopen', 'Dat hij achteruit kan rijden', 'Dat hij altijd blijft staan', 'Dat de chauffeur jou zeker ziet'], a: [0, 1], u: 'Bij een vuilniswagen lopen mensen heen en weer, en hij rijdt soms achteruit. Fiets er rustig en met afstand langs.' },
   ],
   '4V1': [
@@ -2607,7 +2609,7 @@ const GROEP34 = {
   '1L2': [
     { k: 'g1', t: 'wn', v: 'Een snelle auto kan altijd snel stoppen.', a: false, u: 'Rijdt een auto hard? Dan stopt hij pas laat. Wacht tot hij voorbij is.' },
     { k: 'g2', t: 'wn', v: 'Bij het oversteken let je alleen op auto\'s.', a: false, u: 'Let ook op fietsers en brommers. Een fietser kan heel snel zijn.' },
-    { k: 'g3', t: 'wn', v: 'Oversteken en op je telefoon kijken mag.', a: false, u: 'Dan let je niet op het verkeer. Bij het oversteken stop je je telefoon weg.' },
+    { k: 'g3', t: 'wn', v: 'Op je telefoon kijken bij oversteken is veilig.', a: false, u: 'Dan let je niet op het verkeer. Bij het oversteken stop je je telefoon weg.' },
     { k: 'g4', t: 'in', v: 'Je wilt oversteken. Je kijkt en je … of er iets komt.', sub: 'Typ één woord.', a: ['luistert', 'luister'], getal: false, u: 'Kijken én luisteren. Soms hoor je een auto al eerder.' },
     { k: 'g5', t: 'wn', v: 'Een grote vrachtwagen rijdt voorbij. Daarachter kan nog een auto komen.', a: true, u: 'Achter een vrachtwagen zie je niets aankomen. Wacht tot hij weg is en kijk opnieuw.' },
     { k: 'g6', t: 'wn', v: 'Een auto knippert met een oranje lampje. Hij gaat misschien afslaan.', a: true, u: 'Het oranje knipperlicht betekent: ik ga afslaan. Let extra goed op die auto.' },
@@ -2620,7 +2622,7 @@ const GROEP34 = {
     { k: 'g4', t: 'wn', v: 'Wacht je bij een zebrapad? Dan sta je op de stoep. Nog niet op de strepen.', a: true, u: 'Op de stoep ben je veilig. Stoppen de auto\'s? Dan loop je de strepen op.' },
     { k: 'g5', t: 'wn', v: 'Je hebt groen licht. Een auto die afslaat, moet jou laten oversteken.', a: true, u: 'Afslaande auto\'s moeten wachten tot jij over bent. Kijk wel altijd of ze dat ook doen.' },
     { k: 'g6', t: 'wn', v: 'Je staat bij het zebrapad op de stoep. Een auto moet jou dan al laten gaan.', a: true, u: 'Wil je oversteken? Dan moet een auto al stoppen. Maar kijk eerst of hij het echt doet.' },
-    { k: 'g7', t: 'wn', v: 'Een bus stopt voor iemand op het zebrapad.', a: true, u: 'Een bus moet stoppen, net als een auto. Een tram moet ook stoppen.' },
+    { k: 'g7', t: 'wn', v: 'Wil iemand bij een zebrapad oversteken? Dan moet een bus ook stoppen.', a: true, u: 'Een bus moet stoppen, net als een auto. Een tram moet ook stoppen.' },
   ],
   '1S1': [
     { k: 'g1', t: 'wn', v: 'Een chauffeur ziet niet alles rond zijn vrachtwagen.', a: true, u: 'Naast en voor de wagen ziet hij weinig. Blijf daar ver vandaan.' },
@@ -2809,8 +2811,9 @@ const TWEELINGEN = [
   ['2F1-c', '2F1-x2', '2S1-y3'], ['2S1-x2', '2S1-y2'], ['3F1-d', '3F1-y3'], ['5F1-x1', '5F1-y2', '5F1-a', '5F1-d'],
   ['5S2-e', '5S2-x2'], ['6M1-f', '6M1-x3'],
   ['1L1-b', '1L1-e', '1L1-x1'], ['1L2-c', '1L2-x2'], ['1S2-b', '1S2-x2'], ['1S2-a', '1S2-x1'], ['1F1-c', '1F1-x2'], ['1F1-d', '1F1-x3'],
-  ['2F2-c', '2F2-y3'], ['3S2-a', '3S2-e', '3S2-x1', '3S2-y1'], ['3F1-x3', '3F1-y2'], ['3S1-c', '3S1-x2'], ['3L1-a', '3L1-x1'],
+  ['2F2-c', '2F2-y3'], ['3S2-a', '3S2-e', '3S2-x1', '3S2-y1', '4V1-z5'], ['3F1-x3', '3F1-y2'], ['3S1-c', '3S1-x2'], ['3L1-a', '3L1-x1', '1S2-g2'],
   ['1L1-g4', '1L1-d'], ['1S1-y1', '1S1-a'], ['3L1-y3', '3L1-y4'], ['4S2-z4', '4S2-z5'], ['5S3-x2', '5S3-b', '5S3-y1', '5S3-y2'],
+  ['2F2-x2', '2F2-film-linksaf-hand-n2'], ['6S1-c', '6S1-x3'], ['4S1-a', '4S1-x1', '4S1-y1'], ['4F2-a', '4F2-x1', '4F2-z2'],
   ['5S1-c', '5S1-y5'], ['5S2-a', '5S2-x1'], ['5S4-d', '5S4-y4'], ['6M2-b', '6M2-x3'], ['6S1-b', '6S1-x2', '6M1-z3'],
 ];
 const TWEELING = {}; TWEELINGEN.forEach((g, i) => g.forEach(id => { TWEELING[id] = i; }));
@@ -2870,7 +2873,7 @@ function kiesExamen(ex) {
 // ---------- vraagsoorten ----------
 // mk meerkeuze · wn waar/niet waar · mm meer goede antwoorden · in invullen · volg goede volgorde · klik tik op de tekening
 const SOORTUITLEG = { mk: '', wn: 'Waar of niet waar?', mm: 'Er zijn meer goede antwoorden. Kies ze allemaal.', in: 'Typ het antwoord.', volg: 'Tik ze aan in de goede volgorde.', klik: 'Tik in de tekening.' };
-function normInvul(s) { return String(s).toLowerCase().replace(/km\/u|\bkm\b|promille|jaar|meter|\bm\b|%/g, '').replace(/,/g, '.').replace(/\s+/g, ' ').trim(); }
+function normInvul(s) { return String(s).replace(/[’‘`´]/g, "'").toLowerCase().replace(/km\/u|\bkm\b|promille|jaar|meter|\bm\b|%/g, '').replace(/,/g, '.').replace(/\s+/g, ' ').trim(); }
 function controleer(q, keuze) {
   const t = q.t || 'mk';
   if (t === 'mm') return Array.isArray(keuze) && keuze.slice().sort().join() === q.a.slice().sort().join();
@@ -2919,8 +2922,11 @@ function tijdWoorden(h, m) {
 }
 // zet een punt achter een stukje voorleestekst zonder leesteken, zodat de stem er een pauze houdt
 function zinEind(x) { x = String(x).trim(); return /[.!?]$/.test(x) ? x : x + '.'; }
+// de instructie bij een vraagsoort alleen voorlezen als de vraag zelf geen instructie heeft
+function soortZin(q, t) { return /\b(Typ|Kies|Zet|Tik)\b/.test((q.v || '') + ' ' + (q.sub || '')) ? '' : (SOORTUITLEG[t] || ''); }
 function uitspraak(t) {
   return String(t)
+    .replace(/\s*…(\.?)/g, ' puntje puntje puntje$1')
     .replace(/\b([01]?\d|2[0-3])\.([0-5]\d)(?: uur)?\b/g, (x, h, m) => tijdWoorden(+h, +m))
     .replace(/(\d) × (\d)/g, '$1 keer $2').replace(/(\d) : (\d)/g, '$1 gedeeld door $2').replace(/(\d) = (\d)/g, '$1 is $2')
     .replace(/\b0900-8844\b/g, 'nul negenhonderd, achtentachtig vierenveertig')
@@ -3137,7 +3143,7 @@ function schSpel() {
   app().innerHTML = h;
   $('#stop').onclick = () => { R = null; go('home'); };
   // Voorleestekst: vraag, soortuitleg en antwoorden. Verkeersborden lezen we niet voor (dat is juist wat je moet herkennen).
-  const leesTekst = () => [...[q.v, q.sub || '', SOORTUITLEG[t] || ''].filter(Boolean).map(zinEind), t === 'in' || t === 'klik' ? '' : volg.map(k => q.o[k].startsWith('bord:') ? '' : q.o[k]).filter(Boolean).join('. ')].filter(Boolean).join(' ');
+  const leesTekst = () => [...[q.v, q.sub || '', soortZin(q, t)].filter(Boolean).map(zinEind), t === 'in' || t === 'klik' ? '' : volg.map(k => q.o[k].startsWith('bord:') ? '' : q.o[k]).filter(Boolean).join('. ')].filter(Boolean).join(' ');
   if ($('#lees')) $('#lees').onclick = () => { const was = S.stem; S.stem = true; zeg(leesTekst()); S.stem = was; };
   if (R.eind) { const tik = () => { const s = Math.max(0, Math.round((R.eind - Date.now()) / 1000)); const k = $('#klok'); if (k) k.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); if (!s) { clearInterval(R.klok); klaar(); } }; R.klok = setInterval(tik, 1000); tik(); }
   let beantwoord = false;

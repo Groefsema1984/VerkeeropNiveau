@@ -26,6 +26,18 @@ jobs:
           git diff --exit-code -- index.html sw.js || (echo "Draai eerst: npm run bouw" && exit 1)
       - name: Inhoud en voorrangsmotor
         run: npm test
+      - name: Leesnorm per zin (groep 3-4 max 8, 5-6 max 12, 7-8 max 15 woorden)
+        run: node tools/leesnorm.js --tel
+      - name: Verboden woorden (hangen, zie register-kop)
+        run: node tools/verbodencheck.js
+      - name: Lengte-cue (goede antwoord max 35% het langste, per les max 40%)
+        shell: bash
+        run: |
+          node tests/inhoud.test.js | grep -E "meerkeuze per les: overal max 40% langste goed"
+      - name: Tweelingen en verklappers (zelfde feit maar één keer per ronde)
+        shell: bash
+        run: |
+          node tests/inhoud.test.js | grep -E "tweelingvragen: [0-9]+ groepen"
       - name: App in de browser (computer en telefoon)
         run: |
           npm install --no-save playwright@1.49.1

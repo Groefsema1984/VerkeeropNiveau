@@ -13,7 +13,7 @@ const nivVan = ld => (A.LD[ld] && A.LD[ld].n) || 6;
 for (const q of Object.values(A.VRAGEN)) {
   if (q.t === 'film') continue;   // filmpjes hebben eigen opgenomen stem
   const t = q.t || 'mk', niv = nivVan(q.ld);
-  voeg([q.v, q.sub || '', SOORT[t] || ''].filter(Boolean).map(A.zinEind).join(' '), niv);
+  voeg([q.v, q.sub || '', A.soortZin(q, t)].filter(Boolean).map(A.zinEind).join(' '), niv);
   // keuzes worden met ". " aan elkaar voorgelezen; de laatste keuze heeft geen punt. De app schudt, dus beide vormen.
   if (t !== 'in' && t !== 'klik') for (const o of q.o || []) if (!String(o).startsWith('bord:')) { voeg(o, niv); voeg(o + '.', niv); }
   if (q.u) voeg(q.u, niv);   // dyslexiemodus leest ook de uitleg voor
@@ -24,7 +24,7 @@ const lijst = [...tel].map(([z, o]) => ({ z, niv: o.niv, n: o.n })).sort((a, b) 
 const uit = JSON.stringify({ vak: 'Verkeer', taal: 'nl', zinnen: lijst }) + '\n';
 const pad = path.join(__dirname, '..', 'stem-zinnen.json');
 // Uitspraakcontrole: deze tekens of afkortingen spreekt de stem verkeerd uit. Vang ze in uitspraak() (src/motor.js).
-const LASTIG = /\bkm\b|\bAM\b|\bWA\b|\b112\b|\b0900|×|\bNIET\b|\b\d{1,2}\.\d\d\b|\(\w+\)\w|\d [:=] \d/;
+const LASTIG = /…|\bkm\b|\bAM\b|\bWA\b|\b112\b|\b0900|×|\bNIET\b|\b\d{1,2}\.\d\d\b|\(\w+\)\w|\d [:=] \d/;
 const fout = lijst.filter(x => LASTIG.test(x.z));
 if (fout.length) { console.error('Uitspraak: ' + fout.length + ' zinnen met tekens die de stem verkeerd zegt:\n' + fout.slice(0, 10).map(x => '  ' + x.z).join('\n')); process.exit(1); }
 if (process.argv.includes('--check')) {
