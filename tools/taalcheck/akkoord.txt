@@ -1,5 +1,6 @@
 # Goedgekeurde taalcheck-meldingen: nagekeken, geen fout (bijv. eigennaam, vakterm of bewust foute zin in een oefening).
 # Elke regel: regel | gemarkeerd woord | tekst
+DUBBEL_WOORD | puntje puntje | puntje puntje puntje$1
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Een blauw bord met een fiets
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Je ziet een rond blauw bord met een witte fiets. Wat betekent het?
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Waar rijdt een bromfiets binnen de bebouwde kom als er alleen een fietspad is (rond blauw bord met alleen een fiets)?

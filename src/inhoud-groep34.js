@@ -16,7 +16,7 @@ const GROEP34 = {
   '1L2': [
     { k: 'g1', t: 'wn', v: 'Een snelle auto kan altijd snel stoppen.', a: false, u: 'Rijdt een auto hard? Dan stopt hij pas laat. Wacht tot hij voorbij is.' },
     { k: 'g2', t: 'wn', v: 'Bij het oversteken let je alleen op auto\'s.', a: false, u: 'Let ook op fietsers en brommers. Een fietser kan heel snel zijn.' },
-    { k: 'g3', t: 'wn', v: 'Oversteken en op je telefoon kijken mag.', a: false, u: 'Dan let je niet op het verkeer. Bij het oversteken stop je je telefoon weg.' },
+    { k: 'g3', t: 'wn', v: 'Op je telefoon kijken bij oversteken is veilig.', a: false, u: 'Dan let je niet op het verkeer. Bij het oversteken stop je je telefoon weg.' },
     { k: 'g4', t: 'in', v: 'Je wilt oversteken. Je kijkt en je … of er iets komt.', sub: 'Typ één woord.', a: ['luistert', 'luister'], getal: false, u: 'Kijken én luisteren. Soms hoor je een auto al eerder.' },
     { k: 'g5', t: 'wn', v: 'Een grote vrachtwagen rijdt voorbij. Daarachter kan nog een auto komen.', a: true, u: 'Achter een vrachtwagen zie je niets aankomen. Wacht tot hij weg is en kijk opnieuw.' },
     { k: 'g6', t: 'wn', v: 'Een auto knippert met een oranje lampje. Hij gaat misschien afslaan.', a: true, u: 'Het oranje knipperlicht betekent: ik ga afslaan. Let extra goed op die auto.' },
@@ -29,7 +29,7 @@ const GROEP34 = {
     { k: 'g4', t: 'wn', v: 'Wacht je bij een zebrapad? Dan sta je op de stoep. Nog niet op de strepen.', a: true, u: 'Op de stoep ben je veilig. Stoppen de auto\'s? Dan loop je de strepen op.' },
     { k: 'g5', t: 'wn', v: 'Je hebt groen licht. Een auto die afslaat, moet jou laten oversteken.', a: true, u: 'Afslaande auto\'s moeten wachten tot jij over bent. Kijk wel altijd of ze dat ook doen.' },
     { k: 'g6', t: 'wn', v: 'Je staat bij het zebrapad op de stoep. Een auto moet jou dan al laten gaan.', a: true, u: 'Wil je oversteken? Dan moet een auto al stoppen. Maar kijk eerst of hij het echt doet.' },
-    { k: 'g7', t: 'wn', v: 'Een bus stopt voor iemand op het zebrapad.', a: true, u: 'Een bus moet stoppen, net als een auto. Een tram moet ook stoppen.' },
+    { k: 'g7', t: 'wn', v: 'Bij een zebrapad moet een bus ook stoppen.', a: true, u: 'Een bus moet stoppen, net als een auto. Een tram moet ook stoppen.' },
   ],
   '1S1': [
     { k: 'g1', t: 'wn', v: 'Een chauffeur ziet niet alles rond zijn vrachtwagen.', a: true, u: 'Naast en voor de wagen ziet hij weinig. Blijf daar ver vandaan.' },

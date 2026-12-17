@@ -45,7 +45,7 @@ const FILMS = {
       eind: ['Nu jij! Drie vragen over dit filmpje.'],
     },
     na: [
-      { t: 'mk', v: 'Waarom mocht de auto in het filmpje eerst?', o: ['Voor de fietser kwam de auto van rechts', 'Auto\'s gaan altijd voor', 'De auto reed harder'], a: 0, u: 'Rechts gaat voor. Voor de fietser kwam de auto van rechts.' },
+      { t: 'mk', v: 'Waarom mocht de auto in het filmpje eerst?', o: ['Vanuit de fietser gezien kwam de auto van rechts', 'Auto\'s gaan altijd voor', 'De auto reed harder'], a: 0, u: 'Rechts gaat voor. Vanuit de fietser gezien kwam de auto van rechts.' },
       { t: 'wn', v: 'Een fietser gaat altijd voor op een auto.', a: false, u: 'Nee. Zonder borden gaat verkeer van rechts voor. Dat kan een auto zijn of een fietser.' },
       { t: 'klik', v: 'Weer een kruispunt zonder borden. Tik op wie als eerste mag.', wat: 'wie als eerste mag', beeld: { kruis: { soort: 'gelijk', wie: [{ l: 'A', soort: 'fiets', van: 'o', naar: 'rd', kleur: '#E0322F' }, { l: 'B', soort: 'auto', van: 'n', naar: 'rd', kleur: '#2F6FB3' }] } }, a: 'B', u: 'Voor fietser A komt auto B van rechts. Dus B mag eerst.' },
     ],
@@ -293,7 +293,7 @@ const FILMS = {
     },
     na: [
       { t: 'wn', v: 'Het kind wachtte tot de fietser voorbij was.', a: true, u: 'Ja. Er was geen zebrapad. Wacht dus tot de weg vrij is. Ook een fietser moet voorbij zijn.' },
-      { t: 'mk', v: 'Waarom zie je een fietser soms te laat?', o: ['Je hoort hem bijna niet', 'Fietsers rijden altijd heel langzaam', 'Fietsers gaan nooit over straat'], a: 0, u: 'Een fietser maakt bijna geen geluid. Daarom kijk je extra goed.' },
+      { t: 'mk', v: 'Waarom merk je een fietser laat op?', o: ['Je hoort hem bijna niet', 'Fietsers rijden altijd heel langzaam', 'Fietsers gaan nooit over straat'], a: 0, u: 'Een fietser maakt bijna geen geluid. Daarom kijk je extra goed.' },
       { t: 'mm', v: 'Op wie let je als je oversteekt? Kies alles wat klopt.', o: ['Auto\'s', 'Fietsers', 'Brommers', 'Vogels in de lucht'], a: [0, 1, 2], u: 'Let op auto\'s, fietsers en brommers.' },
     ],
   },
@@ -449,7 +449,7 @@ const FILMS = {
       eind: ['Nu jij! Drie vragen over dit filmpje.'],
     },
     na: [
-      { t: 'mk', v: 'Waarom mocht de auto in dit filmpje eerst?', o: ['Er lagen geen haaientanden, dus rechts gaat voor', 'Auto\'s gaan altijd voor', 'De auto was het snelst'], a: 0, u: 'Zonder haaientanden is de rotonde een gewoon kruispunt. Voor de fietser kwam de auto van rechts.' },
+      { t: 'mk', v: 'Waarom mocht de auto in dit filmpje eerst?', o: ['Er lagen geen haaientanden, dus rechts gaat voor', 'Auto\'s gaan altijd voor', 'De auto was het snelst'], a: 0, u: 'Zonder haaientanden is de rotonde een gewoon kruispunt. Vanuit de fietser gezien kwam de auto van rechts.' },
       { t: 'wn', v: 'Op elke rotonde gaat het verkeer op de rotonde voor.', a: false, u: 'Alleen als er haaientanden liggen. Zonder haaientanden gaat verkeer van rechts voor.' },
       { t: 'in', v: 'Liggen er geen haaientanden bij een rotonde? Dan gaat verkeer van … voor.', a: ['rechts'], getal: false, u: 'Dan is de rotonde een gewoon kruispunt: rechts gaat voor.' },
     ],

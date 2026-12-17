@@ -12,7 +12,7 @@ const GROEP8 = {
   ],
   '4F2': [
     { k: 'z1', t: 'wn', v: 'Reflecterende kleding helpt pas als er licht op schijnt.', a: true, u: 'Een reflector geeft zelf geen licht. Hij kaatst het licht van koplampen terug. Daarom heb je ook een lamp nodig.' },
-    { k: 'z2', t: 'mm', v: 'Wat moet er op je fiets zitten? Kies alles wat klopt.', o: ['Een witte of gele lamp voor', 'Een rode lamp achter', 'Een rode reflector achter', 'Een knipperende lamp'], a: [0, 1, 2], u: 'Voor wit of geel licht, achter rood licht en een rode reflector. Een lamp die knippert mag niet.' },
+    { k: 'z2', t: 'mm', v: 'Wat moet je in het donker hebben als je fietst? Kies alles wat klopt.', o: ['Een witte of gele lamp voor', 'Een rode lamp achter', 'Een rode reflector achter', 'Een knipperende lamp'], a: [0, 1, 2], u: 'Voor wit of geel licht, achter rood licht en een rode reflector. Een lamp die knippert mag niet.' },
     { k: 'z3', t: 'in', v: 'Het vriest en de weg is nat. Wat kan er dan op de weg liggen?', sub: 'Typ één woord.', a: ['ijs', 'ijzel', 'gladheid', 'rijp', 'een laagje ijs'], getal: false, u: 'Als het vriest, wordt nat wegdek ijs. Dan is het spiegelglad, vooral op bruggen.' },
     { k: 'z4', t: 'wn', v: 'Op nat blad rem je net zo goed als op droog asfalt.', a: false, u: 'Nat blad is glad. Je remweg wordt veel langer. Rem eerder en rustiger.' },
     { k: 'z5', t: 'in', v: 'Op een droge weg is je remweg 5 meter. Op een gladde weg is hij twee keer zo lang. Hoeveel meter is dat?', eenheid: 'meter', a: ['10'], u: 'Twee keer 5 meter is 10 meter. Houd bij gladheid dus veel meer afstand.' },
@@ -40,7 +40,7 @@ const GROEP8 = {
     { k: 'z1', t: 'in', v: 'Naast een vrachtwagen is een plek waar de chauffeur jou niet kan zien. Hoe heet die plek? De dode …', a: ['hoek'], getal: false, u: 'Dat is de dode hoek. Rechts naast en vlak voor de cabine ziet de chauffeur jou niet.' },
     { k: 'z2', t: 'wn', v: 'Zie jij de spiegels van de chauffeur? Dan ziet de chauffeur jou ook zeker.', a: false, u: 'Ook als jij de spiegels ziet, kan de chauffeur jou missen. Blijf uit de dode hoek, achter de vrachtwagen.' },
     { k: 'z3', t: 'volg', v: 'Je staat bij rood. Een vrachtwagen komt naast je staan. Zet in de goede volgorde.', o: ['Achter de vrachtwagen gaan staan', 'Wachten tot hij de bocht heeft gemaakt', 'Pas daarna verder fietsen'], u: 'Achter de vrachtwagen ben je uit de dode hoek. Laat hem eerst gaan.' },
-    { k: 'z4', t: 'in', v: 'Een vrachtwagen met aanhanger is soms wel 18 meter lang. Hoeveel fietsen van 2 meter is dat achter elkaar?', eenheid: 'fietsen', a: ['9'], u: '18 : 2 = 9. Zo lang is een vrachtwagen. Daarom heeft hij in een bocht zoveel ruimte nodig.' },
+    { k: 'z4', t: 'in', v: 'Een vrachtwagen met aanhanger is soms wel 18 meter lang. Hoeveel fietsen van 2 meter is dat achter elkaar?', eenheid: 'fietsen', a: ['9'], u: '18 : 2 = 9. Een vrachtwagen is dus zo lang als 9 fietsen achter elkaar. Daarom heeft hij in een bocht zoveel ruimte nodig.' },
     { k: 'z5', t: 'mm', v: 'Je fietst langs een vuilniswagen die stilstaat. Waar let je op? Kies alles wat klopt.', o: ['Mensen die achter de wagen lopen', 'Dat hij achteruit kan rijden', 'Dat hij altijd blijft staan', 'Dat de chauffeur jou zeker ziet'], a: [0, 1], u: 'Bij een vuilniswagen lopen mensen heen en weer, en hij rijdt soms achteruit. Fiets er rustig en met afstand langs.' },
   ],
   '4V1': [
