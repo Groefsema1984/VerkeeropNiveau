@@ -89,7 +89,9 @@ function schSpel() {
   if (t === 'mk' || t === 'wn' || t === 'film') knoppen().forEach(b => b.onclick = () => kies(+b.dataset.k));
   if (t === 'mm') {
     const gekozen = new Set();
-    knoppen().forEach(b => b.onclick = () => { const k = +b.dataset.k; gekozen.has(k) ? gekozen.delete(k) : gekozen.add(k); b.classList.toggle('aan', gekozen.has(k)); b.setAttribute('aria-pressed', gekozen.has(k)); $('#check').disabled = !gekozen.size; });
+    const zet = () => { knoppen().forEach(x => { const kk = +x.dataset.k; x.classList.toggle('aan', gekozen.has(kk)); x.setAttribute('aria-pressed', gekozen.has(kk)); }); $('#check').disabled = gekozen.size !== q.a.length; };
+    // nooit meer keuzes dan goede antwoorden: een nieuwe keuze haalt de eerste weg; Controleer pas bij het goede aantal (vaste regel 21-12)
+    knoppen().forEach(b => b.onclick = () => { const k = +b.dataset.k; if (gekozen.has(k)) gekozen.delete(k); else { if (gekozen.size >= q.a.length) gekozen.delete(gekozen.values().next().value); gekozen.add(k); } zet(); });
     $('#check').onclick = () => kies([...gekozen].sort());
   }
   if (t === 'volg') {

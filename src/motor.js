@@ -1,6 +1,15 @@
 /* ===== Motor: vragen opbouwen, voortgang, beheersing en slim herhalen ===== */
 // ---------- alle vragen klaarzetten ----------
 const VRAGEN = {}; // id -> vraag
+// Vaste regel Sander (21-12): bij meer goede antwoorden staat het aantal in de vraag en kies je er precies zoveel (niet meer).
+const AANTAL_WOORD = ['nul', 'één', 'twee', 'drie', 'vier', 'vijf', 'zes', 'zeven', 'acht', 'negen', 'tien'];
+function noemtAantal(v, n) { return new RegExp('(tik|kies|klik)[^.?!]*?(^|[^0-9a-zà-ÿ])(' + n + '|' + AANTAL_WOORD[n] + ')([^0-9a-zà-ÿ]|$)').test(String(v).toLowerCase()); }
+function mmVraag(q) {
+  const n = q.a.length, w = AANTAL_WOORD[n] || String(n);
+  if (noemtAantal(q.v, n)) return q.v;
+  const v = String(q.v).replace(/\s*Kies (alles wat klopt|ze allemaal)\.\s*$/, '');
+  return v + ' Kies er ' + w + '.';
+}
 const LD = {};     // id -> leerdoel (met .items = vraag-id's)
 function hashTekst(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
 function bordVragen(ld) {
@@ -88,7 +97,7 @@ function bouwVragen() {
     lijst.push(...filmVragen(ld));
     lijst.push(...bordVragen(ld));
     if (ld.voorrang) lijst.push(...maakVoorrangVragen(Object.assign({ zaad: hashTekst(ld.id), ld: ld.id, prefix: ld.id + '-v' }, ld.voorrang)));
-    for (const q of lijst) { if (VRAGEN[q.id]) throw new Error('dubbele vraag ' + q.id); VRAGEN[q.id] = q; ld.items.push(q.id); }
+    for (const q of lijst) { if (VRAGEN[q.id]) throw new Error('dubbele vraag ' + q.id); if (q.t === 'mm') q.v = mmVraag(q); VRAGEN[q.id] = q; ld.items.push(q.id); }
   }
 }
 bouwVragen();
@@ -155,7 +164,7 @@ const TWEELINGEN = [
   ['2F2-c', '2F2-y3'], ['3S2-a', '3S2-e', '3S2-x1', '3S2-y1', '4V1-z5'], ['3F1-x3', '3F1-y2'], ['3S1-c', '3S1-x2'], ['3L1-a', '3L1-x1', '1S2-g2'],
   ['1L1-g4', '1L1-d'], ['1S1-y1', '1S1-a'], ['3L1-y3', '3L1-y4'], ['4S2-z4', '4S2-z5'], ['5S3-x2', '5S3-b', '5S3-y1', '5S3-y2'],
   ['2F2-x2', '2F2-film-linksaf-hand-n2'], ['6S1-c', '6S1-x3'], ['4S1-a', '4S1-x1', '4S1-y1'], ['4F2-a', '4F2-x1', '4F2-z2'],
-  ['5S1-c', '5S1-y5'], ['5S2-a', '5S2-x1'], ['5S4-d', '5S4-y4'], ['6M2-b', '6M2-x3'], ['6S1-b', '6S1-x2', '6M1-z3'],
+  ['5S1-c', '5S1-y5'], ['5S2-a', '5S2-x1'], ['5S4-d', '5S4-y4'], ['6M2-b', '6M2-x3'], ['6S1-b', '6S1-x2', '6M1-z3'], ['6M1-x4', '6S1-y2'],
 ];
 const TWEELING = {}; TWEELINGEN.forEach((g, i) => g.forEach(id => { TWEELING[id] = i; }));
 // de vraag zelf plus de vragen na een filmpje: die komen altijd mee

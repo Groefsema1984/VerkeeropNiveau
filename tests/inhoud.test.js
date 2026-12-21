@@ -14,6 +14,7 @@ for (const q of V) {
   assert.ok(Array.isArray(q.o) && q.o.length >= 2 && q.o.length <= (t === 'mm' || t === 'volg' ? 6 : 4), q.id + ': opties');
   assert.strictEqual(new Set(q.o).size, q.o.length, q.id + ': dubbele opties ' + q.o.join(' / '));
   if (t === 'mm') assert.ok(Array.isArray(q.a) && q.a.length >= 2 && q.a.length < q.o.length && q.a.every(k => k >= 0 && k < q.o.length), q.id + ': meer-goed-antwoorden');
+  if (t === 'mm') assert.ok(A.noemtAantal(q.v, q.a.length), q.id + ': het aantal goede antwoorden (' + q.a.length + ') staat niet in de vraag: ' + q.v);   // vaste regel 21-12
   else if (t === 'volg') assert.ok(q.o.length >= 3 || q.beeld, q.id + ': volgorde te kort');
   else assert.ok(q.a >= 0 && q.a < q.o.length, q.id + ': antwoord');
   if (t === 'wn') assert.strictEqual(q.o.join('|'), 'Waar|Niet waar', q.id + ': waar/niet waar');
