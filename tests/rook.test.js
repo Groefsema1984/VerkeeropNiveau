@@ -40,7 +40,14 @@ const foto = (p, naam, vol) => p.screenshot({ path: path.join(MAP, naam + '.png'
         await p.evaluate(id => { R = { soort: 'oef', ld: LD[id.slice(0, 3)], lijst: [id], i: 0, antw: [], naam: 'Test' }; go('spel'); }, id);
         await p.waitForTimeout(150);
         if (soort === 'volg') { const v = await p.evaluate(() => R.volg[0]); for (let k = 0; k < v.length; k++) await p.click('[data-k="' + k + '"]'); await p.click('#check'); }
-        if (soort === 'mm') { for (const k of [0, 1, 2]) await p.click('[data-k="' + k + '"]'); await p.click('#check'); }
+        if (soort === 'mm') {
+          // vaste regel 21-12: nooit meer aantikken dan het aantal goede antwoorden; Controleer pas bij dat aantal
+          const n = await p.evaluate(() => VRAGEN[R.lijst[0]].a.length), alle = await p.$$eval('.optie', x => x.length);
+          await p.click('[data-k="0"]'); assert.ok(await p.isDisabled('#check'), 'mm: Controleer werkt al met 1 van de ' + n + ' keuzes');
+          for (let k = 1; k < alle; k++) await p.click('[data-k="' + k + '"]');
+          assert.ok(await p.$$eval('.optie.aan', x => x.length) === n, 'mm: meer dan ' + n + ' keuzes aangetikt');
+          await p.evaluate(() => go('spel')); await p.waitForTimeout(150);
+          for (const k of [0, 1, 2]) await p.click('[data-k="' + k + '"]'); await p.click('#check'); }
         if (soort === 'in') { await p.fill('#invul', '50 km/u'); await p.keyboard.press('Enter'); }
         if (soort === 'klik') await p.click('[data-wie="A"]');
         if (soort === 'wn') await p.click('[data-k="1"]');
