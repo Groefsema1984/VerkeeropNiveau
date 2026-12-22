@@ -5,7 +5,7 @@
   "scripts": {
     "bouw": "python3 src/build.py",
     "test": "node tests/inhoud.test.js && node tests/voorrang.test.js && node tests/voorlees.test.js && node tests/kwaliteit.test.js && node tests/uitlegfilms.test.js && node tools/stem-zinnen.js --check && node tools/verbodencheck.js && node tools/leesnorm.js --tel && node tools/houdbaar.js",
-    "rook": "node tests/rook.test.js && node tests/lancering.test.js",
+    "rook": "node tests/rook.test.js && node tests/lancering.test.js && node tests/school.test.js",
     "gezin": "node tests/gezin.test.mjs"
   }
 }

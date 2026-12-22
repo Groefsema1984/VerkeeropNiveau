@@ -26,7 +26,7 @@ function meldAnoniem(m) {
   try { fetch(basis + '/functions/v1/teller', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d), keepalive: true }).catch(() => {}); } catch (e) {}
 }
 function meldVerstuur(e) {
-  if (typeof S !== 'undefined' && S && S.gezin && typeof gezinEvent === 'function') { gezinEvent(e); if (typeof bewaar === 'function') bewaar(); }
+  if (typeof S !== 'undefined' && S && (S.gezin || S.school) && typeof gezinEvent === 'function') { gezinEvent(e); if (typeof bewaar === 'function') bewaar(); }
   else meldAnoniem(e);
 }
 function meldKnop(q) {

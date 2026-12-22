@@ -154,6 +154,9 @@ function stap(id) { const x = S.w[id]; if (!x || (!x.g && !x.f)) return 0; if (x
 function noteer(id, goed) {
   const x = wst(id), nu = Date.now(); x.t = nu;
   gezinEvent({ t: 'antw', id, goed: !!goed });
+  if (!goed && S.school && VRAGEN[id]) { const q = VRAGEN[id], ld = LD[q.ld]; gezinEvent({ t: 'fout', niveau: ld ? ld.n : 0, domein: ld ? ld.d : '', leerdoel: q.ld, opgave: id, type: q.t }); }
+  if (!goed && x.k) x.tv = 1;   // terugval: al gekend, nu fout (school.js telt dit)
+  if (goed && x.r >= 1) delete x.tv;
   if (!goed) { x.f++; x.r = 0; x.b = false; x.k = 0; x.h = 0; x.due = 0; return; }
   x.g++; x.r++;
   if (x.r >= 2 && !x.k) { x.k = nu; x.h = 0; x.due = nu + HERHAAL[0] * DAG; }

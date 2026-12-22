@@ -18,7 +18,7 @@ function gezinBlok(naam) { return S.gezin && !gezinToegang() && !['gezinGesloten
 function outbox() { try { return JSON.parse(localStorage.getItem(GEZIN_SLEUTEL_OUTBOX) || '[]'); } catch (e) { return []; } }
 function zetOutbox(l) { try { localStorage.setItem(GEZIN_SLEUTEL_OUTBOX, JSON.stringify(l.slice(-1000))); } catch (e) { } }
 function gezinEvent(e) {
-  if (!S.gezin) return;
+  if (!S.gezin && !S.school) return;
   const l = outbox(); l.push(Object.assign({ eid: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), tijd: Date.now() }, e)); zetOutbox(l);
 }
 function gezinVuil() { _vuil = true; }
@@ -38,14 +38,14 @@ function gzMerge(a, b, k) {
 }
 function gezinNeemOver(staat) {
   if (!staat || typeof staat !== 'object') return;
-  const eigen = { pin: S.pin, stem: S.stem, gezin: S.gezin, toegang: S.toegang };
+  const eigen = { pin: S.pin, stem: S.stem, gezin: S.gezin, toegang: S.toegang, school: S.school };
   const [oud, nieuw] = (S.upd || 0) <= (staat.upd || 0) ? [S, staat] : [staat, S];
   const m = gzMerge(oud, nieuw); m.upd = Math.max(S.upd || 0, staat.upd || 0);
   for (const k of ['id', 'klas']) delete m[k];
   S = Object.assign(nieuweToestand(), m, eigen, { naam: staat.naam || S.naam });
   try { localStorage.setItem(SLEUTEL, JSON.stringify(S)); } catch (e) { }
 }
-function teVersturen() { const o = Object.assign({}, S); for (const k of ['pin', 'gezin', 'toegang', 'stem', 'opnTest']) delete o[k]; return o; }
+function teVersturen() { const o = Object.assign({}, S); for (const k of ['pin', 'gezin', 'toegang', 'stem', 'opnTest', 'school']) delete o[k]; return o; }
 
 async function gezinPost(d) {
   const r = await fetch(gezinUrl(), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
@@ -105,8 +105,14 @@ function schGezinGesloten() {
 
 // ---------- opslaan bij de ouderomgeving ----------
 function sync() {
-  if (!gezinAan() || !S.gezin) return Promise.resolve();
+  if (!gezinAan() || !(S.gezin || S.school)) return Promise.resolve();
   if (_syncBezig) return _syncBezig;
+  if (S.school) {   // schoolaccount (school.js): naar de functie school, met de samenvatting voor de leerkracht
+    _syncBezig = schoolSync().then(() => { syncStatus = 'ok'; syncFout = ''; syncTijd = Date.now(); _vuil = false; })
+      .catch(e => { syncStatus = 'fout'; syncFout = e.message || ''; if (e.status === 401) { toast('Log opnieuw in met je inlogcode.'); } })
+      .finally(() => { _syncBezig = null; });
+    return _syncBezig;
+  }
   _syncBezig = (async () => {
     const ev = outbox().slice(0, 300);
     try {
@@ -134,11 +140,13 @@ function sync() {
 // ---------- ouderhoek: stand van de koppeling ----------
 function gezinOuderKaart() {
   if (!gezinAan()) return '';
+  if (S.school) return schoolKaartHtml();
   if (!S.gezin) return '<div class="kaart" style="margin-top:16px"><span class="eyebrow">Ouderaccount</span><p class="klein">Met een ouderaccount bewaart u de voortgang veilig en kunt u op meer apparaten oefenen. Maak in het ouderportaal een koppelcode en typ die hier.</p><div class="rij"><button class="knop klein" id="gzNaarKoppel">Koppelcode invoeren</button><a class="knop klein zacht" href="' + GEZIN.portaal + '" target="_blank" rel="noopener">Ouderportaal</a></div></div>';
   return '<div class="kaart" style="margin-top:16px"><span class="eyebrow">Ouderaccount</span><p class="klein">Gekoppeld als <b>' + esc(S.gezin.naam || S.naam) + '</b>' + (S.gezin.klas ? ' (' + esc(S.gezin.klas) + ')' : '') + '. De voortgang wordt bewaard in de ouderomgeving' + (syncStatus === 'fout' ? '; nu even niet: ' + esc(syncFout) : '') + '.' + (syncStatus === 'ok' && syncTijd ? ' Laatst opgeslagen om ' + new Date(syncTijd).toTimeString().slice(0, 5) + '.' : '') + (S.gezin.id ? ' <span class="zacht">Kenmerk ' + esc(String(S.gezin.id).slice(0, 4).toUpperCase()) + ' · ' + Object.keys(S.w || {}).length + '/' + syncTerug + (S.toegang && S.toegang.ok === false ? ' · geen toegang' : '') + '</span>' : '') + '</p><a class="knop klein zacht" href="' + GEZIN.portaal + '" target="_blank" rel="noopener">Ouderportaal</a></div>';
 }
 function gezinOuderKnoppen() {
   const b = $('#gzNaarKoppel'); if (b) b.onclick = () => go('gezinKoppel');
+  const u = $('#scUit'); if (u) u.onclick = () => schoolUitloggen();
   // ouderhoek open: meteen opslaan en laten zien of het lukte (ook na een fout)
   if (S.gezin && !_syncBezig && Date.now() - syncTijd > 5000) { const voor = syncStatus + syncTijd; sync().then(() => { if (SCHERM === 'ouder' && syncStatus + syncTijd !== voor) schOuder(); }); }
 }
@@ -153,6 +161,7 @@ function gezinStart() {
   if (GEZIN_KOPPEL && /[?&]opnieuw=1/.test(location.search) && S.gezin && (S.demoAcc || S.gezin.naam === 'Demo')) {
     try { [SLEUTEL, GEZIN_SLEUTEL_OUTBOX].forEach(k => localStorage.removeItem(k)); } catch (e) { } S = nieuweToestand(); }
   if ((GEZIN_KOPPEL || GEZIN_SLEUTEL) && !S.gezin) return 'gezinKoppel';   // al gekoppeld: code negeren
+  if (S.school) sync();
   if (S.gezin) sync().then(() => { if (!gezinToegang() && SCHERM !== 'gezinGesloten') go('gezinGesloten'); });
   return null;
 }

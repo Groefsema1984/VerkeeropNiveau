@@ -1,4 +1,4 @@
-const BOUW = '182def7c62';
+const BOUW = '2cc61be84d';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -2836,6 +2836,9 @@ function stap(id) { const x = S.w[id]; if (!x || (!x.g && !x.f)) return 0; if (x
 function noteer(id, goed) {
   const x = wst(id), nu = Date.now(); x.t = nu;
   gezinEvent({ t: 'antw', id, goed: !!goed });
+  if (!goed && S.school && VRAGEN[id]) { const q = VRAGEN[id], ld = LD[q.ld]; gezinEvent({ t: 'fout', niveau: ld ? ld.n : 0, domein: ld ? ld.d : '', leerdoel: q.ld, opgave: id, type: q.t }); }
+  if (!goed && x.k) x.tv = 1;   // terugval: al gekend, nu fout (school.js telt dit)
+  if (goed && x.r >= 1) delete x.tv;
   if (!goed) { x.f++; x.r = 0; x.b = false; x.k = 0; x.h = 0; x.due = 0; return; }
   x.g++; x.r++;
   if (x.r >= 2 && !x.k) { x.k = nu; x.h = 0; x.due = nu + HERHAAL[0] * DAG; }
@@ -3049,12 +3052,12 @@ let SCHERM = 'home', R = null, OUDER_OPEN = false, PIN_IN = '';
 const app = () => $('#app');
 function ster(vul) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.3 5.7 21l1.6-7.1L1.9 9.1l7.2-.7z" fill="' + (vul ? 'var(--goud)' : 'none') + '" stroke="' + (vul ? '#a8800f' : '#c8c4ba') + '" stroke-width="1.6" stroke-linejoin="round"/></svg>'; }
 // Met de ouderomgeving aan kan je zonder koppeling alleen de gratis instaptoets doen (zoals in de andere vakken).
-const ZONDER_ACCOUNT = ['welkom', 'gezinKoppel', 'gezinGesloten', 'instapKlas', 'uitslag', 'ouder'];
+const ZONDER_ACCOUNT = ['welkom', 'schoolLogin', 'gezinKoppel', 'gezinGesloten', 'instapKlas', 'uitslag', 'ouder'];
 function go(s, a, b) {
   s = gezinBlok(s);
-  if (gezinAan() && !S.gezin && !ZONDER_ACCOUNT.includes(s) && !(s === 'spel' && R && R.soort === 'instap')) s = 'welkom'; SCHERM = s; try { aoedeStop(); } catch (e) { } try { speechSynthesis.cancel(); } catch (e) { } if (R && R.klok) clearInterval(R.klok);
+  if (gezinAan() && !S.gezin && !S.school && !ZONDER_ACCOUNT.includes(s) && !(s === 'spel' && R && R.soort === 'instap')) s = 'welkom'; SCHERM = s; try { aoedeStop(); } catch (e) { } try { speechSynthesis.cancel(); } catch (e) { } if (R && R.klok) clearInterval(R.klok);
   window.scrollTo(0, 0); document.body.dataset.scherm = s; profiel(); band('');
-  ({ welkom: schWelkom, home: schHome, niveau: schNiveau, les: schLes, spel: schSpel, uitslag: schUitslag, ouder: schOuder, gezinKoppel: schGezinKoppel, gezinGesloten: schGezinGesloten, instapKlas: schInstapKlas, films: schFilms })[s](a, b);
+  ({ welkom: schWelkom, home: schHome, niveau: schNiveau, les: schLes, spel: schSpel, uitslag: schUitslag, ouder: schOuder, gezinKoppel: schGezinKoppel, schoolLogin: schSchoolLogin, gezinGesloten: schGezinGesloten, instapKlas: schInstapKlas, films: schFilms })[s](a, b);
   try { opnKnop(s); } catch (e) { }
 }
 function profiel() {
@@ -3073,13 +3076,13 @@ const KLASSEN = [['Groep 3', 1], ['Groep 4', 1], ['Groep 5', 2], ['Groep 6', 2],
 function klasKeuze() { const vk = globalThis.OPN_GROEP ? Math.max(0, Math.min(9, OPN_GROEP - 3)) : -1; return '<select class="invoer" id="kl" style="text-align:center" aria-label="Groep of klas"><option value=""' + (vk < 0 ? ' selected' : '') + ' disabled>Kies</option>' + KLASSEN.map(([k], i) => '<option value="' + i + '"' + (i === vk ? ' selected' : '') + '>' + k + '</option>').join('') + '</select>'; }
 function klasNiveau() { const v = $('#kl').value; if (v === '') { $('#kl').focus(); toast('Kies eerst je groep of klas.'); return 0; } return KLASSEN[+v][1]; }
 function schWelkom() {
-  if (gezinAan() && !S.gezin) { schWelkomAccount(); return; }
+  if (gezinAan() && !S.gezin && !S.school) { schWelkomAccount(); return; }
   band('Groep 3 tot en met klas 4', 'Veilig op weg', 'Leer de regels, de borden en de voorrang. Van oversteken tot het verkeersexamen en de brommer.');
   app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Welkom</span><h1>Verkeer op Niveau</h1><p class="zacht" style="margin:4px 0 0">In welke groep of klas zit je?</p>' + klasKeuze() +
-    '<button class="knop groot" id="ok">Start</button>' + (gezinAan() ? '<button class="terug" id="gzWelkom" style="margin-top:8px">Ik heb een koppelcode van mijn ouder</button>' : '') + '</div></div>';
+    '<button class="knop groot" id="ok">Start</button>' + (gezinAan() ? '<button class="terug" id="gzWelkom" style="margin-top:8px">Ik heb een koppelcode van mijn ouder</button>' : '') + schoolKnopHtml() + '</div></div>';
   const ok = () => { const n = klasNiveau(); if (!n) return; S.naam = S.naam || 'Jij';   // geen naam vragen (anoniem door ontwerp), zoals in de andere vakken
     S.niveau = n; bewaar(); zeg('Welkom!'); go('home'); };
-  $('#ok').onclick = ok; const gzw = $('#gzWelkom'); if (gzw) gzw.onclick = () => go('gezinKoppel'); 
+  $('#ok').onclick = ok; const gzw = $('#gzWelkom'); if (gzw) gzw.onclick = () => go('gezinKoppel'); schoolKnopAan();
 }
 
 // met de ouderomgeving aan: koppelen met de code van je ouder, of eerst de gratis instaptoets
@@ -3089,9 +3092,9 @@ function schWelkomAccount() {
   app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Welkom</span><h1>Verkeer op Niveau</h1>' +
     (I ? '<p>Je deed de instaptoets. Jij zit op <b>niveau ' + I.n + '</b>: ' + esc(NIVEAUS[I.n - 1].naam) + ', ' + esc(NIVEAUS[I.n - 1].titel.toLowerCase()) + '.</p><p class="zacht">Wil je verder oefenen? Vraag je ouder of verzorger om Verkeer te koppelen.</p>'
       : '<p class="zacht">Heb je een koppelcode van je ouder? Of doe eerst de gratis instaptoets.</p>') +
-    '<button class="knop groot" id="gzWelkom">Ik heb een koppelcode</button>' + (I ? '' : '<button class="knop zacht" id="instap" style="margin-top:10px">Gratis instaptoets</button>') +
+    '<button class="knop groot" id="gzWelkom">Ik heb een koppelcode</button>' + (I ? '' : '<button class="knop zacht" id="instap" style="margin-top:10px">Gratis instaptoets</button>') + schoolKnopHtml() +
     (OPN_APP ? '' : '<p class="klein zacht" style="margin-top:14px">Voor ouders: op <a href="https://op-niveau.nl/">op-niveau.nl</a> kunt u alle vakken 7 dagen gratis proberen.</p>') + '</div>' + uitlegHtml() + '</div>';
-  $('#gzWelkom').onclick = () => go('gezinKoppel');
+  $('#gzWelkom').onclick = () => go('gezinKoppel'); schoolKnopAan();
   const t = $('#instap'); if (t) t.onclick = () => OPN_VAK.test.start();
 }
 
@@ -3452,6 +3455,7 @@ function noodrem() {
   R.rem = true; S.park = S.park || {}; S.park[R.ld.id] = Date.now() + NOODREM_DAGEN * DAG; bewaar();
   const rest = kanAl(R.ld, new Set(R.lijst));
   R.lijst = R.lijst.slice(0, R.i + 1).concat(spreidVormen(rest));
+  if (S.school) gezinEvent({ t: 'signaal', soort: 'vastgelopen', niveau: R.ld.n, leerdoelen: R.ld.id, pGoed: 0 });
   toast('Even iets anders. Dit oefenen we over een paar dagen weer.');
   return true;
 }
@@ -3526,7 +3530,7 @@ const OPN_VAK = {
   herhaal() { if (teHerhalen().length) startHerhaal(); else if (foutenNu().length) startFouten(foutenNu()); else this.slim(); },
   test: {
     uitslagScherm: 'uitslag', wat: 'instaptoets',
-    heeftAccount() { return !!(S && !S.opnTest && (S.gezin || (!gezinAan() && S.naam))); },
+    heeftAccount() { return !!(S && !S.opnTest && (S.gezin || S.school || (!gezinAan() && S.naam))); },
     isTest() { return !!(S && S.opnTest); },
     start() { S = nieuweToestand(); Object.assign(S, { naam: 'Gast', opnTest: true }); bewaar(); go('instapKlas'); },
     klaar() { return !!(S && S.opnTest && S.instap); },
@@ -3592,7 +3596,7 @@ function gezinBlok(naam) { return S.gezin && !gezinToegang() && !['gezinGesloten
 function outbox() { try { return JSON.parse(localStorage.getItem(GEZIN_SLEUTEL_OUTBOX) || '[]'); } catch (e) { return []; } }
 function zetOutbox(l) { try { localStorage.setItem(GEZIN_SLEUTEL_OUTBOX, JSON.stringify(l.slice(-1000))); } catch (e) { } }
 function gezinEvent(e) {
-  if (!S.gezin) return;
+  if (!S.gezin && !S.school) return;
   const l = outbox(); l.push(Object.assign({ eid: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), tijd: Date.now() }, e)); zetOutbox(l);
 }
 function gezinVuil() { _vuil = true; }
@@ -3612,14 +3616,14 @@ function gzMerge(a, b, k) {
 }
 function gezinNeemOver(staat) {
   if (!staat || typeof staat !== 'object') return;
-  const eigen = { pin: S.pin, stem: S.stem, gezin: S.gezin, toegang: S.toegang };
+  const eigen = { pin: S.pin, stem: S.stem, gezin: S.gezin, toegang: S.toegang, school: S.school };
   const [oud, nieuw] = (S.upd || 0) <= (staat.upd || 0) ? [S, staat] : [staat, S];
   const m = gzMerge(oud, nieuw); m.upd = Math.max(S.upd || 0, staat.upd || 0);
   for (const k of ['id', 'klas']) delete m[k];
   S = Object.assign(nieuweToestand(), m, eigen, { naam: staat.naam || S.naam });
   try { localStorage.setItem(SLEUTEL, JSON.stringify(S)); } catch (e) { }
 }
-function teVersturen() { const o = Object.assign({}, S); for (const k of ['pin', 'gezin', 'toegang', 'stem', 'opnTest']) delete o[k]; return o; }
+function teVersturen() { const o = Object.assign({}, S); for (const k of ['pin', 'gezin', 'toegang', 'stem', 'opnTest', 'school']) delete o[k]; return o; }
 
 async function gezinPost(d) {
   const r = await fetch(gezinUrl(), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
@@ -3679,8 +3683,14 @@ function schGezinGesloten() {
 
 // ---------- opslaan bij de ouderomgeving ----------
 function sync() {
-  if (!gezinAan() || !S.gezin) return Promise.resolve();
+  if (!gezinAan() || !(S.gezin || S.school)) return Promise.resolve();
   if (_syncBezig) return _syncBezig;
+  if (S.school) {   // schoolaccount (school.js): naar de functie school, met de samenvatting voor de leerkracht
+    _syncBezig = schoolSync().then(() => { syncStatus = 'ok'; syncFout = ''; syncTijd = Date.now(); _vuil = false; })
+      .catch(e => { syncStatus = 'fout'; syncFout = e.message || ''; if (e.status === 401) { toast('Log opnieuw in met je inlogcode.'); } })
+      .finally(() => { _syncBezig = null; });
+    return _syncBezig;
+  }
   _syncBezig = (async () => {
     const ev = outbox().slice(0, 300);
     try {
@@ -3708,11 +3718,13 @@ function sync() {
 // ---------- ouderhoek: stand van de koppeling ----------
 function gezinOuderKaart() {
   if (!gezinAan()) return '';
+  if (S.school) return schoolKaartHtml();
   if (!S.gezin) return '<div class="kaart" style="margin-top:16px"><span class="eyebrow">Ouderaccount</span><p class="klein">Met een ouderaccount bewaart u de voortgang veilig en kunt u op meer apparaten oefenen. Maak in het ouderportaal een koppelcode en typ die hier.</p><div class="rij"><button class="knop klein" id="gzNaarKoppel">Koppelcode invoeren</button><a class="knop klein zacht" href="' + GEZIN.portaal + '" target="_blank" rel="noopener">Ouderportaal</a></div></div>';
   return '<div class="kaart" style="margin-top:16px"><span class="eyebrow">Ouderaccount</span><p class="klein">Gekoppeld als <b>' + esc(S.gezin.naam || S.naam) + '</b>' + (S.gezin.klas ? ' (' + esc(S.gezin.klas) + ')' : '') + '. De voortgang wordt bewaard in de ouderomgeving' + (syncStatus === 'fout' ? '; nu even niet: ' + esc(syncFout) : '') + '.' + (syncStatus === 'ok' && syncTijd ? ' Laatst opgeslagen om ' + new Date(syncTijd).toTimeString().slice(0, 5) + '.' : '') + (S.gezin.id ? ' <span class="zacht">Kenmerk ' + esc(String(S.gezin.id).slice(0, 4).toUpperCase()) + ' · ' + Object.keys(S.w || {}).length + '/' + syncTerug + (S.toegang && S.toegang.ok === false ? ' · geen toegang' : '') + '</span>' : '') + '</p><a class="knop klein zacht" href="' + GEZIN.portaal + '" target="_blank" rel="noopener">Ouderportaal</a></div>';
 }
 function gezinOuderKnoppen() {
   const b = $('#gzNaarKoppel'); if (b) b.onclick = () => go('gezinKoppel');
+  const u = $('#scUit'); if (u) u.onclick = () => schoolUitloggen();
   // ouderhoek open: meteen opslaan en laten zien of het lukte (ook na een fout)
   if (S.gezin && !_syncBezig && Date.now() - syncTijd > 5000) { const voor = syncStatus + syncTijd; sync().then(() => { if (SCHERM === 'ouder' && syncStatus + syncTijd !== voor) schOuder(); }); }
 }
@@ -3727,8 +3739,105 @@ function gezinStart() {
   if (GEZIN_KOPPEL && /[?&]opnieuw=1/.test(location.search) && S.gezin && (S.demoAcc || S.gezin.naam === 'Demo')) {
     try { [SLEUTEL, GEZIN_SLEUTEL_OUTBOX].forEach(k => localStorage.removeItem(k)); } catch (e) { } S = nieuweToestand(); }
   if ((GEZIN_KOPPEL || GEZIN_SLEUTEL) && !S.gezin) return 'gezinKoppel';   // al gekoppeld: code negeren
+  if (S.school) sync();
   if (S.gezin) sync().then(() => { if (!gezinToegang() && SCHERM !== 'gezinGesloten') go('gezinGesloten'); });
   return null;
+}
+
+/* ===== Op school: inloggen met de inlogcode van het kaartje en een kleine samenvatting voor de leerkracht · © 2026 Op Niveau =====
+   Alles loopt via het EU-platform van Op Niveau (Supabase, functie `school`), net als in Rekenen en Engels.
+   Op de server staat van een leerling alleen een nummer in de klas. Een naam blijft op dit apparaat.
+   De leerkracht ziet de klas in het gedeelde overzicht van alle vakken (Rekenen, kwaliteit/). Dit vak levert daarvoor:
+   - een samenvatting met alleen getallen (samenvattingRij), bij elke opslag;
+   - 'fout'-events zonder getypte antwoorden (voor de moeilijkste regels van de klas);
+   - 'signaal'-events: vastgelopen (de noodrem ging aan).
+   SCHOOL_AAN: staat uit tot de school-route voor Verkeer is gekeurd en Sander hem aanzet (window.SCHOOL_AAN = true). */
+
+const SCHOOL_AAN = (typeof window !== 'undefined' && 'SCHOOL_AAN' in window) ? !!window.SCHOOL_AAN : false;
+const schoolAan = () => SCHOOL_AAN && gezinAan();
+const schoolUrl = () => GEZIN.url.replace(/\/$/, '') + '/functions/v1/school?app=' + GEZIN.app;
+
+async function schoolPost(d) {
+  let r; try { r = await fetch(schoolUrl(), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) }); }
+  catch (e) { throw new Error('Geen verbinding met de server.'); }
+  let j = {}; try { j = await r.json(); } catch (e) { }
+  if (!r.ok || j.fout) { const f = new Error(j.fout || ('Fout ' + r.status)); f.status = r.status; throw f; }
+  return j;
+}
+
+// ---------- leerling: inloggen ----------
+async function schoolInloggen(code) {
+  code = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (code.length !== 10) throw new Error('Een inlogcode heeft 10 tekens, bijvoorbeeld ABCDE-FGHJK.');
+  const j = await schoolPost({ actie: 'aanmelden', code });
+  const eigen = { pin: S.pin, stem: S.stem };
+  S = Object.assign(nieuweToestand(), eigen);
+  if (j.staat) gezinNeemOver(j.staat);
+  S.school = { id: j.id, code: j.code, nr: String(j.nr || j.naam || ''), klas: String(j.klasnaam || ''), naam: String(j.school || '') };
+  S.naam = String(j.naam || ('Leerling ' + (j.nr || '')));
+  delete S.opnTest; delete S.gezin; delete S.toegang;
+  // nieuw en nog geen niveau: begin bij de groep van de klas
+  if (!j.staat && !S.instap) { const g = (/groep\s*(\d)/i.exec(String(j.klas || '')) || [])[1]; if (+g >= 3) S.niveau = KLASSEN[Math.min(9, +g - 3)][1]; }
+  try { localStorage.removeItem(GEZIN_SLEUTEL_OUTBOX); } catch (e) { }
+  S.upd = Date.now(); bewaar(); gezinVuil();
+  return j;
+}
+function schSchoolLogin() {
+  band('Op school', 'Log in met je kaartje', 'Je leerkracht geeft je een kaartje met een inlogcode. Daarmee kom je op elk apparaat terug bij je eigen voortgang.');
+  app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Op school</span><h2>Typ je inlogcode</h2><p class="zacht">De code staat op je kaartje.</p>' +
+    '<input class="invoer" id="scCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE-FGHJK" maxlength="13">' +
+    '<div class="rij" style="margin-top:12px"><button class="knop" id="scStart">Inloggen</button><button class="terug" id="scTerug">← Terug</button></div><div id="scMelding"></div></div></div>';
+  const doe = async () => {
+    const b = $('#scStart'); b.disabled = true; $('#scMelding').innerHTML = '';
+    try { await schoolInloggen($('#scCode').value); toast('Welkom, ' + S.naam + '!'); sync(); go(S.niveau ? 'home' : 'welkom'); }
+    catch (e) { $('#scMelding').innerHTML = '<div class="melding fout">' + esc(e.status === 429 ? 'Te vaak geprobeerd. Wacht een kwartiertje.' : e.message || 'Deze inlogcode klopt niet.') + '</div>'; b.disabled = false; }
+  };
+  $('#scStart').onclick = doe; $('#scCode').addEventListener('keydown', e => { if (e.key === 'Enter') doe(); });
+  $('#scTerug').onclick = () => go(S.niveau ? 'home' : 'welkom');
+}
+function schoolKnopHtml() { return schoolAan() && !S.school && !S.gezin ? '<button class="terug" id="scWelkom" style="margin-top:8px">Ik heb een inlogcode van school</button>' : ''; }
+function schoolKnopAan() { const b = $('#scWelkom'); if (b) b.onclick = () => go('schoolLogin'); }
+
+// ---------- opslaan bij de school ----------
+function schoolStaat() { const o = teVersturen(); o.naam = ''; return o; }
+async function schoolSync() {
+  const ev = outbox().slice(0, 300);
+  let j = await schoolPost({ actie: 'sync2', id: S.school.id, code: S.school.code, staat: schoolStaat(), events: ev, samenvatting: samenvattingRij(), vak: opnDossierVak() || undefined });
+  if (j.vraagStaat) j = await schoolPost({ actie: 'sync2', id: S.school.id, code: S.school.code, staat: schoolStaat(), events: [], samenvatting: samenvattingRij() });
+  const klaar = new Set(j.verwerkt || []); zetOutbox(outbox().filter(e => !klaar.has(e.eid)));
+  if (j.staat) { const voor = JSON.stringify(teVersturen()); gezinNeemOver(j.staat); if (JSON.stringify(teVersturen()) !== voor && SCHERM === 'home') go('home'); }
+  return j;
+}
+function schoolKaartHtml() {
+  return '<div class="kaart" style="margin-top:16px"><span class="eyebrow">Schoolaccount</span><p class="klein">' + esc(S.school.naam) + (S.school.klas ? ' · ' + esc(S.school.klas) : '') + ' · nummer ' + esc(S.school.nr) +
+    '. De voortgang wordt bewaard bij de school. Je leerkracht ziet alleen getallen, geen antwoorden en geen naam.</p>' +
+    '<p class="klein zacht">Laatst opgeslagen: ' + (syncTijd ? new Date(syncTijd).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' }) : 'nog niet') + (syncStatus === 'fout' ? ' (lukte niet: ' + esc(syncFout) + ')' : '') + '</p>' +
+    '<button class="knop zacht klein" id="scUit">Uitloggen op dit apparaat</button></div>';
+}
+function schoolUitloggen() { if (!S.school) return; delete S.school; S = Object.assign(nieuweToestand(), { pin: S.pin, stem: S.stem }); try { localStorage.removeItem(GEZIN_SLEUTEL_OUTBOX); } catch (e) { } bewaar(); go('welkom'); }
+
+// ---------- wat de leerkracht ziet (alleen getallen, geen antwoorden, geen naam) ----------
+// Signalen in dezelfde woorden als Rekenen: vastgelopen (event), herhaalTeLaat en terugval (hieronder).
+// Verkeer heeft geen knop "ik weet het zeker"; "Terugval" telt vragen die het kind al kende en daarna fout had.
+const EXAMENNIVEAU = 3, EXAMEN_GEKEND = 70;
+function lesPctGoed(ld) { let g = 0, f = 0; for (const id of ld.items) { const x = S.w[id]; if (x) { g += x.g || 0; f += x.f || 0; } } return g + f ? Math.round(100 * g / (g + f)) : ''; }
+function herhaalTeLaat() { const grens = Date.now() - 7 * DAG; return LEERDOELEN.filter(ld => ld.items.some(id => { const x = S.w[id]; return x && x.k && x.due && x.due < grens; })).length; }
+function terugvalOpen() { return Object.values(S.w).filter(x => x && x.tv && !x.k).length; }
+function opExamenniveau() { const ids = [].concat(...LEERDOELEN.filter(l => l.n === EXAMENNIVEAU).map(l => l.items)).filter(id => VRAGEN[id] && !VRAGEN[id].bij); return ids.length && pctGekend(ids) >= EXAMEN_GEKEND ? 1 : 0; }
+function samenvattingRij() {
+  const w = Object.values(S.w || {});
+  const r = {
+    'Huidig niveau': S.niveau || 0,
+    'Opgaven gemaakt': w.reduce((a, x) => a + (x.g || 0) + (x.f || 0), 0),
+    'Oefendagen': Object.values(S.dag || {}).filter(x => x >= 1).length,
+    'Op examenniveau': opExamenniveau(),
+    'Herhaal te laat': herhaalTeLaat(),
+    'Terugval (open)': terugvalOpen(),
+    'Proefexamens': Object.keys(EXAMENS).filter(k => S.stempel && S.stempel['ex:' + k]).length,
+  };
+  // % goed per les van het eigen niveau (hooguit 30 lessen, de server bewaart er 40 velden)
+  for (const ld of LEERDOELEN.filter(l => l.n === (S.niveau || 1)).slice(0, 30)) r['Les ' + ld.id + ' %'] = lesPctGoed(ld);
+  return r;
 }
 
 // ===== Kwaliteit van de vragen: itemanalyse en "Klopt deze vraag niet?" =====
@@ -3759,7 +3868,7 @@ function meldAnoniem(m) {
   try { fetch(basis + '/functions/v1/teller', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d), keepalive: true }).catch(() => {}); } catch (e) {}
 }
 function meldVerstuur(e) {
-  if (typeof S !== 'undefined' && S && S.gezin && typeof gezinEvent === 'function') { gezinEvent(e); if (typeof bewaar === 'function') bewaar(); }
+  if (typeof S !== 'undefined' && S && (S.gezin || S.school) && typeof gezinEvent === 'function') { gezinEvent(e); if (typeof bewaar === 'function') bewaar(); }
   else meldAnoniem(e);
 }
 function meldKnop(q) {

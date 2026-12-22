@@ -22,6 +22,7 @@ function noodrem() {
   R.rem = true; S.park = S.park || {}; S.park[R.ld.id] = Date.now() + NOODREM_DAGEN * DAG; bewaar();
   const rest = kanAl(R.ld, new Set(R.lijst));
   R.lijst = R.lijst.slice(0, R.i + 1).concat(spreidVormen(rest));
+  if (S.school) gezinEvent({ t: 'signaal', soort: 'vastgelopen', niveau: R.ld.n, leerdoelen: R.ld.id, pGoed: 0 });
   toast('Even iets anders. Dit oefenen we over een paar dagen weer.');
   return true;
 }
@@ -96,7 +97,7 @@ const OPN_VAK = {
   herhaal() { if (teHerhalen().length) startHerhaal(); else if (foutenNu().length) startFouten(foutenNu()); else this.slim(); },
   test: {
     uitslagScherm: 'uitslag', wat: 'instaptoets',
-    heeftAccount() { return !!(S && !S.opnTest && (S.gezin || (!gezinAan() && S.naam))); },
+    heeftAccount() { return !!(S && !S.opnTest && (S.gezin || S.school || (!gezinAan() && S.naam))); },
     isTest() { return !!(S && S.opnTest); },
     start() { S = nieuweToestand(); Object.assign(S, { naam: 'Gast', opnTest: true }); bewaar(); go('instapKlas'); },
     klaar() { return !!(S && S.opnTest && S.instap); },
