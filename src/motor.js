@@ -239,30 +239,36 @@ function kiesRonde(ids, n) {
 function isMk(id) { return ['mk', 'pl'].includes(VRAGEN[id].t || 'mk'); }
 function genoegAnders(uit, ids) {
   const reserve = schud(ids.filter(id => !isMk(id) && !uit.includes(id) && !VRAGEN[id].bij && !VRAGEN[id].na));
-  for (let j = uit.length - 1; j >= 0; j--) {
-    const mk = uit.filter(isMk).length, anders = uit.length - mk;
-    if (mk <= 2 * (anders + 1)) break;
-    if (!isMk(uit[j])) continue;
-    const rest = uit.filter((_, i) => i !== j), k = reserve.findIndex(id => !heeftTweeling(id, rest));
-    if (k < 0) break;
-    uit[j] = reserve.splice(k, 1)[0];
+  const teVeel = () => { const mk = uit.filter(isMk).length; return mk > 2 * (uit.length - mk + 1); };
+  while (teVeel() && reserve.length) {
+    let gedaan = false;
+    for (let k = 0; k < reserve.length && !gedaan; k++) {
+      const id = reserve[k], botst = uit.filter(x => heeftTweeling(id, [x]));
+      // geen tweeling in de ronde: ruil de laatste meerkeuzevraag; wel een tweeling die meerkeuze is: ruil die tweeling zelf
+      const weg = !botst.length ? uit.map(isMk).lastIndexOf(true) : botst.length === 1 && isMk(botst[0]) ? uit.indexOf(botst[0]) : -1;
+      if (weg >= 0) { uit[weg] = id; reserve.splice(k, 1); gedaan = true; }
+    }
+    if (!gedaan) break;
   }
   return uit;
 }
+// Zet de vragen in een volgorde zonder 3x meerkeuze op rij, zo dicht mogelijk bij de gekozen volgorde.
+// In één keer, zonder zoeken (keuring 22-12: het zoeken liep bij 50 vragen vast): neem steeds de eerstvolgende vraag,
+// behalve als er dan een derde meerkeuze op rij komt, of als er daarna te weinig andere vragen over zijn om de rest te spreiden.
 function spreidVormen(uit) {
-  const mk = id => ['mk', 'pl'].includes(VRAGEN[id].t || 'mk');   // kies het goede plaatje is ook meerkeuze
-  const zoek = (maxMk) => { const r = [], over = uit.slice(); let stappen = 0;
-    const stap = () => { if (!over.length) return true; if (++stappen > 5000) return false;
-      const n = r.length, rij = n >= maxMk && r.slice(-maxMk).every(mk);
-      const geprobeerd = new Set();
-      for (let k = 0; k < over.length; k++) { const id = over[k];
-        if (id === r[n - 1] || (rij && mk(id)) || over.indexOf(id) !== k) continue;
-        if (r.indexOf(id) < 0 && over.filter(x => x === id).length === 1) { if (geprobeerd.has(mk(id))) continue; geprobeerd.add(mk(id)); }
-        r.push(id); over.splice(k, 1); if (stap()) return true; over.splice(k, 0, id); r.pop(); }
-      return false; };
-    return stap() ? r : null; };
-  return zoek(2) || zoek(3) || zoek(99) || uit;
+  const over = uit.slice(), r = []; let rij = 0;
+  const pak = (wil, vorige) => { let k = over.findIndex(id => isMk(id) === wil && id !== vorige); if (k < 0) k = over.findIndex(id => isMk(id) === wil); return k; };
+  while (over.length) {
+    const m = over.filter(isMk).length, a = over.length - m, vorige = r[r.length - 1];
+    let k = over.findIndex(id => id !== vorige); if (k < 0) k = 0;
+    if (isMk(over[k]) && rij >= 2 && a) k = pak(false, vorige);              // geen derde meerkeuze op rij
+    else if (!isMk(over[k]) && m && rij < 2 && m > 2 * a) k = pak(true, vorige);   // anders blijven er te veel meerkeuze over
+    const id = over.splice(k, 1)[0]; r.push(id); rij = isMk(id) ? rij + 1 : 0;
+  }
+  return r;
 }
+// een toets van een les: 12 vragen, geen tweelingen, nooit 3x meerkeuze op rij
+function kiesToets(ld) { const los = ld.items.filter(losseVraag); return spreidVormen(genoegAnders(zonderTweelingen(schud(los)).slice(0, 12), los)); }
 // een proefexamen: vragen verdeeld over de leerdoelen van de gekozen niveaus
 function kiesExamen(ex) {
   if (ex.matrijs) { const uit = []; for (const [ld, n] of Object.entries(ex.matrijs)) { let k = 0; for (const id of schud(LD[ld].items.filter(losseVraag))) if (k < n && !heeftTweeling(id, uit)) { uit.push(id); k++; } } return spreidVormen(schud(uit)); }

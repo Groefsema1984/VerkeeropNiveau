@@ -27,15 +27,15 @@ const BIJBEELD = {
 
 // Korte beschrijving per plaatje bij "kies het goede plaatje", voor de schermlezer (keuring 22-12: keuzes moeten te onderscheiden zijn).
 const PL_ALT = {
-  '1L1-y1': ['Jij loopt op de stoep.', 'Jij loopt op de straat, er komt een auto aan.'],
-  '1L1-g8': ['Jij loopt achter je vriendje op de stoep.', 'Je vriendje loopt op de stoep, jij loopt ernaast op de straat.'],
-  '1L2-x2': ['Jij wacht op de stoep bij het zebrapad.', 'Jij staat tussen twee geparkeerde auto\'s.'],
-  '1L3-g1': ['Een straat met witte strepen over de weg.', 'Een straat zonder strepen.', 'Een straat met een geparkeerde auto.'],
-  '1L3-g4': ['Jij wacht op de stoep bij het zebrapad.', 'Jij staat al op de straat bij het zebrapad.'],
-  '1S2-y1': ['De deur van de auto gaat open aan de kant van de stoep.', 'De deur van de auto gaat open aan de kant van de straat.'],
-  '1S2-g2': ['Jij wacht op de stoep bij de bushalte.', 'Jij loopt voor de bus langs de straat op.'],
+  '1L1-y1': ['Jij loopt op de stoep.', 'Jij loopt op straat.'],
+  '1L1-g8': ['Jij loopt achter je vriendje.', 'Jij loopt naast je vriendje, op straat.'],
+  '1L2-x2': ['Jij staat bij het zebrapad.', 'Jij staat tussen geparkeerde auto\'s.'],
+  '1L3-g1': ['Witte strepen over de weg.', 'Een weg zonder strepen.', 'Een weg met een geparkeerde auto.'],
+  '1L3-g4': ['Jij staat bij de stoeprand.', 'Jij staat al op straat.'],
+  '1S2-y1': ['De deur gaat open aan de stoepkant.', 'De deur gaat open aan de straatkant.'],
+  '1S2-g2': ['Jij wacht bij de bushalte.', 'Jij steekt voor de bus over.'],
   '2F1-x1': ['Twee fietsers naast elkaar, de derde fietst erachter.', 'Drie fietsers naast elkaar.'],
-  '2V2-x1': ['De auto komt van de zijweg bij de haaientanden.', 'De auto rijdt rechtdoor op de voorrangsweg.'],
+  '2V2-x1': ['De auto staat bij de haaientanden.', 'De auto rijdt rechtdoor op de grote weg.'],
   '3F1-x1': ['Jij haalt de fietser links in.', 'Jij haalt de fietser rechts in.'],
   '6M1-z1': ['Jij rijdt met je brommer op het fiets- en bromfietspad.', 'Jij rijdt met je brommer op de rijbaan.'],
   '6B1-x1': ['Jij rijdt achter de vrachtwagen.', 'Jij haalt de vrachtwagen in over de doorgetrokken streep.'],

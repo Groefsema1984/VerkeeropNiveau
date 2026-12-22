@@ -94,7 +94,7 @@ const VARIA = {
   ],
   '3S2': [
     { k: 'x1', t: 'volg', v: 'Wat bepaalt wie er mag? Zet van belangrijkst naar minst belangrijk.', o: ['De verkeersregelaar', 'De verkeerslichten', 'De borden', 'De gewone verkeersregels'], u: 'Een verkeersregelaar gaat boven alles. Daarna de lichten, dan de borden en dan de gewone regels.' },
-    { k: 'x2', t: 'mk', v: 'Een verkeersbrigadier bij school stopt het verkeer. Wat doe jij?', o: ['Je doet wat de brigadier zegt', 'Je fietst gewoon door', 'Je kijkt alleen naar het licht'], a: 0, u: 'Een verkeersbrigadier mag het verkeer regelen. Je moet doen wat hij zegt.' },
+    { k: 'x2', t: 'mk', v: 'Een verkeersbrigadier bij school stopt het verkeer. Wat doe jij?', o: ['Je doet wat de brigadier zegt', 'Je fietst gewoon door', 'Je kijkt alleen naar het licht'], a: 0, u: 'Een verkeersbrigadier mag het verkeer regelen. Je moet doen wat de brigadier zegt.' },
   ],
   '3F1': [
     { k: 'x1', t: 'pl', v: 'Jij haalt een fietser in. Welk plaatje is goed?', beelden: [{ weg: { kader: [110, 50, 200, 100], wie: [{ soort: 'fiets', x: 220, baan: 'rechts', dy: 8, kleur: '#C8651A' }, { soort: 'fiets', x: 195, baan: 'rechts', dy: -12, jij: true, pijl: 'rd', ldy: -40 }] } }, { weg: { kader: [110, 50, 200, 100], wie: [{ soort: 'fiets', x: 220, baan: 'rechts', dy: -8, kleur: '#C8651A' }, { soort: 'fiets', x: 195, baan: 'rechts', dy: 12, jij: true, pijl: 'rd' }] } }], a: 0, u: 'Inhalen doe je links. Kijk eerst achterom en steek je hand uit.' },

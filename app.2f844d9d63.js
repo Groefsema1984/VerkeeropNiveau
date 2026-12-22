@@ -1,4 +1,4 @@
-const BOUW = '1b82b4625d';
+const BOUW = '2f844d9d63';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -2112,7 +2112,7 @@ const VARIA = {
   ],
   '3S2': [
     { k: 'x1', t: 'volg', v: 'Wat bepaalt wie er mag? Zet van belangrijkst naar minst belangrijk.', o: ['De verkeersregelaar', 'De verkeerslichten', 'De borden', 'De gewone verkeersregels'], u: 'Een verkeersregelaar gaat boven alles. Daarna de lichten, dan de borden en dan de gewone regels.' },
-    { k: 'x2', t: 'mk', v: 'Een verkeersbrigadier bij school stopt het verkeer. Wat doe jij?', o: ['Je doet wat de brigadier zegt', 'Je fietst gewoon door', 'Je kijkt alleen naar het licht'], a: 0, u: 'Een verkeersbrigadier mag het verkeer regelen. Je moet doen wat hij zegt.' },
+    { k: 'x2', t: 'mk', v: 'Een verkeersbrigadier bij school stopt het verkeer. Wat doe jij?', o: ['Je doet wat de brigadier zegt', 'Je fietst gewoon door', 'Je kijkt alleen naar het licht'], a: 0, u: 'Een verkeersbrigadier mag het verkeer regelen. Je moet doen wat de brigadier zegt.' },
   ],
   '3F1': [
     { k: 'x1', t: 'pl', v: 'Jij haalt een fietser in. Welk plaatje is goed?', beelden: [{ weg: { kader: [110, 50, 200, 100], wie: [{ soort: 'fiets', x: 220, baan: 'rechts', dy: 8, kleur: '#C8651A' }, { soort: 'fiets', x: 195, baan: 'rechts', dy: -12, jij: true, pijl: 'rd', ldy: -40 }] } }, { weg: { kader: [110, 50, 200, 100], wie: [{ soort: 'fiets', x: 220, baan: 'rechts', dy: -8, kleur: '#C8651A' }, { soort: 'fiets', x: 195, baan: 'rechts', dy: 12, jij: true, pijl: 'rd' }] } }], a: 0, u: 'Inhalen doe je links. Kijk eerst achterom en steek je hand uit.' },
@@ -2366,9 +2366,9 @@ const EXTRA = {
 };
 // Grote ronde 22-12: gaten in de inhoud. Fietsstraat (geen eigen bord in het RVV, dus de gewone regels) en e-step
 // (bron: rijksoverheid.nl, elektrische step, gewijzigd 27-10-2026; minimumleeftijd 16 jaar voor een e-step zonder trapondersteuning
-// (bijzondere bromfiets): anwb.nl/belangenbehartiging/mobiliteit/elektrische-step). De e-step valt onder de houdbaarheid van 5F1.
+// (bijzondere bromfiets): art. 5 RVV 1990 (ingevoegd bij Stb. 2010, 803): jonger dan 16 niet op rijbaan of fietspad). De e-step valt onder de houdbaarheid van 5F1.
 EXTRA['2F1'] = (EXTRA['2F1'] || []).concat([
-  { k: 'fs1', t: 'mm', v: 'Wat geldt in een fietsstraat? Kies er twee.', o: ['Auto\'s mogen er ook rijden', 'De gewone verkeersregels gelden', 'Auto\'s zijn er verboden', 'Fietsers hebben altijd voorrang'], a: [0, 1], u: 'Een fietsstraat is ingericht voor fietsers. Auto\'s mogen er ook rijden. Voor de wet gelden de gewone regels.' },
+  { k: 'fs1', t: 'mm', v: 'Wat geldt in een fietsstraat? Kies er twee.', o: ['Auto\'s mogen er ook rijden', 'De gewone verkeersregels gelden', 'Auto\'s zijn er verboden', 'Fietsers hebben altijd voorrang'], a: [0, 1], u: 'Een fietsstraat is ingericht voor fietsers. Auto\'s mogen er ook rijden. Voor de wet gelden de gewone regels. Fietsers hebben dus niet altijd voorrang.' },
 ]);
 EXTRA['5F1'] = (EXTRA['5F1'] || []).concat([
   { k: 'es1', t: 'mm', v: 'Je wilt op een elektrische step zonder trappen de weg op. Wat moet? Kies er drie.', o: ['Hij is goedgekeurd en heeft een kenteken', 'Je hebt een WA-verzekering', 'Je bent minstens 16 jaar', 'Je hebt rijbewijs B', 'Je rijdt op de stoep'], a: [0, 1, 2], u: 'Alleen een goedgekeurde e-step met kenteken mag de weg op. Je moet minstens 16 jaar zijn en een WA-verzekering hebben. Op de stoep mag je niet rijden.' },
@@ -2711,15 +2711,15 @@ const BIJBEELD = {
 
 // Korte beschrijving per plaatje bij "kies het goede plaatje", voor de schermlezer (keuring 22-12: keuzes moeten te onderscheiden zijn).
 const PL_ALT = {
-  '1L1-y1': ['Jij loopt op de stoep.', 'Jij loopt op de straat, er komt een auto aan.'],
-  '1L1-g8': ['Jij loopt achter je vriendje op de stoep.', 'Je vriendje loopt op de stoep, jij loopt ernaast op de straat.'],
-  '1L2-x2': ['Jij wacht op de stoep bij het zebrapad.', 'Jij staat tussen twee geparkeerde auto\'s.'],
-  '1L3-g1': ['Een straat met witte strepen over de weg.', 'Een straat zonder strepen.', 'Een straat met een geparkeerde auto.'],
-  '1L3-g4': ['Jij wacht op de stoep bij het zebrapad.', 'Jij staat al op de straat bij het zebrapad.'],
-  '1S2-y1': ['De deur van de auto gaat open aan de kant van de stoep.', 'De deur van de auto gaat open aan de kant van de straat.'],
-  '1S2-g2': ['Jij wacht op de stoep bij de bushalte.', 'Jij loopt voor de bus langs de straat op.'],
+  '1L1-y1': ['Jij loopt op de stoep.', 'Jij loopt op straat.'],
+  '1L1-g8': ['Jij loopt achter je vriendje.', 'Jij loopt naast je vriendje, op straat.'],
+  '1L2-x2': ['Jij staat bij het zebrapad.', 'Jij staat tussen geparkeerde auto\'s.'],
+  '1L3-g1': ['Witte strepen over de weg.', 'Een weg zonder strepen.', 'Een weg met een geparkeerde auto.'],
+  '1L3-g4': ['Jij staat bij de stoeprand.', 'Jij staat al op straat.'],
+  '1S2-y1': ['De deur gaat open aan de stoepkant.', 'De deur gaat open aan de straatkant.'],
+  '1S2-g2': ['Jij wacht bij de bushalte.', 'Jij steekt voor de bus over.'],
   '2F1-x1': ['Twee fietsers naast elkaar, de derde fietst erachter.', 'Drie fietsers naast elkaar.'],
-  '2V2-x1': ['De auto komt van de zijweg bij de haaientanden.', 'De auto rijdt rechtdoor op de voorrangsweg.'],
+  '2V2-x1': ['De auto staat bij de haaientanden.', 'De auto rijdt rechtdoor op de grote weg.'],
   '3F1-x1': ['Jij haalt de fietser links in.', 'Jij haalt de fietser rechts in.'],
   '6M1-z1': ['Jij rijdt met je brommer op het fiets- en bromfietspad.', 'Jij rijdt met je brommer op de rijbaan.'],
   '6B1-x1': ['Jij rijdt achter de vrachtwagen.', 'Jij haalt de vrachtwagen in over de doorgetrokken streep.'],
@@ -2966,30 +2966,36 @@ function kiesRonde(ids, n) {
 function isMk(id) { return ['mk', 'pl'].includes(VRAGEN[id].t || 'mk'); }
 function genoegAnders(uit, ids) {
   const reserve = schud(ids.filter(id => !isMk(id) && !uit.includes(id) && !VRAGEN[id].bij && !VRAGEN[id].na));
-  for (let j = uit.length - 1; j >= 0; j--) {
-    const mk = uit.filter(isMk).length, anders = uit.length - mk;
-    if (mk <= 2 * (anders + 1)) break;
-    if (!isMk(uit[j])) continue;
-    const rest = uit.filter((_, i) => i !== j), k = reserve.findIndex(id => !heeftTweeling(id, rest));
-    if (k < 0) break;
-    uit[j] = reserve.splice(k, 1)[0];
+  const teVeel = () => { const mk = uit.filter(isMk).length; return mk > 2 * (uit.length - mk + 1); };
+  while (teVeel() && reserve.length) {
+    let gedaan = false;
+    for (let k = 0; k < reserve.length && !gedaan; k++) {
+      const id = reserve[k], botst = uit.filter(x => heeftTweeling(id, [x]));
+      // geen tweeling in de ronde: ruil de laatste meerkeuzevraag; wel een tweeling die meerkeuze is: ruil die tweeling zelf
+      const weg = !botst.length ? uit.map(isMk).lastIndexOf(true) : botst.length === 1 && isMk(botst[0]) ? uit.indexOf(botst[0]) : -1;
+      if (weg >= 0) { uit[weg] = id; reserve.splice(k, 1); gedaan = true; }
+    }
+    if (!gedaan) break;
   }
   return uit;
 }
+// Zet de vragen in een volgorde zonder 3x meerkeuze op rij, zo dicht mogelijk bij de gekozen volgorde.
+// In één keer, zonder zoeken (keuring 22-12: het zoeken liep bij 50 vragen vast): neem steeds de eerstvolgende vraag,
+// behalve als er dan een derde meerkeuze op rij komt, of als er daarna te weinig andere vragen over zijn om de rest te spreiden.
 function spreidVormen(uit) {
-  const mk = id => ['mk', 'pl'].includes(VRAGEN[id].t || 'mk');   // kies het goede plaatje is ook meerkeuze
-  const zoek = (maxMk) => { const r = [], over = uit.slice(); let stappen = 0;
-    const stap = () => { if (!over.length) return true; if (++stappen > 5000) return false;
-      const n = r.length, rij = n >= maxMk && r.slice(-maxMk).every(mk);
-      const geprobeerd = new Set();
-      for (let k = 0; k < over.length; k++) { const id = over[k];
-        if (id === r[n - 1] || (rij && mk(id)) || over.indexOf(id) !== k) continue;
-        if (r.indexOf(id) < 0 && over.filter(x => x === id).length === 1) { if (geprobeerd.has(mk(id))) continue; geprobeerd.add(mk(id)); }
-        r.push(id); over.splice(k, 1); if (stap()) return true; over.splice(k, 0, id); r.pop(); }
-      return false; };
-    return stap() ? r : null; };
-  return zoek(2) || zoek(3) || zoek(99) || uit;
+  const over = uit.slice(), r = []; let rij = 0;
+  const pak = (wil, vorige) => { let k = over.findIndex(id => isMk(id) === wil && id !== vorige); if (k < 0) k = over.findIndex(id => isMk(id) === wil); return k; };
+  while (over.length) {
+    const m = over.filter(isMk).length, a = over.length - m, vorige = r[r.length - 1];
+    let k = over.findIndex(id => id !== vorige); if (k < 0) k = 0;
+    if (isMk(over[k]) && rij >= 2 && a) k = pak(false, vorige);              // geen derde meerkeuze op rij
+    else if (!isMk(over[k]) && m && rij < 2 && m > 2 * a) k = pak(true, vorige);   // anders blijven er te veel meerkeuze over
+    const id = over.splice(k, 1)[0]; r.push(id); rij = isMk(id) ? rij + 1 : 0;
+  }
+  return r;
 }
+// een toets van een les: 12 vragen, geen tweelingen, nooit 3x meerkeuze op rij
+function kiesToets(ld) { const los = ld.items.filter(losseVraag); return spreidVormen(genoegAnders(zonderTweelingen(schud(los)).slice(0, 12), los)); }
 // een proefexamen: vragen verdeeld over de leerdoelen van de gekozen niveaus
 function kiesExamen(ex) {
   if (ex.matrijs) { const uit = []; for (const [ld, n] of Object.entries(ex.matrijs)) { let k = 0; for (const id of schud(LD[ld].items.filter(losseVraag))) if (k < n && !heeftTweeling(id, uit)) { uit.push(id); k++; } } return spreidVormen(schud(uit)); }
@@ -3240,7 +3246,7 @@ function schLes(id) {
 
 /* ===== Oefenen, toetsen, proefexamens, uitslag en ouderhoek ===== */
 function startRonde(ld, soort) {
-  const lijst = soort === 'toets' ? spreidVormen(genoegAnders(zonderTweelingen(schud(ld.items.filter(losseVraag))).slice(0, 12), ld.items.filter(losseVraag))) : kiesRonde(ld.items, 10);
+  const lijst = soort === 'toets' ? kiesToets(ld) : kiesRonde(ld.items, 10);
   R = { soort, ld, lijst, i: 0, antw: [], naam: (soort === 'toets' ? 'Toets: ' : '') + ld.naam };
   go('spel');
 }
