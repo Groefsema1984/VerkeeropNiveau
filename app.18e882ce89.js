@@ -1,4 +1,4 @@
-const BOUW = 'c0ec2c9e6a';
+const BOUW = '18e882ce89';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -3024,6 +3024,9 @@ function klasKeuze() { const vk = globalThis.OPN_GROEP ? Math.max(0, Math.min(9,
 function klasNiveau() { const v = $('#kl').value; if (v === '') { $('#kl').focus(); toast('Kies eerst je groep of klas.'); return 0; } return KLASSEN[+v][1]; }
 function schWelkom() {
   if (gezinAan() && !S.gezin) { schWelkomAccount(); return; }
+  // Groep al gekozen in de app (OPN_GROEP 3-12): niet per vak opnieuw vragen
+  const vg = +globalThis.OPN_GROEP;
+  if (vg >= 3 && vg <= 12) { S.naam = S.naam || 'Jij'; S.niveau = KLASSEN[vg - 3][1]; bewaar(); go('home'); return; }
   band('Groep 3 tot en met klas 4', 'Veilig op weg', 'Leer de regels, de borden en de voorrang. Van oversteken tot het verkeersexamen en de brommer.');
   app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Welkom</span><h1>Verkeer op Niveau</h1><p class="zacht" style="margin:4px 0 0">In welke groep of klas zit je?</p>' + klasKeuze() +
     '<button class="knop groot" id="ok">Start</button>' + (gezinAan() ? '<button class="terug" id="gzWelkom" style="margin-top:8px">Ik heb een koppelcode van mijn ouder</button>' : '') + '</div></div>';
@@ -3486,6 +3489,9 @@ const OPN_VAK = {
 };
 // groep of klas kiezen voor de instaptoets (zonder naam: de gratis test is anoniem)
 function schInstapKlas() {
+  // Groep al gekozen in de app (OPN_GROEP 3-12): niet opnieuw vragen, meteen de instaptoets
+  const vg = +globalThis.OPN_GROEP;
+  if (vg >= 3 && vg <= 12) { S.niveau = KLASSEN[vg - 3][1]; bewaar(); startInstap(); return; }
   band('Gratis instaptoets', 'Hoe goed ken jij het verkeer?', '12 vragen. Daarna weet je op welk niveau je zit.');
   app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Instaptoets</span><h2>In welke groep of klas zit je?</h2>' + klasKeuze() +
     '<button class="knop groot" id="ok">Start de instaptoets</button></div></div>';

@@ -47,6 +47,8 @@ jobs:
           npm install --no-save playwright@1.49.1
           npx playwright install --with-deps chromium
           npm run rook
+      - name: Eén instap (groep uit de app niet opnieuw vragen)
+        run: node tools/eeninstaptest.js
       - name: Slimme Start begint elke dag opnieuw (geen klokje van gisteren)
         run: node tools/slimdagtest.js
       - name: Lanceercheck (donkere telefoon, geen naamvraag, koppellink twee keer)
