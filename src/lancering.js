@@ -108,11 +108,11 @@ const OPN_VAK = {
 function schInstapKlas() {
   // Groep al gekozen in de app (OPN_GROEP 3-12): niet opnieuw vragen, meteen de instaptoets
   const vg = +globalThis.OPN_GROEP;
-  if (vg >= 3 && vg <= 12) { S.niveau = KLASSEN[vg - 3][1]; bewaar(); startInstap(); return; }
+  if (vg >= 3 && vg <= 12) { S.niveau = KLASSEN[vg - 3][1]; S.groep = vg; bewaar(); startInstap(); return; }   // groep ook bewaren (voor het korte scherm na de toets, groep 3-4)
   band('Gratis instaptoets', 'Hoe goed ken jij het verkeer?', '12 vragen. Daarna weet je op welk niveau je zit.');
   app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Instaptoets</span><h2>In welke groep of klas zit je?</h2>' + klasKeuze() +
     '<button class="knop groot" id="ok">Start de instaptoets</button></div></div>';
-  $('#ok').onclick = () => { const n = klasNiveau(); if (!n) return; S.niveau = n; bewaar(); startInstap(); };
+  $('#ok').onclick = () => { const n = klasNiveau(); if (!n) return; S.niveau = n; S.groep = +$('#kl').value + 3; bewaar(); startInstap(); };
 }
 
 // ---------- leerlingdossier (bij sync2, vorm thread 20) ----------
