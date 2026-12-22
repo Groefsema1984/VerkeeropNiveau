@@ -38,7 +38,7 @@ Object.assign(VRAGENLIJST, {
   '5B1': [
     ['a', 'Hoe hard mag een auto meestal binnen de bebouwde kom?', ['50 km per uur', '80 km per uur', '30 km per uur'], 'Binnen de bebouwde kom is de standaard 50. Steeds meer straten zijn 30, dat staat dan op een bord.'],
     ['b', 'Hoe hard mag je rijden in een woonerf?', ['Stapvoets', '30 km per uur', '50 km per uur'], 'In een woonerf rijdt iedereen stapvoets (ongeveer wandeltempo), want daar spelen kinderen.', { bord: 'erf' }],
-    ['c', 'Mag je met de fiets op een autoweg?', ['Nee', 'Ja', 'Alleen op de vluchtstrook'], 'Op een autoweg en een autosnelweg mogen alleen motorvoertuigen die harder kunnen dan 60 km per uur.', { bord: 'autoweg' }],
+    ['c', 'Mag je met de fiets op een autoweg?', ['Nee', 'Ja', 'Alleen op de vluchtstrook'], 'Op een autoweg en een autosnelweg mogen alleen motorvoertuigen die harder kunnen en mogen dan 60 km per uur.', { bord: 'autoweg' }],
     ['d', 'Hoe hard mag een auto meestal buiten de bebouwde kom (geen autoweg)?', ['80 km per uur', '50 km per uur', '130 km per uur'], 'Buiten de bebouwde kom is het meestal 80 km per uur, tenzij een bord iets anders zegt.'],
     ['e', 'Je verlaat een woonerf met de fiets. Wie gaat voor?', ['Het verkeer op de weg', 'Jij, je komt van rechts', 'Wie het eerst bij de weg is'], 'Uit een woonerf komen is net als uit een uitrit komen: je laat iedereen voorgaan.'],
   ],

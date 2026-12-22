@@ -16,9 +16,11 @@ function opRotonde(k, w) { return !!w.opRotonde; }
 // gaan of als hun lijnen elkaar snijden.
 const ARM_NR = { n: 0, o: 1, z: 2, w: 3 };
 function doelArm(w) { return w.naar === 'rd' ? TEGENOVER[w.van] : w.naar === 'r' ? RECHTS_VAN[w.van] : TEGENOVER[RECHTS_VAN[w.van]]; }
-function hinderen(a, b) {
+function hinderen(a, b, k) {
   const da = doelArm(a), db = doelArm(b);
-  if (da === db) return true;
+  // met fietspaden rijden een fietser en een auto naar dezelfde arm elk op hun eigen strook
+  const fiets = w => w.soort === 'fiets' || w.soort === 'brommer' && w.fietspad;
+  if (da === db) return !(k && k.fietspaden && fiets(a) !== fiets(b));
   const p = [ARM_NR[a.van] * 2, ARM_NR[da] * 2 + 1], q = [ARM_NR[b.van] * 2, ARM_NR[db] * 2 + 1];
   const tussen = x => { const [l, h] = p[0] < p[1] ? p : [p[1], p[0]]; return x > l && x < h; };
   return tussen(q[0]) !== tussen(q[1]);
@@ -35,7 +37,7 @@ function voorrangPaar(k, a, b) {
     if (k.haaientanden !== false) return null; // twee mensen die de rotonde op willen, hinderen elkaar niet
   }
   // Banen die elkaar niet raken: allebei tegelijk rijden mag, dus geen volgordevraag (niet bij een uitrit, die wacht altijd)
-  if (k.soort !== 'rotonde' && !a.opRotonde && !b.opRotonde && !hinderen(a, b)) return null;
+  if (k.soort !== 'rotonde' && !a.opRotonde && !b.opRotonde && !hinderen(a, b, k)) return null;
   // 3. Voorrangsweg: wie op de voorrangsweg rijdt, gaat voor
   if (k.soort === 'voorrang') { const ha = opHoofdweg(k, a), hb = opHoofdweg(k, b); if (ha !== hb) return [ha ? a : b, 'hoofdweg']; }
   // 4. Tram gaat voor (behalve als de tram zelf voorrang moet geven: dat is hierboven al geregeld)
