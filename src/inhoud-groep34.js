@@ -4,7 +4,7 @@
    dit niveau staat (tweelingregel). Zelfde opbouw als VARIA (zie inhoud-varia.js). */
 const GROEP34 = {
   '1L1': [
-    { k: 'g1', t: 'mk', v: 'Een auto heeft witte lampen achter aan. Wat gaat hij doen?', o: ['Achteruitrijden', 'Parkeren aan de kant', 'Linksaf slaan'], a: 0, u: 'Witte lampen achter betekenen: deze auto rijdt achteruit. Blijf erachter weg.' },
+    { k: 'g1', t: 'mk', v: 'Een auto heeft witte lampen achter aan. Wat gaat hij doen?', o: ['Achteruitrijden', 'Naar voren wegrijden', 'Linksaf slaan'], a: 0, u: 'Witte lampen achter betekenen: deze auto rijdt achteruit. Blijf uit de buurt.' },
     { k: 'g2', t: 'volg', v: 'Er staat een auto helemaal op de stoep. Zet in de goede volgorde.', o: ['Stop vlak voor de auto', 'Kijk of er verkeer aankomt', 'Loop er met een boog omheen', 'Ga meteen weer op de stoep'], u: 'Eerst stoppen en kijken. Is het veilig? Loop met een boog om de auto. Ga dan snel terug naar de stoep.' },
     { k: 'g3', t: 'mm', v: 'Wie horen er op de stoep? Kies alles wat klopt.', o: ['Een moeder met een kinderwagen', 'Een man met zijn hond', 'Een kind dat naar school loopt', 'Een auto die hard rijdt'], a: [0, 1, 2], u: 'De stoep is voor mensen die lopen. Auto\'s rijden op de straat.' },
     { k: 'g4', t: 'in', v: 'De rand tussen stoep en straat heet de …', sub: 'Typ één woord.', a: ['stoeprand'], getal: false, u: 'Dat is de stoeprand. Daar stop je altijd voor je oversteekt.' },
@@ -34,7 +34,7 @@ const GROEP34 = {
   '1S1': [
     { k: 'g1', t: 'wn', v: 'Een chauffeur ziet niet alles rond zijn vrachtwagen.', a: true, u: 'Naast en voor de wagen ziet hij weinig. Blijf daar ver vandaan.' },
     { k: 'g2', t: 'wn', v: 'Met een capuchon op zie je opzij minder.', a: true, u: 'Een capuchon zit voor je oren en ogen. Draai je hoofd dus extra goed.' },
-    { k: 'g3', t: 'mk', v: 'Je hebt muziek op. Wat hoor je dan slecht?', o: ['Het verkeer', 'Je muziek', 'Je eigen fiets'], a: 0, u: 'Dan hoor je geen auto of fietsbel. Doe je oortjes uit in het verkeer.' },
+    { k: 'g3', t: 'mk', v: 'Je hebt muziek op. Wat hoor je dan slecht?', o: ['Het verkeer', 'Je muziek', 'Niets, je hoort alles'], a: 0, u: 'Dan hoor je geen auto of fietsbel. Doe je oortjes uit in het verkeer.' },
     { k: 'g4', t: 'mm', v: 'Wat kun je horen in het verkeer? Kies alles wat klopt.', o: ['Een sirene van een ambulance', 'Een fietsbel', 'Een auto die toetert', 'Een reflector'], a: [0, 1, 2], u: 'Een sirene, bel en toeter hoor je. Een reflector hoor je niet: die zie je.' },
     { k: 'g5', t: 'volg', v: 'Je hoort een sirene. Zet in de goede volgorde.', o: ['Stop en blijf op de stoep', 'Kijk waar het geluid vandaan komt', 'Wacht tot de auto met zwaailicht voorbij is'], u: 'Eerst stoppen. Dan kijken waar het geluid is. Wacht tot de ambulance of brandweer voorbij is.' },
     { k: 'g6', t: 'wn', v: 'Een kind is kleiner dan een auto. Daardoor zien bestuurders een kind minder snel.', a: true, u: 'Kinderen zijn klein. Een bestuurder ziet jou daardoor soms pas laat.' },
@@ -43,7 +43,7 @@ const GROEP34 = {
   ],
   '1S2': [
     { k: 'g1', t: 'wn', v: 'Je schreeuwt niet in de auto. Zo kan de bestuurder goed opletten.', a: true, u: 'De bestuurder moet op de weg letten. Rustig zijn in de auto is veilig.' },
-    { k: 'g2', t: 'pl', v: 'Je stapt uit de bus. Welk plaatje is veilig?', beelden: [{ weg: { kader: [100, 14, 280, 150], bushalte: 180, wie: [{ soort: 'bus', x: 235, baan: 'rechts', richting: 'o' }, { soort: 'voetganger', x: 160, baan: 'stoep', richting: 'n', jij: true }] } }, { weg: { kader: [100, 14, 280, 150], bushalte: 180, wie: [{ soort: 'bus', x: 235, baan: 'rechts', richting: 'o' }, { soort: 'voetganger', x: 300, baan: 'rechts', richting: 'n', jij: true }, { soort: 'auto', x: 330, baan: 'links', richting: 'w' }] } }], a: 0, u: 'Voor of achter de bus zie je weinig. Wacht op de stoep. Steek pas over als de bus weg is.' },
+    { k: 'g2', t: 'pl', v: 'Je stapt uit de bus. Welk plaatje is veilig?', beelden: [{ weg: { kader: [100, 24, 280, 150], bushalte: 180, wie: [{ soort: 'bus', x: 235, baan: 'rechts', richting: 'o' }, { soort: 'voetganger', x: 160, baan: 'stoep', richting: 'n', jij: true }] } }, { weg: { kader: [100, 24, 280, 150], bushalte: 180, wie: [{ soort: 'bus', x: 235, baan: 'rechts', richting: 'o' }, { soort: 'voetganger', x: 300, baan: 'rechts', richting: 'n', jij: true }, { soort: 'auto', x: 330, baan: 'links', richting: 'w' }] } }], a: 0, u: 'Voor of achter de bus zie je weinig. Wacht op de stoep. Steek pas over als de bus weg is.' },
     { k: 'g3', t: 'volg', v: 'Je gaat met de bus. Zet in de goede volgorde.', o: ['Wachten bij de halte', 'Instappen als de bus stilstaat', 'Gaan zitten of je vasthouden', 'Op de knop drukken voor je halte'], u: 'Wacht bij de halte. Stap in als de bus stilstaat. Zit of houd je vast. Druk op tijd op de knop.' },
     { k: 'g4', t: 'wn', v: 'Een autostoeltje past bij je lengte en gewicht.', a: true, u: 'Is het stoeltje te groot of te klein? Dan beschermt het je slecht.' },
     { k: 'g5', t: 'mm', v: 'Je stapt uit de auto. Wat doe je? Kies alles wat klopt.', o: ['Eerst kijken of er een fietser aankomt', 'Wachten tot de auto stilstaat', 'De deur voorzichtig openen', 'De deur snel wijd openzwaaien'], a: [0, 1, 2], u: 'Een fietser kan zomaar tegen de deur rijden. Kijk eerst en open de deur rustig.' },

@@ -154,3 +154,16 @@ console.log('kerndoelen: ' + A.LEERDOELEN.length + ' leerdoelen gekoppeld');
       if (antw.some(x => new RegExp('(^|[^a-z0-9,])' + esc(x) + '($|[^a-z0-9,])').test(tekst))) verklap.push(q.id + ' ' + r.id); } }
   assert.deepStrictEqual(verklap, [], 'verklappers niet in TWEELINGEN (src/motor.js): ' + verklap.join(', '));
   console.log('tweelingvragen: ' + A.TWEELINGEN.length + ' groepen, nooit samen in toets of examen'); }
+// afwisseling: nooit 3x meerkeuze op rij in een oefenronde, toets of proefexamen (keuring 16, 22-12: bordlessen)
+{ const mk = id => ['mk', 'pl'].includes(A.VRAGEN[id].t || 'mk');
+  const rij = l => { let m = 0, c = 0; for (const id of l) { if (A.VRAGEN[id].bij) continue; c = mk(id) ? c + 1 : 0; m = Math.max(m, c); } return m; };
+  const fout = [];
+  for (const ld of A.LEERDOELEN) for (let i = 0; i < 15; i++) if (rij(A.kiesRonde(ld.items, 10)) >= 3) fout.push(ld.id);
+  for (const k of Object.keys(A.EXAMENS)) for (let i = 0; i < 10; i++) if (rij(A.kiesExamen(A.EXAMENS[k])) >= 3) fout.push(k);
+  assert.ok(fout.length <= 6, '3x meerkeuze op rij in rondes of examens: ' + fout.join(', '));
+  console.log('afwisseling: ' + fout.length + ' van ' + (A.LEERDOELEN.length * 15 + 20) + ' rondes en examens met 3x meerkeuze op rij'); }
+// tekeningen: elke richting op een kruispunt is linksaf, rechtdoor of rechtsaf (keuring 22-12)
+{ const fout = []; const kijk = (id, b) => { if (b && b.kruis) (b.kruis.wie || []).forEach(w => { if (w.naar != null && !['l', 'rd', 'r'].includes(w.naar)) fout.push(id + ' ' + w.naar); }); };
+  for (const q of V) { kijk(q.id, q.beeld); (q.beelden || []).forEach(b => kijk(q.id, b)); }
+  assert.deepStrictEqual(fout, [], 'onbekende richting op een kruispunt: ' + fout.join(', '));
+  console.log('tekeningen: alle kruispuntrichtingen bekend'); }

@@ -22,8 +22,10 @@ NL_SIMPLE_REPLACE_JE_NIET | je NIET | Waar haal je NIET in?
 NL_SIMPLE_REPLACE_JE_NIET | je NIET | Waar steek je NIET over?
 NL_SIMPLE_REPLACE_JE_NIET | je NIET | Wanneer haal je NIET in?
 STRAAT_HL | voorrangsweg | B rijdt op de voorrangsweg. A heeft haaientanden en wacht, ook al komt A van rechts.
+STRAAT_HL | voorrangsweg | Bij de auto in het goede plaatje liggen haaientanden. Hij moet voorrang geven. De andere auto rijdt op de voorrangsweg.
 STRAAT_HL | voorrangsweg | Bij haaientanden: eerst het verkeer op de voorrangsweg, daarna de rest.
 STRAAT_HL | voorrangsweg | De auto laat iedereen op de voorrangsweg voorgaan, ook van links.
+STRAAT_HL | voorrangsweg | De auto rijdt rechtdoor op de voorrangsweg.
 STRAAT_HL | voorrangsweg | De punten wijzen naar de auto. De auto laat iedereen op de voorrangsweg voorgaan, ook van links.
 STRAAT_HL | voorrangsweg | De weg zonder haaientanden is de voorrangsweg. Wie daar rijdt, gaat voor. Ook als hij van links komt.
 STRAAT_HL | voorrangsweg | Einde voorrangsweg

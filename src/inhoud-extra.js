@@ -151,12 +151,13 @@ const EXTRA = {
   ],
 };
 // Grote ronde 22-12: gaten in de inhoud. Fietsstraat (geen eigen bord in het RVV, dus de gewone regels) en e-step
-// (bron: rijksoverheid.nl, elektrische step, gewijzigd 27-10-2026). De e-step valt onder de houdbaarheid van 5F1.
+// (bron: rijksoverheid.nl, elektrische step, gewijzigd 27-10-2026; minimumleeftijd 16 jaar voor een e-step zonder trapondersteuning
+// (bijzondere bromfiets): anwb.nl/belangenbehartiging/mobiliteit/elektrische-step). De e-step valt onder de houdbaarheid van 5F1.
 EXTRA['2F1'] = (EXTRA['2F1'] || []).concat([
   { k: 'fs1', t: 'mm', v: 'Wat geldt in een fietsstraat? Kies er twee.', o: ['Auto\'s mogen er ook rijden', 'De gewone verkeersregels gelden', 'Auto\'s zijn er verboden', 'Fietsers hebben altijd voorrang'], a: [0, 1], u: 'Een fietsstraat is ingericht voor fietsers. Auto\'s mogen er ook rijden. Voor de wet gelden de gewone regels.' },
 ]);
 EXTRA['5F1'] = (EXTRA['5F1'] || []).concat([
-  { k: 'es1', t: 'mm', v: 'Je wilt op een elektrische step zonder trappen de weg op. Wat moet? Kies er twee.', o: ['Hij is goedgekeurd en heeft een kenteken', 'Je hebt een WA-verzekering', 'Je hebt rijbewijs B', 'Je rijdt op de stoep'], a: [0, 1], u: 'Alleen een goedgekeurde e-step met kenteken mag de weg op. Een WA-verzekering is verplicht. Op de stoep mag je niet rijden.' },
-  { k: 'es2', t: 'mk', v: 'Je e-step uit de winkel is niet goedgekeurd. Waar mag je ermee rijden?', o: ['Op privéterrein', 'Op het fietspad', 'Op de rijbaan'], a: 0, u: 'Een e-step die niet is goedgekeurd, mag alleen op privéterrein. Niet op de openbare weg. Je kunt een boete krijgen en de step kan in beslag worden genomen.' },
+  { k: 'es1', t: 'mm', v: 'Je wilt op een elektrische step zonder trappen de weg op. Wat moet? Kies er drie.', o: ['Hij is goedgekeurd en heeft een kenteken', 'Je hebt een WA-verzekering', 'Je bent minstens 16 jaar', 'Je hebt rijbewijs B', 'Je rijdt op de stoep'], a: [0, 1, 2], u: 'Alleen een goedgekeurde e-step met kenteken mag de weg op. Je moet minstens 16 jaar zijn en een WA-verzekering hebben. Op de stoep mag je niet rijden.' },
+  { k: 'es2', t: 'mk', v: 'Je e-step uit de winkel is niet goedgekeurd. Waar mag je ermee rijden?', o: ['Op privéterrein', 'Op het fietspad', 'Op de rijbaan'], a: 0, u: 'Een e-step die niet is goedgekeurd, mag alleen op privéterrein, als de eigenaar het goedvindt. Niet op de openbare weg. Je kunt een boete krijgen en de step kan in beslag worden genomen.' },
 ]);
 for (const [ld, lijst] of Object.entries(EXTRA)) VARIA[ld] = (VARIA[ld] || []).concat(lijst);

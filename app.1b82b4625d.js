@@ -1,4 +1,4 @@
-const BOUW = 'bf3186a96e';
+const BOUW = '1b82b4625d';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -354,7 +354,8 @@ function labelSvg(t, x, y) {
 // Rechts rijden: wie uit het zuiden komt rijdt rechts van de middenstreep omhoog.
 const RICHTING = { z: 0, w: 90, n: 180, o: 270 }; // draaihoek: van 'z' rij je naar boven
 function draai(x, y, hoek) { const r = hoek * Math.PI / 180, c = Math.cos(r), s = Math.sin(r); return [150 + (x - 150) * c - (y - 150) * s, 150 + (x - 150) * s + (y - 150) * c]; }
-function kruispuntSvg(k) { LBL_W = 300; LBL_H = 300; LBL_VERMIJD = []; const pkleuren = new Set();
+const KRUIS_NAAR = ['l', 'rd', 'r'];   // linksaf, rechtdoor, rechtsaf (keuring 22-12: een andere waarde werd stil linksaf)
+function kruispuntSvg(k) { (k.wie || []).forEach(w => { if (w.naar != null && !KRUIS_NAAR.includes(w.naar)) throw new Error('kruispunt: onbekende richting naar: ' + w.naar); }); LBL_W = 300; LBL_H = 300; LBL_VERMIJD = []; const pkleuren = new Set();
   const armen = k.armen || ['n', 'o', 'z', 'w'];
   const B = 40; // halve wegbreedte
   const fp = !!k.fietspaden, F = 14;
@@ -2023,7 +2024,7 @@ const WEG_DODEHOEK = { weg: { fietspad: true, dodehoek: true, wie: [{ soort: 'vr
 const VARIA = {
   // ---------- niveau 1 ----------
   '1L1': [
-    { k: 'x1', t: 'in', v: 'Er is geen stoep. Aan welke kant loop je?', sub: 'Typ links of rechts.', a: ['links'], getal: false, u: 'Loop het liefst links. Dan zie je de auto\'s aankomen.' },
+    { k: 'x1', t: 'in', v: 'Er is geen stoep. Aan welke kant loop je het liefst?', sub: 'Typ links of rechts.', a: ['links'], getal: false, u: 'Loop het liefst links. Dan zie je de auto\'s aankomen.' },
     { k: 'x2', t: 'mm', v: 'Waar mag je spelen?', o: ['Op het schoolplein', 'In een woonerf', 'In de speeltuin', 'Op een drukke straat'], a: [0, 1, 2], u: 'Op een drukke straat speel je niet. In een woonerf mag het wel. Daar rijdt iedereen stapvoets.' },
     { k: 'x3', t: 'klik', v: 'Tik op het kind dat goed loopt.', wat: 'het goede kind', beeld: { weg: { wie: [{ l: 'A', soort: 'voetganger', x: 110, baan: 'stoep', richting: 'o' }, { l: 'B', soort: 'voetganger', x: 260, baan: 'rechts', richting: 'o' }, { soort: 'auto', x: 340, baan: 'links', richting: 'w' }] } }, a: 'A', u: 'A loopt op de stoep. B loopt midden op de straat. Daar rijden de auto\'s.' },
   ],
@@ -2084,7 +2085,7 @@ const VARIA = {
     { k: 'x2', t: 'in', v: 'Een kruispunt heeft geen borden, haaientanden of lichten. Verkeer van … gaat voor.', a: ['rechts'], getal: false, u: 'Op een gelijkwaardig kruispunt gaat verkeer van rechts voor.' },
   ],
   '2V2': [
-    { k: 'x1', t: 'pl', v: 'In welk plaatje moet de auto voorrang geven?', beelden: [{ kruis: { soort: 'voorrang', hoofd: 'nz', wie: [{ soort: 'auto', van: 'o', naar: 'w', kleur: '#2F6FB3' }] } }, { kruis: { soort: 'voorrang', hoofd: 'nz', wie: [{ soort: 'auto', van: 'z', naar: 'n', kleur: '#2F6FB3' }] } }], a: 0, u: 'Bij die auto liggen haaientanden. De punten wijzen naar hem. Hij moet voorrang geven.' },
+    { k: 'x1', t: 'pl', v: 'In welk plaatje moet de auto voorrang geven?', beelden: [{ kruis: { soort: 'voorrang', hoofd: 'nz', wie: [{ soort: 'auto', van: 'o', naar: 'rd', kleur: '#2F6FB3' }] } }, { kruis: { soort: 'voorrang', hoofd: 'nz', wie: [{ soort: 'auto', van: 'z', naar: 'rd', kleur: '#2F6FB3' }] } }], a: 0, u: 'Bij de auto in het goede plaatje liggen haaientanden. Hij moet voorrang geven. De andere auto rijdt op de voorrangsweg.' },
     { k: 'x2', t: 'mm', v: 'Waaraan zie je dat jij voorrang moet geven?', o: ['Haaientanden voor je op de weg', 'Een bord met een omgekeerde driehoek', 'Een stopbord', 'Een blauw bord met een fiets'], a: [0, 1, 2], u: 'Haaientanden, een omgekeerde driehoek en een stopbord zeggen allemaal: voorrang geven.' },
   ],
   '2S1': [
@@ -2111,7 +2112,7 @@ const VARIA = {
   ],
   '3S2': [
     { k: 'x1', t: 'volg', v: 'Wat bepaalt wie er mag? Zet van belangrijkst naar minst belangrijk.', o: ['De verkeersregelaar', 'De verkeerslichten', 'De borden', 'De gewone verkeersregels'], u: 'Een verkeersregelaar gaat boven alles. Daarna de lichten, dan de borden en dan de gewone regels.' },
-    { k: 'x2', t: 'mk', v: 'Een verkeersbrigadier bij school stopt het verkeer. Wat doe jij?', o: ['Je luistert naar hem', 'Je fietst gewoon door', 'Je kijkt alleen naar het licht'], a: 0, u: 'Een verkeersbrigadier mag het verkeer regelen. Je moet doen wat hij zegt.' },
+    { k: 'x2', t: 'mk', v: 'Een verkeersbrigadier bij school stopt het verkeer. Wat doe jij?', o: ['Je doet wat de brigadier zegt', 'Je fietst gewoon door', 'Je kijkt alleen naar het licht'], a: 0, u: 'Een verkeersbrigadier mag het verkeer regelen. Je moet doen wat hij zegt.' },
   ],
   '3F1': [
     { k: 'x1', t: 'pl', v: 'Jij haalt een fietser in. Welk plaatje is goed?', beelden: [{ weg: { kader: [110, 50, 200, 100], wie: [{ soort: 'fiets', x: 220, baan: 'rechts', dy: 8, kleur: '#C8651A' }, { soort: 'fiets', x: 195, baan: 'rechts', dy: -12, jij: true, pijl: 'rd', ldy: -40 }] } }, { weg: { kader: [110, 50, 200, 100], wie: [{ soort: 'fiets', x: 220, baan: 'rechts', dy: -8, kleur: '#C8651A' }, { soort: 'fiets', x: 195, baan: 'rechts', dy: 12, jij: true, pijl: 'rd' }] } }], a: 0, u: 'Inhalen doe je links. Kijk eerst achterom en steek je hand uit.' },
@@ -2129,7 +2130,7 @@ const VARIA = {
     { k: 'x3', t: 'volg', v: 'Je bereidt je nieuwe schoolroute voor. Zet in de goede volgorde.', o: ['De route uitzoeken op de kaart', 'De route samen met je ouder fietsen', 'De lastige punten bespreken', 'Op de eerste schooldag op tijd weggaan'], u: 'Uitzoeken, oefenen, bespreken. En op tijd weg, want wie haast heeft, neemt meer risico.' },
   ],
   '4F2': [
-    { k: 'x1', t: 'mk', v: 'Hoe moeten je fietslampen branden?', o: ['Gewoon aan, niet knipperen', 'Knipperend, dat valt op', 'Alleen het achterlicht aan'], a: 0, u: 'Fietslampen mogen niet knipperen. Ze moeten gewoon branden, voor wit en achter rood.' },
+    { k: 'x1', t: 'mk', v: 'Hoe moeten je fietslampen branden?', o: ['Gewoon aan, niet knipperen', 'Knipperend, dat valt op', 'Alleen het achterlicht aan'], a: 0, u: 'Fietslampen mogen niet knipperen. Ze moeten gewoon branden, voor wit of geel en achter rood.' },
     { k: 'x2', t: 'mm', v: 'Waar kun je bij regen makkelijk uitglijden?', o: ['Natte bladeren', 'Tramrails', 'Witte strepen', 'Een stoeprand die je recht oprijdt'], a: [0, 1, 2], u: 'Natte bladeren, tramrails en witte strepen zijn glad. Rem eerder en rustiger.' },
   ],
   '4S1': [
@@ -2364,13 +2365,14 @@ const EXTRA = {
   ],
 };
 // Grote ronde 22-12: gaten in de inhoud. Fietsstraat (geen eigen bord in het RVV, dus de gewone regels) en e-step
-// (bron: rijksoverheid.nl, elektrische step, gewijzigd 27-10-2026). De e-step valt onder de houdbaarheid van 5F1.
+// (bron: rijksoverheid.nl, elektrische step, gewijzigd 27-10-2026; minimumleeftijd 16 jaar voor een e-step zonder trapondersteuning
+// (bijzondere bromfiets): anwb.nl/belangenbehartiging/mobiliteit/elektrische-step). De e-step valt onder de houdbaarheid van 5F1.
 EXTRA['2F1'] = (EXTRA['2F1'] || []).concat([
   { k: 'fs1', t: 'mm', v: 'Wat geldt in een fietsstraat? Kies er twee.', o: ['Auto\'s mogen er ook rijden', 'De gewone verkeersregels gelden', 'Auto\'s zijn er verboden', 'Fietsers hebben altijd voorrang'], a: [0, 1], u: 'Een fietsstraat is ingericht voor fietsers. Auto\'s mogen er ook rijden. Voor de wet gelden de gewone regels.' },
 ]);
 EXTRA['5F1'] = (EXTRA['5F1'] || []).concat([
-  { k: 'es1', t: 'mm', v: 'Je wilt op een elektrische step zonder trappen de weg op. Wat moet? Kies er twee.', o: ['Hij is goedgekeurd en heeft een kenteken', 'Je hebt een WA-verzekering', 'Je hebt rijbewijs B', 'Je rijdt op de stoep'], a: [0, 1], u: 'Alleen een goedgekeurde e-step met kenteken mag de weg op. Een WA-verzekering is verplicht. Op de stoep mag je niet rijden.' },
-  { k: 'es2', t: 'mk', v: 'Je e-step uit de winkel is niet goedgekeurd. Waar mag je ermee rijden?', o: ['Op privéterrein', 'Op het fietspad', 'Op de rijbaan'], a: 0, u: 'Een e-step die niet is goedgekeurd, mag alleen op privéterrein. Niet op de openbare weg. Je kunt een boete krijgen en de step kan in beslag worden genomen.' },
+  { k: 'es1', t: 'mm', v: 'Je wilt op een elektrische step zonder trappen de weg op. Wat moet? Kies er drie.', o: ['Hij is goedgekeurd en heeft een kenteken', 'Je hebt een WA-verzekering', 'Je bent minstens 16 jaar', 'Je hebt rijbewijs B', 'Je rijdt op de stoep'], a: [0, 1, 2], u: 'Alleen een goedgekeurde e-step met kenteken mag de weg op. Je moet minstens 16 jaar zijn en een WA-verzekering hebben. Op de stoep mag je niet rijden.' },
+  { k: 'es2', t: 'mk', v: 'Je e-step uit de winkel is niet goedgekeurd. Waar mag je ermee rijden?', o: ['Op privéterrein', 'Op het fietspad', 'Op de rijbaan'], a: 0, u: 'Een e-step die niet is goedgekeurd, mag alleen op privéterrein, als de eigenaar het goedvindt. Niet op de openbare weg. Je kunt een boete krijgen en de step kan in beslag worden genomen.' },
 ]);
 for (const [ld, lijst] of Object.entries(EXTRA)) VARIA[ld] = (VARIA[ld] || []).concat(lijst);
 
@@ -2620,7 +2622,7 @@ for (const [ld, lijst] of Object.entries(GROEP8)) VARIA[ld] = (VARIA[ld] || []).
    dit niveau staat (tweelingregel). Zelfde opbouw als VARIA (zie inhoud-varia.js). */
 const GROEP34 = {
   '1L1': [
-    { k: 'g1', t: 'mk', v: 'Een auto heeft witte lampen achter aan. Wat gaat hij doen?', o: ['Achteruitrijden', 'Parkeren aan de kant', 'Linksaf slaan'], a: 0, u: 'Witte lampen achter betekenen: deze auto rijdt achteruit. Blijf erachter weg.' },
+    { k: 'g1', t: 'mk', v: 'Een auto heeft witte lampen achter aan. Wat gaat hij doen?', o: ['Achteruitrijden', 'Naar voren wegrijden', 'Linksaf slaan'], a: 0, u: 'Witte lampen achter betekenen: deze auto rijdt achteruit. Blijf uit de buurt.' },
     { k: 'g2', t: 'volg', v: 'Er staat een auto helemaal op de stoep. Zet in de goede volgorde.', o: ['Stop vlak voor de auto', 'Kijk of er verkeer aankomt', 'Loop er met een boog omheen', 'Ga meteen weer op de stoep'], u: 'Eerst stoppen en kijken. Is het veilig? Loop met een boog om de auto. Ga dan snel terug naar de stoep.' },
     { k: 'g3', t: 'mm', v: 'Wie horen er op de stoep? Kies alles wat klopt.', o: ['Een moeder met een kinderwagen', 'Een man met zijn hond', 'Een kind dat naar school loopt', 'Een auto die hard rijdt'], a: [0, 1, 2], u: 'De stoep is voor mensen die lopen. Auto\'s rijden op de straat.' },
     { k: 'g4', t: 'in', v: 'De rand tussen stoep en straat heet de …', sub: 'Typ één woord.', a: ['stoeprand'], getal: false, u: 'Dat is de stoeprand. Daar stop je altijd voor je oversteekt.' },
@@ -2650,7 +2652,7 @@ const GROEP34 = {
   '1S1': [
     { k: 'g1', t: 'wn', v: 'Een chauffeur ziet niet alles rond zijn vrachtwagen.', a: true, u: 'Naast en voor de wagen ziet hij weinig. Blijf daar ver vandaan.' },
     { k: 'g2', t: 'wn', v: 'Met een capuchon op zie je opzij minder.', a: true, u: 'Een capuchon zit voor je oren en ogen. Draai je hoofd dus extra goed.' },
-    { k: 'g3', t: 'mk', v: 'Je hebt muziek op. Wat hoor je dan slecht?', o: ['Het verkeer', 'Je muziek', 'Je eigen fiets'], a: 0, u: 'Dan hoor je geen auto of fietsbel. Doe je oortjes uit in het verkeer.' },
+    { k: 'g3', t: 'mk', v: 'Je hebt muziek op. Wat hoor je dan slecht?', o: ['Het verkeer', 'Je muziek', 'Niets, je hoort alles'], a: 0, u: 'Dan hoor je geen auto of fietsbel. Doe je oortjes uit in het verkeer.' },
     { k: 'g4', t: 'mm', v: 'Wat kun je horen in het verkeer? Kies alles wat klopt.', o: ['Een sirene van een ambulance', 'Een fietsbel', 'Een auto die toetert', 'Een reflector'], a: [0, 1, 2], u: 'Een sirene, bel en toeter hoor je. Een reflector hoor je niet: die zie je.' },
     { k: 'g5', t: 'volg', v: 'Je hoort een sirene. Zet in de goede volgorde.', o: ['Stop en blijf op de stoep', 'Kijk waar het geluid vandaan komt', 'Wacht tot de auto met zwaailicht voorbij is'], u: 'Eerst stoppen. Dan kijken waar het geluid is. Wacht tot de ambulance of brandweer voorbij is.' },
     { k: 'g6', t: 'wn', v: 'Een kind is kleiner dan een auto. Daardoor zien bestuurders een kind minder snel.', a: true, u: 'Kinderen zijn klein. Een bestuurder ziet jou daardoor soms pas laat.' },
@@ -2659,7 +2661,7 @@ const GROEP34 = {
   ],
   '1S2': [
     { k: 'g1', t: 'wn', v: 'Je schreeuwt niet in de auto. Zo kan de bestuurder goed opletten.', a: true, u: 'De bestuurder moet op de weg letten. Rustig zijn in de auto is veilig.' },
-    { k: 'g2', t: 'pl', v: 'Je stapt uit de bus. Welk plaatje is veilig?', beelden: [{ weg: { kader: [100, 14, 280, 150], bushalte: 180, wie: [{ soort: 'bus', x: 235, baan: 'rechts', richting: 'o' }, { soort: 'voetganger', x: 160, baan: 'stoep', richting: 'n', jij: true }] } }, { weg: { kader: [100, 14, 280, 150], bushalte: 180, wie: [{ soort: 'bus', x: 235, baan: 'rechts', richting: 'o' }, { soort: 'voetganger', x: 300, baan: 'rechts', richting: 'n', jij: true }, { soort: 'auto', x: 330, baan: 'links', richting: 'w' }] } }], a: 0, u: 'Voor of achter de bus zie je weinig. Wacht op de stoep. Steek pas over als de bus weg is.' },
+    { k: 'g2', t: 'pl', v: 'Je stapt uit de bus. Welk plaatje is veilig?', beelden: [{ weg: { kader: [100, 24, 280, 150], bushalte: 180, wie: [{ soort: 'bus', x: 235, baan: 'rechts', richting: 'o' }, { soort: 'voetganger', x: 160, baan: 'stoep', richting: 'n', jij: true }] } }, { weg: { kader: [100, 24, 280, 150], bushalte: 180, wie: [{ soort: 'bus', x: 235, baan: 'rechts', richting: 'o' }, { soort: 'voetganger', x: 300, baan: 'rechts', richting: 'n', jij: true }, { soort: 'auto', x: 330, baan: 'links', richting: 'w' }] } }], a: 0, u: 'Voor of achter de bus zie je weinig. Wacht op de stoep. Steek pas over als de bus weg is.' },
     { k: 'g3', t: 'volg', v: 'Je gaat met de bus. Zet in de goede volgorde.', o: ['Wachten bij de halte', 'Instappen als de bus stilstaat', 'Gaan zitten of je vasthouden', 'Op de knop drukken voor je halte'], u: 'Wacht bij de halte. Stap in als de bus stilstaat. Zit of houd je vast. Druk op tijd op de knop.' },
     { k: 'g4', t: 'wn', v: 'Een autostoeltje past bij je lengte en gewicht.', a: true, u: 'Is het stoeltje te groot of te klein? Dan beschermt het je slecht.' },
     { k: 'g5', t: 'mm', v: 'Je stapt uit de auto. Wat doe je? Kies alles wat klopt.', o: ['Eerst kijken of er een fietser aankomt', 'Wachten tot de auto stilstaat', 'De deur voorzichtig openen', 'De deur snel wijd openzwaaien'], a: [0, 1, 2], u: 'Een fietser kan zomaar tegen de deur rijden. Kijk eerst en open de deur rustig.' },
@@ -2690,13 +2692,13 @@ const BIJBEELD = {
   '4S3-f': { kruis: { soort: 'gelijk', lichten: { z: 'rood', n: 'rood', w: 'groen', o: 'groen' }, wie: [{ soort: 'vrachtwagen', van: 'z', naar: 'r', kleur: '#2F6FB3' }] } },
   '4S3-y3': { kruis: { soort: 'gelijk', fietspaden: true, wie: [{ soort: 'vrachtwagen', van: 'z', naar: 'r', kleur: '#127F76' }] } },
   '4S3-c': { weg: { bushalte: 200, wie: [{ soort: 'fiets', x: 50, baan: 'rechts', jij: true, kleur: JIJ }, { soort: 'bus', x: 205, baan: 'rechts', kleur: '#2F6FB3' }, { soort: 'voetganger', x: 262, baan: 'stoep', richting: 'n' }] } },
-  '4S3-d': { weg: { bushalte: 200, bebouwd: true, wie: [{ soort: 'fiets', x: 90, baan: 'rechts', jij: true, kleur: JIJ }, { soort: 'bus', x: 205, baan: 'rechts', kleur: '#2F6FB3' }] } },
+  '4S3-d': { weg: { bushalte: 200, wie: [{ soort: 'fiets', x: 90, baan: 'rechts', jij: true, kleur: JIJ }, { soort: 'bus', x: 205, baan: 'rechts', kleur: '#2F6FB3' }] } },
   '4S2-y3': { weg: { bushalte: 160, wie: [{ soort: 'voetganger', x: 105, baan: 'stoep', richting: 'n', jij: true, kleur: JIJ }, { soort: 'bus', x: 165, baan: 'rechts', kleur: '#2F6FB3' }, { soort: 'auto', x: 330, baan: 'links', richting: 'w', kleur: '#6544B8' }] } },
   '4S2-d': { weg: { bushalte: 200, wie: [{ soort: 'voetganger', x: 150, baan: 'stoep-boven', richting: 'o', jij: true, kleur: JIJ }, { soort: 'bus', x: 205, baan: 'rechts', kleur: '#2F6FB3' }] } },
-  '4V1-z1': { bord: 'voorrang-geven' },
+  '4V1-z1': { kruis: { soort: 'voorrang', hoofd: 'nz', wie: [{ soort: 'auto', van: 'w', naar: 'rd', kleur: '#2F6FB3' }] } },
   '4V1-x1': { bord: 'voorrangsweg' },
   '4V1-z2': { kruis: { soort: 'gelijk', wie: [{ soort: 'fiets', van: 'z', naar: 'rd', jij: true, kleur: JIJ }] } },
-  '4V1-z4': { agent: { houding: 'armen-uit', zicht: 'voor' } },
+  '4V1-z4': { agent: { houding: 'arm-omhoog', zicht: 'voor' } },
   '4F1-y1': { kruis: { soort: 'rotonde', fietspaden: true, wie: [{ soort: 'fiets', van: 'z', naar: 'rd', jij: true, kleur: JIJ }] } },
   '4F1-d': { kruis: { soort: 'gelijk', wie: [{ soort: 'auto', van: 'n', naar: 'rd', kleur: '#2F6FB3' }, { soort: 'auto', van: 'o', naar: 'l', kleur: '#6544B8' }, { soort: 'auto', van: 'w', naar: 'rd', kleur: '#127F76' }, { soort: 'fiets', van: 'z', naar: 'rd', jij: true, kleur: JIJ }] } },
   // klas 1 en 2 (niveau 5)
@@ -2705,6 +2707,22 @@ const BIJBEELD = {
   '5B1-d': { bord: 'einde-bebouwde-kom' },
   '5B1-x2': { bord: 'einde-bebouwde-kom' },
   '5B1-e': { bord: 'einde-erf' },
+};
+
+// Korte beschrijving per plaatje bij "kies het goede plaatje", voor de schermlezer (keuring 22-12: keuzes moeten te onderscheiden zijn).
+const PL_ALT = {
+  '1L1-y1': ['Jij loopt op de stoep.', 'Jij loopt op de straat, er komt een auto aan.'],
+  '1L1-g8': ['Jij loopt achter je vriendje op de stoep.', 'Je vriendje loopt op de stoep, jij loopt ernaast op de straat.'],
+  '1L2-x2': ['Jij wacht op de stoep bij het zebrapad.', 'Jij staat tussen twee geparkeerde auto\'s.'],
+  '1L3-g1': ['Een straat met witte strepen over de weg.', 'Een straat zonder strepen.', 'Een straat met een geparkeerde auto.'],
+  '1L3-g4': ['Jij wacht op de stoep bij het zebrapad.', 'Jij staat al op de straat bij het zebrapad.'],
+  '1S2-y1': ['De deur van de auto gaat open aan de kant van de stoep.', 'De deur van de auto gaat open aan de kant van de straat.'],
+  '1S2-g2': ['Jij wacht op de stoep bij de bushalte.', 'Jij loopt voor de bus langs de straat op.'],
+  '2F1-x1': ['Twee fietsers naast elkaar, de derde fietst erachter.', 'Drie fietsers naast elkaar.'],
+  '2V2-x1': ['De auto komt van de zijweg bij de haaientanden.', 'De auto rijdt rechtdoor op de voorrangsweg.'],
+  '3F1-x1': ['Jij haalt de fietser links in.', 'Jij haalt de fietser rechts in.'],
+  '6M1-z1': ['Jij rijdt met je brommer op het fiets- en bromfietspad.', 'Jij rijdt met je brommer op de rijbaan.'],
+  '6B1-x1': ['Jij rijdt achter de vrachtwagen.', 'Jij haalt de vrachtwagen in over de doorgetrokken streep.'],
 };
 
 /* ===== Motor: vragen opbouwen, voortgang, beheersing en slim herhalen ===== */
@@ -2787,14 +2805,14 @@ const INVUL = {
   '3V2-b': { a: ['de tram', 'tram', 'een tram'] },
   '3F1-b': { v: 'Wat doe je voordat je inhaalt? Je kijkt eerst …', a: ['achterom', 'om', 'achter je', 'achterom kijken'], sub: 'Typ één woord.' },
   '2F2-d': { v: 'Je gaat linksaf. Voordat je je hand uitsteekt, kijk je eerst …', a: ['achterom', 'om', 'achter je', 'achterom kijken'], sub: 'Typ één woord.' },
-  '5F1-c': { v: 'Een fatbike kan met een gashendel rijden zonder dat je trapt. Wat is het dan voor de wet?', a: ['brommer', 'bromfiets', 'een brommer', 'een bromfiets'], sub: 'Typ één woord.' },
+  '5F1-c': { v: 'Een fatbike kan met een gashendel rijden zonder dat je trapt. Wat is het dan voor de wet?', a: ['brommer', 'bromfiets', 'een brommer', 'een bromfiets', 'snorfiets', 'een snorfiets'], sub: 'Typ één woord.' },
   '5F1-a': { a: ['fiets', 'een fiets', 'gewone fiets', 'een gewone fiets'], sub: 'Typ één woord.' },
   '6M3-c': { a: ['remmen', 'rem', 'stoppen', 'stop'], sub: 'Typ één woord.' },
   '2B2-e': { v: 'Het licht is rood. Je stopt voor de witte …', a: ['streep', 'stopstreep', 'lijn'], sub: 'Typ één woord.' },
   '4S2-a': { v: 'Op het perron wacht je achter de …', a: ['lijn', 'streep', 'witte lijn', 'gele lijn'], sub: 'Typ één woord.' },
   // en deze hebben nu meer goede antwoorden (het aantal staat in de vraag)
   '5S4-b': { t: 'mm', v: 'Welke twee zijn kwetsbare verkeersdeelnemers? Kies er twee.', o: ['Voetgangers', 'Fietsers', 'Automobilisten', 'Vrachtwagenchauffeurs'], a: [0, 1] },
-  '5S2-b': { t: 'mm', v: 'Wat doet alcohol met je in het verkeer? Kies er twee.', o: ['Je reageert trager', 'Je durft meer', 'Je wordt scherper', 'Je ziet beter'], a: [0, 1], u: 'Met alcohol denk je dat je het goed doet, terwijl je trager reageert en meer durft.' },
+  '5S2-b': { t: 'mm', v: 'Wat doet alcohol met je in het verkeer? Kies er twee.', o: ['Je reageert trager', 'Je durft meer', 'Je wordt scherper', 'Je ziet beter'], a: [0, 1], u: 'Met alcohol denk je dat het goed gaat. Maar je reageert trager en durft meer.' },
   '6M1-d': { t: 'mm', v: 'Wat moet je voor je brommer altijd hebben? Kies er twee.', o: ['Een WA-verzekering', 'Een kenteken', 'Een parkeervergunning', 'Een APK-keuring'], a: [0, 1], u: 'Elke brommer en snorfiets heeft een kenteken en moet verzekerd zijn. Dan kan schade bij anderen betaald worden.' },
   '5S3-e': { t: 'mm', v: 'Een klein ongeluk zonder gewonden. Wat wissel je uit? Kies er twee.', o: ['Namen en adressen', 'Gegevens van de verzekering', 'Je schoolrooster', 'Je wachtwoord'], a: [0, 1] },
   '2B2-c': { t: 'mm', v: 'Er is een verkeerslicht met een fietsje erop. Voor wie is dat licht? Kies er twee.', o: ['Fietsers', 'Bromfietsers', 'Auto\'s', 'Voetgangers'], a: [0, 1], u: 'Een licht met een fietsje is voor fietsers en bromfietsers.' },
@@ -2839,7 +2857,7 @@ function bouwVragen() {
     lijst.push(...filmVragen(ld));
     lijst.push(...bordVragen(ld));
     if (ld.voorrang) lijst.push(...maakVoorrangVragen(Object.assign({ zaad: hashTekst(ld.id), ld: ld.id, prefix: ld.id + '-v' }, ld.voorrang)));
-    for (const q of lijst) { if (VRAGEN[q.id]) throw new Error('dubbele vraag ' + q.id); if (q.t === 'mm') q.v = mmVraag(q); const h = houdbaarVan(q.id, ld.id); if (h) q.houdbaar = h.datum; if (!q.beeld && typeof BIJBEELD !== 'undefined' && BIJBEELD[q.id]) q.beeld = BIJBEELD[q.id]; VRAGEN[q.id] = q; ld.items.push(q.id); }
+    for (const q of lijst) { if (VRAGEN[q.id]) throw new Error('dubbele vraag ' + q.id); if (q.t === 'mm') q.v = mmVraag(q); const h = houdbaarVan(q.id, ld.id); if (h) q.houdbaar = h.datum; if (!q.beeld && typeof BIJBEELD !== 'undefined' && BIJBEELD[q.id]) q.beeld = BIJBEELD[q.id]; if (q.beelden && typeof PL_ALT !== 'undefined' && PL_ALT[q.id]) q.beelden.forEach((b, i) => { b.alt = PL_ALT[q.id][i]; }); VRAGEN[q.id] = q; ld.items.push(q.id); }
   }
 }
 bouwVragen();
@@ -2901,15 +2919,15 @@ const TWEELINGEN = [
   ['1B1-x2', '1B1-s-waarschuwing'], ['2B1-x3', '2B1-s-verbod'],
   ['2F2-a', '2F2-y1', '2F2-film-linksaf-hand-n1'], ['2F2-d', '2F2-x3'],
   ['3F1-c', '3F1-x2'], ['3S1-b', '3S1-film-dode-hoek-n3'], ['3S1-e', '3S1-film-dode-hoek-2-n3'],
-  ['5S2-b', '5S2-y2'], ['5B1-a', '5B1-x1', '5B1-b-bebouwde-kom'], ['5B1-d', '5B1-x2'], ['5F1-b', '5F1-x3', '5F1-y1', '5F1-y3'],
+  ['5S2-b', '5S2-y2'], ['5B1-a', '5B1-x1', '5B1-b-bebouwde-kom'], ['5B1-d', '5B1-x2'], ['5F1-x2', '5F1-es1'], ['5F1-b', '5F1-x3', '5F1-y1', '5F1-y3'],
   ['6M1-a', '6M1-x1'], ['6M1-c', '6S1-y3'], ['6M1-x2', '6M2-d'], ['6M2-e', '6M2-x1'], ['6M2-f', '6M2-x2'],
   ['6S1-a', '6S1-x1'], ['6M3-a', '6M3-x2', '6M3-x4'], ['6M3-b', '6M3-x1'],
   ['2F1-c', '2F1-x2', '2S1-y3'], ['2S1-x2', '2S1-y2'], ['3F1-d', '3F1-y3'], ['5F1-x1', '5F1-y2', '5F1-a', '5F1-d', '5F1-e', '5F1-x4'],
   ['5S2-e', '5S2-x2'], ['6M1-f', '6M1-x3'],
-  ['1L1-b', '1L1-e', '1L1-x1'], ['1L2-c', '1L2-x2'], ['1S2-b', '1S2-x2'], ['1S2-a', '1S2-x1'], ['1F1-c', '1F1-x2'], ['1F1-d', '1F1-x3'],
-  ['2F2-c', '2F2-y3'], ['3S2-a', '3S2-e', '3S2-x1', '3S2-y1', '4V1-z5'], ['3F1-x3', '3F1-y2'], ['3S1-c', '3S1-x2'], ['3L1-a', '3L1-x1', '1S2-g2'],
+  ['1L1-b', '1L1-e', '1L1-x1'], ['1L2-c', '1L2-x2', '1L2-x4'], ['1S2-b', '1S2-x2'], ['1S2-a', '1S2-x1'], ['1F1-c', '1F1-x2'], ['1F1-d', '1F1-x3'],
+  ['2F2-c', '2F2-y3', '2F2-x2', '2F2-film-linksaf-hand-n2'], ['1L3-g1', '1L3-g4'], ['4F2-y1', '4F2-z6'], ['4F2-z4', '4F2-x2'], ['3S2-a', '3S2-e', '3S2-x1', '3S2-y1', '4V1-z5'], ['3F1-x3', '3F1-y2'], ['3S1-c', '3S1-x2'], ['3L1-a', '3L1-x1', '1S2-g2'],
   ['1L1-g4', '1L1-d'], ['1S1-y1', '1S1-a'], ['3L1-y3', '3L1-y4'], ['4S2-z4', '4S2-z5'], ['5S3-x2', '5S3-b', '5S3-y1', '5S3-y2'],
-  ['2F2-x2', '2F2-film-linksaf-hand-n2'], ['6S1-c', '6S1-x3'], ['4S1-a', '4S1-x1', '4S1-y1'], ['4F2-a', '4F2-x1', '4F2-z2'],
+  ['6S1-c', '6S1-x3'], ['4S1-a', '4S1-x1', '4S1-y1'], ['4F2-a', '4F2-x1', '4F2-z2'],
   ['5S1-c', '5S1-y5'], ['5S2-a', '5S2-x1'], ['5S4-d', '5S4-y4'], ['6M2-b', '6M2-x3'], ['6S1-b', '6S1-x2', '6M1-z3'], ['6M1-x4', '6S1-y2'],
 ];
 const TWEELING = {}; TWEELINGEN.forEach((g, i) => g.forEach(id => { TWEELING[id] = i; }));
@@ -2937,11 +2955,27 @@ function kiesRonde(ids, n) {
     if (!tot) break; let r = Math.random() * tot, k = 0; while (r > w[k] && k < pool.length - 1) { r -= w[k]; k++; }
     uit.push(pool[k]); vorige = pool[k];
   }
+  genoegAnders(uit, ids);
   return [].concat(...spreidVormen(uit).map(id => [id].concat(VRAGEN[id].na || [])));
 }
 // zet de gekozen vragen zo neer dat er nooit drie meerkeuzevragen achter elkaar komen en dezelfde vraag niet direct
 // herhaald wordt (afwisselregel, standaardroutine vraagvormen). Zoekt zo dicht mogelijk bij de gekozen volgorde; lukt
 // het niet (te weinig andere vragen), dan zo min mogelijk meerkeuze achter elkaar.
+// Nooit 3x meerkeuze op rij kan alleen als er genoeg andere vragen in de ronde zitten (meerkeuze <= 2 x (anders + 1)).
+// Zo niet, dan ruilt de ronde een paar meerkeuzevragen voor andere vragen uit dezelfde les (keuring 16, 22-12).
+function isMk(id) { return ['mk', 'pl'].includes(VRAGEN[id].t || 'mk'); }
+function genoegAnders(uit, ids) {
+  const reserve = schud(ids.filter(id => !isMk(id) && !uit.includes(id) && !VRAGEN[id].bij && !VRAGEN[id].na));
+  for (let j = uit.length - 1; j >= 0; j--) {
+    const mk = uit.filter(isMk).length, anders = uit.length - mk;
+    if (mk <= 2 * (anders + 1)) break;
+    if (!isMk(uit[j])) continue;
+    const rest = uit.filter((_, i) => i !== j), k = reserve.findIndex(id => !heeftTweeling(id, rest));
+    if (k < 0) break;
+    uit[j] = reserve.splice(k, 1)[0];
+  }
+  return uit;
+}
 function spreidVormen(uit) {
   const mk = id => ['mk', 'pl'].includes(VRAGEN[id].t || 'mk');   // kies het goede plaatje is ook meerkeuze
   const zoek = (maxMk) => { const r = [], over = uit.slice(); let stappen = 0;
@@ -2958,12 +2992,12 @@ function spreidVormen(uit) {
 }
 // een proefexamen: vragen verdeeld over de leerdoelen van de gekozen niveaus
 function kiesExamen(ex) {
-  if (ex.matrijs) { const uit = []; for (const [ld, n] of Object.entries(ex.matrijs)) { let k = 0; for (const id of schud(LD[ld].items.filter(losseVraag))) if (k < n && !heeftTweeling(id, uit)) { uit.push(id); k++; } } return schud(uit); }
+  if (ex.matrijs) { const uit = []; for (const [ld, n] of Object.entries(ex.matrijs)) { let k = 0; for (const id of schud(LD[ld].items.filter(losseVraag))) if (k < n && !heeftTweeling(id, uit)) { uit.push(id); k++; } } return spreidVormen(schud(uit)); }
   const lds = LEERDOELEN.filter(l => ex.uit.includes(l.n));
   const per = lds.map(l => schud(l.items.filter(losseVraag)));
   const uit = []; let i = 0;
   while (uit.length < ex.aantal && per.some(p => p.length)) { const p = per[i % per.length]; if (p.length) { const id = p.shift(); if (!heeftTweeling(id, uit)) uit.push(id); } i++; }
-  return schud(uit);
+  return spreidVormen(schud(uit));
 }
 
 // ---------- vraagsoorten ----------
@@ -2988,7 +3022,7 @@ function fouteKeuze(q) {
 // Keuzes die een plaatje zijn: 'bord:<id>' (een verkeersbord) of 'beeld:<nr>' (tekening nr uit q.beelden, vorm "kies het goede plaatje").
 // Plaatjes lezen we nooit voor: herkennen is juist de opdracht.
 const isPlaatje = o => /^(bord|beeld):/.test(String(o));
-function plaatjeSvg(q, o, klein) { o = String(o); if (o.startsWith('bord:')) return bordSvg(o.slice(5), klein ? 44 : undefined); return '<span class="plaatje">' + beeldSvg(q.beelden[+o.slice(6)]) + '</span>'; }
+function plaatjeSvg(q, o, klein) { o = String(o); if (o.startsWith('bord:')) return bordSvg(o.slice(5), klein ? 44 : undefined); const b = q.beelden[+o.slice(6)]; return '<span class="plaatje"' + (b && b.alt ? ' role="img" aria-label="' + esc(b.alt) + '"' : '') + '>' + beeldSvg(b) + '</span>'; }
 function antwTekst(q, keuze) {
   const t = q.t || 'mk', o = k => isPlaatje(q.o[k]) ? plaatjeSvg(q, q.o[k], true) : esc(q.o[k]);
   if (keuze == null) return '<i>geen antwoord</i>';
@@ -3206,7 +3240,7 @@ function schLes(id) {
 
 /* ===== Oefenen, toetsen, proefexamens, uitslag en ouderhoek ===== */
 function startRonde(ld, soort) {
-  const lijst = soort === 'toets' ? zonderTweelingen(schud(ld.items.filter(losseVraag))).slice(0, 12) : kiesRonde(ld.items, 10);
+  const lijst = soort === 'toets' ? spreidVormen(genoegAnders(zonderTweelingen(schud(ld.items.filter(losseVraag))).slice(0, 12), ld.items.filter(losseVraag))) : kiesRonde(ld.items, 10);
   R = { soort, ld, lijst, i: 0, antw: [], naam: (soort === 'toets' ? 'Toets: ' : '') + ld.naam };
   go('spel');
 }
@@ -3215,6 +3249,7 @@ function startExamen(k) {
   R = { soort: 'examen', ex, exk: k, lijst: kiesExamen(ex), i: 0, antw: [], naam: ex.naam, eind: ex.minuten ? Date.now() + ex.minuten * 60e3 * (leesSteun() ? 1.5 : 1) : 0 };   // dyslexiemodus: 50% extra tijd (CBR: 30 -> 45 min)
   go('spel');
 }
+function plaatjeAlt(q, k) { const o = String(q.o[k]); const b = q.t === 'pl' && o.startsWith('beeld:') ? q.beelden[+o.slice(6)] : null; return b && b.alt ? ': ' + esc(b.alt) : ''; }
 function optieHtml(o, q) { return isPlaatje(o) ? plaatjeSvg(q, o) : esc(o); }
 function schSpel() {
   if (!R) { go('home'); return; }
@@ -3233,7 +3268,7 @@ function schSpel() {
   if (t === 'in') vak = '<div class="invul"><input id="invul" inputmode="' + (q.getal === false ? 'text' : 'decimal') + '" autocomplete="off" aria-label="Jouw antwoord" placeholder="Jouw antwoord">' + (q.eenheid ? '<span class="eenheid">' + esc(q.eenheid) + '</span>' : '') + '</div><div class="rij"><button class="knop" id="check">Controleer</button></div>';
   else if (t === 'klik') vak = /tik/i.test(q.v) ? '' : '<p class="zacht klein" style="margin:0">Tik op ' + (q.wat || 'de goede weggebruiker') + ' in de tekening.</p>';
   else {
-    vak = '<div class="opties' + (allesBord ? ' borden' : '') + (q.t === 'pl' ? ' plaatjes' : '') + (t === 'wn' ? ' wn' : '') + '">' + volg.map((k, nr) => '<button class="optie" data-k="' + k + '" aria-label="Antwoord ' + (nr + 1) + '"' + (t === 'mm' ? ' aria-pressed="false"' : '') + '>' + (t === 'mm' ? '<span class="vink" aria-hidden="true"></span>' : t === 'volg' ? '<span class="lt" aria-hidden="true"></span>' : '') + '<span>' + (t === 'film' ? '<b class="filmlt">' + FILMS[q.film].opties[k][0] + '</b> ' : '') + optieHtml(q.o[k], q) + '</span></button>').join('') + '</div>';
+    vak = '<div class="opties' + (allesBord ? ' borden' : '') + (q.t === 'pl' ? ' plaatjes' : '') + (t === 'wn' ? ' wn' : '') + '">' + volg.map((k, nr) => '<button class="optie" data-k="' + k + '" aria-label="Antwoord ' + (nr + 1) + plaatjeAlt(q, k) + '"' + (t === 'mm' ? ' aria-pressed="false"' : '') + '>' + (t === 'mm' ? '<span class="vink" aria-hidden="true"></span>' : t === 'volg' ? '<span class="lt" aria-hidden="true"></span>' : '') + '<span>' + (t === 'film' ? '<b class="filmlt">' + FILMS[q.film].opties[k][0] + '</b> ' : '') + optieHtml(q.o[k], q) + '</span></button>').join('') + '</div>';
     if (t === 'mm' || t === 'volg') vak += '<div class="rij">' + (t === 'volg' ? '<button class="knop zacht" id="opnieuw">Opnieuw</button>' : '') + '<button class="knop" id="check" disabled>Controleer</button></div>';
   }
   if (t === 'film') vak = '<p class="soortuitleg" id="filmtip">Kijk goed. Het filmpje stopt bij de vraag. Daarna kies je.</p>' + vak.replace('<div class="opties', '<div class="opties wacht');

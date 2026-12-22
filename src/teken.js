@@ -131,7 +131,8 @@ function labelSvg(t, x, y) {
 // Rechts rijden: wie uit het zuiden komt rijdt rechts van de middenstreep omhoog.
 const RICHTING = { z: 0, w: 90, n: 180, o: 270 }; // draaihoek: van 'z' rij je naar boven
 function draai(x, y, hoek) { const r = hoek * Math.PI / 180, c = Math.cos(r), s = Math.sin(r); return [150 + (x - 150) * c - (y - 150) * s, 150 + (x - 150) * s + (y - 150) * c]; }
-function kruispuntSvg(k) { LBL_W = 300; LBL_H = 300; LBL_VERMIJD = []; const pkleuren = new Set();
+const KRUIS_NAAR = ['l', 'rd', 'r'];   // linksaf, rechtdoor, rechtsaf (keuring 22-12: een andere waarde werd stil linksaf)
+function kruispuntSvg(k) { (k.wie || []).forEach(w => { if (w.naar != null && !KRUIS_NAAR.includes(w.naar)) throw new Error('kruispunt: onbekende richting naar: ' + w.naar); }); LBL_W = 300; LBL_H = 300; LBL_VERMIJD = []; const pkleuren = new Set();
   const armen = k.armen || ['n', 'o', 'z', 'w'];
   const B = 40; // halve wegbreedte
   const fp = !!k.fietspaden, F = 14;

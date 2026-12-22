@@ -6,7 +6,7 @@ const WEG_DODEHOEK = { weg: { fietspad: true, dodehoek: true, wie: [{ soort: 'vr
 const VARIA = {
   // ---------- niveau 1 ----------
   '1L1': [
-    { k: 'x1', t: 'in', v: 'Er is geen stoep. Aan welke kant loop je?', sub: 'Typ links of rechts.', a: ['links'], getal: false, u: 'Loop het liefst links. Dan zie je de auto\'s aankomen.' },
+    { k: 'x1', t: 'in', v: 'Er is geen stoep. Aan welke kant loop je het liefst?', sub: 'Typ links of rechts.', a: ['links'], getal: false, u: 'Loop het liefst links. Dan zie je de auto\'s aankomen.' },
     { k: 'x2', t: 'mm', v: 'Waar mag je spelen?', o: ['Op het schoolplein', 'In een woonerf', 'In de speeltuin', 'Op een drukke straat'], a: [0, 1, 2], u: 'Op een drukke straat speel je niet. In een woonerf mag het wel. Daar rijdt iedereen stapvoets.' },
     { k: 'x3', t: 'klik', v: 'Tik op het kind dat goed loopt.', wat: 'het goede kind', beeld: { weg: { wie: [{ l: 'A', soort: 'voetganger', x: 110, baan: 'stoep', richting: 'o' }, { l: 'B', soort: 'voetganger', x: 260, baan: 'rechts', richting: 'o' }, { soort: 'auto', x: 340, baan: 'links', richting: 'w' }] } }, a: 'A', u: 'A loopt op de stoep. B loopt midden op de straat. Daar rijden de auto\'s.' },
   ],
@@ -67,7 +67,7 @@ const VARIA = {
     { k: 'x2', t: 'in', v: 'Een kruispunt heeft geen borden, haaientanden of lichten. Verkeer van … gaat voor.', a: ['rechts'], getal: false, u: 'Op een gelijkwaardig kruispunt gaat verkeer van rechts voor.' },
   ],
   '2V2': [
-    { k: 'x1', t: 'pl', v: 'In welk plaatje moet de auto voorrang geven?', beelden: [{ kruis: { soort: 'voorrang', hoofd: 'nz', wie: [{ soort: 'auto', van: 'o', naar: 'w', kleur: '#2F6FB3' }] } }, { kruis: { soort: 'voorrang', hoofd: 'nz', wie: [{ soort: 'auto', van: 'z', naar: 'n', kleur: '#2F6FB3' }] } }], a: 0, u: 'Bij die auto liggen haaientanden. De punten wijzen naar hem. Hij moet voorrang geven.' },
+    { k: 'x1', t: 'pl', v: 'In welk plaatje moet de auto voorrang geven?', beelden: [{ kruis: { soort: 'voorrang', hoofd: 'nz', wie: [{ soort: 'auto', van: 'o', naar: 'rd', kleur: '#2F6FB3' }] } }, { kruis: { soort: 'voorrang', hoofd: 'nz', wie: [{ soort: 'auto', van: 'z', naar: 'rd', kleur: '#2F6FB3' }] } }], a: 0, u: 'Bij de auto in het goede plaatje liggen haaientanden. Hij moet voorrang geven. De andere auto rijdt op de voorrangsweg.' },
     { k: 'x2', t: 'mm', v: 'Waaraan zie je dat jij voorrang moet geven?', o: ['Haaientanden voor je op de weg', 'Een bord met een omgekeerde driehoek', 'Een stopbord', 'Een blauw bord met een fiets'], a: [0, 1, 2], u: 'Haaientanden, een omgekeerde driehoek en een stopbord zeggen allemaal: voorrang geven.' },
   ],
   '2S1': [
@@ -94,7 +94,7 @@ const VARIA = {
   ],
   '3S2': [
     { k: 'x1', t: 'volg', v: 'Wat bepaalt wie er mag? Zet van belangrijkst naar minst belangrijk.', o: ['De verkeersregelaar', 'De verkeerslichten', 'De borden', 'De gewone verkeersregels'], u: 'Een verkeersregelaar gaat boven alles. Daarna de lichten, dan de borden en dan de gewone regels.' },
-    { k: 'x2', t: 'mk', v: 'Een verkeersbrigadier bij school stopt het verkeer. Wat doe jij?', o: ['Je luistert naar hem', 'Je fietst gewoon door', 'Je kijkt alleen naar het licht'], a: 0, u: 'Een verkeersbrigadier mag het verkeer regelen. Je moet doen wat hij zegt.' },
+    { k: 'x2', t: 'mk', v: 'Een verkeersbrigadier bij school stopt het verkeer. Wat doe jij?', o: ['Je doet wat de brigadier zegt', 'Je fietst gewoon door', 'Je kijkt alleen naar het licht'], a: 0, u: 'Een verkeersbrigadier mag het verkeer regelen. Je moet doen wat hij zegt.' },
   ],
   '3F1': [
     { k: 'x1', t: 'pl', v: 'Jij haalt een fietser in. Welk plaatje is goed?', beelden: [{ weg: { kader: [110, 50, 200, 100], wie: [{ soort: 'fiets', x: 220, baan: 'rechts', dy: 8, kleur: '#C8651A' }, { soort: 'fiets', x: 195, baan: 'rechts', dy: -12, jij: true, pijl: 'rd', ldy: -40 }] } }, { weg: { kader: [110, 50, 200, 100], wie: [{ soort: 'fiets', x: 220, baan: 'rechts', dy: -8, kleur: '#C8651A' }, { soort: 'fiets', x: 195, baan: 'rechts', dy: 12, jij: true, pijl: 'rd' }] } }], a: 0, u: 'Inhalen doe je links. Kijk eerst achterom en steek je hand uit.' },
@@ -112,7 +112,7 @@ const VARIA = {
     { k: 'x3', t: 'volg', v: 'Je bereidt je nieuwe schoolroute voor. Zet in de goede volgorde.', o: ['De route uitzoeken op de kaart', 'De route samen met je ouder fietsen', 'De lastige punten bespreken', 'Op de eerste schooldag op tijd weggaan'], u: 'Uitzoeken, oefenen, bespreken. En op tijd weg, want wie haast heeft, neemt meer risico.' },
   ],
   '4F2': [
-    { k: 'x1', t: 'mk', v: 'Hoe moeten je fietslampen branden?', o: ['Gewoon aan, niet knipperen', 'Knipperend, dat valt op', 'Alleen het achterlicht aan'], a: 0, u: 'Fietslampen mogen niet knipperen. Ze moeten gewoon branden, voor wit en achter rood.' },
+    { k: 'x1', t: 'mk', v: 'Hoe moeten je fietslampen branden?', o: ['Gewoon aan, niet knipperen', 'Knipperend, dat valt op', 'Alleen het achterlicht aan'], a: 0, u: 'Fietslampen mogen niet knipperen. Ze moeten gewoon branden, voor wit of geel en achter rood.' },
     { k: 'x2', t: 'mm', v: 'Waar kun je bij regen makkelijk uitglijden?', o: ['Natte bladeren', 'Tramrails', 'Witte strepen', 'Een stoeprand die je recht oprijdt'], a: [0, 1, 2], u: 'Natte bladeren, tramrails en witte strepen zijn glad. Rem eerder en rustiger.' },
   ],
   '4S1': [

@@ -78,14 +78,14 @@ const INVUL = {
   '3V2-b': { a: ['de tram', 'tram', 'een tram'] },
   '3F1-b': { v: 'Wat doe je voordat je inhaalt? Je kijkt eerst …', a: ['achterom', 'om', 'achter je', 'achterom kijken'], sub: 'Typ één woord.' },
   '2F2-d': { v: 'Je gaat linksaf. Voordat je je hand uitsteekt, kijk je eerst …', a: ['achterom', 'om', 'achter je', 'achterom kijken'], sub: 'Typ één woord.' },
-  '5F1-c': { v: 'Een fatbike kan met een gashendel rijden zonder dat je trapt. Wat is het dan voor de wet?', a: ['brommer', 'bromfiets', 'een brommer', 'een bromfiets'], sub: 'Typ één woord.' },
+  '5F1-c': { v: 'Een fatbike kan met een gashendel rijden zonder dat je trapt. Wat is het dan voor de wet?', a: ['brommer', 'bromfiets', 'een brommer', 'een bromfiets', 'snorfiets', 'een snorfiets'], sub: 'Typ één woord.' },
   '5F1-a': { a: ['fiets', 'een fiets', 'gewone fiets', 'een gewone fiets'], sub: 'Typ één woord.' },
   '6M3-c': { a: ['remmen', 'rem', 'stoppen', 'stop'], sub: 'Typ één woord.' },
   '2B2-e': { v: 'Het licht is rood. Je stopt voor de witte …', a: ['streep', 'stopstreep', 'lijn'], sub: 'Typ één woord.' },
   '4S2-a': { v: 'Op het perron wacht je achter de …', a: ['lijn', 'streep', 'witte lijn', 'gele lijn'], sub: 'Typ één woord.' },
   // en deze hebben nu meer goede antwoorden (het aantal staat in de vraag)
   '5S4-b': { t: 'mm', v: 'Welke twee zijn kwetsbare verkeersdeelnemers? Kies er twee.', o: ['Voetgangers', 'Fietsers', 'Automobilisten', 'Vrachtwagenchauffeurs'], a: [0, 1] },
-  '5S2-b': { t: 'mm', v: 'Wat doet alcohol met je in het verkeer? Kies er twee.', o: ['Je reageert trager', 'Je durft meer', 'Je wordt scherper', 'Je ziet beter'], a: [0, 1], u: 'Met alcohol denk je dat je het goed doet, terwijl je trager reageert en meer durft.' },
+  '5S2-b': { t: 'mm', v: 'Wat doet alcohol met je in het verkeer? Kies er twee.', o: ['Je reageert trager', 'Je durft meer', 'Je wordt scherper', 'Je ziet beter'], a: [0, 1], u: 'Met alcohol denk je dat het goed gaat. Maar je reageert trager en durft meer.' },
   '6M1-d': { t: 'mm', v: 'Wat moet je voor je brommer altijd hebben? Kies er twee.', o: ['Een WA-verzekering', 'Een kenteken', 'Een parkeervergunning', 'Een APK-keuring'], a: [0, 1], u: 'Elke brommer en snorfiets heeft een kenteken en moet verzekerd zijn. Dan kan schade bij anderen betaald worden.' },
   '5S3-e': { t: 'mm', v: 'Een klein ongeluk zonder gewonden. Wat wissel je uit? Kies er twee.', o: ['Namen en adressen', 'Gegevens van de verzekering', 'Je schoolrooster', 'Je wachtwoord'], a: [0, 1] },
   '2B2-c': { t: 'mm', v: 'Er is een verkeerslicht met een fietsje erop. Voor wie is dat licht? Kies er twee.', o: ['Fietsers', 'Bromfietsers', 'Auto\'s', 'Voetgangers'], a: [0, 1], u: 'Een licht met een fietsje is voor fietsers en bromfietsers.' },
@@ -130,7 +130,7 @@ function bouwVragen() {
     lijst.push(...filmVragen(ld));
     lijst.push(...bordVragen(ld));
     if (ld.voorrang) lijst.push(...maakVoorrangVragen(Object.assign({ zaad: hashTekst(ld.id), ld: ld.id, prefix: ld.id + '-v' }, ld.voorrang)));
-    for (const q of lijst) { if (VRAGEN[q.id]) throw new Error('dubbele vraag ' + q.id); if (q.t === 'mm') q.v = mmVraag(q); const h = houdbaarVan(q.id, ld.id); if (h) q.houdbaar = h.datum; if (!q.beeld && typeof BIJBEELD !== 'undefined' && BIJBEELD[q.id]) q.beeld = BIJBEELD[q.id]; VRAGEN[q.id] = q; ld.items.push(q.id); }
+    for (const q of lijst) { if (VRAGEN[q.id]) throw new Error('dubbele vraag ' + q.id); if (q.t === 'mm') q.v = mmVraag(q); const h = houdbaarVan(q.id, ld.id); if (h) q.houdbaar = h.datum; if (!q.beeld && typeof BIJBEELD !== 'undefined' && BIJBEELD[q.id]) q.beeld = BIJBEELD[q.id]; if (q.beelden && typeof PL_ALT !== 'undefined' && PL_ALT[q.id]) q.beelden.forEach((b, i) => { b.alt = PL_ALT[q.id][i]; }); VRAGEN[q.id] = q; ld.items.push(q.id); }
   }
 }
 bouwVragen();
@@ -192,15 +192,15 @@ const TWEELINGEN = [
   ['1B1-x2', '1B1-s-waarschuwing'], ['2B1-x3', '2B1-s-verbod'],
   ['2F2-a', '2F2-y1', '2F2-film-linksaf-hand-n1'], ['2F2-d', '2F2-x3'],
   ['3F1-c', '3F1-x2'], ['3S1-b', '3S1-film-dode-hoek-n3'], ['3S1-e', '3S1-film-dode-hoek-2-n3'],
-  ['5S2-b', '5S2-y2'], ['5B1-a', '5B1-x1', '5B1-b-bebouwde-kom'], ['5B1-d', '5B1-x2'], ['5F1-b', '5F1-x3', '5F1-y1', '5F1-y3'],
+  ['5S2-b', '5S2-y2'], ['5B1-a', '5B1-x1', '5B1-b-bebouwde-kom'], ['5B1-d', '5B1-x2'], ['5F1-x2', '5F1-es1'], ['5F1-b', '5F1-x3', '5F1-y1', '5F1-y3'],
   ['6M1-a', '6M1-x1'], ['6M1-c', '6S1-y3'], ['6M1-x2', '6M2-d'], ['6M2-e', '6M2-x1'], ['6M2-f', '6M2-x2'],
   ['6S1-a', '6S1-x1'], ['6M3-a', '6M3-x2', '6M3-x4'], ['6M3-b', '6M3-x1'],
   ['2F1-c', '2F1-x2', '2S1-y3'], ['2S1-x2', '2S1-y2'], ['3F1-d', '3F1-y3'], ['5F1-x1', '5F1-y2', '5F1-a', '5F1-d', '5F1-e', '5F1-x4'],
   ['5S2-e', '5S2-x2'], ['6M1-f', '6M1-x3'],
-  ['1L1-b', '1L1-e', '1L1-x1'], ['1L2-c', '1L2-x2'], ['1S2-b', '1S2-x2'], ['1S2-a', '1S2-x1'], ['1F1-c', '1F1-x2'], ['1F1-d', '1F1-x3'],
-  ['2F2-c', '2F2-y3'], ['3S2-a', '3S2-e', '3S2-x1', '3S2-y1', '4V1-z5'], ['3F1-x3', '3F1-y2'], ['3S1-c', '3S1-x2'], ['3L1-a', '3L1-x1', '1S2-g2'],
+  ['1L1-b', '1L1-e', '1L1-x1'], ['1L2-c', '1L2-x2', '1L2-x4'], ['1S2-b', '1S2-x2'], ['1S2-a', '1S2-x1'], ['1F1-c', '1F1-x2'], ['1F1-d', '1F1-x3'],
+  ['2F2-c', '2F2-y3', '2F2-x2', '2F2-film-linksaf-hand-n2'], ['1L3-g1', '1L3-g4'], ['4F2-y1', '4F2-z6'], ['4F2-z4', '4F2-x2'], ['3S2-a', '3S2-e', '3S2-x1', '3S2-y1', '4V1-z5'], ['3F1-x3', '3F1-y2'], ['3S1-c', '3S1-x2'], ['3L1-a', '3L1-x1', '1S2-g2'],
   ['1L1-g4', '1L1-d'], ['1S1-y1', '1S1-a'], ['3L1-y3', '3L1-y4'], ['4S2-z4', '4S2-z5'], ['5S3-x2', '5S3-b', '5S3-y1', '5S3-y2'],
-  ['2F2-x2', '2F2-film-linksaf-hand-n2'], ['6S1-c', '6S1-x3'], ['4S1-a', '4S1-x1', '4S1-y1'], ['4F2-a', '4F2-x1', '4F2-z2'],
+  ['6S1-c', '6S1-x3'], ['4S1-a', '4S1-x1', '4S1-y1'], ['4F2-a', '4F2-x1', '4F2-z2'],
   ['5S1-c', '5S1-y5'], ['5S2-a', '5S2-x1'], ['5S4-d', '5S4-y4'], ['6M2-b', '6M2-x3'], ['6S1-b', '6S1-x2', '6M1-z3'], ['6M1-x4', '6S1-y2'],
 ];
 const TWEELING = {}; TWEELINGEN.forEach((g, i) => g.forEach(id => { TWEELING[id] = i; }));
@@ -228,11 +228,27 @@ function kiesRonde(ids, n) {
     if (!tot) break; let r = Math.random() * tot, k = 0; while (r > w[k] && k < pool.length - 1) { r -= w[k]; k++; }
     uit.push(pool[k]); vorige = pool[k];
   }
+  genoegAnders(uit, ids);
   return [].concat(...spreidVormen(uit).map(id => [id].concat(VRAGEN[id].na || [])));
 }
 // zet de gekozen vragen zo neer dat er nooit drie meerkeuzevragen achter elkaar komen en dezelfde vraag niet direct
 // herhaald wordt (afwisselregel, standaardroutine vraagvormen). Zoekt zo dicht mogelijk bij de gekozen volgorde; lukt
 // het niet (te weinig andere vragen), dan zo min mogelijk meerkeuze achter elkaar.
+// Nooit 3x meerkeuze op rij kan alleen als er genoeg andere vragen in de ronde zitten (meerkeuze <= 2 x (anders + 1)).
+// Zo niet, dan ruilt de ronde een paar meerkeuzevragen voor andere vragen uit dezelfde les (keuring 16, 22-12).
+function isMk(id) { return ['mk', 'pl'].includes(VRAGEN[id].t || 'mk'); }
+function genoegAnders(uit, ids) {
+  const reserve = schud(ids.filter(id => !isMk(id) && !uit.includes(id) && !VRAGEN[id].bij && !VRAGEN[id].na));
+  for (let j = uit.length - 1; j >= 0; j--) {
+    const mk = uit.filter(isMk).length, anders = uit.length - mk;
+    if (mk <= 2 * (anders + 1)) break;
+    if (!isMk(uit[j])) continue;
+    const rest = uit.filter((_, i) => i !== j), k = reserve.findIndex(id => !heeftTweeling(id, rest));
+    if (k < 0) break;
+    uit[j] = reserve.splice(k, 1)[0];
+  }
+  return uit;
+}
 function spreidVormen(uit) {
   const mk = id => ['mk', 'pl'].includes(VRAGEN[id].t || 'mk');   // kies het goede plaatje is ook meerkeuze
   const zoek = (maxMk) => { const r = [], over = uit.slice(); let stappen = 0;
@@ -249,12 +265,12 @@ function spreidVormen(uit) {
 }
 // een proefexamen: vragen verdeeld over de leerdoelen van de gekozen niveaus
 function kiesExamen(ex) {
-  if (ex.matrijs) { const uit = []; for (const [ld, n] of Object.entries(ex.matrijs)) { let k = 0; for (const id of schud(LD[ld].items.filter(losseVraag))) if (k < n && !heeftTweeling(id, uit)) { uit.push(id); k++; } } return schud(uit); }
+  if (ex.matrijs) { const uit = []; for (const [ld, n] of Object.entries(ex.matrijs)) { let k = 0; for (const id of schud(LD[ld].items.filter(losseVraag))) if (k < n && !heeftTweeling(id, uit)) { uit.push(id); k++; } } return spreidVormen(schud(uit)); }
   const lds = LEERDOELEN.filter(l => ex.uit.includes(l.n));
   const per = lds.map(l => schud(l.items.filter(losseVraag)));
   const uit = []; let i = 0;
   while (uit.length < ex.aantal && per.some(p => p.length)) { const p = per[i % per.length]; if (p.length) { const id = p.shift(); if (!heeftTweeling(id, uit)) uit.push(id); } i++; }
-  return schud(uit);
+  return spreidVormen(schud(uit));
 }
 
 // ---------- vraagsoorten ----------
@@ -279,7 +295,7 @@ function fouteKeuze(q) {
 // Keuzes die een plaatje zijn: 'bord:<id>' (een verkeersbord) of 'beeld:<nr>' (tekening nr uit q.beelden, vorm "kies het goede plaatje").
 // Plaatjes lezen we nooit voor: herkennen is juist de opdracht.
 const isPlaatje = o => /^(bord|beeld):/.test(String(o));
-function plaatjeSvg(q, o, klein) { o = String(o); if (o.startsWith('bord:')) return bordSvg(o.slice(5), klein ? 44 : undefined); return '<span class="plaatje">' + beeldSvg(q.beelden[+o.slice(6)]) + '</span>'; }
+function plaatjeSvg(q, o, klein) { o = String(o); if (o.startsWith('bord:')) return bordSvg(o.slice(5), klein ? 44 : undefined); const b = q.beelden[+o.slice(6)]; return '<span class="plaatje"' + (b && b.alt ? ' role="img" aria-label="' + esc(b.alt) + '"' : '') + '>' + beeldSvg(b) + '</span>'; }
 function antwTekst(q, keuze) {
   const t = q.t || 'mk', o = k => isPlaatje(q.o[k]) ? plaatjeSvg(q, q.o[k], true) : esc(q.o[k]);
   if (keuze == null) return '<i>geen antwoord</i>';
