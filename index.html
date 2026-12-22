@@ -356,6 +356,14 @@ body.filmopen{overflow:hidden}
 .filmtegel img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#eef1f6}
 .filmtegel small{display:block;color:#2e7d32}
 
+/* vaste navigatie (De vakken, Zo werkt het, Prijzen, Voor scholen), zelfde als de andere vaksites */
+.opmenu{display:flex;gap:2px;flex-wrap:wrap;margin-left:12px}
+.opmenu:empty{display:none}
+.opmenu a{border-radius:999px;padding:8px 14px;font:700 15px var(--kop,inherit);color:#DCE3F5;white-space:nowrap;text-decoration:none}
+.opmenu a:hover,.opmenu a:focus-visible{background:rgba(255,255,255,.1);color:#fff}
+@media (max-width:900px){.topnav .rij1{flex-wrap:wrap}.opmenu{order:3;width:100%;margin-left:-14px}}
+@media (max-width:640px){.opmenu{margin-left:-9px}.opmenu a{padding:6px 8px;font-size:13.5px}}
+
 </style>
 </head>
 <body>
@@ -372,6 +380,7 @@ body.filmopen{overflow:hidden}
  <img class="golven" src="huisstijl/logo/golfpijl.svg" alt="" aria-hidden="true">
  <div class="rij1">
   <button class="wm" id="logo" aria-label="Verkeer op Niveau, naar het begin"><img src="huisstijl/logo/woordmerk-verkeer-licht.svg" alt="Verkeer op Niveau"></button>
+  <nav class="opmenu" id="opmenu" aria-label="Hoofdmenu"></nav>
   <div class="rechts" id="profiel"></div>
  </div>
  <div class="bandhero" id="bandhero"></div>
@@ -379,7 +388,7 @@ body.filmopen{overflow:hidden}
 <div id="app"></div>
 <section class="vakkenlijst" aria-label="Meer vakken van Op Niveau"><h2>Meer vakken van Op Niveau</h2><ul><li><a href="https://rekenenopniveau.nl/">Rekenen op Niveau</a><small>Groep 3 tot en met 6 vwo</small><span>Getallen, verhoudingen, meten en meetkunde, verbanden.</span></li><li><a href="https://taal-op-niveau.nl/">Taal op Niveau</a><small>Groep 3 tot en met 6 vwo</small><span>Lezen, woordenschat, spelling en grammatica, met voorleesknop.</span></li><li><a href="https://topoopniveau.nl/">Topo op Niveau</a><small>Groep 4 tot en met de brugklas</small><span>Nederland, Europa en de wereld op een echte kaart.</span></li><li><a href="https://engelsopniveau.nl/">Engels op Niveau</a><small>Groep 3 tot en met 6 vwo</small><span>Woorden, grammatica, lezen en luisteren, met een Britse voorleesstem.</span></li><li><a href="https://op-niveau.nl/begrijpend-lezen/uitleg/">Begrijpend Lezen op Niveau</a><small>Groep 3 tot en met 6 vwo</small><span>Teksten begrijpen met vaste leesstrategieën, stap voor stap.</span></li><li><a href="https://natuurentechniekopniveau.nl/uitleg/">Natuur &amp; Techniek op Niveau</a><small>Groep 3 tot en met klas 3</small><span>Planten, dieren, het lichaam, techniek en proefjes om zelf te doen.</span></li><li><a href="https://burgerschapopniveau.nl/uitleg/">Burgerschap op Niveau</a><small>Groep 3 tot en met 6 vwo</small><span>Samenleven, democratie, rechten en mediawijsheid.</span></li><li><a href="https://geschiedenisopniveau.nl/uitleg/">Geschiedenis op Niveau</a><small>Groep 5 tot en met klas 3</small><span>De tien tijdvakken en de canon, met tijdlijnen en bronnen.</span></li><li><a href="https://typenopniveau.nl/">Typen op Niveau</a><small>Groep 5 tot volwassen</small><span>Blind typen met tien vingers, tot het typdiploma.</span></li></ul><p><a href="https://op-niveau.nl/scholen.html">Voor scholen</a> · <a href="https://op-niveau.nl/">Alle vakken in één account</a></p></section>
 <footer class="onder"><svg class="draad" aria-hidden="true"><use href="#draad"/></svg><div class="in"><span class="wm"><img src="huisstijl/logo/woordmerk-algemeen-licht.svg" alt="Op Niveau"></span><span>© 2026 Op Niveau · Verkeer op Niveau</span><span style="margin-left:auto">Alle tekeningen: eigen werk · regels: RVV 1990</span><span data-sociaal></span></div></footer>
-<script src="app.2cc61be84d.js"></script>
+<script src="app.91e0397f8a.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

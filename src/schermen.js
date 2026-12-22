@@ -11,7 +11,10 @@ function go(s, a, b) {
   ({ welkom: schWelkom, home: schHome, niveau: schNiveau, les: schLes, spel: schSpel, uitslag: schUitslag, ouder: schOuder, gezinKoppel: schGezinKoppel, schoolLogin: schSchoolLogin, gezinGesloten: schGezinGesloten, instapKlas: schInstapKlas, films: schFilms })[s](a, b);
   try { opnKnop(s); } catch (e) { }
 }
+// vaste navigatie zoals op de andere vaksites, alleen voor bezoekers (niet in de app en niet als een kind oefent)
+const OPEN_MENU = () => '<a href="https://op-niveau.nl/#vakken">De vakken</a><a href="uitleg/">Zo werkt het</a><a href="https://op-niveau.nl/prijzen.html">Prijzen</a><a href="https://op-niveau.nl/scholen.html">Voor scholen</a>';
 function profiel() {
+  const om = $('#opmenu'); if (om) om.innerHTML = !S.naam && !S.gezin && !S.school && !OPN_SCHIL ? OPEN_MENU() : '';
   const p = $('#profiel'); if (!p) return;
   p.innerHTML = S.naam ? '<span class="chip" title="Sterren">' + ster(1) + ' ' + S.sterren + '</span><button class="chip knopje" id="stemknop" aria-pressed="' + S.stem + '" aria-label="Voorlezen aan of uit">' + (S.stem ? '🔊' : '🔇') + '</button><button class="chip knopje" id="ouderknop">Ouders</button>' : '';
   const st = $('#stemknop'); if (st) st.onclick = () => { S.stem = !S.stem; bewaar(); profiel(); };

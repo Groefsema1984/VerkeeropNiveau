@@ -1,4 +1,4 @@
-const BOUW = '2cc61be84d';
+const BOUW = '91e0397f8a';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -2680,6 +2680,33 @@ const GROEP34 = {
 };
 for (const [ld, lijst] of Object.entries(GROEP34)) VARIA[ld] = (VARIA[ld] || []).concat(lijst);
 
+/* ===== Meer beeld in groep 8 en klas 1-2 (grote ronde 22-12, punt "te weinig beeld vergeleken met het examen") · © 2026 Op Niveau =====
+   Een tekening bij vragen die nu alleen tekst hebben. Alleen bij vragen waar de tekening de situatie laat zien
+   en het antwoord niet verklapt. Borden zijn altijd officiële RVV-borden (src/rvv.js). */
+const JIJ = '#C8651A';
+const BIJBEELD = {
+  // groep 8 (niveau 4)
+  '4S3-a': { kruis: { soort: 'gelijk', fietspaden: true, wie: [{ soort: 'vrachtwagen', van: 'z', naar: 'r', kleur: '#2F6FB3' }, { soort: 'fiets', van: 'z', naar: 'rd', jij: true, kleur: JIJ }] } },
+  '4S3-f': { kruis: { soort: 'gelijk', lichten: { z: 'rood', n: 'rood', w: 'groen', o: 'groen' }, wie: [{ soort: 'vrachtwagen', van: 'z', naar: 'r', kleur: '#2F6FB3' }] } },
+  '4S3-y3': { kruis: { soort: 'gelijk', fietspaden: true, wie: [{ soort: 'vrachtwagen', van: 'z', naar: 'r', kleur: '#127F76' }] } },
+  '4S3-c': { weg: { bushalte: 200, wie: [{ soort: 'fiets', x: 50, baan: 'rechts', jij: true, kleur: JIJ }, { soort: 'bus', x: 205, baan: 'rechts', kleur: '#2F6FB3' }, { soort: 'voetganger', x: 262, baan: 'stoep', richting: 'n' }] } },
+  '4S3-d': { weg: { bushalte: 200, bebouwd: true, wie: [{ soort: 'fiets', x: 90, baan: 'rechts', jij: true, kleur: JIJ }, { soort: 'bus', x: 205, baan: 'rechts', kleur: '#2F6FB3' }] } },
+  '4S2-y3': { weg: { bushalte: 160, wie: [{ soort: 'voetganger', x: 105, baan: 'stoep', richting: 'n', jij: true, kleur: JIJ }, { soort: 'bus', x: 165, baan: 'rechts', kleur: '#2F6FB3' }, { soort: 'auto', x: 330, baan: 'links', richting: 'w', kleur: '#6544B8' }] } },
+  '4S2-d': { weg: { bushalte: 200, wie: [{ soort: 'voetganger', x: 150, baan: 'stoep-boven', richting: 'o', jij: true, kleur: JIJ }, { soort: 'bus', x: 205, baan: 'rechts', kleur: '#2F6FB3' }] } },
+  '4V1-z1': { bord: 'voorrang-geven' },
+  '4V1-x1': { bord: 'voorrangsweg' },
+  '4V1-z2': { kruis: { soort: 'gelijk', wie: [{ soort: 'fiets', van: 'z', naar: 'rd', jij: true, kleur: JIJ }] } },
+  '4V1-z4': { agent: { houding: 'armen-uit', zicht: 'voor' } },
+  '4F1-y1': { kruis: { soort: 'rotonde', fietspaden: true, wie: [{ soort: 'fiets', van: 'z', naar: 'rd', jij: true, kleur: JIJ }] } },
+  '4F1-d': { kruis: { soort: 'gelijk', wie: [{ soort: 'auto', van: 'n', naar: 'rd', kleur: '#2F6FB3' }, { soort: 'auto', van: 'o', naar: 'l', kleur: '#6544B8' }, { soort: 'auto', van: 'w', naar: 'rd', kleur: '#127F76' }, { soort: 'fiets', van: 'z', naar: 'rd', jij: true, kleur: JIJ }] } },
+  // klas 1 en 2 (niveau 5)
+  '5B1-a': { bord: 'bebouwde-kom' },
+  '5B1-x1': { bord: 'bebouwde-kom' },
+  '5B1-d': { bord: 'einde-bebouwde-kom' },
+  '5B1-x2': { bord: 'einde-bebouwde-kom' },
+  '5B1-e': { bord: 'einde-erf' },
+};
+
 /* ===== Motor: vragen opbouwen, voortgang, beheersing en slim herhalen ===== */
 // ---------- alle vragen klaarzetten ----------
 const VRAGEN = {}; // id -> vraag
@@ -2812,7 +2839,7 @@ function bouwVragen() {
     lijst.push(...filmVragen(ld));
     lijst.push(...bordVragen(ld));
     if (ld.voorrang) lijst.push(...maakVoorrangVragen(Object.assign({ zaad: hashTekst(ld.id), ld: ld.id, prefix: ld.id + '-v' }, ld.voorrang)));
-    for (const q of lijst) { if (VRAGEN[q.id]) throw new Error('dubbele vraag ' + q.id); if (q.t === 'mm') q.v = mmVraag(q); const h = houdbaarVan(q.id, ld.id); if (h) q.houdbaar = h.datum; VRAGEN[q.id] = q; ld.items.push(q.id); }
+    for (const q of lijst) { if (VRAGEN[q.id]) throw new Error('dubbele vraag ' + q.id); if (q.t === 'mm') q.v = mmVraag(q); const h = houdbaarVan(q.id, ld.id); if (h) q.houdbaar = h.datum; if (!q.beeld && typeof BIJBEELD !== 'undefined' && BIJBEELD[q.id]) q.beeld = BIJBEELD[q.id]; VRAGEN[q.id] = q; ld.items.push(q.id); }
   }
 }
 bouwVragen();
@@ -3060,7 +3087,10 @@ function go(s, a, b) {
   ({ welkom: schWelkom, home: schHome, niveau: schNiveau, les: schLes, spel: schSpel, uitslag: schUitslag, ouder: schOuder, gezinKoppel: schGezinKoppel, schoolLogin: schSchoolLogin, gezinGesloten: schGezinGesloten, instapKlas: schInstapKlas, films: schFilms })[s](a, b);
   try { opnKnop(s); } catch (e) { }
 }
+// vaste navigatie zoals op de andere vaksites, alleen voor bezoekers (niet in de app en niet als een kind oefent)
+const OPEN_MENU = () => '<a href="https://op-niveau.nl/#vakken">De vakken</a><a href="uitleg/">Zo werkt het</a><a href="https://op-niveau.nl/prijzen.html">Prijzen</a><a href="https://op-niveau.nl/scholen.html">Voor scholen</a>';
 function profiel() {
+  const om = $('#opmenu'); if (om) om.innerHTML = !S.naam && !S.gezin && !S.school && !OPN_SCHIL ? OPEN_MENU() : '';
   const p = $('#profiel'); if (!p) return;
   p.innerHTML = S.naam ? '<span class="chip" title="Sterren">' + ster(1) + ' ' + S.sterren + '</span><button class="chip knopje" id="stemknop" aria-pressed="' + S.stem + '" aria-label="Voorlezen aan of uit">' + (S.stem ? '🔊' : '🔇') + '</button><button class="chip knopje" id="ouderknop">Ouders</button>' : '';
   const st = $('#stemknop'); if (st) st.onclick = () => { S.stem = !S.stem; bewaar(); profiel(); };
