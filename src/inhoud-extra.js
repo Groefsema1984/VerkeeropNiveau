@@ -4,7 +4,7 @@
 const EXTRA = {
   // ---------- niveau 1: groep 3 en 4 ----------
   '1L1': [
-    { k: 'y1', t: 'wn', v: 'De stoep is veiliger dan de straat.', a: true, u: 'De stoep ligt hoger en is voor voetgangers. Auto\'s rijden daar niet.' },
+    { k: 'y1', t: 'pl', v: 'Er is een stoep. Waar loop je?', beelden: [{ weg: { kader: [80, 14, 260, 143], wie: [{ soort: 'voetganger', x: 200, baan: 'stoep-boven', richting: 'o', jij: true }, { soort: 'auto', x: 125, baan: 'rechts' }] } }, { weg: { kader: [80, 14, 260, 143], wie: [{ soort: 'voetganger', x: 200, baan: 'links', dy: -12, richting: 'o', jij: true }, { soort: 'auto', x: 300, baan: 'links', richting: 'w' }] } }], a: 0, u: 'De stoep is voor voetgangers. Daar ben je veilig.' },
     { k: 'y2', t: 'in', v: 'Je loopt op de stoep. Voor wie is de stoep?', sub: 'Typ één woord.', a: ['voetgangers', 'voetganger', 'lopers', 'mensen die lopen'], getal: false, u: 'De stoep is voor voetgangers: mensen die lopen.' },
     { k: 'y3', t: 'mk', v: 'Een auto komt uit een uitrit. Hij rijdt over de stoep. Wat doe je?', o: ['Wachten tot hij weg is', 'Snel langs de voorkant lopen', 'Zwaaien en doorlopen'], a: 0, u: 'Een bestuurder in een uitrit ziet je slecht. Wacht even.' },
   ],
@@ -27,7 +27,7 @@ const EXTRA = {
     { k: 'y4', t: 'mk', v: 'Je bent klein en staat achter een busje. Kan de bestuurder je zien?', o: ['Nee, het busje staat ervoor', 'Ja, bestuurders zitten hoog', 'Ja, als je stilstaat'], a: 0, u: 'Achter een busje of auto ben je onzichtbaar. Ga staan waar je ver kunt kijken.' },
   ],
   '1S2': [
-    { k: 'y1', t: 'wn', v: 'Je stapt uit aan de stoepkant.', a: true, u: 'Aan de stoepkant stap je veilig uit. Aan de andere kant rijdt het verkeer.' },
+    { k: 'y1', t: 'pl', v: 'Je stapt uit de auto. Welk plaatje is goed?', beelden: [{ weg: { kader: [60, 30, 280, 160], parkeren: true, wie: [{ soort: 'auto', x: 200, baan: 'parkeer', kleur: '#6544B8', deur: 'stoep' }, { soort: 'fiets', x: 80, baan: 'rechts', dy: 12 }] } }, { weg: { kader: [60, 30, 280, 160], parkeren: true, wie: [{ soort: 'auto', x: 200, baan: 'parkeer', kleur: '#6544B8', deur: true }, { soort: 'fiets', x: 80, baan: 'rechts', dy: 12 }] } }], a: 0, u: 'Aan de stoepkant stap je veilig uit. Aan de andere kant rijdt het verkeer.' },
     { k: 'y2', t: 'mk', v: 'Hoe zit de gordel goed?', o: ['Over je schouder en heup', 'Onder je arm en over je buik', 'Over je nek en je buik'], a: 0, u: 'De gordel loopt over je schouder. Onderaan zit hij laag op je heup. Niet langs je nek.' },
     { k: 'y3', t: 'wn', v: 'Sta je in de bus? Houd je dan vast.', a: true, u: 'Een bus kan hard remmen of draaien. Houd je dus goed vast.' },
     { k: 'y4', t: 'mm', v: 'Wat doe je in de auto? Kies alles wat klopt.', o: ['Je gordel om', 'Rustig blijven zitten', 'Niet aan de bestuurder trekken', 'Je hoofd uit het raam'], a: [0, 1, 2], u: 'Doe je gordel om en zit rustig. De bestuurder moet goed kunnen opletten.' },
@@ -44,7 +44,7 @@ const EXTRA = {
     { k: 'y3', t: 'mk', v: 'Wanneer steek je je hand uit?', o: ['Op tijd, voor de bocht', 'Pas in de bocht zelf', 'Als je al bent afgeslagen'], a: 0, u: 'Steek je hand op tijd uit. Dan weet iedereen wat je gaat doen voordat je het doet.' },
   ],
   '2S1': [
-    { k: 'y1', t: 'wn', v: 'In een groep let je alleen op de fietser voor je.', a: false, u: 'Je let op de fietser voor je. Je let ook op het verkeer om je heen.' },
+    { k: 'y1', t: 'mk', v: 'Je fietst in een groep. Op wie let je?', o: ['Op het verkeer om je heen', 'Alleen op de fietser voor je', 'Alleen op de juf of meester'], a: 0, u: 'In een groep let je zelf ook op. Kijk naar al het verkeer om je heen.' },
     { k: 'y2', t: 'mm', v: 'Wat doe je als je met de klas fietst? Kies alles wat klopt.', o: ['Hooguit twee naast elkaar', 'Afstand houden', 'Luisteren naar de begeleider', 'Inhalen in de bocht'], a: [0, 1, 2], u: 'Twee naast elkaar, afstand houden en luisteren. Inhalen in een bocht is gevaarlijk.' },
     { k: 'y3', t: 'in', v: 'Met hoeveel mensen mag je in een groep hoogstens naast elkaar fietsen?', a: ['2', 'twee'], u: 'Ook in een groep: hooguit twee naast elkaar.' },
     { k: 'y4', t: 'volg', v: 'De groep steekt een drukke weg over. Zet in de goede volgorde.', o: ['Iedereen stopt aan de kant', 'De begeleider kijkt of het veilig is', 'De groep steekt samen over'], u: 'Eerst stoppen, dan kijkt de begeleider. Pas als het veilig is, steekt de hele groep over.' },
@@ -60,7 +60,7 @@ const EXTRA = {
     { k: 'y5', t: 'mm', v: 'Wie mag jou in het verkeer aanwijzingen geven? Kies alles wat klopt.', o: ['Een politieagent', 'Een verkeersregelaar', 'Een klaar-over bij school', 'Een voorbijganger'], a: [0, 1, 2], u: 'Agenten, verkeersregelaars en klaar-overs mogen het verkeer regelen. Een voorbijganger niet.' },
   ],
   '3F1': [
-    { k: 'y1', t: 'wn', v: 'Je haalt een fietser links in.', a: true, u: 'Inhalen doe je links. Kijk eerst achterom en laat het met je bel horen als het nodig is.' },
+    { k: 'y1', t: 'in', v: 'Aan welke kant haal je een fietser in?', sub: 'Typ links of rechts.', a: ['links'], getal: false, u: 'Inhalen doe je links. Kijk eerst achterom.' },
     { k: 'y2', t: 'volg', v: 'Je wilt een fietser inhalen. Zet in de goede volgorde.', o: ['Achterom kijken', 'Links langs de fietser gaan', 'Weer rechts gaan fietsen'], u: 'Eerst kijk je achterom. Dan haal je links in. Daarna ga je weer netjes rechts fietsen.' },
     { k: 'y3', t: 'mk', v: 'Je keert midden op de weg. Wie gaat voor?', o: ['Al het andere verkeer', 'Jij, want je was er eerst', 'Alleen verkeer van rechts'], a: 0, u: 'Keren is een bijzondere beweging. Dan laat je al het andere verkeer voorgaan.' },
   ],
@@ -79,7 +79,7 @@ const EXTRA = {
     { k: 'y4', t: 'in', v: 'Je bent laat vertrokken en hebt haast. Typ het woord dat ontbreekt.', sub: 'Met haast neem je sneller r…', a: ['risico\'s', 'risicos', 'risico'], getal: false, u: 'Met haast neem je sneller risico\'s. Ga dus op tijd weg.' },
   ],
   '4F2': [
-    { k: 'y1', t: 'wn', v: 'Bij mist doe je je fietslampen aan, ook overdag.', a: true, u: 'Bij slecht zicht, zoals mist, moeten je lampen aan. Ook als het licht is.' },
+    { k: 'y1', t: 'mk', v: 'Het is mistig, maar het is overdag. Wat doe je met je fietslampen?', o: ['Je zet ze aan', 'Je laat ze uit', 'Je laat ze knipperen'], a: 0, u: 'Bij slecht zicht, zoals mist, moeten je lampen aan. Ook als het licht is.' },
     { k: 'y2', t: 'mm', v: 'Wat helpt als het glad is? Kies alles wat klopt.', o: ['Rustiger fietsen', 'Eerder remmen', 'Niet scherp sturen', 'Hard remmen met je voorrem'], a: [0, 1, 2], u: 'Rustig fietsen, vroeg remmen en zacht sturen. Hard remmen met je voorrem laat je onderuitgaan.' },
     { k: 'y3', t: 'in', v: 'Welke kleur heeft de lamp voor op je fiets?', sub: 'Typ wit of geel.', a: ['wit', 'geel', 'wit of geel'], getal: false, u: 'Voor: wit of geel. Achter: rood.' },
     { k: 'y4', t: 'mk', v: 'Het is donker en je lamp is kapot. Wat is verstandig?', o: ['Lopen met je fiets aan de hand', 'Fietsen, met reflectoren gaat het wel', 'Extra hard fietsen, dan ben je er snel'], a: 0, u: 'Zonder licht ben je in het donker slecht te zien. Loop met je fiets of regel een lampje.' },
@@ -124,7 +124,7 @@ const EXTRA = {
     { k: 'y4', t: 'wn', v: 'Drugs en sommige medicijnen kunnen je rijgedrag ook slechter maken.', a: true, u: 'Niet alleen alcohol. Ook drugs en sommige medicijnen maken je trager of suf.' },
   ],
   '5S3': [
-    { k: 'y1', t: 'wn', v: 'Na een klein ongeluk zonder gewonden en zonder gevaar bel je 112.', a: false, u: 'Niet waar. 112 is alleen voor spoed: gewonden, brand of gevaar. Zonder spoed bel je de politie op 0900-8844.' },
+    { k: 'y1', t: 'mk', v: 'Een klein ongeluk: geen gewonden en geen gevaar. Wie bel je?', o: ['De politie op 0900-8844', 'Het alarmnummer 112', 'Niemand, je rijdt door'], a: 0, u: '112 is alleen voor spoed. Zonder gewonden en zonder gevaar bel je de politie op 0900-8844.' },
     { k: 'y2', t: 'mm', v: 'Wat vertel je als je 112 belt? Kies alles wat klopt.', o: ['Waar het ongeluk is', 'Wat er is gebeurd', 'Hoeveel gewonden er zijn', 'Hoe laat je thuis moet zijn'], a: [0, 1, 2], u: 'Zeg waar je bent, wat er is gebeurd en hoeveel mensen gewond zijn. Volg dan de vragen.' },
     { k: 'y3', t: 'wn', v: 'Een gewonde verplaats je alleen als het daar gevaarlijk is.', a: true, u: 'Verplaats een gewonde niet, tenzij hij daar gevaar loopt. Bijvoorbeeld midden op een drukke weg.' },
     { k: 'y4', t: 'mk', v: 'Iemand is gevallen en heeft pijn aan zijn been. Wat doe je eerst?', o: ['Kijken of het veilig is', 'Hem meteen laten opstaan', 'Snel verder fietsen'], a: 0, u: 'Eerst je eigen veiligheid en die van de gewonde. Daarna help je of bel je hulp.' },
@@ -138,7 +138,7 @@ const EXTRA = {
   ],
   // ---------- niveau 6: brommer en scooter ----------
   '6M1': [
-    { k: 'y1', t: 'wn', v: 'Een snorfiets heeft een blauw kenteken.', a: true, u: 'Snorfiets: blauw kenteken, hooguit 25 km per uur. Bromfiets: geel kenteken, hooguit 45 km per uur.' },
+    { k: 'y1', t: 'in', v: 'Welke kleur heeft het kenteken van een snorfiets?', a: ['blauw'], getal: false, u: 'Snorfiets: blauw kenteken, hooguit 25 km per uur. Bromfiets: geel kenteken, hooguit 45 km per uur.' },
   ],
   '6M3': [
     { k: 'y1', t: 'mm', v: 'Waar zie je gevaar aankomen? Kies alles wat klopt.', o: ['Een bal rolt de straat op', 'Een kind loopt tussen auto\'s', 'Een bus zet zijn knipperlicht aan', 'Een lege, rechte weg'], a: [0, 1, 2], u: 'Een bal, een kind tussen auto\'s en een bus die wil wegrijden: daar kan zo iets gebeuren.' },

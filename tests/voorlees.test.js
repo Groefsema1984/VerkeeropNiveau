@@ -9,11 +9,11 @@ let n = 0, max = 0; const fout = [];
 for (const q of Object.values(A.VRAGEN)) {
   if (q.t === 'film') continue;   // filmpjes hebben eigen opgenomen stem
   const t = q.t || 'mk';
-  const tekst = (q.v + ' ' + (q.sub || '') + ' ' + (SOORT[t] || '') + ' ' + (t === 'in' || t === 'klik' ? '' : (q.o || []).map(o => o.startsWith('bord:') ? '' : o).join('. '))).replace(/\s+/g, ' ').trim();
+  const tekst = (q.v + ' ' + (q.sub || '') + ' ' + (SOORT[t] || '') + ' ' + (t === 'in' || t === 'klik' ? '' : (q.o || []).map(o => /^(bord|beeld):/.test(o) ? '' : o).join('. '))).replace(/\s+/g, ' ').trim();
   n++; max = Math.max(max, tekst.length);
   if (!tekst) fout.push(q.id + ': lege tekst');
   if (EMOJI.test(tekst)) fout.push(q.id + ': emoji wordt voorgelezen');
-  if (/bord:/.test(tekst)) fout.push(q.id + ': bordcode wordt voorgelezen');
+  if (/bord:|beeld:/.test(tekst)) fout.push(q.id + ': bordcode wordt voorgelezen');
   if (tekst.length > 300) fout.push(q.id + ': ' + tekst.length + ' tekens (max 300)');
   if (/[a-z][.?!][A-Z]/.test(tekst)) fout.push(q.id + ': woorden aan elkaar: ' + tekst.match(/\S*[a-z][.?!][A-Z]\S*/)[0]);
 }

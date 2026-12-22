@@ -214,6 +214,14 @@ th{color:var(--zacht);font-weight:600}
 .opties.borden{flex-direction:row;flex-wrap:wrap}
 .opties.borden .optie{flex:1 1 120px;justify-content:center;flex-direction:column;padding:12px}
 .opties.borden .optie svg{width:96px;height:96px}
+/* kies het goede plaatje: tekeningen als keuzes */
+.opties.plaatjes{flex-direction:row;flex-wrap:wrap}
+.opties.plaatjes .optie{flex:1 1 220px;justify-content:center;padding:8px}
+.opties.plaatjes .optie>span{width:100%}
+.plaatje{display:block;width:100%;max-width:300px;margin:0 auto}
+.plaatje .beeld{margin:0}
+.plaatje svg{width:100%;height:auto;display:block;border-radius:8px}
+.overzicht .plaatje,.uitleg .plaatje{max-width:160px;display:inline-block;vertical-align:middle}
 .uitleg{border-radius:10px;padding:14px 16px;border:2px solid var(--lijn);background:#fff;font-size:17px}
 .uitleg.goed{border-color:var(--goed);background:#e3f4ea}
 .uitleg.fout{border-color:var(--fout);background:#fbe6e2}
