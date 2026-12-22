@@ -4,7 +4,7 @@ const V = Object.values(A.VRAGEN); const soort = {};
 for (const q of V) {
   assert.ok(q.v && q.v.length > 5, q.id + ': geen vraag');
   const t = q.t || 'mk'; soort[t] = (soort[t] || 0) + 1;
-  assert.ok(['mk', 'wn', 'mm', 'in', 'volg', 'klik', 'film'].includes(t), q.id + ': onbekende soort ' + t);
+  assert.ok(['mk', 'pl', 'wn', 'mm', 'in', 'volg', 'klik', 'film'].includes(t), q.id + ': onbekende soort ' + t);
   assert.ok(q.u && q.u.length > 15, q.id + ': geen uitleg');
   if (t === 'in') {
     assert.ok(Array.isArray(q.a) && q.a.length && q.a.every(x => typeof x === 'string' && A.normInvul(x)), q.id + ': invulantwoord');
@@ -37,9 +37,9 @@ for (const N of A.NIVEAUS) { const ss = new Set(A.idsVanNiveau(N.nr).map(id => A
 // afwisselregel: in een oefenronde nooit drie meerkeuzevragen achter elkaar als er genoeg andere vragen in de ronde zitten
 let rondes = 0;
 for (const ld of A.LEERDOELEN) { if (!ld.items.some(id => (A.VRAGEN[id].t || 'mk') !== 'mk')) continue;
-  for (let k = 0; k < 30; k++) { const ids = A.kiesRonde(ld.items, 10), r = ids.map(id => A.VRAGEN[id].t || 'mk').join(','); rondes++;
+  for (let k = 0; k < 30; k++) { const ids = A.kiesRonde(ld.items, 10), r = ids.map(id => A.VRAGEN[id].t === 'pl' ? 'mk' : A.VRAGEN[id].t || 'mk').join(',');   // plaatje kiezen telt als meerkeuze rondes++;
     assert.ok(ids.every((id, i) => !i || id !== ids[i - 1]), ld.id + ': dezelfde vraag twee keer direct na elkaar');
-    const nMk = r.split(',').filter(t => t === 'mk').length, nAnder = ids.filter(id => (A.VRAGEN[id].t || 'mk') !== 'mk' && !A.VRAGEN[id].bij).length; // een filmpje met zijn 3 vragen telt als één blok
+    const nMk = r.split(',').filter(t => t === 'mk').length, nAnder = ids.filter(id => !['mk', 'pl'].includes(A.VRAGEN[id].t || 'mk') && !A.VRAGEN[id].bij).length; // een filmpje met zijn 3 vragen telt als één blok
     if (nMk <= 2 * (nAnder + 1)) assert.ok(!/(^|,)mk,mk,mk(,|$)/.test(r), ld.id + ': drie meerkeuzevragen achter elkaar of dubbel (' + r + ')'); } }
 for (const b in A.BORDEN) assert.ok(!/undefined|NaN/.test(A.BORDEN[b][2]), 'bord ' + b);
 console.log('inhoud: ' + V.length + ' vragen, ' + A.LEERDOELEN.length + ' lessen, ' + Object.keys(A.BORDEN).length + ' borden in orde; soorten ' + JSON.stringify(soort));
@@ -117,7 +117,7 @@ console.log('kerndoelen: ' + A.LEERDOELEN.length + ' leerdoelen gekoppeld');
 
 // afwisseling: hooguit 45% van de losse vragen is meerkeuze (kwaliteitsslag 12-12)
 {
-  const q = Object.values(A.VRAGEN).filter(q => !q.bij && q.t !== 'film'), mk = q.filter(q => (q.t || 'mk') === 'mk').length;
+  const q = Object.values(A.VRAGEN).filter(q => !q.bij && q.t !== 'film'), mk = q.filter(q => ['mk', 'pl'].includes(q.t || 'mk')).length;   // kies het goede plaatje telt ook als meerkeuze
   assert.ok(mk / q.length <= 0.45, 'meerkeuze ' + mk + ' van ' + q.length);
   console.log('meerkeuze: ' + mk + ' van ' + q.length + ' (' + Math.round(100 * mk / q.length) + '%, max 45%)'); }
 
@@ -154,3 +154,17 @@ console.log('kerndoelen: ' + A.LEERDOELEN.length + ' leerdoelen gekoppeld');
       if (antw.some(x => new RegExp('(^|[^a-z0-9,])' + esc(x) + '($|[^a-z0-9,])').test(tekst))) verklap.push(q.id + ' ' + r.id); } }
   assert.deepStrictEqual(verklap, [], 'verklappers niet in TWEELINGEN (src/motor.js): ' + verklap.join(', '));
   console.log('tweelingvragen: ' + A.TWEELINGEN.length + ' groepen, nooit samen in toets of examen'); }
+// afwisseling: nooit 3x meerkeuze op rij in een oefenronde, toets of proefexamen (keuring 16, 22-12: bordlessen)
+{ const mk = id => ['mk', 'pl'].includes(A.VRAGEN[id].t || 'mk');
+  const rij = l => { let m = 0, c = 0; for (const id of l) { if (A.VRAGEN[id].bij) continue; c = mk(id) ? c + 1 : 0; m = Math.max(m, c); } return m; };
+  const fout = [];
+  for (const ld of A.LEERDOELEN) for (let i = 0; i < 15; i++) if (rij(A.kiesRonde(ld.items, 10)) >= 3) fout.push(ld.id);
+  for (const ld of A.LEERDOELEN) for (let i = 0; i < 30; i++) if (rij(A.kiesToets(ld)) >= 3) fout.push('toets ' + ld.id);
+  for (const k of Object.keys(A.EXAMENS)) for (let i = 0; i < 50; i++) if (rij(A.kiesExamen(A.EXAMENS[k])) >= 3) fout.push(k);
+  assert.deepStrictEqual(fout, [], '3x meerkeuze op rij in rondes, toetsen of examens: ' + fout.join(', '));
+  console.log('afwisseling: ' + (A.LEERDOELEN.length * 45 + 100) + ' rondes, toetsen en examens zonder 3x meerkeuze op rij'); }
+// tekeningen: elke richting op een kruispunt is linksaf, rechtdoor of rechtsaf (keuring 22-12)
+{ const fout = []; const kijk = (id, b) => { if (b && b.kruis) (b.kruis.wie || []).forEach(w => { if (w.naar != null && !['l', 'rd', 'r'].includes(w.naar)) fout.push(id + ' ' + w.naar); }); };
+  for (const q of V) { kijk(q.id, q.beeld); (q.beelden || []).forEach(b => kijk(q.id, b)); }
+  assert.deepStrictEqual(fout, [], 'onbekende richting op een kruispunt: ' + fout.join(', '));
+  console.log('tekeningen: alle kruispuntrichtingen bekend'); }

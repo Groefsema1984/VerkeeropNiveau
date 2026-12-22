@@ -36,5 +36,6 @@ for (const q of Object.values(A.VRAGEN)) if (q.beeld && q.beeld.kruis && q.id.in
   assert.ok(q.u && q.u.length > 20, q.id + ': geen uitleg');
 }
 assert.ok(gecheckt >= 100, 'te weinig kruispuntvragen: ' + gecheckt);
-assert.ok(soorten.mk >= 20 && soorten.klik >= 20 && soorten.volg >= 8, 'te weinig afwisseling: ' + JSON.stringify(soorten));
+assert.ok(soorten.mk >= 10 && soorten.klik >= 20 && soorten.volg >= 8,   // grote ronde 22-12: bij de rotonde vaker tikken dan kiezen
+  'te weinig afwisseling: ' + JSON.stringify(soorten));
 console.log('voorrang: ' + n + ' situaties goed, ' + gecheckt + ' kruispuntvragen nagerekend ' + JSON.stringify(soorten));

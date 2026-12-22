@@ -15,7 +15,7 @@ for (const q of Object.values(A.VRAGEN)) {
   const t = q.t || 'mk', niv = nivVan(q.ld);
   voeg([q.v, q.sub || '', A.soortZin(q, t)].filter(Boolean).map(A.zinEind).join(' '), niv);
   // keuzes worden met ". " aan elkaar voorgelezen; de laatste keuze heeft geen punt. De app schudt, dus beide vormen.
-  if (t !== 'in' && t !== 'klik') for (const o of q.o || []) if (!String(o).startsWith('bord:')) { voeg(o, niv); voeg(o + '.', niv); }
+  if (t !== 'in' && t !== 'klik') for (const o of q.o || []) if (!/^(bord|beeld):/.test(String(o))) { voeg(o, niv); voeg(o + '.', niv); }
   if (q.u) voeg(q.u, niv);   // dyslexiemodus leest ook de uitleg voor
 }
 for (const ld of A.LEERDOELEN) voeg((ld.les || []).join(' '), ld.n);
