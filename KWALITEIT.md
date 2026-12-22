@@ -70,6 +70,10 @@ Voeg een term aan deze lijst toe als je hem in een nieuwe app gaat gebruiken.
 
 Nieuw werk (vragen, uitleg, lessen, filmpjes) voldoet aan de normen in `/mnt/project-files/onderwijskwaliteit/KWALITEITSNORMEN-NIEUW.md` (volledige standaard: https://claude.ai/artifact/VFbXAe7w18rXYb81kNCZzm). Het gaat pas live na een groene keuring door thread 16 (Onderwijskwaliteit). Elke maandag om 05:05 meet de kwaliteitsmonitor alle vakken. In Verkeer bewaakt CI: taalcheck, leesnorm (`tools/leesnorm.js`), verboden woorden (`tools/verbodencheck.js`), tweelingen en verklappers (`tests/inhoud.test.js`) en uitspraak voor de stem (`tools/stem-zinnen.js --check`).
 
+## 8. Houdbaarheidsdatum (norm A.2, vanaf 22-12-2026)
+
+Gaat een vraag over een regel die kan veranderen (e-bike, fatbike, e-step, helmplicht), zet dan een datum in `HOUDBAAR` in `src/motor.js`. `node tools/houdbaar.js` draait in `npm test` en faalt zodra de datum voorbij is of als een vraag over e-bike of fatbike geen datum heeft. Leer een wetsvoorstel nooit al als regel.
+
 ## Besluiten
 
 - 3-12-2026: deze werkwijze is de standaard voor alle Op Niveau-apps (besluit van Sander).

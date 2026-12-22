@@ -1,4 +1,4 @@
-const BOUW = 'b82edf1988';
+const BOUW = '182def7c62';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -2363,6 +2363,15 @@ const EXTRA = {
     { k: 'y4', t: 'mk', v: 'Je veroorzaakt met je brommer schade aan een auto. Wie betaalt?', o: ['Jouw verzekering', 'De eigenaar van de auto', 'Niemand, het was een ongeluk'], a: 0, u: 'Je WA-verzekering betaalt de schade die jij bij een ander veroorzaakt.' },
   ],
 };
+// Grote ronde 22-12: gaten in de inhoud. Fietsstraat (geen eigen bord in het RVV, dus de gewone regels) en e-step
+// (bron: rijksoverheid.nl, elektrische step, gewijzigd 27-10-2026). De e-step valt onder de houdbaarheid van 5F1.
+EXTRA['2F1'] = (EXTRA['2F1'] || []).concat([
+  { k: 'fs1', t: 'mm', v: 'Wat geldt in een fietsstraat? Kies er twee.', o: ['Auto\'s mogen er ook rijden', 'De gewone verkeersregels gelden', 'Auto\'s zijn er verboden', 'Fietsers hebben altijd voorrang'], a: [0, 1], u: 'Een fietsstraat is ingericht voor fietsers. Auto\'s mogen er ook rijden. Voor de wet gelden de gewone regels.' },
+]);
+EXTRA['5F1'] = (EXTRA['5F1'] || []).concat([
+  { k: 'es1', t: 'mm', v: 'Je wilt op een elektrische step zonder trappen de weg op. Wat moet? Kies er twee.', o: ['Hij is goedgekeurd en heeft een kenteken', 'Je hebt een WA-verzekering', 'Je hebt rijbewijs B', 'Je rijdt op de stoep'], a: [0, 1], u: 'Alleen een goedgekeurde e-step met kenteken mag de weg op. Een WA-verzekering is verplicht. Op de stoep mag je niet rijden.' },
+  { k: 'es2', t: 'mk', v: 'Je e-step uit de winkel is niet goedgekeurd. Waar mag je ermee rijden?', o: ['Op privéterrein', 'Op het fietspad', 'Op de rijbaan'], a: 0, u: 'Een e-step die niet is goedgekeurd, mag alleen op privéterrein. Niet op de openbare weg. Je kunt een boete krijgen en de step kan in beslag worden genomen.' },
+]);
 for (const [ld, lijst] of Object.entries(EXTRA)) VARIA[ld] = (VARIA[ld] || []).concat(lijst);
 
 /* ===== Zie jij het gevaar? Gevaarherkenning (kwaliteitsslag stap 1, 12-12-2026) =====
@@ -2782,6 +2791,16 @@ function filmVragen(ld) {
   }
   return uit;
 }
+// Houdbaarheidsdatum (norm A.2, grote ronde 22-12): regels die gaan veranderen. Op de datum meldt de controle (npm test en de
+// weekmonitor) de vragen terug, zodat iemand ze nakijkt vóór de nieuwe regel ingaat. We leren een voorstel nooit al als regel.
+// Sleutel: een leerdoel (alle vragen en de les) of één vraag-id.
+const HOUDBAAR = {
+  '5F1': { datum: '2027-06-01', reden: 'Helmplicht tot 18 jaar op e-bike, fatbike en e-step (wetsvoorstel, doel 1-9-2027) en een eigen categorie fatbike met misschien een minimumleeftijd.', bron: 'https://www.rijksoverheid.nl/actueel/nieuws/2026/11/13/helmplicht-voor-jongeren-op-fatbikes-en-andere-e-bikes-gaat-naar-tweede-kamer' },
+  '5F1-g1': { datum: '2027-06-01', reden: 'Fatbike en e-bike in de tekening en uitleg (zie 5F1).' },
+  '5F1-g3': { datum: '2027-06-01', reden: 'Fatbike op de stoep (zie 5F1).' },
+  '6M1-e': { datum: '2027-06-01', reden: 'Noemt de speedpedelec (zie 5F1).' },
+};
+function houdbaarVan(id, ld) { return HOUDBAAR[id] || HOUDBAAR[ld] || null; }
 const losseVraag = id => !VRAGEN[id].bij && VRAGEN[id].t !== 'film'; // voor toetsen en examens
 function bouwVragen() {
   for (const ld of LEERDOELEN) {
@@ -2793,7 +2812,7 @@ function bouwVragen() {
     lijst.push(...filmVragen(ld));
     lijst.push(...bordVragen(ld));
     if (ld.voorrang) lijst.push(...maakVoorrangVragen(Object.assign({ zaad: hashTekst(ld.id), ld: ld.id, prefix: ld.id + '-v' }, ld.voorrang)));
-    for (const q of lijst) { if (VRAGEN[q.id]) throw new Error('dubbele vraag ' + q.id); if (q.t === 'mm') q.v = mmVraag(q); VRAGEN[q.id] = q; ld.items.push(q.id); }
+    for (const q of lijst) { if (VRAGEN[q.id]) throw new Error('dubbele vraag ' + q.id); if (q.t === 'mm') q.v = mmVraag(q); const h = houdbaarVan(q.id, ld.id); if (h) q.houdbaar = h.datum; VRAGEN[q.id] = q; ld.items.push(q.id); }
   }
 }
 bouwVragen();
