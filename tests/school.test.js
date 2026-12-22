@@ -46,7 +46,7 @@ let fout = 0; const ok = (v, t) => { if (v) console.log('✓ ' + t); else { fout
     ok(sy && sy.d.staat && sy.d.staat.naam === '' && !sy.d.staat.school && !sy.d.staat.pin, 'staat zonder naam, schoolgegevens of pincode');
     const sam = sy ? sy.d.samenvatting : {};
     ok(sam && Object.values(sam).every(v => v === '' || typeof v === 'number') && Object.keys(sam).length <= 40, 'samenvatting: alleen getallen, hooguit 40 velden');
-    ok(sam['Huidig niveau'] === 3 && sam['Opgaven gemaakt'] === 3 && 'Op examenniveau' in sam && 'Herhaal te laat' in sam && 'Terugval (open)' in sam, 'samenvatting: niveau, opgaven, examenniveau, herhaal te laat, terugval');
+    ok(sam['Huidig niveau'] === 3 && sam['Opgaven gemaakt'] === 3 && 'Op examenniveau' in sam && 'Herhalen te laat' in sam && 'Terugval (open)' in sam, 'samenvatting: niveau, opgaven, examenniveau, herhaal te laat, terugval');
     ok(Object.keys(sam).some(k => /^Les 3\w+ %$/.test(k) && sam[k] === 0), 'samenvatting: % goed per les van het eigen niveau');
     const ev = sy ? sy.d.events : [];
     const f = ev.filter(e => e.t === 'fout'), sg = ev.filter(e => e.t === 'signaal');

@@ -1,4 +1,4 @@
-const BOUW = 'b25a38d8ea';
+const BOUW = 'bf3186a96e';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -3861,7 +3861,7 @@ function samenvattingRij() {
     'Opgaven gemaakt': w.reduce((a, x) => a + (x.g || 0) + (x.f || 0), 0),
     'Oefendagen': Object.values(S.dag || {}).filter(x => x >= 1).length,
     'Op examenniveau': opExamenniveau(),
-    'Herhaal te laat': herhaalTeLaat(),
+    'Herhalen te laat': herhaalTeLaat(),
     'Terugval (open)': terugvalOpen(),
     'Proefexamens': Object.keys(EXAMENS).filter(k => S.stempel && S.stempel['ex:' + k]).length,
   };

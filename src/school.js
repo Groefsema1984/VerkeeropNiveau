@@ -85,7 +85,7 @@ function samenvattingRij() {
     'Opgaven gemaakt': w.reduce((a, x) => a + (x.g || 0) + (x.f || 0), 0),
     'Oefendagen': Object.values(S.dag || {}).filter(x => x >= 1).length,
     'Op examenniveau': opExamenniveau(),
-    'Herhaal te laat': herhaalTeLaat(),
+    'Herhalen te laat': herhaalTeLaat(),
     'Terugval (open)': terugvalOpen(),
     'Proefexamens': Object.keys(EXAMENS).filter(k => S.stempel && S.stempel['ex:' + k]).length,
   };
