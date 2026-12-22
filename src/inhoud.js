@@ -122,7 +122,7 @@ const VRAGENLIJST = {
     ['b', 'Welke kleur heeft je voorlamp?', ['Wit of geel', 'Rood of oranje', 'Blauw of groen'], 'Voor wit of geel, achter rood. Zo weten anderen welke kant je op rijdt.', { fiets: { nadruk: 'voorlicht' } }],
     ['c', 'Welke kleur heeft het licht aan de achterkant?', ['Rood', 'Wit', 'Groen'], 'Achter zit een rode lamp. Daaronder zit ook een rode reflector.', { fiets: { nadruk: 'achterlicht' } }],
     ['d', 'Wat zit er op je trappers?', ['Gele reflectoren', 'Rode reflectoren', 'Kleine lampjes'], 'Pedaalreflectoren bewegen als je trapt. Daardoor val je goed op.', { fiets: { nadruk: 'pedaalreflectoren' } }],
-    ['e', 'Waarvoor zijn de reflectoren in de wielen?', ['Zodat ze je van opzij zien', 'Zodat je wielen beter draaien', 'Zodat ze je van voren zien'], 'Van opzij ziet een auto vooral je wielen. Wielreflectoren of witte banden helpen dan.', { fiets: { nadruk: 'spaakreflectoren' } }],
+    ['e', 'Waarvoor zijn de reflectoren in de wielen?', ['Zodat ze je van opzij zien', 'Zodat je wielen beter draaien', 'Zodat ze je van voren zien'], 'Van opzij ziet een auto vooral je wielen. Wielreflectoren of reflecterende banden helpen dan.', { fiets: { nadruk: 'spaakreflectoren' } }],
     ['f', 'Je remmen doen het slecht. Wat doe je?', ['Laten maken voor je weer fietst', 'Fietsen en remmen met je voeten', 'Gewoon heel langzaam fietsen'], 'Met slechte remmen stop je niet op tijd. Eerst laten maken.', { fiets: { nadruk: 'remmen' } }],
     ['g', 'Wanneer moeten je fietslampen aan?', ['Als het donker is of slecht zicht', 'Alleen als het echt nacht is', 'Alleen in de winter'], 'In het donker moeten je lampen aan. Ook bij mist of hevige regen.'],
   ],
@@ -144,7 +144,7 @@ const VRAGENLIJST = {
   ],
   '2B2': [
     ['a', 'Het licht is oranje en je bent nog ver van de streep. Wat doe je?', ['Stoppen', 'Harder fietsen', 'Doorrijden, oranje is bijna groen'], 'Oranje betekent: stop, als dat nog veilig kan. Ben je nog ver weg? Dan stop je.', { licht: { kleur: 'oranje' } }],
-    ['b', 'Het licht knippert oranje. Wat betekent dat?', ['Opletten, gewone regels gelden', 'Je hebt altijd voorrang', 'Je moet altijd stoppen'], 'Een knipperend oranje licht doet niet mee. Je kijkt naar de borden en de gewone regels.', { licht: { kleur: 'knipper' } }],
+    ['b', 'Het licht knippert oranje. Wat betekent dat?', ['Opletten, gewone regels gelden', 'Je hebt altijd voorrang', 'Je moet altijd stoppen'], 'Een knipperend oranje licht zegt: let extra op. Verder gelden de borden en de gewone regels.', { licht: { kleur: 'knipper' } }],
     ['c', 'Er is een verkeerslicht met een fietsje erop. Voor wie is dat licht?', ['Fietsers en bromfietsers', 'Alleen voor kinderen op de fiets', 'Auto\'s die een fietser zien'], 'Een licht met een fietsje is voor (brom)fietsers.', { licht: { kleur: 'rood', soort: 'fiets' } }],
     ['d', 'Het fietslicht is groen. Mag je dan zonder kijken gaan?', ['Nee, je kijkt eerst', 'Ja, bij groen is het altijd veilig', 'Ja, als niemand anders groen heeft'], 'Groen betekent dat je mag, niet dat het veilig is. Iemand kan door rood rijden.', { licht: { kleur: 'groen', soort: 'fiets' } }],
     ['e', 'Waar stop je bij een rood licht?', ['Voor de stopstreep', 'Midden op het kruispunt', 'Na het licht'], 'Je stopt voor de witte streep, zodat je het kruispunt vrijlaat.'],
@@ -158,7 +158,7 @@ const VRAGENLIJST = {
     ['d', 'Iemand in de groep zwiept met zijn fiets. Wat is het gevaar?', ['Dat jullie elkaar raken en vallen', 'Dat jullie daardoor te langzaam gaan', 'Dat de groep te breed wordt op de weg'], 'In een groep fiets je dicht bij elkaar. Rustig en rechtuit fietsen voorkomt vallen.'],
   ],
   '3S1': [
-    ['a', 'Waar is de dode hoek van een vrachtwagen het grootst?', ['Rechts naast en voor de cabine', 'Links naast de vrachtwagen', 'Vlak achter de aanhanger'], 'De chauffeur zit links hoog in de cabine. Rechts naast hem en vlak voor zijn neus kan hij veel niet zien.', { weg: { fietspad: true, dodehoek: true, wie: [{ soort: 'vrachtwagen', x: 160, baan: 'rechts' }, { l: 'A', soort: 'fiets', x: 200, baan: 'fietspad' }] } }],
+    ['a', 'Waar is de dode hoek van een vrachtwagen het grootst?', ['Rechts naast en voor de cabine', 'Links naast de vrachtwagen', 'Vlak achter de aanhanger'], 'De chauffeur zit links hoog in de cabine. Rechts naast hem en vlak voor zijn neus kan hij veel niet zien.', { weg: { fietspad: true, wie: [{ soort: 'vrachtwagen', x: 160, baan: 'rechts' }] } }],
     ['b', 'Je staat bij een rood licht. Een vrachtwagen naast je wil rechtsaf. Waar ga je staan?', ['Achter de vrachtwagen', 'Rechts naast de cabine', 'Vlak voor de vrachtwagen, waar hij je ziet'], 'Achter de vrachtwagen ben je uit de dode hoek. Wacht tot hij de bocht heeft genomen.'],
     ['c', 'Wanneer ziet de chauffeur jou bijna zeker?', ['Als jij hem in zijn spiegel ziet', 'Als jij een fluohesje draagt', 'Als jij hard belt'], 'Zie jij de chauffeur in zijn spiegel? Dan ziet hij jou meestal ook. Anders niet.'],
     ['d', 'Een vrachtwagen gaat rechtsaf en komt eerst een stukje naar links. Wat doe je?', ['Wachten tot hij de bocht maakt', 'Rechts langs, er is ruimte genoeg', 'Bellen en doorfietsen'], 'Een lange vrachtwagen heeft veel ruimte nodig om de bocht te maken. Rechts ervan word je klem gereden.'],

@@ -1,4 +1,4 @@
-const BOUW = '7bc79e7cbf';
+const BOUW = '9f6a01a487';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -295,7 +295,7 @@ const BORDEN = {
   'einde-bebouwde-kom': ['Einde bebouwde kom', 'aanwijzing', `<rect x="2" y="26" width="96" height="48" rx="5" fill="#fff"/><rect x="5" y="29" width="90" height="42" rx="4" fill="${BLAUW}"/><text x="50" y="57" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="20" fill="#fff">Velstad</text><path d="M8 72 L92 28" stroke="${ROOD}" stroke-width="6"/>`],
   'doodlopend': ['Doodlopende weg', 'aanwijzing', bordVierkant(`<rect x="42" y="36" width="16" height="48" fill="#fff"/><rect x="24" y="20" width="52" height="16" fill="${ROOD}"/>`)],
   'bushalte': ['Bushalte', 'aanwijzing', bordVierkant('<text x="50" y="62" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="34" fill="#fff">BUS</text>')],
-  'autoweg': ['Autoweg (alleen voor motorvoertuigen die harder kunnen dan 60 km per uur)', 'aanwijzing', bordVierkant(`<g transform="translate(8 6) scale(.84)">${wit(PICTO.auto())}</g>`)],
+  'autoweg': ['Autoweg (alleen voor motorvoertuigen die harder kunnen en mogen dan 60 km per uur)', 'aanwijzing', bordVierkant(`<g transform="translate(8 6) scale(.84)">${wit(PICTO.auto())}</g>`)],
   'autosnelweg': ['Autosnelweg', 'aanwijzing', bordVierkant(`<path d="M18 84 L40 30 M82 84 L60 30" stroke="#fff" stroke-width="8"/><path d="M50 44 L50 54 M50 64 L50 78" stroke="#fff" stroke-width="5"/><path d="M14 30 L86 30" stroke="#fff" stroke-width="10"/><path d="M22 30 L22 42 M78 30 L78 42" stroke="#fff" stroke-width="6"/>`)],
 };
 // officiële RVV-tekeningen (src/rvv.js) vervangen de eigen tekeningen
@@ -342,7 +342,10 @@ function extraSvg(p) { // in het gedraaide assenstelsel van het voertuig: voorka
 const PIJLPUNT = '<defs><marker id="vp" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#0C1D48"/></marker></defs>';
 // letters blijven altijd binnen de tekening (minstens 14 px van de rand)
 let LBL_W = 300, LBL_H = 300;
-function labelSvg(t, x, y) { x = Math.max(14, Math.min(LBL_W - 14, x)); y = Math.max(14, Math.min(LBL_H - 14, y)); return `<g class="lbl"><circle class="raak" cx="${x}" cy="${y}" r="22" fill="transparent"/><circle cx="${x}" cy="${y}" r="10" fill="#fff" stroke="#0C1D48" stroke-width="2"/><text x="${x}" y="${y + 4.5}" text-anchor="middle" font-family="Lexend,Arial,sans-serif" font-weight="700" font-size="13" fill="#0C1D48">${t}</text></g>`; }
+let LBL_VERMIJD = [];  // [x, y, straal] van borden die een letter niet mag bedekken
+function labelSvg(t, x, y) {
+  for (const [bx, by, r] of LBL_VERMIJD) { const dx = x - bx, dy = y - by, d = Math.hypot(dx, dy), min = r + 12; if (d < min) { const f = d < 1 ? 1 : d; x = bx + (d < 1 ? min : dx / f * min); y = by + (d < 1 ? 0 : dy / f * min); } }
+  x = Math.max(14, Math.min(LBL_W - 14, x)); y = Math.max(14, Math.min(LBL_H - 14, y)); return `<g class="lbl"><circle class="raak" cx="${x}" cy="${y}" r="22" fill="transparent"/><circle cx="${x}" cy="${y}" r="10" fill="#fff" stroke="#0C1D48" stroke-width="2"/><text x="${x}" y="${y + 4.5}" text-anchor="middle" font-family="Lexend,Arial,sans-serif" font-weight="700" font-size="13" fill="#0C1D48">${t}</text></g>`; }
 
 // ---------- kruispunt van bovenaf ----------
 // spec: { soort:'gelijk'|'voorrang'|'rotonde', armen:['n','o','z','w'], hoofd:'nz'|'wo' (de voorrangsweg),
@@ -351,7 +354,7 @@ function labelSvg(t, x, y) { x = Math.max(14, Math.min(LBL_W - 14, x)); y = Math
 // Rechts rijden: wie uit het zuiden komt rijdt rechts van de middenstreep omhoog.
 const RICHTING = { z: 0, w: 90, n: 180, o: 270 }; // draaihoek: van 'z' rij je naar boven
 function draai(x, y, hoek) { const r = hoek * Math.PI / 180, c = Math.cos(r), s = Math.sin(r); return [150 + (x - 150) * c - (y - 150) * s, 150 + (x - 150) * s + (y - 150) * c]; }
-function kruispuntSvg(k) { LBL_W = 300; LBL_H = 300;
+function kruispuntSvg(k) { LBL_W = 300; LBL_H = 300; LBL_VERMIJD = []; const pkleuren = new Set();
   const armen = k.armen || ['n', 'o', 'z', 'w'];
   const B = 40; // halve wegbreedte
   const fp = !!k.fietspaden, F = 14;
@@ -360,11 +363,16 @@ function kruispuntSvg(k) { LBL_W = 300; LBL_H = 300;
   const arm = (a, laag) => `<g transform="rotate(${RICHTING[a]} 150 150)">${laag}</g>`;
   const isOnverhard = a => k.onverhard === a;
   // borden blijven rechtop staan, ook langs een gedraaide arm
-  const bordOp = (a, x, y, id, sc) => { const [bx, by] = draai(x, y, RICHTING[a]); return `<g transform="translate(${bx} ${by}) scale(${sc}) translate(-50 -50)">${BORDEN[id][2]}</g>`; };
+  const bordOp = (a, x, y, id, sc) => { const [bx, by] = draai(x, y, RICHTING[a]); LBL_VERMIJD.push([bx, by, 50 * sc]); return `<g transform="translate(${bx} ${by}) scale(${sc}) translate(-50 -50)">${BORDEN[id][2]}</g>`; };
+  // eerst de stoepen en fietspaden van alle armen, daarna het asfalt: zo ligt er nergens een half stuk stoep op de rijbaan
   for (const a of armen) {
     let l = '';
     if (fp) l += `<rect x="${150 - B - F - 8}" y="150" width="${2 * (B + F + 8)}" height="150" fill="#D9D5CC"/><rect x="${150 - B - F - 3}" y="${150 + B + 4}" width="${F}" height="${150 - B}" fill="#B5543C"/><rect x="${150 + B + 3}" y="${150 + B + 4}" width="${F}" height="${150 - B}" fill="#B5543C"/>`;
     else l += `<rect x="${150 - B - 9}" y="150" width="${2 * (B + 9)}" height="150" fill="#D9D5CC"/>`;
+    s += arm(a, l);
+  }
+  for (const a of armen) {
+    let l = '';
     l += `<rect x="${150 - B}" y="150" width="${2 * B}" height="150" fill="${isOnverhard(a) ? '#B79B6E' : '#5D6470'}"/>`;
     if (isOnverhard(a)) l += `<g fill="#9C8257">${Array.from({ length: 14 }, (_, i) => `<circle cx="${150 - B + 6 + (i * 37) % (2 * B - 10)}" cy="${150 + B + 10 + i * 8}" r="2"/>`).join('')}</g>`;
     else l += `<path d="M150 ${150 + B + 14} V300" stroke="#fff" stroke-width="2.5" stroke-dasharray="12 10"/>`;
@@ -419,7 +427,8 @@ function kruispuntSvg(k) { LBL_W = 300; LBL_H = 300;
       } else if (w.naar === 'rd') d = `M${x} ${ly} L${x} ${150 - B - 16}`;
       else if (w.naar === 'r') d = `M${x} ${ly} L${x} ${150 + 28} Q${x} ${150 + 18} ${x + 10} ${150 + 18} L${Math.max(150 + B + 14, x + 34)} ${150 + 18}`;
       else d = `M${x} ${ly} L${x} ${150 + 6} Q${x} ${150 - 18} ${150 - 8} ${150 - 18} L${150 - B - 16} ${150 - 18}`;
-      pijl = `<g transform="rotate(${h} 150 150)"><path d="${d}" fill="none" stroke="#0C1D48" stroke-width="3.2" stroke-dasharray="7 5" stroke-linecap="round" marker-end="url(#vp)" opacity=".85"/></g>`;
+      const pk = /^#[0-9A-Fa-f]{6}$/.test(w.kleur || '') ? w.kleur : '#0C1D48'; pkleuren.add(pk);
+      pijl = `<g transform="rotate(${h} 150 150)"><path d="${d}" fill="none" stroke="${pk}" stroke-width="3.4" stroke-dasharray="7 5" stroke-linecap="round" marker-end="url(#vp${pk.slice(1)})" opacity=".95"/></g>`;
     }
     const rot = voet ? h - 90 : h;
     let lbl = '';
@@ -430,13 +439,13 @@ function kruispuntSvg(k) { LBL_W = 300; LBL_H = 300;
   if (k.lichten) for (const a of armen) s += arm(a, `<g transform="translate(${150 + B + (fp ? F + 12 : 14)} ${150 + B + 8})"><rect x="-5" y="-13" width="10" height="26" rx="3" fill="#1b1f2a"/><circle cx="0" cy="-7" r="3" fill="${(k.lichten[a] || '') === 'rood' ? '#E0322F' : '#4a2a2a'}"/><circle cx="0" cy="0" r="3" fill="${(k.lichten[a] || '') === 'oranje' ? '#F2B21B' : '#4a422a'}"/><circle cx="0" cy="7" r="3" fill="${(k.lichten[a] || '') === 'groen' ? '#2EA44F' : '#2a4a32'}"/></g>`);
   // agent
   if (k.agent) s += `<g transform="translate(150 150) rotate(${RICHTING[k.agent] || 0})"><circle r="11" fill="#fff" stroke="#0C1D48" stroke-width="2"/><ellipse cx="0" cy="0" rx="9" ry="5.5" fill="#1F3B73"/><circle r="4.5" fill="#f1c9a5" stroke="#1b1f2a" stroke-width=".8"/><path d="M-14 0 H-9 M9 0 H14" stroke="#1F3B73" stroke-width="3" stroke-linecap="round"/></g>`;
-  return `<svg class="scene" viewBox="0 0 300 300" role="img" aria-label="Kruispunt van bovenaf"><defs><marker id="vp" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#0C1D48"/></marker></defs>${s}${dat.join('')}</svg>`;
+  return `<svg class="scene" viewBox="0 0 300 300" role="img" aria-label="Kruispunt van bovenaf"><defs>${[...pkleuren].map(c => `<marker id="vp${c.slice(1)}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="${c}"/></marker>`).join('')}</defs>${s}${dat.join('')}</svg>`;
 }
 
 // ---------- rechte weg van bovenaf (links naar rechts) ----------
 // spec: { fietspad:true|'beide', stoep:true, zebra:x, bushalte:x, parkeren:true, middenstreep:'onderbroken'|'doorgetrokken', bebouwd, nacht,
 //         wie:[{ l, soort, x, baan:'rechts'|'links'|'fietspad'|'stoep'|'parkeer'|'fietspad-boven', richting:'o'|'w', kleur, deur:true }], borden:[{id,x}] }
-function wegSvg(w) { LBL_W = 400; LBL_H = 220;
+function wegSvg(w) { LBL_W = 400; LBL_H = 220; LBL_VERMIJD = [];
   const H = 220, fp = w.fietspad;
   let s = `<rect width="400" height="${H}" fill="${w.nacht ? '#22303F' : '#CFE3BF'}"/>`;
   // van boven naar beneden: stoep, fietspad, rijbaan (2 stroken), [parkeerstrook], fietspad, stoep
@@ -557,9 +566,11 @@ function opRotonde(k, w) { return !!w.opRotonde; }
 // gaan of als hun lijnen elkaar snijden.
 const ARM_NR = { n: 0, o: 1, z: 2, w: 3 };
 function doelArm(w) { return w.naar === 'rd' ? TEGENOVER[w.van] : w.naar === 'r' ? RECHTS_VAN[w.van] : TEGENOVER[RECHTS_VAN[w.van]]; }
-function hinderen(a, b) {
+function hinderen(a, b, k) {
   const da = doelArm(a), db = doelArm(b);
-  if (da === db) return true;
+  // met fietspaden rijden een fietser en een auto naar dezelfde arm elk op hun eigen strook
+  const fiets = w => w.soort === 'fiets' || w.soort === 'brommer' && w.fietspad;
+  if (da === db) return !(k && k.fietspaden && fiets(a) !== fiets(b));
   const p = [ARM_NR[a.van] * 2, ARM_NR[da] * 2 + 1], q = [ARM_NR[b.van] * 2, ARM_NR[db] * 2 + 1];
   const tussen = x => { const [l, h] = p[0] < p[1] ? p : [p[1], p[0]]; return x > l && x < h; };
   return tussen(q[0]) !== tussen(q[1]);
@@ -576,7 +587,7 @@ function voorrangPaar(k, a, b) {
     if (k.haaientanden !== false) return null; // twee mensen die de rotonde op willen, hinderen elkaar niet
   }
   // Banen die elkaar niet raken: allebei tegelijk rijden mag, dus geen volgordevraag (niet bij een uitrit, die wacht altijd)
-  if (k.soort !== 'rotonde' && !a.opRotonde && !b.opRotonde && !hinderen(a, b)) return null;
+  if (k.soort !== 'rotonde' && !a.opRotonde && !b.opRotonde && !hinderen(a, b, k)) return null;
   // 3. Voorrangsweg: wie op de voorrangsweg rijdt, gaat voor
   if (k.soort === 'voorrang') { const ha = opHoofdweg(k, a), hb = opHoofdweg(k, b); if (ha !== hb) return [ha ? a : b, 'hoofdweg']; }
   // 4. Tram gaat voor (behalve als de tram zelf voorrang moet geven: dat is hierboven al geregeld)
@@ -1798,7 +1809,7 @@ const VRAGENLIJST = {
     ['b', 'Welke kleur heeft je voorlamp?', ['Wit of geel', 'Rood of oranje', 'Blauw of groen'], 'Voor wit of geel, achter rood. Zo weten anderen welke kant je op rijdt.', { fiets: { nadruk: 'voorlicht' } }],
     ['c', 'Welke kleur heeft het licht aan de achterkant?', ['Rood', 'Wit', 'Groen'], 'Achter zit een rode lamp. Daaronder zit ook een rode reflector.', { fiets: { nadruk: 'achterlicht' } }],
     ['d', 'Wat zit er op je trappers?', ['Gele reflectoren', 'Rode reflectoren', 'Kleine lampjes'], 'Pedaalreflectoren bewegen als je trapt. Daardoor val je goed op.', { fiets: { nadruk: 'pedaalreflectoren' } }],
-    ['e', 'Waarvoor zijn de reflectoren in de wielen?', ['Zodat ze je van opzij zien', 'Zodat je wielen beter draaien', 'Zodat ze je van voren zien'], 'Van opzij ziet een auto vooral je wielen. Wielreflectoren of witte banden helpen dan.', { fiets: { nadruk: 'spaakreflectoren' } }],
+    ['e', 'Waarvoor zijn de reflectoren in de wielen?', ['Zodat ze je van opzij zien', 'Zodat je wielen beter draaien', 'Zodat ze je van voren zien'], 'Van opzij ziet een auto vooral je wielen. Wielreflectoren of reflecterende banden helpen dan.', { fiets: { nadruk: 'spaakreflectoren' } }],
     ['f', 'Je remmen doen het slecht. Wat doe je?', ['Laten maken voor je weer fietst', 'Fietsen en remmen met je voeten', 'Gewoon heel langzaam fietsen'], 'Met slechte remmen stop je niet op tijd. Eerst laten maken.', { fiets: { nadruk: 'remmen' } }],
     ['g', 'Wanneer moeten je fietslampen aan?', ['Als het donker is of slecht zicht', 'Alleen als het echt nacht is', 'Alleen in de winter'], 'In het donker moeten je lampen aan. Ook bij mist of hevige regen.'],
   ],
@@ -1820,7 +1831,7 @@ const VRAGENLIJST = {
   ],
   '2B2': [
     ['a', 'Het licht is oranje en je bent nog ver van de streep. Wat doe je?', ['Stoppen', 'Harder fietsen', 'Doorrijden, oranje is bijna groen'], 'Oranje betekent: stop, als dat nog veilig kan. Ben je nog ver weg? Dan stop je.', { licht: { kleur: 'oranje' } }],
-    ['b', 'Het licht knippert oranje. Wat betekent dat?', ['Opletten, gewone regels gelden', 'Je hebt altijd voorrang', 'Je moet altijd stoppen'], 'Een knipperend oranje licht doet niet mee. Je kijkt naar de borden en de gewone regels.', { licht: { kleur: 'knipper' } }],
+    ['b', 'Het licht knippert oranje. Wat betekent dat?', ['Opletten, gewone regels gelden', 'Je hebt altijd voorrang', 'Je moet altijd stoppen'], 'Een knipperend oranje licht zegt: let extra op. Verder gelden de borden en de gewone regels.', { licht: { kleur: 'knipper' } }],
     ['c', 'Er is een verkeerslicht met een fietsje erop. Voor wie is dat licht?', ['Fietsers en bromfietsers', 'Alleen voor kinderen op de fiets', 'Auto\'s die een fietser zien'], 'Een licht met een fietsje is voor (brom)fietsers.', { licht: { kleur: 'rood', soort: 'fiets' } }],
     ['d', 'Het fietslicht is groen. Mag je dan zonder kijken gaan?', ['Nee, je kijkt eerst', 'Ja, bij groen is het altijd veilig', 'Ja, als niemand anders groen heeft'], 'Groen betekent dat je mag, niet dat het veilig is. Iemand kan door rood rijden.', { licht: { kleur: 'groen', soort: 'fiets' } }],
     ['e', 'Waar stop je bij een rood licht?', ['Voor de stopstreep', 'Midden op het kruispunt', 'Na het licht'], 'Je stopt voor de witte streep, zodat je het kruispunt vrijlaat.'],
@@ -1834,7 +1845,7 @@ const VRAGENLIJST = {
     ['d', 'Iemand in de groep zwiept met zijn fiets. Wat is het gevaar?', ['Dat jullie elkaar raken en vallen', 'Dat jullie daardoor te langzaam gaan', 'Dat de groep te breed wordt op de weg'], 'In een groep fiets je dicht bij elkaar. Rustig en rechtuit fietsen voorkomt vallen.'],
   ],
   '3S1': [
-    ['a', 'Waar is de dode hoek van een vrachtwagen het grootst?', ['Rechts naast en voor de cabine', 'Links naast de vrachtwagen', 'Vlak achter de aanhanger'], 'De chauffeur zit links hoog in de cabine. Rechts naast hem en vlak voor zijn neus kan hij veel niet zien.', { weg: { fietspad: true, dodehoek: true, wie: [{ soort: 'vrachtwagen', x: 160, baan: 'rechts' }, { l: 'A', soort: 'fiets', x: 200, baan: 'fietspad' }] } }],
+    ['a', 'Waar is de dode hoek van een vrachtwagen het grootst?', ['Rechts naast en voor de cabine', 'Links naast de vrachtwagen', 'Vlak achter de aanhanger'], 'De chauffeur zit links hoog in de cabine. Rechts naast hem en vlak voor zijn neus kan hij veel niet zien.', { weg: { fietspad: true, wie: [{ soort: 'vrachtwagen', x: 160, baan: 'rechts' }] } }],
     ['b', 'Je staat bij een rood licht. Een vrachtwagen naast je wil rechtsaf. Waar ga je staan?', ['Achter de vrachtwagen', 'Rechts naast de cabine', 'Vlak voor de vrachtwagen, waar hij je ziet'], 'Achter de vrachtwagen ben je uit de dode hoek. Wacht tot hij de bocht heeft genomen.'],
     ['c', 'Wanneer ziet de chauffeur jou bijna zeker?', ['Als jij hem in zijn spiegel ziet', 'Als jij een fluohesje draagt', 'Als jij hard belt'], 'Zie jij de chauffeur in zijn spiegel? Dan ziet hij jou meestal ook. Anders niet.'],
     ['d', 'Een vrachtwagen gaat rechtsaf en komt eerst een stukje naar links. Wat doe je?', ['Wachten tot hij de bocht maakt', 'Rechts langs, er is ruimte genoeg', 'Bellen en doorfietsen'], 'Een lange vrachtwagen heeft veel ruimte nodig om de bocht te maken. Rechts ervan word je klem gereden.'],
@@ -1942,7 +1953,7 @@ Object.assign(VRAGENLIJST, {
   '5B1': [
     ['a', 'Hoe hard mag een auto meestal binnen de bebouwde kom?', ['50 km per uur', '80 km per uur', '30 km per uur'], 'Binnen de bebouwde kom is de standaard 50. Steeds meer straten zijn 30, dat staat dan op een bord.'],
     ['b', 'Hoe hard mag je rijden in een woonerf?', ['Stapvoets', '30 km per uur', '50 km per uur'], 'In een woonerf rijdt iedereen stapvoets (ongeveer wandeltempo), want daar spelen kinderen.', { bord: 'erf' }],
-    ['c', 'Mag je met de fiets op een autoweg?', ['Nee', 'Ja', 'Alleen op de vluchtstrook'], 'Op een autoweg en een autosnelweg mogen alleen motorvoertuigen die harder kunnen dan 60 km per uur.', { bord: 'autoweg' }],
+    ['c', 'Mag je met de fiets op een autoweg?', ['Nee', 'Ja', 'Alleen op de vluchtstrook'], 'Op een autoweg en een autosnelweg mogen alleen motorvoertuigen die harder kunnen en mogen dan 60 km per uur.', { bord: 'autoweg' }],
     ['d', 'Hoe hard mag een auto meestal buiten de bebouwde kom (geen autoweg)?', ['80 km per uur', '50 km per uur', '130 km per uur'], 'Buiten de bebouwde kom is het meestal 80 km per uur, tenzij een bord iets anders zegt.'],
     ['e', 'Je verlaat een woonerf met de fiets. Wie gaat voor?', ['Het verkeer op de weg', 'Jij, je komt van rechts', 'Wie het eerst bij de weg is'], 'Uit een woonerf komen is net als uit een uitrit komen: je laat iedereen voorgaan.'],
   ],
@@ -2362,7 +2373,7 @@ const GEVAAR = {
   '2F1': [
     { k: 'g1', v: 'Zie jij het gevaar? Jij fietst langs geparkeerde auto\'s.', hint: 'Kijk goed naar de deuren van de auto\'s.',
       beeld: { weg: { parkeren: true, wie: [{ soort: 'fiets', x: 60, baan: 'rechts', dy: 2, jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', x: 170, baan: 'parkeer', kleur: '#6544B8', deur: true }, { l: 'B', soort: 'auto', x: 280, baan: 'parkeer', kleur: '#127F76' }, { l: 'C', soort: 'voetganger', x: 350, baan: 'stoep', richting: 'o' }] } },
-      a: 'A', u: 'Bij auto A gaat de deur open. Fiets niet vlak langs geparkeerde auto\'s. Houd zo\'n halve meter afstand.' },
+      a: 'A', u: 'Bij auto A gaat de deur open. Fiets niet vlak langs geparkeerde auto\'s. Houd minstens een meter afstand.' },
     { k: 'g2', v: 'Zie jij het gevaar? Jij fietst op het fietspad.', hint: 'Wat rolt er over de weg? En wie komt erachteraan?',
       beeld: { weg: { fietspad: true, wie: [{ soort: 'fiets', x: 50, baan: 'fietspad', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'voetganger', x: 150, baan: 'stoep', richting: 'o' }, { soort: 'bal', x: 248, baan: 'fietspad' }, { l: 'B', soort: 'voetganger', x: 268, baan: 'stoep', richting: 'n', kleur: '#E0322F' }, { l: 'C', soort: 'auto', x: 350, baan: 'rechts', kleur: '#2F6FB3' }] } },
       a: 'B', u: 'Er rolt een bal over het fietspad. Kind B rent er zo achteraan. Rem af en let goed op.' },
@@ -2490,7 +2501,7 @@ const GEVAAR = {
       a: 'A', u: 'Auto A komt aanrijden. Zolang de bus er staat, zie jij hem niet en hij jou ook niet. Wacht tot de bus weg is.' },
   ],
   '4S3': [
-    { k: 'g1', v: 'Zie jij het gevaar? Jij fietst op de weg achter een bus.', hint: 'Kijk naar de lampjes van de bus.',
+    { k: 'g1', v: 'Zie jij het gevaar? Jij fietst in de bebouwde kom achter een bus.', hint: 'Kijk naar de lampjes van de bus.',
       beeld: { weg: { bushalte: 220, wie: [{ soort: 'fiets', x: 110, baan: 'rechts', dy: -8, jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'bus', x: 225, baan: 'rechts', kleur: '#2F6FB3', knipper: 'l' }, { l: 'B', soort: 'voetganger', x: 330, baan: 'stoep', richting: 'o' }, { l: 'C', soort: 'auto', x: 340, baan: 'links', richting: 'w', kleur: '#127F76' }] } },
       a: 'A', u: 'Bus A knippert naar links en gaat wegrijden. In de bebouwde kom laat je een bus die wegrijdt van de halte voorgaan.' },
     { k: 'g2', v: 'Zie jij het gevaar? Jij wilt de straat oversteken.', hint: 'Wie rijdt er achteruit?',
