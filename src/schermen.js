@@ -31,6 +31,9 @@ function klasKeuze() { const vk = globalThis.OPN_GROEP ? Math.max(0, Math.min(9,
 function klasNiveau() { const v = $('#kl').value; if (v === '') { $('#kl').focus(); toast('Kies eerst je groep of klas.'); return 0; } return KLASSEN[+v][1]; }
 function schWelkom() {
   if (gezinAan() && !S.gezin && !S.school) { schWelkomAccount(); return; }
+  // Groep al gekozen in de app (OPN_GROEP 3-12): niet per vak opnieuw vragen
+  const vg = +globalThis.OPN_GROEP;
+  if (vg >= 3 && vg <= 12) { S.naam = S.naam || 'Jij'; S.niveau = KLASSEN[vg - 3][1]; bewaar(); go('home'); return; }
   band('Groep 3 tot en met klas 4', 'Veilig op weg', 'Leer de regels, de borden en de voorrang. Van oversteken tot het verkeersexamen en de brommer.');
   app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Welkom</span><h1>Verkeer op Niveau</h1><p class="zacht" style="margin:4px 0 0">In welke groep of klas zit je?</p>' + klasKeuze() +
     '<button class="knop groot" id="ok">Start</button>' + (gezinAan() ? '<button class="terug" id="gzWelkom" style="margin-top:8px">Ik heb een koppelcode van mijn ouder</button>' : '') + schoolKnopHtml() + '</div></div>';
