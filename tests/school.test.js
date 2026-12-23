@@ -27,6 +27,9 @@ let fout = 0; const ok = (v, t) => { if (v) console.log('✓ ' + t); else { fout
     await p.goto(URL); await p.waitForTimeout(400);
     ok(await p.$('#scWelkom') !== null, 'welkom: knop "Ik heb een inlogcode van school"');
     await p.click('#scWelkom'); ok(await p.evaluate(() => SCHERM === 'schoolLogin'), 'inlogscherm voor school');
+    ok(await p.$('#scLet') === null, 'nog niets geoefend: geen waarschuwing');
+    await p.evaluate(() => { noteer(Object.keys(VRAGEN).find(i => losseVraag(i)), true); go('schoolLogin'); });
+    ok(await p.$('#scLet') !== null, 'al geoefend zonder kaartje: waarschuwing dat dat niet meegaat');
     await p.fill('#scCode', 'XXXXX-XXXXX'); await p.click('#scStart'); await p.waitForTimeout(300);
     ok(/klopt niet/.test(await p.textContent('#scMelding')), 'verkeerde code: duidelijke melding');
     await p.fill('#scCode', 'abcde-fghjk'); await p.click('#scStart'); await p.waitForTimeout(500);

@@ -1,4 +1,4 @@
-const BOUW = '2d1002373e';
+const BOUW = '168fa55e4b';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -4032,6 +4032,7 @@ function schSchoolLogin() {
   if (!schoolAan()) return go(S.niveau ? 'home' : 'welkom');
   band('Op school', 'Log in met je kaartje', 'Je leerkracht geeft je een kaartje met een inlogcode. Daarmee kom je op elk apparaat terug bij je eigen voortgang.');
   app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Op school</span><h2>Typ je inlogcode</h2><p class="zacht">De code staat op je kaartje.</p>' +
+    (Object.keys(S.w || {}).length ? '<div class="melding" id="scLet">Let op: wat je hier zonder kaartje hebt geoefend, gaat niet mee. Na het inloggen zie je de voortgang van je kaartje.</div>' : '') +
     '<input class="invoer" id="scCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE-FGHJK" maxlength="13">' +
     '<div class="rij" style="margin-top:12px"><button class="knop" id="scStart">Inloggen</button><button class="terug" id="scTerug">← Terug</button></div><div id="scMelding"></div></div></div>';
   const doe = async () => {
