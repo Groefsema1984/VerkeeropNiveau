@@ -52,6 +52,9 @@ let fout = 0; const ok = (v, t) => { if (v) console.log('✓ ' + t); else { fout
     const f = ev.filter(e => e.t === 'fout'), sg = ev.filter(e => e.t === 'signaal');
     ok(f.length === 3 && f.every(e => e.leerdoel && e.opgave && !('gegeven' in e) && !('naam' in e)), 'fout-events: leerdoel en opgave, geen gegeven antwoord');
     ok(sg.length === 1 && sg[0].soort === 'vastgelopen', 'signaal vastgelopen bij de noodrem');
+    const sam2 = await p.evaluate(() => samenvattingRij()), sl = Object.keys(sam2);
+    ok(sam2['Vastgelopen'] === 1, 'samenvatting: Vastgelopen telt de noodrem (laatste 14 dagen)');
+    ok(sl.length <= 40 && sl.findIndex(k => /^Les /.test(k)) > sl.indexOf('Vastgelopen'), 'samenvatting: vaste kolommen eerst, hooguit 40 velden');
     ok(await p.evaluate(() => outbox().length === 0), 'verwerkte events weg uit de wachtrij');
     // terugval: gekende vraag fout
     const tv = await p.evaluate(() => { const id = Object.keys(VRAGEN).find(i => losseVraag(i)); noteer(id, true); noteer(id, true); const k = !!S.w[id].k; noteer(id, false); return { k, tv: samenvattingRij()['Terugval (open)'] }; });

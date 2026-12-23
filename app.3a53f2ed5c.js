@@ -1,4 +1,4 @@
-const BOUW = '1184ca9eff';
+const BOUW = '3a53f2ed5c';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -3546,7 +3546,8 @@ function noodrem() {
   if (!R || R.soort !== 'oef' || R.rem || !R.ld) return false;
   const tel = R.antw.filter(a => !VRAGEN[a.id].bij).slice(-NOODREM_RIJ);
   if (tel.length < NOODREM_RIJ || tel.some(a => a.goed)) return false;
-  R.rem = true; S.park = S.park || {}; S.park[R.ld.id] = Date.now() + NOODREM_DAGEN * DAG; bewaar();
+  R.rem = true; S.park = S.park || {}; S.park[R.ld.id] = Date.now() + NOODREM_DAGEN * DAG;
+  S.vast = (S.vast || []).filter(t => t > Date.now() - 14 * DAG).concat(Date.now()); bewaar();   // telt mee in de samenvatting voor de leerkracht (laatste 14 dagen)
   const rest = kanAl(R.ld, new Set(R.lijst));
   R.lijst = R.lijst.slice(0, R.i + 1).concat(spreidVormen(rest));
   if (S.school) gezinEvent({ t: 'signaal', soort: 'vastgelopen', niveau: R.ld.n, leerdoelen: R.ld.id, pGoed: 0 });
@@ -3931,8 +3932,9 @@ function samenvattingRij() {
     'Herhalen te laat': herhaalTeLaat(),
     'Terugval (open)': terugvalOpen(),
     'Proefexamens': Object.keys(EXAMENS).filter(k => S.stempel && S.stempel['ex:' + k]).length,
+    'Vastgelopen': (S.vast || []).filter(t => t > Date.now() - 14 * DAG).length,   // keer dat de noodrem afging, laatste 14 dagen
   };
-  // % goed per les van het eigen niveau (hooguit 30 lessen, de server bewaart er 40 velden)
+  // % goed per les van het eigen niveau, ná de vaste kolommen: de server bewaart alleen de eerste 40 velden (8 vast + hooguit 30 lessen)
   for (const ld of LEERDOELEN.filter(l => l.n === (S.niveau || 1)).slice(0, 30)) r['Les ' + ld.id + ' %'] = lesPctGoed(ld);
   return r;
 }

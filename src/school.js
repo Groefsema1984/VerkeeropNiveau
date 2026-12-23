@@ -88,8 +88,9 @@ function samenvattingRij() {
     'Herhalen te laat': herhaalTeLaat(),
     'Terugval (open)': terugvalOpen(),
     'Proefexamens': Object.keys(EXAMENS).filter(k => S.stempel && S.stempel['ex:' + k]).length,
+    'Vastgelopen': (S.vast || []).filter(t => t > Date.now() - 14 * DAG).length,   // keer dat de noodrem afging, laatste 14 dagen
   };
-  // % goed per les van het eigen niveau (hooguit 30 lessen, de server bewaart er 40 velden)
+  // % goed per les van het eigen niveau, ná de vaste kolommen: de server bewaart alleen de eerste 40 velden (8 vast + hooguit 30 lessen)
   for (const ld of LEERDOELEN.filter(l => l.n === (S.niveau || 1)).slice(0, 30)) r['Les ' + ld.id + ' %'] = lesPctGoed(ld);
   return r;
 }
