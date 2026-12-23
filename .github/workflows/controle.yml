@@ -44,11 +44,19 @@ jobs:
         shell: bash
         run: |
           node tests/inhoud.test.js | grep -E "tweelingvragen: [0-9]+ groepen"
+      - name: Houdbaarheidsdatum (gedeelde check, verlopen regel = fout)
+        run: node tools/houdbaarcheck.js
+      - name: Emoji werken ook op oude iPads (lat mag alleen omlaag)
+        run: node tools/emojicheck.js --max 0
       - name: App in de browser (computer en telefoon)
         run: |
           npm install --no-save playwright@1.49.1
           npx playwright install --with-deps chromium
           npm run rook
+      - name: Eén instap (groep uit de app niet opnieuw vragen)
+        run: node tools/eeninstaptest.js
+      - name: Scherm na de instaptoets kort voor groep 3-4
+        run: node tools/vervolgjongtest.js
       - name: Slimme Start begint elke dag opnieuw (geen klokje van gisteren)
         run: node tools/slimdagtest.js
       - name: Lanceercheck (donkere telefoon, geen naamvraag, koppellink twee keer)

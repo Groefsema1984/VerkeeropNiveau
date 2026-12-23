@@ -1,4 +1,4 @@
-const BOUW = '5deb442633';
+const BOUW = '41dbefddfb';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -2935,6 +2935,8 @@ function filmVragen(ld) {
 // Houdbaarheidsdatum (norm A.2, grote ronde 22-12): regels die gaan veranderen. Op de datum meldt de controle (npm test en de
 // weekmonitor) de vragen terug, zodat iemand ze nakijkt vóór de nieuwe regel ingaat. We leren een voorstel nooit al als regel.
 // Sleutel: een leerdoel (alle vragen en de les) of één vraag-id.
+// Voor de gedeelde houdbaarcheck (tools/houdbaarcheck.js, zelfde in alle vakken):
+// @houdbaar 2027-06-01 helmplicht tot 18 en fatbike-categorie (5F1, 5F1-g1, 5F1-g3, 6M1-e), doel wet 1-9-2027
 const HOUDBAAR = {
   '5F1': { datum: '2027-06-01', reden: 'Helmplicht tot 18 jaar op e-bike, fatbike en e-step (wetsvoorstel, doel 1-9-2027) en een eigen categorie fatbike met misschien een minimumleeftijd.', bron: 'https://www.rijksoverheid.nl/actueel/nieuws/2026/11/13/helmplicht-voor-jongeren-op-fatbikes-en-andere-e-bikes-gaat-naar-tweede-kamer' },
   '5F1-g1': { datum: '2027-06-01', reden: 'Fatbike en e-bike in de tekening en uitleg (zie 5F1).' },
@@ -3243,6 +3245,9 @@ function klasKeuze() { const vk = globalThis.OPN_GROEP ? Math.max(0, Math.min(9,
 function klasNiveau() { const v = $('#kl').value; if (v === '') { $('#kl').focus(); toast('Kies eerst je groep of klas.'); return 0; } return KLASSEN[+v][1]; }
 function schWelkom() {
   if (gezinAan() && !S.gezin && !S.school) { schWelkomAccount(); return; }
+  // Groep al gekozen in de app (OPN_GROEP 3-12): niet per vak opnieuw vragen
+  const vg = +globalThis.OPN_GROEP;
+  if (vg >= 3 && vg <= 12) { S.naam = S.naam || 'Jij'; S.niveau = KLASSEN[vg - 3][1]; bewaar(); go('home'); return; }
   band('Groep 3 tot en met klas 4', 'Veilig op weg', 'Leer de regels, de borden en de voorrang. Van oversteken tot het verkeersexamen en de brommer.');
   app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Welkom</span><h1>Verkeer op Niveau</h1><p class="zacht" style="margin:4px 0 0">In welke groep of klas zit je?</p>' + klasKeuze() +
     '<button class="knop groot" id="ok">Start</button>' + (gezinAan() ? '<button class="terug" id="gzWelkom" style="margin-top:8px">Ik heb een koppelcode van mijn ouder</button>' : '') + schoolKnopHtml() + '</div></div>';
@@ -3707,10 +3712,13 @@ const OPN_VAK = {
 };
 // groep of klas kiezen voor de instaptoets (zonder naam: de gratis test is anoniem)
 function schInstapKlas() {
+  // Groep al gekozen in de app (OPN_GROEP 3-12): niet opnieuw vragen, meteen de instaptoets
+  const vg = +globalThis.OPN_GROEP;
+  if (vg >= 3 && vg <= 12) { S.niveau = KLASSEN[vg - 3][1]; S.groep = vg; bewaar(); startInstap(); return; }   // groep ook bewaren (voor het korte scherm na de toets, groep 3-4)
   band('Gratis instaptoets', 'Hoe goed ken jij het verkeer?', '12 vragen. Daarna weet je op welk niveau je zit.');
   app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Instaptoets</span><h2>In welke groep of klas zit je?</h2>' + klasKeuze() +
     '<button class="knop groot" id="ok">Start de instaptoets</button></div></div>';
-  $('#ok').onclick = () => { const n = klasNiveau(); if (!n) return; S.niveau = n; bewaar(); startInstap(); };
+  $('#ok').onclick = () => { const n = klasNiveau(); if (!n) return; S.niveau = n; S.groep = +$('#kl').value + 3; bewaar(); startInstap(); };
 }
 
 // ---------- leerlingdossier (bij sync2, vorm thread 20) ----------
@@ -4247,6 +4255,33 @@ function opnTestDicht() {
   const u = opnTestUitslag() || {}, naam = OPN_VAK.naam || '', wat = OPN_VAK.test.wat || 'instaptoets', el = document.getElementById('app') || document.body;
   const esc2 = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const delen = (u.delen || []).map(([d, n]) => '<li style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 0;border-bottom:1px solid rgba(12,29,72,.1)"><span>' + esc2(d) + '</span><b>' + (typeof n === 'number' ? 'niveau ' + n : esc2(n || '–')) + '</b></li>').join('');
+  // groep 3-4: korte zinnen (hooguit 8 woorden), geen niveaugetal, en de stem leest het voor (keuring 16, 22-12)
+  const gr = (() => { try { const g = Number(globalThis.OPN_GROEP || 0); if (g) return g; const k = typeof S !== 'undefined' && S ? String(S.groep || S.klas || '') : ''; return /^(groep )?[3-8]$/i.test(k.trim()) ? Number(k.replace(/\D/g, '')) : 0; } catch (e) { return 0; } })();
+  if (gr >= 3 && gr <= 4) {
+    // net klaar (minder dan 10 minuten geleden): "Goed gedaan" en vanzelf voorlezen; later terug: "al gedaan" en wachten op de knop
+    const vers = !!(u.t && Date.now() - u.t < 10 * 60 * 1000);
+    const kop = vers ? 'Goed gedaan, je bent klaar!' : 'Deze toets heb je al gedaan.', zin = 'Wil je verder oefenen? Vraag thuis of op school om hulp.', slot = 'Deze toets doe je één keer.';
+    el.innerHTML = '<div style="max-width:560px;margin:28px auto 90px;padding:0 16px"><div style="background:#fff;border:1px solid rgba(12,29,72,.12);border-radius:18px;padding:24px 20px;text-align:center;box-shadow:0 6px 24px rgba(12,29,72,.08);color:#0C1D48;font-size:20px">' +
+      '<h2 id="opnTestKop" tabindex="-1" style="margin:6px 0 14px">' + kop + '</h2><p style="margin:0 0 6px">' + zin + '</p>' +
+      (OPN_APP ? '' : '<p style="margin:0 0 6px;font-size:15px;color:#4A5578">Voor ouders: op <a href="https://op-niveau.nl/" style="color:#0C1D48;font-weight:700">op-niveau.nl</a> kunt u alle vakken 7 dagen gratis proberen.</p>') +
+      '<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px"><button type="button" id="opnTestLees" style="font:700 16px system-ui,sans-serif;min-height:48px;border-radius:12px;border:' + (vers ? '2px solid #0C1D48;background:#fff' : '0;background:#F28C28') + ';color:#0C1D48;cursor:pointer"><span aria-hidden="true">🔊 </span>Lees voor</button>' +
+      '<button type="button" id="opnTestKoppel" style="font:700 16px system-ui,sans-serif;min-height:48px;border-radius:12px;border:' + (vers ? '0;background:#F28C28' : '2px solid #0C1D48;background:#fff') + ';color:#0C1D48;cursor:pointer">Ik heb een koppelcode</button>' +
+      '<a id="opnTestTerug" href="' + esc2(opnStartUrl()) + '" style="font:700 16px/48px system-ui,sans-serif;min-height:48px;border-radius:12px;border:2px solid #0C1D48;color:#0C1D48;text-decoration:none"><span aria-hidden="true">← </span>Alle vakken</a></div>' +
+      '<p style="margin:14px 0 0;font-size:15px;color:#4A5578">' + slot + '</p></div></div>';
+    // voorlezen met de eigen stem en het eigen tempo van het vak
+    const lees = () => { const t = kop + ' ' + zin + ' ' + slot; try {
+      if (typeof zegNu === 'function') zegNu(t);
+      else if (typeof speelStukken === 'function') speelStukken([{ taal: 'nl', t }]);
+      else if (typeof aoedeLees === 'function') aoedeLees([{ taal: 'nl', t }], typeof roosTempo === 'function' ? { aoedeTempo: roosTempo() } : {});
+    } catch (e) { } };
+    clearTimeout(globalThis.OPN_JONG_TIMER);
+    const l = document.getElementById('opnTestLees'); if (l) l.onclick = () => { clearTimeout(globalThis.OPN_JONG_TIMER); lees(); };
+    if (vers && !globalThis.OPN_JONG_GELEZEN) globalThis.OPN_JONG_TIMER = setTimeout(() => { globalThis.OPN_JONG_GELEZEN = true; lees(); }, 500);   // hooguit één keer per bezoek vanzelf
+    const k = document.getElementById('opnTestKoppel'); if (k) k.onclick = () => { clearTimeout(globalThis.OPN_JONG_TIMER); if (typeof go === 'function') go('gezinKoppel'); };
+    const a = document.getElementById('opnAlle'); if (a) a.hidden = true;
+    window.scrollTo(0, 0); try { document.getElementById('opnTestKop').focus({ preventScroll: true }); } catch (e) { }
+    return;
+  }
   el.innerHTML = '<div style="max-width:560px;margin:28px auto 90px;padding:0 16px"><div style="background:#fff;border:1px solid rgba(12,29,72,.12);border-radius:18px;padding:24px 20px;text-align:center;box-shadow:0 6px 24px rgba(12,29,72,.08);color:#0C1D48">' +
     '<div style="font:700 12px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#C8651A">Gratis ' + wat + '</div>' +
     '<h2 style="margin:10px 0 14px">' + (u.t ? 'Je ' + wat + ' voor ' + esc2(naam) + ' is klaar!' : 'Je hebt de ' + wat + ' voor ' + esc2(naam) + ' al gedaan') + '</h2>' +
