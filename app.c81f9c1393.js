@@ -1,4 +1,4 @@
-const BOUW = '8b13b1d338';
+const BOUW = 'c81f9c1393';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -3263,6 +3263,8 @@ function schSpel() {
   if (!R) { go('home'); return; }
   const id = R.lijst[R.i], q = VRAGEN[id], t = q.t === 'pl' ? 'mk' : q.t || 'mk';   // kies het goede plaatje werkt als meerkeuze
   if (!R.volg) R.volg = {};
+  if (R.t0i !== R.i) { R.t0i = R.i; R.t0 = Date.now(); }   // begintijd van deze vraag, voor de minuten in het ouderoverzicht
+  const sec = () => Math.min(1800, Math.max(0, Math.round((Date.now() - R.t0) / 1000)));
   let volg = R.volg[R.i];
   if (!volg) {
     volg = t === 'wn' || t === 'film' ? q.o.map((_, k) => k) : schud(q.o ? q.o.map((_, k) => k) : []);
@@ -3301,7 +3303,7 @@ function schSpel() {
     const tekst = hintTekst(q, t, keuze);
     if (!tekst) return false;
     R.hint = R.hint || {}; R.hint[R.i] = true;
-    noteer(id, false); bewaar();   // de eerste poging telt als fout
+    noteer(id, false); itemEvent(q, false, keuze, sec()); bewaar();   // de eerste poging telt als fout, ook in het ouderoverzicht
     piep('fout');
     $('#na').innerHTML = '<div class="uitleg hint" role="status"><b>Probeer het nog een keer.</b><br>' + esc(tekst) + '</div>';
     if (leesSteun()) zeg('Probeer het nog een keer. ' + tekst);
@@ -3320,7 +3322,7 @@ function schSpel() {
     if (t === 'film') filmVerder(q);
     if (t === 'klik') { const g = document.querySelector('[data-wie="' + q.o[keuze] + '"]'); if (g) g.classList.add('gekozen'); }
     if (R.soort === 'oef') {
-      if (!tweede) { noteer(id, goed); itemEvent(q, goed, keuze); } if (goed) punten(tweede ? 5 : 10);   // na een hint telt de vraag niet als gekend (al als fout genoteerd)
+      if (!tweede) { noteer(id, goed); itemEvent(q, goed, keuze, sec()); } if (goed) punten(tweede ? 5 : 10);   // na een hint telt de vraag niet als gekend (al als fout genoteerd)
       if (t === 'mk' || t === 'wn' || t === 'film') knoppen().forEach(b => { if (+b.dataset.k === q.a) b.classList.add('goed'); else if (+b.dataset.k === keuze) b.classList.add('fout'); });
       if (t === 'mm') knoppen().forEach(b => { const k = +b.dataset.k, isGoed = q.a.includes(k), gekozen = keuze.includes(k); if (gekozen) b.classList.add('vinkt'); if (isGoed) b.classList.add(gekozen ? 'goed' : 'gemist'); else if (gekozen) b.classList.add('fout'); });
       if (t === 'volg') knoppen().forEach(b => { const k = +b.dataset.k; b.classList.add(keuze[k] === k ? 'goed' : 'fout'); b.querySelector('.lt').textContent = k + 1; });
@@ -3924,9 +3926,10 @@ const MELD_REDENEN = [['antwoord', 'Het goede antwoord klopt niet'], ['meer', 'E
 const kwKaal = t => String(t == null ? '' : t).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const kwOptie = o => { o = String(o); if (o.startsWith('beeld:')) return 'Plaatje ' + (+o.slice(6) + 1); return o.startsWith('bord:') && typeof BORDEN !== 'undefined' && BORDEN[o.slice(5)] ? 'Bord: ' + BORDEN[o.slice(5)][0] : o; };
 const kwVraagCode = q => 'vk:' + q.id;
-function itemEvent(q, goed, keuze) {
+function itemEvent(q, goed, keuze, sec) {
   if (!q || typeof gezinEvent !== 'function') return;
   const e = { t: 'item', vc: kwVraagCode(q), sj: q.ld + '|' + (q.t || 'mk'), ld: q.ld, vorm: q.t || 'mk', goed: !!goed, vt: kwKaal(q.v).slice(0, 120) };
+  if (Number.isFinite(sec)) e.sec = Math.min(1800, Math.max(0, Math.round(sec)));   // denktijd: de server telt hiermee de minuten per week
   if (!goed && ['mk', 'pl', 'wn', 'klik'].includes(q.t || 'mk') && Array.isArray(q.o) && Number.isInteger(keuze) && q.o[keuze] !== undefined) e.kz = kwKaal(kwOptie(q.o[keuze])).slice(0, 80);
   gezinEvent(e);
 }

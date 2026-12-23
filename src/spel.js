@@ -15,6 +15,8 @@ function schSpel() {
   if (!R) { go('home'); return; }
   const id = R.lijst[R.i], q = VRAGEN[id], t = q.t === 'pl' ? 'mk' : q.t || 'mk';   // kies het goede plaatje werkt als meerkeuze
   if (!R.volg) R.volg = {};
+  if (R.t0i !== R.i) { R.t0i = R.i; R.t0 = Date.now(); }   // begintijd van deze vraag, voor de minuten in het ouderoverzicht
+  const sec = () => Math.min(1800, Math.max(0, Math.round((Date.now() - R.t0) / 1000)));
   let volg = R.volg[R.i];
   if (!volg) {
     volg = t === 'wn' || t === 'film' ? q.o.map((_, k) => k) : schud(q.o ? q.o.map((_, k) => k) : []);
@@ -53,7 +55,7 @@ function schSpel() {
     const tekst = hintTekst(q, t, keuze);
     if (!tekst) return false;
     R.hint = R.hint || {}; R.hint[R.i] = true;
-    noteer(id, false); bewaar();   // de eerste poging telt als fout
+    noteer(id, false); itemEvent(q, false, keuze, sec()); bewaar();   // de eerste poging telt als fout, ook in het ouderoverzicht
     piep('fout');
     $('#na').innerHTML = '<div class="uitleg hint" role="status"><b>Probeer het nog een keer.</b><br>' + esc(tekst) + '</div>';
     if (leesSteun()) zeg('Probeer het nog een keer. ' + tekst);
@@ -72,7 +74,7 @@ function schSpel() {
     if (t === 'film') filmVerder(q);
     if (t === 'klik') { const g = document.querySelector('[data-wie="' + q.o[keuze] + '"]'); if (g) g.classList.add('gekozen'); }
     if (R.soort === 'oef') {
-      if (!tweede) { noteer(id, goed); itemEvent(q, goed, keuze); } if (goed) punten(tweede ? 5 : 10);   // na een hint telt de vraag niet als gekend (al als fout genoteerd)
+      if (!tweede) { noteer(id, goed); itemEvent(q, goed, keuze, sec()); } if (goed) punten(tweede ? 5 : 10);   // na een hint telt de vraag niet als gekend (al als fout genoteerd)
       if (t === 'mk' || t === 'wn' || t === 'film') knoppen().forEach(b => { if (+b.dataset.k === q.a) b.classList.add('goed'); else if (+b.dataset.k === keuze) b.classList.add('fout'); });
       if (t === 'mm') knoppen().forEach(b => { const k = +b.dataset.k, isGoed = q.a.includes(k), gekozen = keuze.includes(k); if (gekozen) b.classList.add('vinkt'); if (isGoed) b.classList.add(gekozen ? 'goed' : 'gemist'); else if (gekozen) b.classList.add('fout'); });
       if (t === 'volg') knoppen().forEach(b => { const k = +b.dataset.k; b.classList.add(keuze[k] === k ? 'goed' : 'fout'); b.querySelector('.lt').textContent = k + 1; });
