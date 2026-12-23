@@ -99,7 +99,7 @@ function filmVragen(ld) {
     if (F.ld !== ld.id) continue;
     // een filmpje komt pas in de app als alle zinnen met Aoede zijn opgenomen (anders is er nog geen mp4)
     if (typeof STEMDUUR !== 'undefined' && Object.values(F.zeg || {}).some(l => l.some(z => !STEMDUUR[z]))) continue;
-    const r = F.volgorde ? null : voorrangVolgorde(Object.assign({}, F.kruis, { wie: F.wie.map(w => Object.assign({}, w)) }));
+    const r = F.volgorde || F.gevaar ? null : voorrangVolgorde(Object.assign({}, F.kruis, { wie: F.wie.map(w => Object.assign({}, w)) }));
     if (!F.volgorde && !r) throw new Error('filmpje ' + fid + ': geen eenduidige volgorde');
     const goed = F.goed || (F.volgorde ? F.volgorde[0] : r.volgorde[0].l);
     const TL = filmTijdlijn(F, z => (typeof STEMDUUR !== 'undefined' && STEMDUUR[z] || {}).duur || 0);

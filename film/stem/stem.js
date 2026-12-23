@@ -483,5 +483,37 @@ const STEMDUUR = {
  "Dan wacht hij, ook als de auto afslaat.": {
   "bestand": "z120.mp3",
   "duur": 2.98
+ },
+ "Je bal rolt de straat op.": {
+  "bestand": "z121.mp3",
+  "duur": 2.18
+ },
+ "Er komt een auto aan.": {
+  "bestand": "z122.mp3",
+  "duur": 1.82
+ },
+ "Jij fietst op het fietspad.": {
+  "bestand": "z123.mp3",
+  "duur": 2.45
+ },
+ "De bus staat bij de halte.": {
+  "bestand": "z124.mp3",
+  "duur": 2.21
+ },
+ "Je wilt oversteken bij het zebrapad.": {
+  "bestand": "z125.mp3",
+  "duur": 2.54
+ },
+ "Je wilt een fietser inhalen.": {
+  "bestand": "z126.mp3",
+  "duur": 1.9
+ },
+ "Je stapt uit de bus.": {
+  "bestand": "z127.mp3",
+  "duur": 1.7
+ },
+ "Wachten tot de bus weg is.": {
+  "bestand": "z128.mp3",
+  "duur": 2.5
  }
 };

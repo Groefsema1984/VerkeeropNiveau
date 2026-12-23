@@ -1,0 +1,118 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Gevaar zien</title>
+<style>
+@font-face{font-family:Montserrat;src:url(../huisstijl/fonts/montserrat-latin.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Lexend;src:url(../huisstijl/fonts/lexend-latin.woff2) format('woff2');font-weight:100 900}
+:root{--navy:#0C1D48;--acc:#B73A3A;--goed:#2E9C6A;--ink:#17213C;--zacht:#5B6478;--lijn:#E2E5EC;--bg:#F5F6F9}
+*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Lexend,sans-serif;color:var(--ink)}
+.kop{position:absolute;inset:0 0 auto 0;height:104px;background:var(--navy);display:flex;align-items:center;justify-content:space-between;padding:0 48px;
+ background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 48px),repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 48px)}
+.kop img{height:64px}
+.badge{display:flex;align-items:center;gap:14px;color:#fff;font:700 24px Montserrat}
+.badge .nv{background:#F2836B;color:var(--navy);border-radius:999px;padding:8px 20px;font-weight:800}
+.badge .ld{opacity:.9;font-weight:600}
+.scene{position:absolute;left:72px;top:150px;width:880px;height:880px;background:#CFE3BF;border-radius:28px;overflow:hidden;box-shadow:0 18px 50px rgba(12,29,72,.18)}
+.scene svg{width:100%;height:100%;display:block}
+.paneel{position:absolute;left:1020px;top:150px;width:830px;height:880px;display:flex;flex-direction:column;justify-content:center;gap:28px}
+.stap{font:800 22px Montserrat;color:var(--acc);letter-spacing:.06em;text-transform:uppercase}
+.paneel h1{font:800 64px/1.1 Montserrat;margin:0;color:var(--navy)}
+.paneel p{font-size:34px;line-height:1.45;margin:0;color:var(--ink)}
+.opties{display:flex;flex-direction:column;gap:18px}
+.optie{display:flex;align-items:center;gap:22px;background:#fff;border:3px solid var(--lijn);border-radius:18px;padding:22px 28px;font:700 36px Lexend;transition:none}
+.optie .lt{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#fff;border:3px solid var(--navy);font:800 28px Montserrat;color:var(--navy);flex:none}
+.optie.goed{background:var(--goed);border-color:var(--goed);color:#fff}.optie.goed .lt{border-color:#fff;color:var(--goed)}
+.optie.dim{opacity:.45}
+.balk{height:12px;border-radius:99px;background:var(--lijn);overflow:hidden}.balk i{display:block;height:100%;background:var(--navy)}
+.denk{font:600 26px Lexend;color:var(--zacht);display:flex;justify-content:space-between}
+.regel{background:#fff;border-left:10px solid var(--goed);border-radius:14px;padding:24px 28px;font:600 32px/1.4 Lexend}
+.regel b{font-family:Montserrat;color:var(--goed)}
+.kaart{position:absolute;inset:104px 0 0 0;background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;color:#fff;text-align:center}
+.kaart .eb{font:800 28px Montserrat;color:#F2836B;letter-spacing:.08em;text-transform:uppercase}
+.kaart h1{font:800 110px/1.05 Montserrat;margin:0}
+.kaart p{font:500 40px Lexend;margin:0;opacity:.9}
+.kaart .golf{width:420px;opacity:.95}
+.luister{position:absolute;z-index:50;left:1020px;top:132px;width:830px;height:8px;border-radius:99px;background:rgba(12,29,72,.08);overflow:hidden;opacity:0}.luister i{display:block;height:100%;background:#F2836B}
+.knop{display:inline-block;background:#F2836B;color:var(--navy);font:800 36px Montserrat;border-radius:16px;padding:22px 44px}
+/* staande versie voor telefoons (?staand=1): alleen de tekening groot, met een strook eronder; vraag en antwoord staan in de app */
+body.staand,html.staand{width:1080px;height:1240px}
+.staand .scene{left:40px;top:136px;width:1000px;height:1000px}
+.staand .paneel{left:40px;top:1150px;width:1000px;height:76px;display:block}
+.staand .strook{display:flex;align-items:center;gap:18px;height:76px;font:700 38px Lexend;color:var(--navy);white-space:nowrap;overflow:hidden}
+.staand .strook b{font:800 26px Montserrat;color:var(--acc);letter-spacing:.06em;text-transform:uppercase}
+.staand .strook.goed b{color:var(--goed)}
+.staand .luister{left:40px;top:116px;width:1000px}
+.staand .kop{padding:0 36px}.staand .badge{font-size:22px}
+.staand .kaart h1{font-size:96px;padding:0 40px}.staand .kaart p{font-size:38px;padding:0 60px}
+</style></head><body>
+<div class="kop"><img src="../huisstijl/logo/woordmerk-verkeer-licht.svg" alt="Verkeer Op Niveau"><div class="badge"><span class="ld" id="les"></span><span class="nv" id="groep"></span></div></div>
+<div class="scene" id="scene"></div>
+<div class="paneel" id="paneel"></div><div class="luister" id="luister"><i></i></div>
+<div class="kaart" id="kaart"></div>
+<script src="../src/teken.js"></script><script src="films.js"></script><script src="stem/stem.js"></script>
+<script>
+// Gevaar zien: een straat van bovenaf (wegSvg uit de app). Het filmpje stopt vlak voor het gevaar: "Wat gebeurt er nu?"
+// of "Wat doe je nu?". Daarna laat het zien wat er gebeurt. Elke weggebruiker heeft x: [begin, stopmoment, eind].
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+const uitrol = x => x < 0 ? 0 : x > 1 ? 1 : 1 - Math.pow(1 - x, 3);
+const tussen = (t, a, b) => (t - a) / (b - a);
+const F = FILMS[new URLSearchParams(location.search).get('film')];
+const G = F.gevaar;
+const STAAND = new URLSearchParams(location.search).has('staand'); window.MAAT = STAAND ? [1080, 1240] : [1920, 1080];
+if (STAAND) { document.documentElement.classList.add('staand'); document.body.classList.add('staand'); }
+const TL = filmTijdlijn(F, z => (typeof STEMDUUR !== 'undefined' && STEMDUUR[z] || {}).duur || 0), T = TL.T; window.DUUR = T.eind; window.TL = TL;
+document.getElementById('les').textContent = 'Les: ' + F.les; document.getElementById('groep').textContent = F.groep;
+const huis = (x, y, w, h, dak) => `<g><rect x="${x + 3}" y="${y + 4}" width="${w}" height="${h}" rx="3" fill="rgba(12,29,72,.12)"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${dak}"/><path d="M${x} ${y + h / 2} H${x + w}" stroke="rgba(0,0,0,.12)" stroke-width="2"/></g>`;
+const boom = (x, y, r) => `<g><circle cx="${x + 2}" cy="${y + 3}" r="${r}" fill="rgba(12,29,72,.12)"/><circle cx="${x}" cy="${y}" r="${r}" fill="#6FA868"/><circle cx="${x - r * .3}" cy="${y - r * .3}" r="${r * .45}" fill="#86BC7C"/></g>`;
+const KADER = G.kader || [70, 10, 270, 190];   // ingezoomd op de straat
+{ const el = document.getElementById('scene'), b = STAAND ? 1000 : 880, h = Math.round(b * KADER[3] / KADER[2]); el.style.height = h + 'px'; el.style.top = ((STAAND ? 136 : 150) + (b - h) / 2) + 'px'; el.style.background = G.weg.nacht ? '#22303F' : '#CFE3BF'; }
+const decor = G.weg.nacht ? '' : huis(14, -84, 70, 56, '#E8B4A0') + huis(100, -78, 58, 50, '#C9D3E6') + boom(180, -40, 14) + huis(220, -86, 76, 60, '#F1D79A') + huis(318, -80, 64, 54, '#C9D3E6') +
+  boom(40, 252, 13) + huis(80, 236, 70, 54, '#C9D3E6') + boom(190, 262, 11) + huis(236, 238, 62, 50, '#E8B4A0') + boom(330, 256, 14);
+const fase = t => ({ voor: uitrol(tussen(t, 0.4, T.nadert)), na: x => ease(tussen(t, T.vraag + 0.4 + (x || 0), T.vraag + 0.4 + (x || 0) + (G.duur || 3.2))) });
+const tus = (a, b, p) => a + (b - a) * p;
+function positie(w, t) {
+  const f = fase(t), p = f.na(w.wacht), at = (arr, d) => arr ? (p > 0 ? tus(arr[1], arr[2] != null ? arr[2] : arr[1], p) : tus(arr[0], arr[1], f.voor)) : d;
+  return { x: at(w.x, 0), dy: at(w.dy, 0), p, voor: f.voor };
+}
+function scene(t) {
+  const wie = [], extra = [];
+  for (const w of G.wie) {
+    const q = positie(w, t), o = Object.assign({}, w, { x: q.x, dy: q.dy });
+    delete o.wacht; delete o.deurOpen;
+    if (w.knipper && (t > T.nadert + 6 || Math.floor(t * 2.4) % 2)) delete o.knipper;   // knippert tot het antwoord
+    if (w.deurOpen) { const d = w.deurOpen === 'na' ? q.p : Math.min(1, q.voor * 1.0 > .98 ? .35 + q.p * .65 : 0); if (d > 0) extra.push({ x: q.x, baan: w.baan, d, kleur: w.kleur }); }
+    if (w.weg && q.p >= 1) continue;
+    wie.push(o);
+  }
+  let s = wegSvg(Object.assign({}, G.weg, { wie })).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+  // portier: gaat open naar de rijbaan (boven, kant van de bestuurder)
+  for (const e of extra) { const yb = G.portierY || 0; s += `<path d="M${e.x - 6} ${yb} l${-16 * e.d} ${-16 * e.d}" stroke="${e.kleur || '#2F6FB3'}" stroke-width="5" stroke-linecap="round"/>`; }
+  if (G.gevaarPlek && t > T.vraag + 0.3 && t < T.rijden) { const [gx, gy] = G.gevaarPlek, o = Math.min(1, tussen(t, T.vraag + .3, T.vraag + .9));
+    s += `<g opacity="${o}"><circle cx="${gx}" cy="${gy}" r="24" fill="rgba(183,58,58,.18)" stroke="#B73A3A" stroke-width="3" stroke-dasharray="6 4"/><rect x="${gx - 32}" y="${gy - 40}" width="64" height="18" rx="9" fill="#B73A3A"/><text x="${gx}" y="${gy - 27}" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="10.5" fill="#fff">gevaar</text></g>`; }
+  return `<svg viewBox="${KADER.join(' ')}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+}
+function paneel(t) {
+  if (STAAND) { if (t < T.nadert) return `<div class="strook"><b>Kijk goed</b>${F.intro[0]}</div>`; if (t < T.vraag) return `<div class="strook"><b>Vraag</b>${F.vraag}</div>`; return `<div class="strook goed"><b>Antwoord</b>${F.antwoord}</div>`; }
+  if (t < T.nadert) return `<div class="stap">Kijk goed</div><h1>${F.intro[0]}</h1><p>${F.intro[1]}</p>`;
+  const opties = k => `<div class="opties">${F.opties.map(([l, n]) => `<div class="optie ${k && l === F.goed ? 'goed' : k ? 'dim' : ''}"><span class="lt">${k && l === F.goed ? '✓' : l}</span>${n}</div>`).join('')}</div>`;
+  if (t < T.vraag) { const p = Math.min(1, tussen(t, T.nadert + .4, T.vraag)); return `<div class="stap">Vraag</div><h1>${F.vraag}</h1>${opties(false)}<div><div class="denk"><span>Denk even na. Meer tijd nodig? Zet het filmpje op pauze.</span></div><div class="balk"><i style="width:${p * 100}%"></i></div></div>`; }
+  return `<div class="stap">Antwoord</div><h1>${F.antwoord}</h1>${opties(true)}<div class="regel"><b>${F.regel[0]}</b> ${F.regel[1]}</div>`;
+}
+function kaart(t) {
+  if (t < T.titel) return [1 - Math.max(0, tussen(t, T.titel - .5, T.titel)), `<div class="eb">Verkeer · ${F.groep}</div><h1>${F.titel}</h1><p>${F.ondertitel}</p>`];
+  if (t > T.rijden) return [Math.min(1, tussen(t, T.rijden, T.rijden + .5)), `<img class="golf" src="../huisstijl/logo/golfpijl.svg" alt=""><h1>Nu jij!</h1><p>Drie vragen over dit filmpje</p><span class="knop">Start de vragen</span>`];
+  return [0, ''];
+}
+function meeloop(t) {
+  const b = document.getElementById('luister'); 
+  let actief = null;
+  for (const [s, z] of TL.stem) { const d = (typeof STEMDUUR !== 'undefined' && STEMDUUR[z] || {}).duur || 0; if (t >= s && t <= s + d) actief = [s, d]; }
+  b.style.opacity = actief ? 1 : 0; if (actief) b.firstChild.style.width = (100 * (t - actief[0]) / actief[1]).toFixed(1) + '%';
+  const k = document.getElementById('kaart'); const kd = k.style.display === 'flex'; b.style.top = kd ? (STAAND ? '1100px' : '960px') : (STAAND ? '116px' : '132px'); b.style.left = kd ? (STAAND ? '165px' : '545px') : (STAAND ? '40px' : '1020px'); b.style.width = STAAND ? (kd ? '750px' : '1000px') : ''; b.style.background = k.style.display === 'flex' ? 'rgba(255,255,255,.18)' : 'rgba(12,29,72,.08)';
+}
+function zet(t) {
+  document.getElementById('scene').innerHTML = scene(t);
+  document.getElementById('paneel').innerHTML = paneel(t);
+  const [o, h] = kaart(t), k = document.getElementById('kaart'); k.style.opacity = o; k.style.display = o > 0 ? 'flex' : 'none'; if (k.dataset.h !== h) { k.innerHTML = h; k.dataset.h = h; }
+  meeloop(t);
+}
+window.zet = zet; zet(Number(location.hash.slice(1)) || 0);
+</script></body></html>
