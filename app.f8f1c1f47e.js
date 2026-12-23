@@ -1,4 +1,4 @@
-const BOUW = '4ffec9becf';
+const BOUW = 'f8f1c1f47e';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -2839,6 +2839,8 @@ function filmVragen(ld) {
 // Houdbaarheidsdatum (norm A.2, grote ronde 22-12): regels die gaan veranderen. Op de datum meldt de controle (npm test en de
 // weekmonitor) de vragen terug, zodat iemand ze nakijkt vóór de nieuwe regel ingaat. We leren een voorstel nooit al als regel.
 // Sleutel: een leerdoel (alle vragen en de les) of één vraag-id.
+// Voor de gedeelde houdbaarcheck (tools/houdbaarcheck.js, zelfde in alle vakken):
+// @houdbaar 2027-06-01 helmplicht tot 18 en fatbike-categorie (5F1, 5F1-g1, 5F1-g3, 6M1-e), doel wet 1-9-2027
 const HOUDBAAR = {
   '5F1': { datum: '2027-06-01', reden: 'Helmplicht tot 18 jaar op e-bike, fatbike en e-step (wetsvoorstel, doel 1-9-2027) en een eigen categorie fatbike met misschien een minimumleeftijd.', bron: 'https://www.rijksoverheid.nl/actueel/nieuws/2026/11/13/helmplicht-voor-jongeren-op-fatbikes-en-andere-e-bikes-gaat-naar-tweede-kamer' },
   '5F1-g1': { datum: '2027-06-01', reden: 'Fatbike en e-bike in de tekening en uitleg (zie 5F1).' },
