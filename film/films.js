@@ -504,7 +504,7 @@ Object.assign(FILMS, {
       { soort: 'fiets', baan: 'fietspad', jij: true, kleur: '#C8651A', x: [10, 150, 390], wacht: 2.2 }] },
     goed: 'A', vraag: 'Wat gebeurt er nu?', opties: [['A', 'De auto rijdt achteruit het fietspad op'], ['B', 'De auto blijft staan tot jij voorbij bent']],
     intro: ['Een auto rijdt achteruit een uitrit uit', 'Jij fietst op het fietspad.'],
-    antwoord: 'De auto rijdt achteruit het fietspad op', regel: ['Rem af bij een uitrit.', 'Wie uit een uitrit komt, moet jou voorrang geven. Toch ziet een bestuurder die achteruitrijdt je slecht.'],
+    antwoord: 'De auto rijdt achteruit het fietspad op', regel: ['Rem af bij een uitrit.', 'Wie uit een uitrit komt, moet voorrang geven aan jou. Toch ziet een bestuurder die achteruitrijdt je slecht.'],
     zeg: { titel: ['Een auto uit de uitrit.', 'Wat gebeurt er nu?'], kijk: ['Een auto rijdt achteruit een uitrit uit.', 'Jij fietst op het fietspad.'],
       vraag: ['Wat gebeurt er nu?', 'A: de auto rijdt het fietspad op. Of B: de auto blijft staan.', 'Denk even na.'],
       antwoord: ['De auto rijdt achteruit het fietspad op.', 'De bestuurder ziet je niet goed.', 'Rem af en laat hem gaan.'], eind: ZEG_EIND },
