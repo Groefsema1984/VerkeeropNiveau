@@ -12,7 +12,7 @@ const kwVraagCode = q => 'vk:' + q.id;
 function itemEvent(q, goed, keuze, sec) {
   if (!q || typeof gezinEvent !== 'function') return;
   const e = { t: 'item', vc: kwVraagCode(q), sj: q.ld + '|' + (q.t || 'mk'), ld: q.ld, vorm: q.t || 'mk', goed: !!goed, vt: kwKaal(q.v).slice(0, 120) };
-  if (Number.isFinite(sec)) e.sec = Math.min(1800, Math.max(0, Math.round(sec)));   // denktijd: de server telt hiermee de minuten per week
+  if (Number.isFinite(sec)) e.sec = Math.min(90, Math.max(0, Math.round(sec)));   // denktijd: de server telt hiermee de minuten per week
   if (!goed && ['mk', 'pl', 'wn', 'klik'].includes(q.t || 'mk') && Array.isArray(q.o) && Number.isInteger(keuze) && q.o[keuze] !== undefined) e.kz = kwKaal(kwOptie(q.o[keuze])).slice(0, 80);
   gezinEvent(e);
 }

@@ -16,7 +16,7 @@ function schSpel() {
   const id = R.lijst[R.i], q = VRAGEN[id], t = q.t === 'pl' ? 'mk' : q.t || 'mk';   // kies het goede plaatje werkt als meerkeuze
   if (!R.volg) R.volg = {};
   if (R.t0i !== R.i) { R.t0i = R.i; R.t0 = Date.now(); }   // begintijd van deze vraag, voor de minuten in het ouderoverzicht
-  const sec = () => Math.min(1800, Math.max(0, Math.round((Date.now() - R.t0) / 1000)));
+  const sec = () => Math.min(90, Math.max(0, Math.round((Date.now() - R.t0) / 1000)));   // hooguit 90 seconden per vraag, zoals Rekenen (een open laten staan telt niet als een half uur)
   let volg = R.volg[R.i];
   if (!volg) {
     volg = t === 'wn' || t === 'film' ? q.o.map((_, k) => k) : schud(q.o ? q.o.map((_, k) => k) : []);

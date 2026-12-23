@@ -14,7 +14,7 @@ assert.ok(!('kz' in ev[1]), 'invoer van het kind gaat nooit mee');
 const bord = Object.values(A.VRAGEN).find(q => q.t === 'mk' && q.o.some(o => String(o).startsWith('bord:')));
 ctx.itemEvent(bord, false, 1); assert.ok(ev[2].kz.startsWith('Bord: '), 'bordkeuze als tekst');
 ctx.itemEvent(mk, true, mk.a, 12.4); assert.strictEqual(ev[3].sec, 12, 'denktijd in hele seconden (minuten in het ouderoverzicht)');
-ctx.itemEvent(mk, true, mk.a, 99999); assert.strictEqual(ev[4].sec, 1800, 'denktijd hoogstens een half uur');
+ctx.itemEvent(mk, true, mk.a, 99999); assert.strictEqual(ev[4].sec, 90, 'denktijd hoogstens 90 seconden per vraag');
 for (const e of ev) assert.ok(!JSON.stringify(e).match(/naam|voornaam|email/i), 'geen persoonsgegevens');
 assert.strictEqual(ctx.meldKan(), true, 'meldknop ook zonder koppeling (sinds 14-12)');
 const spel = fs.readFileSync(path.join(__dirname, '..', 'src', 'spel.js'), 'utf8');
