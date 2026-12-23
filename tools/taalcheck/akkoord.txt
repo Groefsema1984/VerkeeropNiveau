@@ -6,6 +6,8 @@ DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Je ziet een rond blauw bord me
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Waar rijdt een bromfiets binnen de bebouwde kom als er alleen een fietspad is (rond blauw bord met alleen een fiets)?
 MORFOLOGIK_RULE_NL_NL | Dyslexiemodus | > Dyslexiemodus (extra leessteun)
 MORFOLOGIK_RULE_NL_NL | Dyslexiemodus | Dyslexiemodus staat
+MORFOLOGIK_RULE_NL_NL | Heksenwiellaan | Bushalte Heksenwiellaan P1030432.jpg
+MORFOLOGIK_RULE_NL_NL | Heksenwiellaan | Zebrapad Heksenwiellaan DSCF1015.jpg
 MORFOLOGIK_RULE_NL_NL | Niveauop-niveau | © 2026 Op Niveau · Verkeer op Niveauop-niveau.nlPrivacyAlle tekeningen: eigen werk · regels: RVV 1990
 MORFOLOGIK_RULE_NL_NL | Terugtypen | Terugtypen met één hand
 MORFOLOGIK_RULE_NL_NL | Topo-overhoring | Topo-overhoring oefenen
@@ -15,12 +17,14 @@ MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Elke vraag kan worden voorgelezen. Met d
 MORFOLOGIK_RULE_NL_NL | geoefendbeziggekendbeheerst | nog niet geoefendbeziggekendbeheerst
 MORFOLOGIK_RULE_NL_NL | playsinline | " playsinline controls
 MORFOLOGIK_RULE_NL_NL | remklaar | Je hebt voorrang, maar weet niet zeker of hij jou ziet. Gas los en remklaar.
+MORFOLOGIK_RULE_NL_NL | sign | Fietsstraat - Auto te gast sign, Deventer (2023) 02.jpg
 MORFOLOGIK_RULE_NL_NL | wegverf | Bladeren, rails, putdeksels en wegverf worden spekglad als ze nat zijn.
 NL_SIMPLE_REPLACE_JE_NIET | je NIET | Iemand ligt gewond op straat. Wat doe je NIET als het niet nodig is?
 NL_SIMPLE_REPLACE_JE_NIET | je NIET | Waar fiets je NIET? Kies alles wat klopt.
 NL_SIMPLE_REPLACE_JE_NIET | je NIET | Waar haal je NIET in?
 NL_SIMPLE_REPLACE_JE_NIET | je NIET | Waar steek je NIET over?
 NL_SIMPLE_REPLACE_JE_NIET | je NIET | Wanneer haal je NIET in?
+STRAAT_HL | fietsstraat | Er staat fietsstraat: auto te gast. Auto's mogen er rijden, maar ze zijn er te gast.
 STRAAT_HL | voorrangsweg | B rijdt op de voorrangsweg. A heeft haaientanden en wacht, ook al komt A van rechts.
 STRAAT_HL | voorrangsweg | Bij de auto in het goede plaatje liggen haaientanden. Hij moet voorrang geven. De andere auto rijdt op de voorrangsweg.
 STRAAT_HL | voorrangsweg | Bij haaientanden: eerst het verkeer op de voorrangsweg, daarna de rest.

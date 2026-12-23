@@ -318,6 +318,7 @@ function handSvg(h) {
 // ---------- één ingang voor alle beelden ----------
 function beeldSvg(b) {
   if (!b) return '';
+  if (b.foto) return fotoHtml(b);
   if (b.bord) return '<div class="beeld bordbeeld">' + [].concat(b.bord).map(id => bordSvg(id)).join('') + '</div>';
   if (b.kruis) return '<div class="beeld">' + kruispuntSvg(b.kruis) + '</div>';
   if (b.weg) return '<div class="beeld">' + wegSvg(b.weg) + '</div>';

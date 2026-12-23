@@ -189,6 +189,8 @@ function rondeKlaar() { const d = vandaag(); S.dag[d] = (S.dag[d] || 0) + 1; if 
 // dezelfde oefenronde, toets, examen of instaptoets: anders verklapt de ene vraag het antwoord van de andere.
 // tests/inhoud.test.js zoekt nieuwe tweelingen en eist dat ze hier staan.
 const TWEELINGEN = [
+  ['3B1-f2', '3B1-f3'],
+  ['2F1-f2', '2F1-fs1'],   // foto fietsstraat verklapt de fietsstraatvraag   // zelfde foto (straatje met fietsers uitgezonderd en woonerf)
   ['3F1-a', '3F1-x1', '3F1-y1'], ['1L1-a', '1L1-y1'], ['1L1-y2', '1L1-g6'], ['2B1-x1', '2B1-b-max30'],   // grote ronde 22-12: plaatjes- en typvragen naast hun meerkeuzevraag
   ['1L1-c', '1L1-x2'], ['4S1-d', '4S1-y4'], ['1L3-a', '1L3-film-zebrapad-n1'], ['1S2-c', '1S2-y1'], ['1F1-a', '1F1-x1'],
   ['1B1-x2', '1B1-s-waarschuwing'], ['2B1-x3', '2B1-s-verbod'],
