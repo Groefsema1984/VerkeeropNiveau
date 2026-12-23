@@ -11,10 +11,10 @@ const GROEP8 = {
     { k: 'z6', t: 'in', v: 'Je moet om 8.30 uur op school zijn. Je fietst 20 minuten en rekent 5 minuten extra. Hoe laat ga je weg?', sub: 'Bijvoorbeeld 7.50', a: ['8.05', '8:05', '08.05', '08:05', '8.05 uur', 'vijf over acht', '5 over 8'], getal: false, u: '20 + 5 = 25 minuten. 25 minuten voor 8.30 uur is 8.05 uur.' },
   ],
   '4F2': [
-    { k: 'z1', t: 'wn', v: 'Reflecterende kleding helpt pas als er licht op schijnt.', a: true, u: 'Een reflector geeft zelf geen licht. Hij kaatst het licht van koplampen terug. Daarom heb je ook een lamp nodig.' },
+    { k: 'z1', t: 'in', v: 'Reflecterende kleding helpt pas als er … op schijnt.', sub: 'Typ één woord.', a: ['licht', 'een lamp', 'lamp', 'koplampen'], getal: false, u: 'Een reflector geeft zelf geen licht. Hij kaatst het licht van koplampen terug. Daarom heb je ook een lamp nodig.' },
     { k: 'z2', t: 'mm', v: 'Wat moet je in het donker hebben als je fietst? Kies alles wat klopt.', o: ['Een witte of gele lamp voor', 'Een rode lamp achter', 'Een rode reflector achter', 'Een knipperende lamp'], a: [0, 1, 2], u: 'Voor wit of geel licht, achter rood licht en een rode reflector. Een lamp die knippert mag niet.' },
     { k: 'z3', t: 'in', v: 'Het vriest en de weg is nat. Wat kan er dan op de weg liggen?', sub: 'Typ één woord.', a: ['ijs', 'ijzel', 'gladheid', 'rijp', 'een laagje ijs'], getal: false, u: 'Als het vriest, wordt nat wegdek ijs. Dan is het spiegelglad, vooral op bruggen.' },
-    { k: 'z4', t: 'wn', v: 'Op nat blad rem je net zo goed als op droog asfalt.', a: false, u: 'Nat blad is glad. Je remweg wordt veel langer. Rem eerder en rustiger.' },
+    { k: 'z4', t: 'mk', v: 'Waar is je remweg het langst?', o: ['Op nat blad', 'Op droog asfalt', 'Op droge klinkers'], a: 0, u: 'Nat blad is glad. Je remweg wordt veel langer. Rem eerder en rustiger.' },
     { k: 'z5', t: 'in', v: 'Op een droge weg is je remweg 5 meter. Op een gladde weg is hij twee keer zo lang. Hoeveel meter is dat?', eenheid: 'meter', a: ['10'], u: 'Twee keer 5 meter is 10 meter. Houd bij gladheid dus veel meer afstand.' },
     { k: 'z6', t: 'mm', v: 'Het mist. Wat doe je? Kies alles wat klopt.', o: ['Je lampen aan', 'Langzamer fietsen', 'Meer afstand houden', 'Je muziek harder zetten'], a: [0, 1, 2], u: 'In de mist zie je minder en word je slechter gezien. Lampen aan, rustig aan en meer afstand.' },
     { k: 'z7', t: 'wn', v: 'In het donker ziet een automobilist een fietser zonder licht vaak pas heel laat.', a: true, u: 'Zonder licht zie je een fietser in het donker pas van dichtbij. Dan is er weinig tijd om te remmen.' },
@@ -28,7 +28,7 @@ const GROEP8 = {
     { k: 'z6', t: 'wn', v: 'Fietsen met een telefoon in je hand kan een boete opleveren.', a: true, u: 'Sinds 2019 is het verboden om op de fiets een telefoon vast te houden. De politie kan je een boete geven.' },
   ],
   '4S2': [
-    { k: 'z1', t: 'wn', v: 'Bij een spoorwegovergang met rode knipperlichten mag je oversteken als je snel bent.', a: false, u: 'Knipperen de rode lichten? Dan komt er een trein. Je wacht altijd, ook als de bomen nog open zijn.' },
+    { k: 'z1', t: 'mk', v: 'Bij de spoorwegovergang knipperen de rode lichten. Wat doe je?', o: ['Je blijft wachten', 'Je steekt snel over', 'Je kijkt en dan ga je'], a: 0, u: 'Knipperen de rode lichten? Dan komt er een trein. Je wacht tot de lichten uit zijn en de bomen open.' },
     { k: 'z2', t: 'volg', v: 'Je gaat met de trein. Zet in de goede volgorde.', o: ['Inchecken', 'Achter de lijn wachten', 'Mensen laten uitstappen', 'Instappen'], u: 'Eerst inchecken, dan wachten achter de lijn. Als de trein stopt, laat je eerst iedereen uitstappen.' },
     { k: 'z3', t: 'mm', v: 'Wat doe je in de bus? Kies alles wat klopt.', o: ['Gaan zitten of je goed vasthouden', 'Je tas niet in het gangpad zetten', 'Tijdens het rijden bij de chauffeur gaan praten', 'Op de trap bij de deur staan'], a: [0, 1], u: 'Een bus remt soms hard. Zit of houd je vast, en houd het gangpad vrij. De chauffeur moet zich op de weg richten.' },
     { k: 'z4', t: 'in', v: 'Er komt een trein. Wat gaat er dicht bij de spoorwegovergang? Typ één woord.', sub: 'Spoor…', a: ['spoorbomen', 'bomen', 'slagbomen', 'spoorboom'], getal: false, u: 'De spoorbomen gaan dicht en de lichten knipperen. Wacht tot de bomen open zijn en de lichten uit.' },
@@ -53,7 +53,7 @@ const GROEP8 = {
   ],
   // klas 3-4: snorfiets, bromfiets en rijbewijs AM had maar 12 vragen (Sander 12-12: steeds dezelfde vraag)
   '6M1': [
-    { k: 'z1', t: 'wn', v: 'Staat er een bord fiets- en bromfietspad? Dan moet je met je brommer over dat pad.', a: true, u: 'Waar. Het blauwe bord met fiets en brommer betekent: hier moeten fietsers en brommers rijden.' },
+    { k: 'z1', t: 'pl', v: 'Langs de weg staat het bord fiets- en bromfietspad. Waar rijd je met je brommer?', beelden: [{ weg: { fietspad: true, borden: [{ x: 40, y: 190, sc: .34, id: 'fiets-bromfietspad' }], wie: [{ soort: 'brommer', x: 200, baan: 'fietspad', jij: true }, { soort: 'auto', x: 300, baan: 'rechts' }] } }, { weg: { fietspad: true, borden: [{ x: 40, y: 190, sc: .34, id: 'fiets-bromfietspad' }], wie: [{ soort: 'brommer', x: 200, baan: 'rechts', jij: true }, { soort: 'auto', x: 300, baan: 'links', richting: 'w' }] } }], a: 0, u: 'Het blauwe bord met fiets en brommer betekent: hier moeten fietsers en brommers rijden.' },
     { k: 'z2', t: 'wn', v: 'Heeft je brommer een duozitting? Dan mag er iemand achterop. Die draagt ook een helm.', a: true, u: 'Waar. Op een brommer draagt ook de passagier een helm.' },
     { k: 'z3', t: 'wn', v: 'Je mag je brommer opvoeren, zodat hij harder kan.', a: false, u: 'Niet waar. Opvoeren is verboden. Een brommer mag niet harder kunnen dan de wet toestaat.' },
     { k: 'z4', t: 'mm', v: 'Je gaat op je brommer naar school. Wat moet? Kies alles wat klopt.', o: ['Je rijbewijs bij je hebben', 'Een helm op', 'Een fietsbel op je stuur', 'Een reflecterend hesje aan'], a: [0, 1], u: 'Je rijbewijs heb je bij je en je draagt een helm. Een bel of hesje is niet verplicht.' },

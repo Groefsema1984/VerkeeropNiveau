@@ -131,7 +131,8 @@ function labelSvg(t, x, y) {
 // Rechts rijden: wie uit het zuiden komt rijdt rechts van de middenstreep omhoog.
 const RICHTING = { z: 0, w: 90, n: 180, o: 270 }; // draaihoek: van 'z' rij je naar boven
 function draai(x, y, hoek) { const r = hoek * Math.PI / 180, c = Math.cos(r), s = Math.sin(r); return [150 + (x - 150) * c - (y - 150) * s, 150 + (x - 150) * s + (y - 150) * c]; }
-function kruispuntSvg(k) { LBL_W = 300; LBL_H = 300; LBL_VERMIJD = []; const pkleuren = new Set();
+const KRUIS_NAAR = ['l', 'rd', 'r'];   // linksaf, rechtdoor, rechtsaf (keuring 22-12: een andere waarde werd stil linksaf)
+function kruispuntSvg(k) { (k.wie || []).forEach(w => { if (w.naar != null && !KRUIS_NAAR.includes(w.naar)) throw new Error('kruispunt: onbekende richting naar: ' + w.naar); }); LBL_W = 300; LBL_H = 300; LBL_VERMIJD = []; const pkleuren = new Set();
   const armen = k.armen || ['n', 'o', 'z', 'w'];
   const B = 40; // halve wegbreedte
   const fp = !!k.fietspaden, F = 14;
@@ -251,21 +252,23 @@ function wegSvg(w) { LBL_W = 400; LBL_H = 220; LBL_VERMIJD = [];
   if (w.parkeren) s += `<path d="M0 ${L.parkeer.y} H400" stroke="#fff" stroke-width="1.5"/>` + Array.from({ length: 8 }, (_, i) => `<path d="M${i * 52} ${L.parkeer.y} v${L.parkeer.h}" stroke="#fff" stroke-width="1.5"/>`).join('');
   if (w.zebra != null) s += Array.from({ length: 9 }, (_, i) => `<rect x="${w.zebra - 15}" y="${L.links.y + 2 + i * 9.6}" width="30" height="5.6" fill="#fff"/>`).join('');
   if (w.bushalte != null) { const hy = (L.stoep || L.rechts).y; s += `<rect x="${w.bushalte}" y="${L.rechts.y + 44}" width="70" height="${(L.parkeer ? L.parkeer.h : 0) + 2}" fill="none"/><path d="M${w.bushalte} ${L.rechts.y + 42} h70" stroke="#F2C230" stroke-width="3" stroke-dasharray="6 4"/><g transform="translate(${w.bushalte + 80} ${hy + 10}) scale(.2) translate(-50 -50)">${BORDEN.bushalte[2]}</g>`; }
-  for (const b of (w.borden || [])) { const by = b.boven ? 10 : H - 12; s += `<path d="M${b.x} ${by} v${b.boven ? 8 : -8}" stroke="#555" stroke-width="2"/><g transform="translate(${b.x} ${by}) scale(.2) translate(-50 -50)">${BORDEN[b.id][2]}</g>`; }
+  for (const b of (w.borden || [])) { const by = b.y != null ? b.y : b.boven ? 10 : H - 12; s += `<path d="M${b.x} ${by} v${b.boven ? 8 : -8}" stroke="#555" stroke-width="2"/><g transform="translate(${b.x} ${by}) scale(${b.sc || .2}) translate(-50 -50)">${BORDEN[b.id][2]}</g>`; }
   let dat = '';
   for (const p of (w.wie || [])) {
     const laag = L[p.baan || 'rechts'] || L.rechts; const cy = p.y != null ? p.y : laag.y + laag.h / 2 + (p.dy || 0);
     const rot = p.richting === 'w' ? 270 : p.richting === 'n' ? 0 : p.richting === 's' ? 180 : 90;
     dat += `<g${p.l ? ` data-wie="${p.l}"` : ''}><g transform="translate(${p.x} ${cy}) rotate(${rot})">${voertuig(p.soort, p.kleur)}${extraSvg(p)}</g>`;
-    if (p.deur) dat += `<path d="M${p.x - 6} ${cy - 11} l-14 -15" stroke="${p.kleur || "#2F6FB3"}" stroke-width="4.5" stroke-linecap="round"/>`;
+    if (p.deur === 'stoep') dat += `<path d="M${p.x - 6} ${cy + 11} l-14 15" stroke="${p.kleur || "#2F6FB3"}" stroke-width="4.5" stroke-linecap="round"/>`;
+    else if (p.deur) dat += `<path d="M${p.x - 6} ${cy - 11} l-14 -15" stroke="${p.kleur || "#2F6FB3"}" stroke-width="4.5" stroke-linecap="round"/>`;
     if (p.licht) { const k = p.richting === 'w' ? -1 : 1; dat += `<path d="M${p.x + k * 16} ${cy} l${k * 46} -12 v24 Z" fill="rgba(255,240,170,.35)"/>`; }
     const klein = p.soort === 'fiets' || p.soort === 'voetganger' || p.soort === 'brommer' || p.soort === 'hond' || p.soort === 'bal';
     if (p.l) dat += labelSvg(p.l, p.x, cy - (klein ? 18 : 24) + (p.ldy || 0));
     dat += '</g>';
-    if (p.jij) dat += jijSvg(p.x, cy + (klein ? 20 : 30) + (p.ldy || 0));
+    if (p.jij) { const jy = cy + (klein ? 20 : 30) + (p.ldy || 0); dat += jijSvg(p.x, jy > H - 10 ? cy - (klein ? 20 : 30) : jy); }
   }
   if (w.dodehoek) { const v = w.wie.find(x => x.soort === 'vrachtwagen'); if (v) { const cy = L.rechts.y + 22; dat = `<path d="M${v.x - 30} ${cy + 15} L${v.x + 44} ${cy + 15} L${v.x + 60} ${cy + 70} L${v.x - 40} ${cy + 70} Z" fill="rgba(224,50,47,.28)" stroke="#E0322F" stroke-dasharray="5 4"/><path d="M${v.x + 46} ${cy - 15} L${v.x + 80} ${cy - 22} L${v.x + 80} ${cy + 22} L${v.x + 46} ${cy + 15} Z" fill="rgba(224,50,47,.28)" stroke="#E0322F" stroke-dasharray="5 4"/>` + dat; } }
-  return `<svg class="scene" viewBox="0 0 400 ${H}" role="img" aria-label="Weg van bovenaf">${PIJLPUNT}${s}${dat}</svg>`;
+  // w.kader = [x, y, breedte, hoogte]: alleen dit stuk tonen (groter), bv. bij "kies het goede plaatje"
+  return `<svg class="scene" viewBox="${w.kader ? w.kader.join(' ') : '0 0 400 ' + H}" role="img" aria-label="Weg van bovenaf">${PIJLPUNT}${s}${dat}</svg>`;
 }
 
 // ---------- fiets van opzij, met onderdelen ----------

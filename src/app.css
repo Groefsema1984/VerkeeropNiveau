@@ -214,6 +214,14 @@ th{color:var(--zacht);font-weight:600}
 .opties.borden{flex-direction:row;flex-wrap:wrap}
 .opties.borden .optie{flex:1 1 120px;justify-content:center;flex-direction:column;padding:12px}
 .opties.borden .optie svg{width:96px;height:96px}
+/* kies het goede plaatje: tekeningen als keuzes */
+.opties.plaatjes{flex-direction:row;flex-wrap:wrap}
+.opties.plaatjes .optie{flex:1 1 220px;justify-content:center;padding:8px}
+.opties.plaatjes .optie>span{width:100%}
+.plaatje{display:block;width:100%;max-width:300px;margin:0 auto}
+.plaatje .beeld{margin:0}
+.plaatje svg{width:100%;height:auto;display:block;border-radius:8px}
+.overzicht .plaatje,.uitleg .plaatje{max-width:160px;display:inline-block;vertical-align:middle}
 .uitleg{border-radius:10px;padding:14px 16px;border:2px solid var(--lijn);background:#fff;font-size:17px}
 .uitleg.goed{border-color:var(--goed);background:#e3f4ea}
 .uitleg.fout{border-color:var(--fout);background:#fbe6e2}
@@ -319,3 +327,11 @@ body.filmopen{overflow:hidden}
 .filmtegel{display:flex;flex-direction:column;gap:6px;text-align:left;background:#fff;border:1px solid #e3e6ee;border-radius:12px;padding:8px;cursor:pointer;font:inherit;color:inherit}
 .filmtegel img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#eef1f6}
 .filmtegel small{display:block;color:#2e7d32}
+
+/* vaste navigatie (De vakken, Zo werkt het, Prijzen, Voor scholen), zelfde als de andere vaksites */
+.opmenu{display:flex;gap:2px;flex-wrap:wrap;margin-left:12px}
+.opmenu:empty{display:none}
+.opmenu a{border-radius:999px;padding:8px 14px;font:700 15px var(--kop,inherit);color:#DCE3F5;white-space:nowrap;text-decoration:none}
+.opmenu a:hover,.opmenu a:focus-visible{background:rgba(255,255,255,.1);color:#fff}
+@media (max-width:900px){.topnav .rij1{flex-wrap:wrap}.opmenu{order:3;width:100%;margin-left:-14px}}
+@media (max-width:640px){.opmenu{margin-left:-9px}.opmenu a{padding:6px 8px;font-size:13.5px}}
