@@ -5,7 +5,8 @@
    - een samenvatting met alleen getallen (samenvattingRij), bij elke opslag;
    - 'fout'-events zonder getypte antwoorden (voor de moeilijkste regels van de klas);
    - 'signaal'-events: vastgelopen (de noodrem ging aan).
-   SCHOOL_AAN: staat aan sinds het gedeelde overzicht (Rekenen PR 287) live is. Uitzetten kan met window.SCHOOL_AAN = false. */
+   SCHOOL_AAN: staat aan sinds het gedeelde overzicht (Rekenen PR 287) live is. Met window.SCHOOL_AAN = false (of SCHOOL_AAN hieronder op
+   false en opnieuw uitrollen) is de knop weg, kan niemand inloggen en stuurt ook een apparaat dat al is ingelogd niets meer naar de school. */
 
 const SCHOOL_AAN = (typeof window !== 'undefined' && 'SCHOOL_AAN' in window) ? !!window.SCHOOL_AAN : true;
 const schoolAan = () => SCHOOL_AAN && gezinAan();
@@ -21,6 +22,7 @@ async function schoolPost(d) {
 
 // ---------- leerling: inloggen ----------
 async function schoolInloggen(code) {
+  if (!schoolAan()) throw new Error('Inloggen met een schoolkaartje kan nu niet.');
   code = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (code.length !== 10) throw new Error('Een inlogcode heeft 10 tekens, bijvoorbeeld ABCDE-FGHJK.');
   const j = await schoolPost({ actie: 'aanmelden', code });
@@ -37,6 +39,7 @@ async function schoolInloggen(code) {
   return j;
 }
 function schSchoolLogin() {
+  if (!schoolAan()) return go(S.niveau ? 'home' : 'welkom');
   band('Op school', 'Log in met je kaartje', 'Je leerkracht geeft je een kaartje met een inlogcode. Daarmee kom je op elk apparaat terug bij je eigen voortgang.');
   app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Op school</span><h2>Typ je inlogcode</h2><p class="zacht">De code staat op je kaartje.</p>' +
     '<input class="invoer" id="scCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE-FGHJK" maxlength="13">' +

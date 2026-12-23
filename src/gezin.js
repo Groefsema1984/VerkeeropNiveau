@@ -19,6 +19,7 @@ function outbox() { try { return JSON.parse(localStorage.getItem(GEZIN_SLEUTEL_O
 function zetOutbox(l) { try { localStorage.setItem(GEZIN_SLEUTEL_OUTBOX, JSON.stringify(l.slice(-1000))); } catch (e) { } }
 function gezinEvent(e) {
   if (!S.gezin && !S.school) return;
+  if (S.school && typeof schoolAan === 'function' && !schoolAan()) return;   // school uitgezet: niets meer naar de school
   const l = outbox(); l.push(Object.assign({ eid: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), tijd: Date.now() }, e)); zetOutbox(l);
 }
 function gezinVuil() { _vuil = true; }
@@ -106,6 +107,7 @@ function schGezinGesloten() {
 // ---------- opslaan bij de ouderomgeving ----------
 function sync() {
   if (!gezinAan() || !(S.gezin || S.school)) return Promise.resolve();
+  if (S.school && typeof schoolAan === 'function' && !schoolAan()) return Promise.resolve();   // school uitgezet: niets versturen
   if (_syncBezig) return _syncBezig;
   if (S.school) {   // schoolaccount (school.js): naar de functie school, met de samenvatting voor de leerkracht
     _syncBezig = schoolSync().then(() => { syncStatus = 'ok'; syncFout = ''; syncTijd = Date.now(); _vuil = false; })

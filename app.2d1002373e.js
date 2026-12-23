@@ -1,4 +1,4 @@
-const BOUW = '90aca5ef4b';
+const BOUW = '2d1002373e';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -2851,7 +2851,7 @@ const FOTO_VRAGEN = {
   ],
   '3B1': [
     { k: 'f1', t: 'mk', v: 'Je fietst en komt bij deze borden. Waar let je extra op?', o: ['Fietsers van twee kanten', 'Alleen fietsers van rechts', 'Alleen verkeer van links'], a: 0, u: 'Kijk naar het bordje onder de driehoek. Daar staan een fiets en twee pijlen. Er komen hier fietsers van links en van rechts.', beeld: { foto: 'fietsers-twee-kanten', alt: 'Een driehoekig bord met een rode rand. Eronder een bordje met een fiets en twee pijlen.' } },
-    { k: 'f2', t: 'wn', v: 'Kijk naar de borden. Je fietst. Je mag deze straat in rijden.', a: true, u: 'Het rode bord betekent: hier mag je niet in. Op het bordje eronder staat: uitgezonderd fietsers en bromfietsers. Jij mag er dus wel in.', beeld: { foto: 'uitgezonderd-bord', alt: 'Een rond rood bord met een witte streep. Eronder een wit bordje met een woord, een fiets en een brommer.' } },
+    { k: 'f2', t: 'wn', v: 'Kijk naar de borden. Je fietst. Je mag deze straat in rijden.', a: true, u: 'Het rode bord betekent: hier mag je niet in. Op het bordje eronder staat: uitgezonderd fietsers en bromfietsers. Jij mag er dus wel in.', beeld: { foto: 'uitgezonderd-bord', alt: 'Een rond rood bord met een witte streep. Eronder een wit bordje met het woord uitgezonderd, een fiets en een brommer.' } },
     { k: 'f3', t: 'in', v: 'Kijk naar het blauwe bord onderaan. Hoe hard mag je hier rijden?', sub: 'Typ één woord.', a: ['stapvoets', 'stapvoets rijden'], getal: false, u: 'Dit blauwe bord staat bij een woonerf. Daar rijd je stapvoets: zo langzaam als lopen.', beeld: { foto: 'fietsers-uitgezonderd', alt: 'Een smal straatje. Op de hoek staat een paal met een rond rood bord, een klein wit bordje en een blauw bord met een huis en mensen.' } },
   ],
   '4S2': [
@@ -3839,6 +3839,7 @@ function outbox() { try { return JSON.parse(localStorage.getItem(GEZIN_SLEUTEL_O
 function zetOutbox(l) { try { localStorage.setItem(GEZIN_SLEUTEL_OUTBOX, JSON.stringify(l.slice(-1000))); } catch (e) { } }
 function gezinEvent(e) {
   if (!S.gezin && !S.school) return;
+  if (S.school && typeof schoolAan === 'function' && !schoolAan()) return;   // school uitgezet: niets meer naar de school
   const l = outbox(); l.push(Object.assign({ eid: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), tijd: Date.now() }, e)); zetOutbox(l);
 }
 function gezinVuil() { _vuil = true; }
@@ -3926,6 +3927,7 @@ function schGezinGesloten() {
 // ---------- opslaan bij de ouderomgeving ----------
 function sync() {
   if (!gezinAan() || !(S.gezin || S.school)) return Promise.resolve();
+  if (S.school && typeof schoolAan === 'function' && !schoolAan()) return Promise.resolve();   // school uitgezet: niets versturen
   if (_syncBezig) return _syncBezig;
   if (S.school) {   // schoolaccount (school.js): naar de functie school, met de samenvatting voor de leerkracht
     _syncBezig = schoolSync().then(() => { syncStatus = 'ok'; syncFout = ''; syncTijd = Date.now(); _vuil = false; })
@@ -3993,7 +3995,8 @@ function gezinStart() {
    - een samenvatting met alleen getallen (samenvattingRij), bij elke opslag;
    - 'fout'-events zonder getypte antwoorden (voor de moeilijkste regels van de klas);
    - 'signaal'-events: vastgelopen (de noodrem ging aan).
-   SCHOOL_AAN: staat aan sinds het gedeelde overzicht (Rekenen PR 287) live is. Uitzetten kan met window.SCHOOL_AAN = false. */
+   SCHOOL_AAN: staat aan sinds het gedeelde overzicht (Rekenen PR 287) live is. Met window.SCHOOL_AAN = false (of SCHOOL_AAN hieronder op
+   false en opnieuw uitrollen) is de knop weg, kan niemand inloggen en stuurt ook een apparaat dat al is ingelogd niets meer naar de school. */
 
 const SCHOOL_AAN = (typeof window !== 'undefined' && 'SCHOOL_AAN' in window) ? !!window.SCHOOL_AAN : true;
 const schoolAan = () => SCHOOL_AAN && gezinAan();
@@ -4009,6 +4012,7 @@ async function schoolPost(d) {
 
 // ---------- leerling: inloggen ----------
 async function schoolInloggen(code) {
+  if (!schoolAan()) throw new Error('Inloggen met een schoolkaartje kan nu niet.');
   code = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (code.length !== 10) throw new Error('Een inlogcode heeft 10 tekens, bijvoorbeeld ABCDE-FGHJK.');
   const j = await schoolPost({ actie: 'aanmelden', code });
@@ -4025,6 +4029,7 @@ async function schoolInloggen(code) {
   return j;
 }
 function schSchoolLogin() {
+  if (!schoolAan()) return go(S.niveau ? 'home' : 'welkom');
   band('Op school', 'Log in met je kaartje', 'Je leerkracht geeft je een kaartje met een inlogcode. Daarmee kom je op elk apparaat terug bij je eigen voortgang.');
   app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Op school</span><h2>Typ je inlogcode</h2><p class="zacht">De code staat op je kaartje.</p>' +
     '<input class="invoer" id="scCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE-FGHJK" maxlength="13">' +

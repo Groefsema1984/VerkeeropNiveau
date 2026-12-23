@@ -19,7 +19,7 @@ let fout = 0; const ok = (v, t) => { if (v) console.log('✓ ' + t); else { fout
       const h = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' };
       if (r.request().method() === 'OPTIONS') return r.fulfill({ status: 204, headers: h });
       if (d.actie === 'aanmelden') return d.code === 'ABCDEFGHJK'
-        ? r.fulfill({ status: 200, contentType: 'application/json', headers: h, body: JSON.stringify({ ok: true, id: 'l1', code: 'tok', naam: '7', nr: 7, klas: 'groep 7', klasnaam: '7B', school: 'De Proefschool', staat: null }) })
+        ? r.fulfill({ status: 200, contentType: 'application/json', headers: h, body: JSON.stringify({ ok: true, id: 'l1', code: 'tok', naam: 'Sanne de Vries', nr: 7, klas: 'groep 7', klasnaam: '7B Zonnebloem', school: 'De Proefschool', staat: null }) })
         : r.fulfill({ status: 400, contentType: 'application/json', headers: h, body: JSON.stringify({ ok: false, fout: 'Deze inlogcode klopt niet. Kijk goed of vraag je leerkracht.' }) });
       if (d.actie === 'sync2') return r.fulfill({ status: 200, contentType: 'application/json', headers: h, body: JSON.stringify({ ok: true, staat: null, verwerkt: (d.events || []).map(e => e.eid) }) });
       return r.fulfill({ status: 400, contentType: 'application/json', headers: h, body: '{"ok":false,"fout":"?"}' });
@@ -34,6 +34,8 @@ let fout = 0; const ok = (v, t) => { if (v) console.log('✓ ' + t); else { fout
     ok(s.scherm === 'home' && s.school && s.school.code === 'tok' && s.school.nr === '7', 'ingelogd: beginscherm, token en nummer bewaard');
     ok(s.niveau === 3 && !s.gezin, 'groep 7 begint op niveau 3, geen ouderaccount');
     ok(verzoeken.every(v => /\/functions\/v1\/school\?app=verkeer$/.test(v.url)), 'alles gaat naar de functie school van Verkeer');
+    const aan = verzoeken.filter(v => v.d.actie === 'aanmelden');
+    ok(aan.length === 2 && aan.every(v => Object.keys(v.d).sort().join() === 'actie,code'), 'aanmelden stuurt alleen actie en code');
     // oefenen: fout -> fout-event (zonder antwoord), noodrem -> signaal vastgelopen
     await p.evaluate(() => {
       const ld = LEERDOELEN.find(l => l.n === 3 && !l.items.some(id => VRAGEN[id].t === 'film' || VRAGEN[id].bij));
@@ -44,6 +46,8 @@ let fout = 0; const ok = (v, t) => { if (v) console.log('✓ ' + t); else { fout
     const sy = verzoeken.find(v => v.d.actie === 'sync2');
     ok(!!sy && sy.d.id === 'l1' && sy.d.code === 'tok', 'opslaan: sync2 met id en token');
     ok(sy && sy.d.staat && sy.d.staat.naam === '' && !sy.d.staat.school && !sy.d.staat.pin, 'staat zonder naam, schoolgegevens of pincode');
+    const geheim = /Sanne|Vries|Zonnebloem|Proefschool/i;
+    ok(sy && !geheim.test(JSON.stringify(sy.d)), 'sync2 bevat nergens (ook niet genest) naam, klasnaam of school');
     const sam = sy ? sy.d.samenvatting : {};
     ok(sam && Object.values(sam).every(v => v === '' || typeof v === 'number') && Object.keys(sam).length <= 40, 'samenvatting: alleen getallen, hooguit 40 velden');
     ok(sam['Huidig niveau'] === 3 && sam['Opgaven gemaakt'] === 3 && 'Op examenniveau' in sam && 'Herhalen te laat' in sam && 'Terugval (open)' in sam, 'samenvatting: niveau, opgaven, examenniveau, herhaal te laat, terugval');
@@ -59,6 +63,12 @@ let fout = 0; const ok = (v, t) => { if (v) console.log('✓ ' + t); else { fout
     // terugval: gekende vraag fout
     const tv = await p.evaluate(() => { const id = Object.keys(VRAGEN).find(i => losseVraag(i)); noteer(id, true); noteer(id, true); const k = !!S.w[id].k; noteer(id, false); return { k, tv: samenvattingRij()['Terugval (open)'] }; });
     ok(tv.k && tv.tv === 1, 'terugval: gekende vraag fout telt als terugval');
+    // SCHOOL_AAN = false op een apparaat dat al is ingelogd: niets meer naar de school
+    await p.addInitScript(() => { window.SCHOOL_AAN = false; }); await p.reload(); await p.waitForTimeout(400);
+    verzoeken.length = 0;
+    await p.evaluate(async () => { noteer(Object.keys(VRAGEN).find(i => losseVraag(i)), false); gezinEvent({ t: 'signaal', soort: 'test' }); await sync(); go('schoolLogin'); });
+    await p.waitForTimeout(300);
+    ok(verzoeken.length === 0 && await p.evaluate(() => !!S.school && SCHERM !== 'schoolLogin'), 'school uitgezet: ingelogd apparaat stuurt niets, inlogscherm dicht');
     // ouderhoek: schoolkaart en uitloggen
     await p.evaluate(() => { OUDER_OPEN = true; go('ouder'); });
     ok(/Schoolaccount/.test(await p.textContent('body')) && await p.$('#scUit') !== null, 'ouderhoek: kaart schoolaccount met uitloggen');
