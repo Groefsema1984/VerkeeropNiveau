@@ -1,4 +1,4 @@
-const BOUW = '168fa55e4b';
+const BOUW = '78c2401059';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -3860,6 +3860,7 @@ function gzMerge(a, b, k) {
 function gezinNeemOver(staat) {
   if (!staat || typeof staat !== 'object') return;
   const eigen = { pin: S.pin, stem: S.stem, gezin: S.gezin, toegang: S.toegang, school: S.school };
+  if (S.school) eigen.leessteun = S.leessteun;   // schoolaccount: dyslexiemodus alleen op dit apparaat
   const [oud, nieuw] = (S.upd || 0) <= (staat.upd || 0) ? [S, staat] : [staat, S];
   const m = gzMerge(oud, nieuw); m.upd = Math.max(S.upd || 0, staat.upd || 0);
   for (const k of ['id', 'klas']) delete m[k];
@@ -4047,7 +4048,8 @@ function schoolKnopHtml() { return schoolAan() && !S.school && !S.gezin ? '<butt
 function schoolKnopAan() { const b = $('#scWelkom'); if (b) b.onclick = () => go('schoolLogin'); }
 
 // ---------- opslaan bij de school ----------
-function schoolStaat() { const o = teVersturen(); o.naam = ''; return o; }
+// De dyslexiemodus (leessteun) blijft op dit apparaat: die hoort bij één kind en gaat niet naar de school.
+function schoolStaat() { const o = teVersturen(); o.naam = ''; delete o.leessteun; return o; }
 async function schoolSync() {
   const ev = outbox().slice(0, 300);
   let j = await schoolPost({ actie: 'sync2', id: S.school.id, code: S.school.code, staat: schoolStaat(), events: ev, samenvatting: samenvattingRij(), vak: opnDossierVak() || undefined });

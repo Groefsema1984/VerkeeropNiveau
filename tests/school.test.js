@@ -45,10 +45,11 @@ let fout = 0; const ok = (v, t) => { if (v) console.log('✓ ' + t); else { fout
       startRonde(ld, 'oef'); for (let i = 0; i < 3; i++) { R.antw.push({ id: R.lijst[R.i], goed: false }); noteer(R.lijst[R.i], false); volgende(); }
       R = null; go('home');
     });
-    verzoeken.length = 0; await p.evaluate(() => sync()); await p.waitForTimeout(300);
+    verzoeken.length = 0; await p.evaluate(() => { S.leessteun = true; return sync(); }); await p.waitForTimeout(300);
     const sy = verzoeken.find(v => v.d.actie === 'sync2');
     ok(!!sy && sy.d.id === 'l1' && sy.d.code === 'tok', 'opslaan: sync2 met id en token');
     ok(sy && sy.d.staat && sy.d.staat.naam === '' && !sy.d.staat.school && !sy.d.staat.pin, 'staat zonder naam, schoolgegevens of pincode');
+    ok(sy && !('leessteun' in sy.d.staat) && await p.evaluate(() => S.leessteun === true), 'dyslexiemodus blijft op het apparaat, niet naar de school');
     const geheim = /Sanne|Vries|Zonnebloem|Proefschool/i;
     ok(sy && !geheim.test(JSON.stringify(sy.d)), 'sync2 bevat nergens (ook niet genest) naam, klasnaam of school');
     const sam = sy ? sy.d.samenvatting : {};

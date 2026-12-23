@@ -57,7 +57,8 @@ function schoolKnopHtml() { return schoolAan() && !S.school && !S.gezin ? '<butt
 function schoolKnopAan() { const b = $('#scWelkom'); if (b) b.onclick = () => go('schoolLogin'); }
 
 // ---------- opslaan bij de school ----------
-function schoolStaat() { const o = teVersturen(); o.naam = ''; return o; }
+// De dyslexiemodus (leessteun) blijft op dit apparaat: die hoort bij één kind en gaat niet naar de school.
+function schoolStaat() { const o = teVersturen(); o.naam = ''; delete o.leessteun; return o; }
 async function schoolSync() {
   const ev = outbox().slice(0, 300);
   let j = await schoolPost({ actie: 'sync2', id: S.school.id, code: S.school.code, staat: schoolStaat(), events: ev, samenvatting: samenvattingRij(), vak: opnDossierVak() || undefined });
