@@ -1,4 +1,4 @@
-const BOUW = '61c1fdde64';
+const BOUW = '422884595a';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -3991,9 +3991,9 @@ function gezinStart() {
    - een samenvatting met alleen getallen (samenvattingRij), bij elke opslag;
    - 'fout'-events zonder getypte antwoorden (voor de moeilijkste regels van de klas);
    - 'signaal'-events: vastgelopen (de noodrem ging aan).
-   SCHOOL_AAN: staat uit tot de school-route voor Verkeer is gekeurd en Sander hem aanzet (window.SCHOOL_AAN = true). */
+   SCHOOL_AAN: staat aan sinds het gedeelde overzicht (Rekenen PR 287) live is. Uitzetten kan met window.SCHOOL_AAN = false. */
 
-const SCHOOL_AAN = (typeof window !== 'undefined' && 'SCHOOL_AAN' in window) ? !!window.SCHOOL_AAN : false;
+const SCHOOL_AAN = (typeof window !== 'undefined' && 'SCHOOL_AAN' in window) ? !!window.SCHOOL_AAN : true;
 const schoolAan = () => SCHOOL_AAN && gezinAan();
 const schoolUrl = () => GEZIN.url.replace(/\/$/, '') + '/functions/v1/school?app=' + GEZIN.app;
 
