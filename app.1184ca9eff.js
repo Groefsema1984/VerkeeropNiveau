@@ -1,4 +1,4 @@
-const BOUW = '1feb0f8e7d';
+const BOUW = '1184ca9eff';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -2999,13 +2999,29 @@ function spreidVormen(uit) {
 // een toets van een les: 12 vragen, geen tweelingen, nooit 3x meerkeuze op rij
 function kiesToets(ld) { const los = ld.items.filter(losseVraag); return spreidVormen(genoegAnders(zonderTweelingen(schud(los)).slice(0, 12), los)); }
 // een proefexamen: vragen verdeeld over de leerdoelen van de gekozen niveaus
+// Proefexamen: genoeg vragen die geen meerkeuze zijn, zodat de volgorde nooit 3x meerkeuze op rij hoeft (keuring 16, 22-12).
+// Ruilt een meerkeuzevraag alleen voor een andere vraag uit hetzelfde leerdoel: de toetsmatrijs blijft gelijk.
+function examenAnders(uit, pool) {
+  const reserve = schud(pool.filter(id => !isMk(id) && !uit.includes(id)));
+  const teVeel = () => { const mk = uit.filter(isMk).length; return mk > 2 * (uit.length - mk + 1); };
+  while (teVeel()) {
+    let gedaan = false;
+    for (let k = 0; k < reserve.length && !gedaan; k++) {
+      const id = reserve[k], ld = VRAGEN[id].ld;
+      const weg = uit.findIndex(x => isMk(x) && VRAGEN[x].ld === ld && !heeftTweeling(id, uit.filter(y => y !== x)));
+      if (weg >= 0) { uit[weg] = id; reserve.splice(k, 1); gedaan = true; }
+    }
+    if (!gedaan) break;
+  }
+  return uit;
+}
 function kiesExamen(ex) {
-  if (ex.matrijs) { const uit = []; for (const [ld, n] of Object.entries(ex.matrijs)) { let k = 0; for (const id of schud(LD[ld].items.filter(losseVraag))) if (k < n && !heeftTweeling(id, uit)) { uit.push(id); k++; } } return spreidVormen(schud(uit)); }
+  if (ex.matrijs) { const uit = []; for (const [ld, n] of Object.entries(ex.matrijs)) { let k = 0; for (const id of schud(LD[ld].items.filter(losseVraag))) if (k < n && !heeftTweeling(id, uit)) { uit.push(id); k++; } } return spreidVormen(schud(examenAnders(uit, Object.keys(ex.matrijs).flatMap(ld => LD[ld].items.filter(losseVraag))))); }
   const lds = LEERDOELEN.filter(l => ex.uit.includes(l.n));
   const per = lds.map(l => schud(l.items.filter(losseVraag)));
   const uit = []; let i = 0;
   while (uit.length < ex.aantal && per.some(p => p.length)) { const p = per[i % per.length]; if (p.length) { const id = p.shift(); if (!heeftTweeling(id, uit)) uit.push(id); } i++; }
-  return spreidVormen(schud(uit));
+  return spreidVormen(schud(examenAnders(uit, lds.flatMap(l => l.items.filter(losseVraag)))));
 }
 
 // ---------- vraagsoorten ----------
