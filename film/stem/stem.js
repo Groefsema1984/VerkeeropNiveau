@@ -903,5 +903,9 @@ const STEMDUUR = {
  "A kijkt op zijn scherm en ziet hem te laat. Telefoon weg op de fiets.": {
   "bestand": "z225.mp3",
   "duur": 4.9
+ },
+ "A: niets, een hond blijft altijd op de stoep. Of B: de hond rent het fietspad op.": {
+  "bestand": "z226.mp3",
+  "duur": 7.18
  }
 };

@@ -1,4 +1,4 @@
-const BOUW = '320192f549';
+const BOUW = 'b76f625ee3';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -1360,7 +1360,7 @@ Object.assign(FILMS, {
       { soort: 'voetganger', baan: 'stoep', kleur: '#6544B8', richting: 'w', x: [380, 350, 340] },
       { soort: 'hond', baan: 'stoep', richting: 'w', x: [340, 236, 200], dy: [4, -8, -22] },
       { soort: 'fiets', baan: 'fietspad', jij: true, kleur: '#C8651A', x: [0, 120, 150] }] },
-    goed: 'B', vraag: 'Wat kan er nu gebeuren?', opties: [['A', 'De hond blijft gewoon op de stoep'], ['B', 'De hond rent het fietspad op']],
+    goed: 'B', vraag: 'Wat kan er nu gebeuren?', opties: [['A', 'Niets, een hond blijft altijd op de stoep'], ['B', 'De hond rent het fietspad op']],
     intro: ['Je fietst naar school', 'Op de stoep loopt een hond zonder lijn.'],
     antwoord: 'De hond rent het fietspad op', regel: ['Zie je een los dier? Rem af.', 'Een hond of een kind kan zomaar de weg op komen.'],
     na: [
@@ -1396,7 +1396,7 @@ Object.assign(FILMS, {
     na: [
       { t: 'mk', v: 'Waarom zie je een fietser zonder licht in het donker zo laat?', o: ['Hij valt weg in het donker', 'Hij fietst altijd te hard', 'Hij fietst op de stoep'], a: 0, u: 'Zonder licht valt een fietser weg tegen de donkere weg. Je ziet hem pas als hij dichtbij is.' },
       { t: 'wn', v: 'Met lichte of reflecterende kleren word je in het donker beter gezien.', a: true, u: 'Licht en reflecterend valt op in het licht van een auto.' },
-      { t: 'in', v: 'Welke kleur heeft het achterlicht van een fiets?', sub: 'Typ één woord.', a: ['rood', 'rode', 'rood licht'], getal: false, u: 'Rood. Voor zit een wit of geel licht, achter een rood licht.' },
+      { t: 'in', v: 'Welke kleur heeft het achterlicht van een fiets?', sub: 'Typ één woord.', a: ['rood', 'rode', 'rood licht'], getal: false, u: 'Rood. Zo zien anderen je van achteren.' },
     ],
   },
   'gevaar-uitstappen': {
@@ -1411,7 +1411,7 @@ Object.assign(FILMS, {
     na: [
       { t: 'wn', v: 'Naast een bus zie je de auto\'s goed.', a: false, u: 'Nee. De bus staat in de weg. Je ziet de auto niet.' },
       { t: 'mk', v: 'Waar wacht je tot de bus weg is?', o: ['Op de stoep', 'Voor de bus', 'Op de straat'], a: 0, u: 'Op de stoep. Daar ben je veilig.' },
-      { t: 'in', v: 'Waar steek je het veiligst over?', sub: 'Typ één woord.', a: ['zebrapad', 'het zebrapad', 'bij het zebrapad', 'een zebrapad', 'oversteekplaats', 'zebra'], getal: false, u: 'Bij het zebrapad. Daar moeten auto\'s stoppen.' },
+      { t: 'in', v: 'Waar steek je het veiligst over?', sub: 'Typ één woord.', a: ['zebrapad', 'het zebrapad', 'bij het zebrapad', 'een zebrapad', 'oversteekplaats', 'zebra', 'zebra pad', 'stoplicht', 'verkeerslicht', 'voetgangerslicht', 'bij het stoplicht', 'bij het verkeerslicht'], getal: false, u: 'Bij een zebrapad of een stoplicht. Daar moeten auto\'s voor je stoppen.' },
     ],
   },
   'gevaar-telefoon': {
@@ -1424,7 +1424,7 @@ Object.assign(FILMS, {
     intro: ['Twee fietsers rijden naar een zijweg', 'Uit de zijweg komt een auto.'],
     antwoord: 'Fietser A met telefoon', regel: ['De auto komt van rechts. Hij mag eerst.', 'A kijkt op zijn scherm en ziet hem te laat. Telefoon weg op de fiets.'],
     na: [
-      { t: 'wn', v: 'Met muziek aan mag je je telefoon vasthouden.', a: false, u: 'Een telefoon vasthouden op de fiets is verboden. Ook voor muziek.' },
+      { t: 'wn', v: 'Op de fiets mag je je telefoon vasthouden als je muziek luistert.', a: false, u: 'Een telefoon vasthouden op de fiets is verboden. Ook voor muziek.' },
       { t: 'mk', v: 'Je krijgt een bericht terwijl je fietst. Wat doe je?', o: ['Je stopt eerst op een veilige plek', 'Je leest het snel onder het fietsen', 'Je typt met één hand terug'], a: 0, u: 'Eerst stoppen op een veilige plek. Pas dan pak je je telefoon.' },
       { t: 'in', v: 'Waar kijkt een fietser met telefoon vaak naar in plaats van naar de weg?', sub: 'Typ één woord.', a: ['scherm', 'het scherm', 'telefoon', 'zijn telefoon', 'de telefoon', 'mobiel'], getal: false, u: 'Naar het scherm. Dan zie je gevaar te laat.' },
     ],
@@ -2364,6 +2364,10 @@ const STEMDUUR = {
  "A kijkt op zijn scherm en ziet hem te laat. Telefoon weg op de fiets.": {
   "bestand": "z225.mp3",
   "duur": 4.9
+ },
+ "A: niets, een hond blijft altijd op de stoep. Of B: de hond rent het fietspad op.": {
+  "bestand": "z226.mp3",
+  "duur": 7.18
  }
 };
 
@@ -3181,8 +3185,8 @@ const GEVAAR = {
       beeld: { weg: { fietspad: true, wie: [{ soort: 'fiets', x: 80, baan: 'fietspad', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'fiets', x: 180, baan: 'fietspad', telefoon: true, kleur: '#6544B8' }, { l: 'B', soort: 'auto', x: 300, baan: 'rechts', kleur: '#127F76' }, { l: 'C', soort: 'voetganger', x: 330, baan: 'stoep', richting: 'o' }] } },
       a: 'A', u: 'Fietser A kijkt op zijn telefoon. Hij kan zomaar remmen of opzij gaan. Houd afstand en haal pas in als het veilig is.' },
     { k: 'g2', v: 'Zie jij het gevaar? Jij fietst op het fietspad.', hint: 'In welke auto let de bestuurder niet op?',
-      beeld: { weg: { fietspad: true, zijweg: [{ x: 300 }], wie: [{ soort: 'fiets', x: 140, baan: 'fietspad', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', x: 60, baan: 'rechts', kleur: '#127F76' }, { l: 'B', soort: 'auto', x: 300, y: 196, richting: 'n', telefoon: true, kleur: '#6544B8' }, { l: 'C', soort: 'auto', x: 330, baan: 'links', richting: 'w', kleur: '#2F6FB3' }] } },
-      a: 'B', u: 'De bestuurder van auto B kijkt op zijn telefoon. Hij moet jou voor laten gaan, maar ziet jou misschien niet. Kijk of hij stopt.' },
+      beeld: { weg: { fietspad: true, zijweg: [{ x: 300, haai: true }], wie: [{ soort: 'fiets', x: 140, baan: 'fietspad', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', x: 60, baan: 'rechts', kleur: '#127F76' }, { l: 'B', soort: 'auto', x: 300, y: 196, richting: 'n', telefoon: true, kleur: '#6544B8' }, { l: 'C', soort: 'auto', x: 330, baan: 'links', richting: 'w', kleur: '#2F6FB3' }] } },
+      a: 'B', u: 'De bestuurder van auto B kijkt op zijn telefoon. Hij heeft haaientanden en moet jou voor laten gaan. Maar hij ziet jou misschien niet. Kijk of hij stopt.' },
   ],
   '4S2': [
     { k: 'g1', v: 'Zie jij het gevaar? Jij fietst rechtdoor over de rails.', hint: 'Wie heeft hier altijd voorrang?',
@@ -3653,9 +3657,9 @@ const TWEELINGEN = [
   ['2F1-c', '2F1-x2', '2S1-y3'], ['2S1-x2', '2S1-y2'], ['3F1-d', '3F1-y3'], ['5F1-x1', '5F1-y2', '5F1-a', '5F1-d', '5F1-e', '5F1-x4'],
   ['5S2-e', '5S2-x2'], ['6M1-f', '6M1-x3'],
   ['1L1-b', '1L1-e', '1L1-x1'], ['1L2-c', '1L2-x2', '1L2-x4'], ['1S2-b', '1S2-x2'], ['1S2-a', '1S2-x1'], ['1F1-c', '1F1-x2'], ['1F1-d', '1F1-x3'],
-  ['2F2-c', '2F2-y3', '2F2-x2', '2F2-film-linksaf-hand-n2'], ['1L3-g1', '1L3-g4'], ['4F2-y1', '4F2-z6'], ['4F2-z4', '4F2-x2'], ['3S2-a', '3S2-e', '3S2-x1', '3S2-y1', '4V1-z5'], ['3F1-x3', '3F1-y2'], ['3S1-c', '3S1-x2'], ['3L1-a', '3L1-x1', '1S2-g2'],
+  ['2F2-c', '2F2-y3', '2F2-x2', '2F2-film-linksaf-hand-n2'], ['1L3-g1', '1L3-g4'], ['4F2-y1', '4F2-z6'], ['4F2-z4', '4F2-x2'], ['3S2-a', '3S2-e', '3S2-x1', '3S2-y1', '4V1-z5'], ['3F1-x3', '3F1-y2'], ['3S1-c', '3S1-x2'], ['3L1-a', '3L1-x1', '1S2-g2', '1S2-film-gevaar-uitstappen'],
   ['1L1-g4', '1L1-d', '1L1-film-gevaar-bal'], ['1S1-y1', '1S1-a'], ['3L1-y3', '3L1-y4'], ['4S2-z4', '4S2-z5'], ['5S3-x2', '5S3-b', '5S3-y1', '5S3-y2'],
-  ['6S1-c', '6S1-x3'], ['4S1-a', '4S1-x1', '4S1-y1', '4S1-film-gevaar-telefoon'], ['4F2-a', '4F2-x1', '4F2-z2'],
+  ['6S1-c', '6S1-x3'], ['4S1-a', '4S1-x1', '4S1-y1', '4S1-film-gevaar-telefoon'], ['4S1-b', '4S1-z4', '4S1-film-gevaar-telefoon-n2'], ['3V2-g1', '3V2-film-gevaar-uitrit', '3V2-film-gevaar-uitrit-n1'], ['4F2-a', '4F2-x1', '4F2-z2', '4F2-film-gevaar-donker-n3'],
   ['5S1-c', '5S1-y5'], ['5S2-a', '5S2-x1'], ['5S4-d', '5S4-y4'], ['6M2-b', '6M2-x3'], ['6S1-b', '6S1-x2', '6M1-z3'], ['6M1-x4', '6S1-y2'],
 ];
 const TWEELING = {}; TWEELINGEN.forEach((g, i) => g.forEach(id => { TWEELING[id] = i; }));

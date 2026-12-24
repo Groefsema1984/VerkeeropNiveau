@@ -539,7 +539,7 @@ Object.assign(FILMS, {
       { soort: 'voetganger', baan: 'stoep', kleur: '#6544B8', richting: 'w', x: [380, 350, 340] },
       { soort: 'hond', baan: 'stoep', richting: 'w', x: [340, 236, 200], dy: [4, -8, -22] },
       { soort: 'fiets', baan: 'fietspad', jij: true, kleur: '#C8651A', x: [0, 120, 150] }] },
-    goed: 'B', vraag: 'Wat kan er nu gebeuren?', opties: [['A', 'De hond blijft gewoon op de stoep'], ['B', 'De hond rent het fietspad op']],
+    goed: 'B', vraag: 'Wat kan er nu gebeuren?', opties: [['A', 'Niets, een hond blijft altijd op de stoep'], ['B', 'De hond rent het fietspad op']],
     intro: ['Je fietst naar school', 'Op de stoep loopt een hond zonder lijn.'],
     antwoord: 'De hond rent het fietspad op', regel: ['Zie je een los dier? Rem af.', 'Een hond of een kind kan zomaar de weg op komen.'],
     na: [
@@ -575,7 +575,7 @@ Object.assign(FILMS, {
     na: [
       { t: 'mk', v: 'Waarom zie je een fietser zonder licht in het donker zo laat?', o: ['Hij valt weg in het donker', 'Hij fietst altijd te hard', 'Hij fietst op de stoep'], a: 0, u: 'Zonder licht valt een fietser weg tegen de donkere weg. Je ziet hem pas als hij dichtbij is.' },
       { t: 'wn', v: 'Met lichte of reflecterende kleren word je in het donker beter gezien.', a: true, u: 'Licht en reflecterend valt op in het licht van een auto.' },
-      { t: 'in', v: 'Welke kleur heeft het achterlicht van een fiets?', sub: 'Typ één woord.', a: ['rood', 'rode', 'rood licht'], getal: false, u: 'Rood. Voor zit een wit of geel licht, achter een rood licht.' },
+      { t: 'in', v: 'Welke kleur heeft het achterlicht van een fiets?', sub: 'Typ één woord.', a: ['rood', 'rode', 'rood licht'], getal: false, u: 'Rood. Zo zien anderen je van achteren.' },
     ],
   },
   'gevaar-uitstappen': {
@@ -590,7 +590,7 @@ Object.assign(FILMS, {
     na: [
       { t: 'wn', v: 'Naast een bus zie je de auto\'s goed.', a: false, u: 'Nee. De bus staat in de weg. Je ziet de auto niet.' },
       { t: 'mk', v: 'Waar wacht je tot de bus weg is?', o: ['Op de stoep', 'Voor de bus', 'Op de straat'], a: 0, u: 'Op de stoep. Daar ben je veilig.' },
-      { t: 'in', v: 'Waar steek je het veiligst over?', sub: 'Typ één woord.', a: ['zebrapad', 'het zebrapad', 'bij het zebrapad', 'een zebrapad', 'oversteekplaats', 'zebra'], getal: false, u: 'Bij het zebrapad. Daar moeten auto\'s stoppen.' },
+      { t: 'in', v: 'Waar steek je het veiligst over?', sub: 'Typ één woord.', a: ['zebrapad', 'het zebrapad', 'bij het zebrapad', 'een zebrapad', 'oversteekplaats', 'zebra', 'zebra pad', 'stoplicht', 'verkeerslicht', 'voetgangerslicht', 'bij het stoplicht', 'bij het verkeerslicht'], getal: false, u: 'Bij een zebrapad of een stoplicht. Daar moeten auto\'s voor je stoppen.' },
     ],
   },
   'gevaar-telefoon': {
@@ -603,7 +603,7 @@ Object.assign(FILMS, {
     intro: ['Twee fietsers rijden naar een zijweg', 'Uit de zijweg komt een auto.'],
     antwoord: 'Fietser A met telefoon', regel: ['De auto komt van rechts. Hij mag eerst.', 'A kijkt op zijn scherm en ziet hem te laat. Telefoon weg op de fiets.'],
     na: [
-      { t: 'wn', v: 'Met muziek aan mag je je telefoon vasthouden.', a: false, u: 'Een telefoon vasthouden op de fiets is verboden. Ook voor muziek.' },
+      { t: 'wn', v: 'Op de fiets mag je je telefoon vasthouden als je muziek luistert.', a: false, u: 'Een telefoon vasthouden op de fiets is verboden. Ook voor muziek.' },
       { t: 'mk', v: 'Je krijgt een bericht terwijl je fietst. Wat doe je?', o: ['Je stopt eerst op een veilige plek', 'Je leest het snel onder het fietsen', 'Je typt met één hand terug'], a: 0, u: 'Eerst stoppen op een veilige plek. Pas dan pak je je telefoon.' },
       { t: 'in', v: 'Waar kijkt een fietser met telefoon vaak naar in plaats van naar de weg?', sub: 'Typ één woord.', a: ['scherm', 'het scherm', 'telefoon', 'zijn telefoon', 'de telefoon', 'mobiel'], getal: false, u: 'Naar het scherm. Dan zie je gevaar te laat.' },
     ],
