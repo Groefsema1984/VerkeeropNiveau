@@ -1,4 +1,4 @@
-const BOUW = '41dbefddfb';
+const BOUW = '78c2401059';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -637,6 +637,7 @@ function handSvg(h) {
 // ---------- één ingang voor alle beelden ----------
 function beeldSvg(b) {
   if (!b) return '';
+  if (b.foto) return fotoHtml(b);
   if (b.bord) return '<div class="beeld bordbeeld">' + [].concat(b.bord).map(id => bordSvg(id)).join('') + '</div>';
   if (b.kruis) return '<div class="beeld">' + kruispuntSvg(b.kruis) + '</div>';
   if (b.weg) return '<div class="beeld">' + wegSvg(b.weg) + '</div>';
@@ -2821,6 +2822,50 @@ const PL_ALT = {
   '6B1-x1': ['Jij rijdt achter de vrachtwagen.', 'Jij haalt de vrachtwagen in over de doorgetrokken streep.'],
 };
 
+/* ===== Echte foto's: herken de situatie op straat (grote ronde 22-12, "Wat kan erbij") · © 2026 Op Niveau =====
+   Alleen foto's met een vrije licentie (CC0, CC BY of CC BY-SA) van Wikimedia Commons. Er staan geen herkenbare
+   personen op. Kentekens en gezichten zijn onherkenbaar gemaakt; soms is de foto bijgesneden ("bewerkt").
+   Naamsvermelding staat onder elke foto en op uitleg/fotos.html. De alt-tekst is voor de schermlezer: hij beschrijft
+   wat je ziet, maar verklapt het antwoord niet. Voorlezen leest de foto nooit voor (alleen vraag en antwoorden). */
+const FOTO_BRON = {
+  fietsstraat: { maker: 'Donald Trung Quoc Don', licentie: 'CC BY-SA 4.0', titel: 'Fietsstraat - Auto te gast sign, Deventer (2023) 02.jpg' },
+  zebrapad: { maker: 'G.Lanting', licentie: 'CC BY-SA 4.0', titel: 'Zebrapad Heksenwiellaan DSCF1015.jpg' },
+  fietsstrook: { maker: 'Maurits90', licentie: 'CC0', titel: 'Fietsstrook Herenweg Oudorp.jpg', bewerkt: true },
+  bushalte: { maker: 'G.Lanting', licentie: 'CC BY 4.0', titel: 'Bushalte Heksenwiellaan P1030432.jpg', bewerkt: true },
+  haaientanden: { maker: 'M.Minderhoud (Michiel1972)', licentie: 'CC BY-SA 3.0', titel: 'Haaientanden (verkeer).jpg' },
+  'fietsers-twee-kanten': { maker: 'Donald Trung Quoc Don', licentie: 'CC BY-SA 4.0', titel: 'Haaientanden bicycle crossing sign, Berkel en Rodenrijs (2020) 02.jpg', bewerkt: true },
+  'fietsers-uitgezonderd': { maker: 'Dqfn13', licentie: 'CC BY-SA 4.0', titel: 'Pompsteeg, Hoorn.jpg', bewerkt: true },
+  'uitgezonderd-bord': { maker: 'Dqfn13', licentie: 'CC BY-SA 4.0', titel: 'Pompsteeg, Hoorn.jpg', bewerkt: true },
+  tramrails: { maker: 'Marcel Douwe Dekker', licentie: 'CC BY-SA 2.0', titel: '2024 Van Aerssenlaan, Rotterdam gezien vanaf de Stadhoudersweg.jpg', bewerkt: true },
+};
+const FOTO_VRAGEN = {
+  '1L3': [
+    { k: 'f1', t: 'wn', v: 'Kijk naar de foto. Je wilt hier oversteken. De auto\'s moeten dan stoppen.', a: true, u: 'Dit is een zebrapad. Auto\'s moeten dan stoppen. Kijk wel eerst of ze echt stoppen.', beeld: { foto: 'zebrapad', alt: 'Een weg met witte strepen. Naast de weg staat een blauw bord.' } },
+  ],
+  '2F1': [
+    { k: 'f1', t: 'mk', v: 'Je fietst in deze straat. Waar fiets je?', o: ['Op de rode strook', 'Midden op de rijbaan', 'Op de stoep'], a: 0, u: 'De rode strook is een fietsstrook. Daar fiets je. De stoep is voor voetgangers.', beeld: { foto: 'fietsstrook', alt: 'Een straat met aan beide kanten een rode strook met een fiets erop. Er rijden auto\'s.' } },
+    { k: 'f2', t: 'wn', v: 'Kijk naar de foto. In deze straat mag een auto niet rijden.', a: false, u: 'Er staat: auto te gast. Een auto mag hier dus wel rijden. Hij past zich aan de fietsers aan.', beeld: { foto: 'fietsstraat', alt: 'Een blauw vlak op een rode weg. Er staat een fietser en een auto op. Op de weg staan woorden, ook: auto te gast.' } },
+  ],
+  '2V2': [
+    { k: 'f1', t: 'mk', v: 'Je fietst naar deze witte driehoeken op de weg. Wat moet je doen?', o: ['Voorrang geven', 'Gewoon doorrijden', 'Afstappen en lopen'], a: 0, u: 'Dit zijn haaientanden. Je geeft voorrang aan het verkeer op de andere weg.', beeld: { foto: 'haaientanden', alt: 'Een weg met een rij witte driehoeken over de breedte. Daarachter ligt een andere weg.' } },
+  ],
+  '3B1': [
+    { k: 'f1', t: 'mk', v: 'Je fietst en komt bij deze borden. Waar let je extra op?', o: ['Fietsers van twee kanten', 'Alleen fietsers van rechts', 'Alleen verkeer van links'], a: 0, u: 'Kijk naar het bordje onder de driehoek. Daar staan een fiets en twee pijlen. Er komen hier fietsers van links en van rechts.', beeld: { foto: 'fietsers-twee-kanten', alt: 'Een driehoekig bord met een rode rand. Eronder een bordje met een fiets en twee pijlen.' } },
+    { k: 'f2', t: 'wn', v: 'Kijk naar de borden. Je fietst. Je mag deze straat in rijden.', a: true, u: 'Het rode bord betekent: hier mag je niet in. Op het bordje eronder staat: uitgezonderd fietsers en bromfietsers. Jij mag er dus wel in.', beeld: { foto: 'uitgezonderd-bord', alt: 'Een rond rood bord met een witte streep. Eronder een wit bordje met het woord uitgezonderd, een fiets en een brommer.' } },
+    { k: 'f3', t: 'in', v: 'Kijk naar het blauwe bord onderaan. Hoe hard mag je hier rijden?', sub: 'Typ één woord.', a: ['stapvoets', 'stapvoets rijden'], getal: false, u: 'Dit blauwe bord staat bij een woonerf. Daar rijd je stapvoets: zo langzaam als lopen.', beeld: { foto: 'fietsers-uitgezonderd', alt: 'Een smal straatje. Op de hoek staat een paal met een rond rood bord, een klein wit bordje en een blauw bord met een huis en mensen.' } },
+  ],
+  '4S2': [
+    { k: 'f1', t: 'mk', v: 'Je fietst hier over de tramrails. Hoe steek je de rails over?', o: ['Zo recht mogelijk', 'Schuin, dat gaat sneller', 'Een stukje in de rails'], a: 0, u: 'Je voorwiel kan in de gleuf van de rail schieten. Steek daarom zo recht mogelijk over. Kijk ook of er een tram komt.', beeld: { foto: 'tramrails', alt: 'Een kruispunt met een rood fietspad. Over het fietspad lopen gebogen tramrails.' } },
+    { k: 'f2', t: 'wn', v: 'Kijk naar de foto. Je wilt de weg oversteken. Dat doe je het best bij het zebrapad.', a: true, u: 'Bij een zebrapad moeten auto\'s voor je stoppen. Daarom steek je daar het veiligst over.', beeld: { foto: 'bushalte', alt: 'Een kruispunt met een bushalte. Er staat een bus. Links staat een blauw bord met een lopend poppetje.' } },
+  ],
+};
+for (const [ld, lijst] of Object.entries(FOTO_VRAGEN)) VARIA[ld] = (VARIA[ld] || []).concat(lijst);
+function fotoHtml(b) {
+  const bron = FOTO_BRON[b.foto] || {};
+  return '<figure class="beeld foto"><img src="media/foto/' + b.foto + '.jpg" alt="' + esc(b.alt || '') + '" loading="lazy">' +
+    '<figcaption>Foto: ' + esc(bron.maker || '') + ' · ' + esc(bron.licentie || '') + ' · Wikimedia Commons' + (bron.bewerkt ? ' (bewerkt)' : '') + ' · <a href="uitleg/fotos.html" target="_blank" rel="noopener">bronnen</a></figcaption></figure>';
+}
+
 /* ===== Motor: vragen opbouwen, voortgang, beheersing en slim herhalen ===== */
 // ---------- alle vragen klaarzetten ----------
 const VRAGEN = {}; // id -> vraag
@@ -3012,8 +3057,11 @@ function rondeKlaar() { const d = vandaag(); S.dag[d] = (S.dag[d] || 0) + 1; if 
 // dezelfde oefenronde, toets, examen of instaptoets: anders verklapt de ene vraag het antwoord van de andere.
 // tests/inhoud.test.js zoekt nieuwe tweelingen en eist dat ze hier staan.
 const TWEELINGEN = [
+  ['3B1-f2', '3B1-f3', '3B1-b-erf', '3B1-w-erf'],   // zelfde straatje (fietsers uitgezonderd en woonerf); f3 noemt het woonerf
+  ['2F1-f2', '2F1-fs1'],   // foto fietsstraat: auto's mogen er rijden
+  ['2F1-f1', '2F1-y2'], ['2V2-f1', '2V2-film-haaientanden-n2'], ['3B1-f1', '3B1-x3', '3B1-b-voorrang-geven', '3B1-w-voorrang-geven'],   // fotovragen (keuring 16, R11)
   ['3F1-a', '3F1-x1', '3F1-y1'], ['1L1-a', '1L1-y1'], ['1L1-y2', '1L1-g6'], ['2B1-x1', '2B1-b-max30'],   // grote ronde 22-12: plaatjes- en typvragen naast hun meerkeuzevraag
-  ['1L1-c', '1L1-x2'], ['4S1-d', '4S1-y4'], ['1L3-a', '1L3-film-zebrapad-n1'], ['1S2-c', '1S2-y1'], ['1F1-a', '1F1-x1'],
+  ['1L1-c', '1L1-x2'], ['4S1-d', '4S1-y4'], ['1L3-a', '1L3-film-zebrapad-n1', '1L3-f1', '1L3-g6'], ['1S2-c', '1S2-y1'], ['1F1-a', '1F1-x1'],
   ['1B1-x2', '1B1-s-waarschuwing'], ['2B1-x3', '2B1-s-verbod'],
   ['2F2-a', '2F2-y1', '2F2-film-linksaf-hand-n1'], ['2F2-d', '2F2-x3'],
   ['3F1-c', '3F1-x2'], ['3S1-b', '3S1-film-dode-hoek-n3'], ['3S1-e', '3S1-film-dode-hoek-2-n3'],
@@ -3095,13 +3143,29 @@ function spreidVormen(uit) {
 // een toets van een les: 12 vragen, geen tweelingen, nooit 3x meerkeuze op rij
 function kiesToets(ld) { const los = ld.items.filter(losseVraag); return spreidVormen(genoegAnders(zonderTweelingen(schud(los)).slice(0, 12), los)); }
 // een proefexamen: vragen verdeeld over de leerdoelen van de gekozen niveaus
+// Proefexamen: genoeg vragen die geen meerkeuze zijn, zodat de volgorde nooit 3x meerkeuze op rij hoeft (keuring 16, 22-12).
+// Ruilt een meerkeuzevraag alleen voor een andere vraag uit hetzelfde leerdoel: de toetsmatrijs blijft gelijk.
+function examenAnders(uit, pool) {
+  const reserve = schud(pool.filter(id => !isMk(id) && !uit.includes(id)));
+  const teVeel = () => { const mk = uit.filter(isMk).length; return mk > 2 * (uit.length - mk + 1); };
+  while (teVeel()) {
+    let gedaan = false;
+    for (let k = 0; k < reserve.length && !gedaan; k++) {
+      const id = reserve[k], ld = VRAGEN[id].ld;
+      const weg = uit.findIndex(x => isMk(x) && VRAGEN[x].ld === ld && !heeftTweeling(id, uit.filter(y => y !== x)));
+      if (weg >= 0) { uit[weg] = id; reserve.splice(k, 1); gedaan = true; }
+    }
+    if (!gedaan) break;
+  }
+  return uit;
+}
 function kiesExamen(ex) {
-  if (ex.matrijs) { const uit = []; for (const [ld, n] of Object.entries(ex.matrijs)) { let k = 0; for (const id of schud(LD[ld].items.filter(losseVraag))) if (k < n && !heeftTweeling(id, uit)) { uit.push(id); k++; } } return spreidVormen(schud(uit)); }
+  if (ex.matrijs) { const uit = []; for (const [ld, n] of Object.entries(ex.matrijs)) { let k = 0; for (const id of schud(LD[ld].items.filter(losseVraag))) if (k < n && !heeftTweeling(id, uit)) { uit.push(id); k++; } } return spreidVormen(schud(examenAnders(uit, Object.keys(ex.matrijs).flatMap(ld => LD[ld].items.filter(losseVraag))))); }
   const lds = LEERDOELEN.filter(l => ex.uit.includes(l.n));
   const per = lds.map(l => schud(l.items.filter(losseVraag)));
   const uit = []; let i = 0;
   while (uit.length < ex.aantal && per.some(p => p.length)) { const p = per[i % per.length]; if (p.length) { const id = p.shift(); if (!heeftTweeling(id, uit)) uit.push(id); } i++; }
-  return spreidVormen(schud(uit));
+  return spreidVormen(schud(examenAnders(uit, lds.flatMap(l => l.items.filter(losseVraag)))));
 }
 
 // ---------- vraagsoorten ----------
@@ -3362,6 +3426,8 @@ function schSpel() {
   if (!R) { go('home'); return; }
   const id = R.lijst[R.i], q = VRAGEN[id], t = q.t === 'pl' ? 'mk' : q.t || 'mk';   // kies het goede plaatje werkt als meerkeuze
   if (!R.volg) R.volg = {};
+  if (R.t0i !== R.i) { R.t0i = R.i; R.t0 = Date.now(); }   // begintijd van deze vraag, voor de minuten in het ouderoverzicht
+  const sec = () => Math.min(90, Math.max(0, Math.round((Date.now() - R.t0) / 1000)));   // hooguit 90 seconden per vraag, zoals Rekenen (een open laten staan telt niet als een half uur)
   let volg = R.volg[R.i];
   if (!volg) {
     volg = t === 'wn' || t === 'film' ? q.o.map((_, k) => k) : schud(q.o ? q.o.map((_, k) => k) : []);
@@ -3400,7 +3466,7 @@ function schSpel() {
     const tekst = hintTekst(q, t, keuze);
     if (!tekst) return false;
     R.hint = R.hint || {}; R.hint[R.i] = true;
-    noteer(id, false); bewaar();   // de eerste poging telt als fout
+    noteer(id, false); itemEvent(q, false, keuze, sec()); bewaar();   // de eerste poging telt als fout, ook in het ouderoverzicht
     piep('fout');
     $('#na').innerHTML = '<div class="uitleg hint" role="status"><b>Probeer het nog een keer.</b><br>' + esc(tekst) + '</div>';
     if (leesSteun()) zeg('Probeer het nog een keer. ' + tekst);
@@ -3419,7 +3485,7 @@ function schSpel() {
     if (t === 'film') filmVerder(q);
     if (t === 'klik') { const g = document.querySelector('[data-wie="' + q.o[keuze] + '"]'); if (g) g.classList.add('gekozen'); }
     if (R.soort === 'oef') {
-      if (!tweede) { noteer(id, goed); itemEvent(q, goed, keuze); } if (goed) punten(tweede ? 5 : 10);   // na een hint telt de vraag niet als gekend (al als fout genoteerd)
+      if (!tweede) { noteer(id, goed); itemEvent(q, goed, keuze, sec()); } if (goed) punten(tweede ? 5 : 10);   // na een hint telt de vraag niet als gekend (al als fout genoteerd)
       if (t === 'mk' || t === 'wn' || t === 'film') knoppen().forEach(b => { if (+b.dataset.k === q.a) b.classList.add('goed'); else if (+b.dataset.k === keuze) b.classList.add('fout'); });
       if (t === 'mm') knoppen().forEach(b => { const k = +b.dataset.k, isGoed = q.a.includes(k), gekozen = keuze.includes(k); if (gekozen) b.classList.add('vinkt'); if (isGoed) b.classList.add(gekozen ? 'goed' : 'gemist'); else if (gekozen) b.classList.add('fout'); });
       if (t === 'volg') knoppen().forEach(b => { const k = +b.dataset.k; b.classList.add(keuze[k] === k ? 'goed' : 'fout'); b.querySelector('.lt').textContent = k + 1; });
@@ -3624,7 +3690,8 @@ function noodrem() {
   if (!R || R.soort !== 'oef' || R.rem || !R.ld) return false;
   const tel = R.antw.filter(a => !VRAGEN[a.id].bij).slice(-NOODREM_RIJ);
   if (tel.length < NOODREM_RIJ || tel.some(a => a.goed)) return false;
-  R.rem = true; S.park = S.park || {}; S.park[R.ld.id] = Date.now() + NOODREM_DAGEN * DAG; bewaar();
+  R.rem = true; S.park = S.park || {}; S.park[R.ld.id] = Date.now() + NOODREM_DAGEN * DAG;
+  S.vast = (S.vast || []).filter(t => t > Date.now() - 14 * DAG).concat(Date.now()); bewaar();   // telt mee in de samenvatting voor de leerkracht (laatste 14 dagen)
   const rest = kanAl(R.ld, new Set(R.lijst));
   R.lijst = R.lijst.slice(0, R.i + 1).concat(spreidVormen(rest));
   if (S.school) gezinEvent({ t: 'signaal', soort: 'vastgelopen', niveau: R.ld.n, leerdoelen: R.ld.id, pGoed: 0 });
@@ -3772,6 +3839,7 @@ function outbox() { try { return JSON.parse(localStorage.getItem(GEZIN_SLEUTEL_O
 function zetOutbox(l) { try { localStorage.setItem(GEZIN_SLEUTEL_OUTBOX, JSON.stringify(l.slice(-1000))); } catch (e) { } }
 function gezinEvent(e) {
   if (!S.gezin && !S.school) return;
+  if (S.school && typeof schoolAan === 'function' && !schoolAan()) return;   // school uitgezet: niets meer naar de school
   const l = outbox(); l.push(Object.assign({ eid: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), tijd: Date.now() }, e)); zetOutbox(l);
 }
 function gezinVuil() { _vuil = true; }
@@ -3792,6 +3860,7 @@ function gzMerge(a, b, k) {
 function gezinNeemOver(staat) {
   if (!staat || typeof staat !== 'object') return;
   const eigen = { pin: S.pin, stem: S.stem, gezin: S.gezin, toegang: S.toegang, school: S.school };
+  if (S.school) eigen.leessteun = S.leessteun;   // schoolaccount: dyslexiemodus alleen op dit apparaat
   const [oud, nieuw] = (S.upd || 0) <= (staat.upd || 0) ? [S, staat] : [staat, S];
   const m = gzMerge(oud, nieuw); m.upd = Math.max(S.upd || 0, staat.upd || 0);
   for (const k of ['id', 'klas']) delete m[k];
@@ -3859,6 +3928,7 @@ function schGezinGesloten() {
 // ---------- opslaan bij de ouderomgeving ----------
 function sync() {
   if (!gezinAan() || !(S.gezin || S.school)) return Promise.resolve();
+  if (S.school && typeof schoolAan === 'function' && !schoolAan()) return Promise.resolve();   // school uitgezet: niets versturen
   if (_syncBezig) return _syncBezig;
   if (S.school) {   // schoolaccount (school.js): naar de functie school, met de samenvatting voor de leerkracht
     _syncBezig = schoolSync().then(() => { syncStatus = 'ok'; syncFout = ''; syncTijd = Date.now(); _vuil = false; })
@@ -3926,9 +3996,10 @@ function gezinStart() {
    - een samenvatting met alleen getallen (samenvattingRij), bij elke opslag;
    - 'fout'-events zonder getypte antwoorden (voor de moeilijkste regels van de klas);
    - 'signaal'-events: vastgelopen (de noodrem ging aan).
-   SCHOOL_AAN: staat uit tot de school-route voor Verkeer is gekeurd en Sander hem aanzet (window.SCHOOL_AAN = true). */
+   SCHOOL_AAN: staat aan sinds het gedeelde overzicht (Rekenen PR 287) live is. Met window.SCHOOL_AAN = false (of SCHOOL_AAN hieronder op
+   false en opnieuw uitrollen) is de knop weg, kan niemand inloggen en stuurt ook een apparaat dat al is ingelogd niets meer naar de school. */
 
-const SCHOOL_AAN = (typeof window !== 'undefined' && 'SCHOOL_AAN' in window) ? !!window.SCHOOL_AAN : false;
+const SCHOOL_AAN = (typeof window !== 'undefined' && 'SCHOOL_AAN' in window) ? !!window.SCHOOL_AAN : true;
 const schoolAan = () => SCHOOL_AAN && gezinAan();
 const schoolUrl = () => GEZIN.url.replace(/\/$/, '') + '/functions/v1/school?app=' + GEZIN.app;
 
@@ -3942,6 +4013,7 @@ async function schoolPost(d) {
 
 // ---------- leerling: inloggen ----------
 async function schoolInloggen(code) {
+  if (!schoolAan()) throw new Error('Inloggen met een schoolkaartje kan nu niet.');
   code = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (code.length !== 10) throw new Error('Een inlogcode heeft 10 tekens, bijvoorbeeld ABCDE-FGHJK.');
   const j = await schoolPost({ actie: 'aanmelden', code });
@@ -3958,8 +4030,10 @@ async function schoolInloggen(code) {
   return j;
 }
 function schSchoolLogin() {
+  if (!schoolAan()) return go(S.niveau ? 'home' : 'welkom');
   band('Op school', 'Log in met je kaartje', 'Je leerkracht geeft je een kaartje met een inlogcode. Daarmee kom je op elk apparaat terug bij je eigen voortgang.');
   app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Op school</span><h2>Typ je inlogcode</h2><p class="zacht">De code staat op je kaartje.</p>' +
+    (Object.keys(S.w || {}).length ? '<div class="melding" id="scLet">Let op: wat je hier zonder kaartje hebt geoefend, gaat niet mee. Na het inloggen zie je de voortgang van je kaartje.</div>' : '') +
     '<input class="invoer" id="scCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE-FGHJK" maxlength="13">' +
     '<div class="rij" style="margin-top:12px"><button class="knop" id="scStart">Inloggen</button><button class="terug" id="scTerug">← Terug</button></div><div id="scMelding"></div></div></div>';
   const doe = async () => {
@@ -3974,7 +4048,8 @@ function schoolKnopHtml() { return schoolAan() && !S.school && !S.gezin ? '<butt
 function schoolKnopAan() { const b = $('#scWelkom'); if (b) b.onclick = () => go('schoolLogin'); }
 
 // ---------- opslaan bij de school ----------
-function schoolStaat() { const o = teVersturen(); o.naam = ''; return o; }
+// De dyslexiemodus (leessteun) blijft op dit apparaat: die hoort bij één kind en gaat niet naar de school.
+function schoolStaat() { const o = teVersturen(); o.naam = ''; delete o.leessteun; return o; }
 async function schoolSync() {
   const ev = outbox().slice(0, 300);
   let j = await schoolPost({ actie: 'sync2', id: S.school.id, code: S.school.code, staat: schoolStaat(), events: ev, samenvatting: samenvattingRij(), vak: opnDossierVak() || undefined });
@@ -4009,8 +4084,9 @@ function samenvattingRij() {
     'Herhalen te laat': herhaalTeLaat(),
     'Terugval (open)': terugvalOpen(),
     'Proefexamens': Object.keys(EXAMENS).filter(k => S.stempel && S.stempel['ex:' + k]).length,
+    'Vastgelopen': (S.vast || []).filter(t => t > Date.now() - 14 * DAG).length,   // keer dat de noodrem afging, laatste 14 dagen
   };
-  // % goed per les van het eigen niveau (hooguit 30 lessen, de server bewaart er 40 velden)
+  // % goed per les van het eigen niveau, ná de vaste kolommen: de server bewaart alleen de eerste 40 velden (8 vast + hooguit 30 lessen)
   for (const ld of LEERDOELEN.filter(l => l.n === (S.niveau || 1)).slice(0, 30)) r['Les ' + ld.id + ' %'] = lesPctGoed(ld);
   return r;
 }
@@ -4026,9 +4102,10 @@ const MELD_REDENEN = [['antwoord', 'Het goede antwoord klopt niet'], ['meer', 'E
 const kwKaal = t => String(t == null ? '' : t).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const kwOptie = o => { o = String(o); if (o.startsWith('beeld:')) return 'Plaatje ' + (+o.slice(6) + 1); return o.startsWith('bord:') && typeof BORDEN !== 'undefined' && BORDEN[o.slice(5)] ? 'Bord: ' + BORDEN[o.slice(5)][0] : o; };
 const kwVraagCode = q => 'vk:' + q.id;
-function itemEvent(q, goed, keuze) {
+function itemEvent(q, goed, keuze, sec) {
   if (!q || typeof gezinEvent !== 'function') return;
   const e = { t: 'item', vc: kwVraagCode(q), sj: q.ld + '|' + (q.t || 'mk'), ld: q.ld, vorm: q.t || 'mk', goed: !!goed, vt: kwKaal(q.v).slice(0, 120) };
+  if (Number.isFinite(sec)) e.sec = Math.min(90, Math.max(0, Math.round(sec)));   // denktijd: de server telt hiermee de minuten per week
   if (!goed && ['mk', 'pl', 'wn', 'klik'].includes(q.t || 'mk') && Array.isArray(q.o) && Number.isInteger(keuze) && q.o[keuze] !== undefined) e.kz = kwKaal(kwOptie(q.o[keuze])).slice(0, 80);
   gezinEvent(e);
 }

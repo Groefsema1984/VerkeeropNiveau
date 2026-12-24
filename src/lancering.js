@@ -19,7 +19,8 @@ function noodrem() {
   if (!R || R.soort !== 'oef' || R.rem || !R.ld) return false;
   const tel = R.antw.filter(a => !VRAGEN[a.id].bij).slice(-NOODREM_RIJ);
   if (tel.length < NOODREM_RIJ || tel.some(a => a.goed)) return false;
-  R.rem = true; S.park = S.park || {}; S.park[R.ld.id] = Date.now() + NOODREM_DAGEN * DAG; bewaar();
+  R.rem = true; S.park = S.park || {}; S.park[R.ld.id] = Date.now() + NOODREM_DAGEN * DAG;
+  S.vast = (S.vast || []).filter(t => t > Date.now() - 14 * DAG).concat(Date.now()); bewaar();   // telt mee in de samenvatting voor de leerkracht (laatste 14 dagen)
   const rest = kanAl(R.ld, new Set(R.lijst));
   R.lijst = R.lijst.slice(0, R.i + 1).concat(spreidVormen(rest));
   if (S.school) gezinEvent({ t: 'signaal', soort: 'vastgelopen', niveau: R.ld.n, leerdoelen: R.ld.id, pGoed: 0 });

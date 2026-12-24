@@ -160,9 +160,10 @@ console.log('kerndoelen: ' + A.LEERDOELEN.length + ' leerdoelen gekoppeld');
   const fout = [];
   for (const ld of A.LEERDOELEN) for (let i = 0; i < 15; i++) if (rij(A.kiesRonde(ld.items, 10)) >= 3) fout.push(ld.id);
   for (const ld of A.LEERDOELEN) for (let i = 0; i < 30; i++) if (rij(A.kiesToets(ld)) >= 3) fout.push('toets ' + ld.id);
-  for (const k of Object.keys(A.EXAMENS)) for (let i = 0; i < 50; i++) if (rij(A.kiesExamen(A.EXAMENS[k])) >= 3) fout.push(k);
+  for (const k of Object.keys(A.EXAMENS)) for (let i = 0; i < 400; i++) { const l = A.kiesExamen(A.EXAMENS[k]); if (rij(l) >= 3) fout.push(k);
+    const m = A.EXAMENS[k].matrijs; if (m) { const c = {}; l.forEach(id => c[A.VRAGEN[id].ld] = (c[A.VRAGEN[id].ld] || 0) + 1); if (Object.entries(m).some(([ld, n]) => c[ld] !== n)) fout.push(k + ' matrijs'); } }
   assert.deepStrictEqual(fout, [], '3x meerkeuze op rij in rondes, toetsen of examens: ' + fout.join(', '));
-  console.log('afwisseling: ' + (A.LEERDOELEN.length * 45 + 100) + ' rondes, toetsen en examens zonder 3x meerkeuze op rij'); }
+  console.log('afwisseling: ' + (A.LEERDOELEN.length * 45 + 800) + ' rondes, toetsen en examens zonder 3x meerkeuze op rij'); }
 // tekeningen: elke richting op een kruispunt is linksaf, rechtdoor of rechtsaf (keuring 22-12)
 { const fout = []; const kijk = (id, b) => { if (b && b.kruis) (b.kruis.wie || []).forEach(w => { if (w.naar != null && !['l', 'rd', 'r'].includes(w.naar)) fout.push(id + ' ' + w.naar); }); };
   for (const q of V) { kijk(q.id, q.beeld); (q.beelden || []).forEach(b => kijk(q.id, b)); }

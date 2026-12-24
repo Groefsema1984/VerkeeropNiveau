@@ -5,9 +5,10 @@
    - een samenvatting met alleen getallen (samenvattingRij), bij elke opslag;
    - 'fout'-events zonder getypte antwoorden (voor de moeilijkste regels van de klas);
    - 'signaal'-events: vastgelopen (de noodrem ging aan).
-   SCHOOL_AAN: staat uit tot de school-route voor Verkeer is gekeurd en Sander hem aanzet (window.SCHOOL_AAN = true). */
+   SCHOOL_AAN: staat aan sinds het gedeelde overzicht (Rekenen PR 287) live is. Met window.SCHOOL_AAN = false (of SCHOOL_AAN hieronder op
+   false en opnieuw uitrollen) is de knop weg, kan niemand inloggen en stuurt ook een apparaat dat al is ingelogd niets meer naar de school. */
 
-const SCHOOL_AAN = (typeof window !== 'undefined' && 'SCHOOL_AAN' in window) ? !!window.SCHOOL_AAN : false;
+const SCHOOL_AAN = (typeof window !== 'undefined' && 'SCHOOL_AAN' in window) ? !!window.SCHOOL_AAN : true;
 const schoolAan = () => SCHOOL_AAN && gezinAan();
 const schoolUrl = () => GEZIN.url.replace(/\/$/, '') + '/functions/v1/school?app=' + GEZIN.app;
 
@@ -21,6 +22,7 @@ async function schoolPost(d) {
 
 // ---------- leerling: inloggen ----------
 async function schoolInloggen(code) {
+  if (!schoolAan()) throw new Error('Inloggen met een schoolkaartje kan nu niet.');
   code = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (code.length !== 10) throw new Error('Een inlogcode heeft 10 tekens, bijvoorbeeld ABCDE-FGHJK.');
   const j = await schoolPost({ actie: 'aanmelden', code });
@@ -37,8 +39,10 @@ async function schoolInloggen(code) {
   return j;
 }
 function schSchoolLogin() {
+  if (!schoolAan()) return go(S.niveau ? 'home' : 'welkom');
   band('Op school', 'Log in met je kaartje', 'Je leerkracht geeft je een kaartje met een inlogcode. Daarmee kom je op elk apparaat terug bij je eigen voortgang.');
   app().innerHTML = '<div class="wrap"><div class="welkom kaart"><span class="eyebrow">Op school</span><h2>Typ je inlogcode</h2><p class="zacht">De code staat op je kaartje.</p>' +
+    (Object.keys(S.w || {}).length ? '<div class="melding" id="scLet">Let op: wat je hier zonder kaartje hebt geoefend, gaat niet mee. Na het inloggen zie je de voortgang van je kaartje.</div>' : '') +
     '<input class="invoer" id="scCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE-FGHJK" maxlength="13">' +
     '<div class="rij" style="margin-top:12px"><button class="knop" id="scStart">Inloggen</button><button class="terug" id="scTerug">← Terug</button></div><div id="scMelding"></div></div></div>';
   const doe = async () => {
@@ -53,7 +57,8 @@ function schoolKnopHtml() { return schoolAan() && !S.school && !S.gezin ? '<butt
 function schoolKnopAan() { const b = $('#scWelkom'); if (b) b.onclick = () => go('schoolLogin'); }
 
 // ---------- opslaan bij de school ----------
-function schoolStaat() { const o = teVersturen(); o.naam = ''; return o; }
+// De dyslexiemodus (leessteun) blijft op dit apparaat: die hoort bij één kind en gaat niet naar de school.
+function schoolStaat() { const o = teVersturen(); o.naam = ''; delete o.leessteun; return o; }
 async function schoolSync() {
   const ev = outbox().slice(0, 300);
   let j = await schoolPost({ actie: 'sync2', id: S.school.id, code: S.school.code, staat: schoolStaat(), events: ev, samenvatting: samenvattingRij(), vak: opnDossierVak() || undefined });
@@ -88,8 +93,9 @@ function samenvattingRij() {
     'Herhalen te laat': herhaalTeLaat(),
     'Terugval (open)': terugvalOpen(),
     'Proefexamens': Object.keys(EXAMENS).filter(k => S.stempel && S.stempel['ex:' + k]).length,
+    'Vastgelopen': (S.vast || []).filter(t => t > Date.now() - 14 * DAG).length,   // keer dat de noodrem afging, laatste 14 dagen
   };
-  // % goed per les van het eigen niveau (hooguit 30 lessen, de server bewaart er 40 velden)
+  // % goed per les van het eigen niveau, ná de vaste kolommen: de server bewaart alleen de eerste 40 velden (8 vast + hooguit 30 lessen)
   for (const ld of LEERDOELEN.filter(l => l.n === (S.niveau || 1)).slice(0, 30)) r['Les ' + ld.id + ' %'] = lesPctGoed(ld);
   return r;
 }
