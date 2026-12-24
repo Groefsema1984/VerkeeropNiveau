@@ -475,7 +475,7 @@ Object.assign(FILMS, {
       antwoord: ['Remmen en ruim om de deur heen.', 'Snel erlangs is gevaarlijk. Het portier kan helemaal opengaan.'], eind: ZEG_EIND },
     na: [
       { t: 'mk', v: 'Waarom fiets je niet vlak langs geparkeerde auto\'s?', o: ['Er kan een portier opengaan', 'Dan word je vies', 'Dat is altijd verboden'], a: 0, u: 'Iemand in de auto kan zomaar het portier openen. Houd dus afstand.' },
-      { t: 'wn', v: 'Wie uit een auto stapt, kijkt altijd eerst of er een fietser aankomt.', a: false, u: 'Vaak wel, maar niet altijd. Reken er dus niet op.' },
+      { t: 'wn', v: 'Wie uitstapt, kijkt altijd eerst naar fietsers.', a: false, u: 'Vaak wel, maar niet altijd. Reken er dus niet op.' },
       { t: 'in', v: 'Wat kan er opengaan bij een geparkeerde auto?', sub: 'Typ één woord.', a: ['portier', 'het portier', 'deur', 'de deur', 'autodeur', 'portieren'], getal: false, u: 'Het portier: de deur van de auto.' },
     ],
   },
@@ -494,7 +494,7 @@ Object.assign(FILMS, {
     na: [
       { t: 'wn', v: 'Een auto kan altijd meteen stoppen.', a: false, u: 'Nee. Een auto heeft tijd nodig om te stoppen.' },
       { t: 'mk', v: 'Je bal ligt op straat. Wat doe je eerst?', o: ['Kijken of er iets komt', 'Meteen de straat op', 'Hard roepen'], a: 0, u: 'Eerst kijken. Is de straat vrij? Dan pak je de bal.' },
-      { t: 'in', v: 'Waar wacht je tot de auto weg is?', sub: 'Typ één woord.', a: ['stoep', 'op de stoep', 'de stoep'], getal: false, u: 'Op de stoep. Daar ben je veilig.' },
+      { t: 'in', v: 'Een auto rijdt hard. Wat kan hij niet meteen?', sub: 'Typ één woord.', a: ['stoppen', 'stilstaan', 'stil staan'], getal: false, u: 'Stoppen. Een auto rijdt eerst nog een stuk door.' },
     ],
   },
   'gevaar-uitrit': {
@@ -581,7 +581,7 @@ Object.assign(FILMS, {
     na: [
       { t: 'mk', v: 'Wanneer haal je een fietser in?', o: ['Als er genoeg ruimte is', 'Als je haast hebt', 'Als hij langzaam fietst'], a: 0, u: 'Alleen als er ruimte is en er niets van voren of van achteren komt.' },
       { t: 'wn', v: 'Voor je inhaalt, kijk je even achterom.', a: true, u: 'Zo zie je of er iemand achter je zit die al aan het inhalen is.' },
-      { t: 'in', v: 'Aan welke kant haal je een fietser in?', sub: 'Typ één woord.', a: ['links', 'linkerkant', 'de linkerkant', 'aan de linkerkant', 'links langs'], getal: false, u: 'Links. Je haalt in aan de linkerkant.' },
+      { t: 'in', v: 'Je wilt inhalen. Waar kijk je eerst even?', sub: 'Typ één woord.', a: ['achterom', 'achter je', 'naar achteren', 'achter'], getal: false, u: 'Achterom. Zo zie je of er iemand achter je rijdt.' },
     ],
   },
   'gevaar-donker': {
@@ -615,9 +615,9 @@ Object.assign(FILMS, {
       vraag: ['Wat doe je nu?', 'A: wachten tot de bus weg is. Of B: voor de bus langs oversteken.', 'Denk even na.'],
       antwoord: ['Wachten tot de bus weg is.', 'Er komt een auto aan.', 'Die zie je niet achter de bus.'], eind: ZEG_EIND },
     na: [
-      { t: 'wn', v: 'Naast een bus zie je goed of er een auto komt.', a: false, u: 'Nee. De bus staat in de weg. Je ziet de auto niet.' },
+      { t: 'wn', v: 'Naast een bus zie je de auto\'s goed.', a: false, u: 'Nee. De bus staat in de weg. Je ziet de auto niet.' },
       { t: 'mk', v: 'Waar wacht je tot de bus weg is?', o: ['Op de stoep', 'Voor de bus', 'Op de straat'], a: 0, u: 'Op de stoep. Daar ben je veilig.' },
-      { t: 'in', v: 'De bus is weg. Wat doe je dan eerst?', sub: 'Typ één woord.', a: ['kijken', 'goed kijken', 'kijk', 'links en rechts kijken', 'om je heen kijken'], getal: false, u: 'Eerst goed kijken. Is het veilig? Dan steek je over.' },
+      { t: 'in', v: 'De bus is weg. Wat kun je nu weer goed?', sub: 'Typ één woord.', a: ['zien', 'kijken', 'alles zien', 'goed zien'], getal: false, u: 'Zien. De bus staat niet meer in de weg. Kijk goed en steek dan over.' },
     ],
   },
   'gevaar-telefoon': {
@@ -633,7 +633,7 @@ Object.assign(FILMS, {
       vraag: ['Wie is in gevaar?', 'A: de fietser met telefoon. Of B: de fietser zonder telefoon.', 'Denk even na.'],
       antwoord: ['Fietser A met telefoon.', 'Hij kijkt op zijn scherm.', 'De auto ziet hij te laat.'], eind: ZEG_EIND },
     na: [
-      { t: 'wn', v: 'Op de fiets mag je je telefoon in je hand houden als je alleen muziek luistert.', a: false, u: 'Een telefoon vasthouden op de fiets is verboden. Ook voor muziek.' },
+      { t: 'wn', v: 'Met muziek aan mag je telefoon in je hand.', a: false, u: 'Een telefoon vasthouden op de fiets is verboden. Ook voor muziek.' },
       { t: 'mk', v: 'Je krijgt een bericht terwijl je fietst. Wat doe je?', o: ['Je stopt eerst op een veilige plek', 'Je leest het snel onder het fietsen', 'Je typt met één hand terug'], a: 0, u: 'Eerst stoppen op een veilige plek. Pas dan pak je je telefoon.' },
       { t: 'in', v: 'Waar kijkt een fietser met telefoon vaak naar in plaats van naar de weg?', sub: 'Typ één woord.', a: ['scherm', 'het scherm', 'telefoon', 'zijn telefoon', 'de telefoon', 'mobiel'], getal: false, u: 'Naar het scherm. Dan zie je gevaar te laat.' },
     ],

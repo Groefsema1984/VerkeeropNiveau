@@ -515,5 +515,265 @@ const STEMDUUR = {
  "Wachten tot de bus weg is.": {
   "bestand": "z128.mp3",
   "duur": 2.5
+ },
+ "Pas op: een portier.": {
+  "bestand": "z129.mp3",
+  "duur": 2.26
+ },
+ "Wat doe je nu?": {
+  "bestand": "z130.mp3",
+  "duur": 1.46
+ },
+ "Je fietst langs geparkeerde auto's.": {
+  "bestand": "z131.mp3",
+  "duur": 2.54
+ },
+ "Kijk goed naar de blauwe auto.": {
+  "bestand": "z132.mp3",
+  "duur": 2.09
+ },
+ "Het portier gaat open. Wat doe je nu?": {
+  "bestand": "z133.mp3",
+  "duur": 3.1
+ },
+ "A: remmen en ruim om de deur heen. Of B: snel erlangs.": {
+  "bestand": "z134.mp3",
+  "duur": 5.14
+ },
+ "Remmen en ruim om de deur heen.": {
+  "bestand": "z135.mp3",
+  "duur": 2.3
+ },
+ "Snel erlangs is gevaarlijk. Het portier kan helemaal opengaan.": {
+  "bestand": "z136.mp3",
+  "duur": 4.58
+ },
+ "Je bal rolt weg.": {
+  "bestand": "z137.mp3",
+  "duur": 1.54
+ },
+ "A: op de stoep blijven. Of B: snel de bal pakken.": {
+  "bestand": "z138.mp3",
+  "duur": 4.54
+ },
+ "Op de stoep blijven.": {
+  "bestand": "z139.mp3",
+  "duur": 1.54
+ },
+ "Een auto kan niet meteen stoppen.": {
+  "bestand": "z140.mp3",
+  "duur": 2.14
+ },
+ "Pak de bal als de auto weg is.": {
+  "bestand": "z141.mp3",
+  "duur": 2.42
+ },
+ "Een auto uit de uitrit.": {
+  "bestand": "z142.mp3",
+  "duur": 1.85
+ },
+ "Wat gebeurt er nu?": {
+  "bestand": "z143.mp3",
+  "duur": 1.54
+ },
+ "Een auto rijdt achteruit een uitrit uit.": {
+  "bestand": "z144.mp3",
+  "duur": 2.81
+ },
+ "A: de auto rijdt het fietspad op. Of B: de auto blijft staan.": {
+  "bestand": "z145.mp3",
+  "duur": 5.14
+ },
+ "De auto rijdt achteruit het fietspad op.": {
+  "bestand": "z146.mp3",
+  "duur": 2.62
+ },
+ "De bestuurder ziet je niet goed.": {
+  "bestand": "z147.mp3",
+  "duur": 2.38
+ },
+ "Rem af en laat hem gaan.": {
+  "bestand": "z148.mp3",
+  "duur": 2.33
+ },
+ "De bus bij de halte.": {
+  "bestand": "z149.mp3",
+  "duur": 2.09
+ },
+ "Je fietst achter een bus.": {
+  "bestand": "z150.mp3",
+  "duur": 1.78
+ },
+ "Kijk naar het knipperlicht. Wat gebeurt er nu?": {
+  "bestand": "z151.mp3",
+  "duur": 3.86
+ },
+ "A: de bus rijdt weg. Of B: de bus blijft staan.": {
+  "bestand": "z152.mp3",
+  "duur": 4.94
+ },
+ "De bus rijdt weg van de halte.": {
+  "bestand": "z153.mp3",
+  "duur": 2.06
+ },
+ "Het knipperlicht zegt: ik ga rijden.": {
+  "bestand": "z154.mp3",
+  "duur": 2.57
+ },
+ "Laat de bus voorgaan.": {
+  "bestand": "z155.mp3",
+  "duur": 1.82
+ },
+ "Stopt de auto?": {
+  "bestand": "z156.mp3",
+  "duur": 1.78
+ },
+ "A: wachten en kijken. Of B: meteen oversteken.": {
+  "bestand": "z157.mp3",
+  "duur": 5.38
+ },
+ "Wachten en kijken.": {
+  "bestand": "z158.mp3",
+  "duur": 2.06
+ },
+ "Deze auto stopt niet!": {
+  "bestand": "z159.mp3",
+  "duur": 1.85
+ },
+ "Steek pas over als het veilig is.": {
+  "bestand": "z160.mp3",
+  "duur": 2.5
+ },
+ "Een losse hond.": {
+  "bestand": "z161.mp3",
+  "duur": 1.37
+ },
+ "Je fietst naar school.": {
+  "bestand": "z162.mp3",
+  "duur": 1.9
+ },
+ "Op de stoep loopt een hond zonder lijn.": {
+  "bestand": "z163.mp3",
+  "duur": 3.02
+ },
+ "A: de hond rent het fietspad op. Of B: de hond blijft op de stoep.": {
+  "bestand": "z164.mp3",
+  "duur": 5.9
+ },
+ "De hond rent het fietspad op.": {
+  "bestand": "z165.mp3",
+  "duur": 2.74
+ },
+ "Een los dier doet wat het wil.": {
+  "bestand": "z166.mp3",
+  "duur": 2.14
+ },
+ "Rem af en wees klaar om te stoppen.": {
+  "bestand": "z167.mp3",
+  "duur": 2.5
+ },
+ "Inhalen.": {
+  "bestand": "z168.mp3",
+  "duur": 0.82
+ },
+ "Er komt een auto van voren.": {
+  "bestand": "z169.mp3",
+  "duur": 2.14
+ },
+ "A: wachten tot de auto voorbij is. Of B: nu snel inhalen.": {
+  "bestand": "z170.mp3",
+  "duur": 5.02
+ },
+ "Wachten tot de auto voorbij is.": {
+  "bestand": "z171.mp3",
+  "duur": 2.21
+ },
+ "Pas daarna is er ruimte.": {
+  "bestand": "z172.mp3",
+  "duur": 2.57
+ },
+ "Kijk ook even achterom.": {
+  "bestand": "z173.mp3",
+  "duur": 2.14
+ },
+ "Fietsen in het donker.": {
+  "bestand": "z174.mp3",
+  "duur": 1.58
+ },
+ "Waar zit het gevaar?": {
+  "bestand": "z175.mp3",
+  "duur": 1.66
+ },
+ "Het is donker. Jij fietst met licht.": {
+  "bestand": "z176.mp3",
+  "duur": 3.1
+ },
+ "Van voren komen een fietser en een auto.": {
+  "bestand": "z177.mp3",
+  "duur": 3.17
+ },
+ "A: de fietser zonder licht. Of B: de auto met licht.": {
+  "bestand": "z178.mp3",
+  "duur": 5.78
+ },
+ "Fietser A zonder licht.": {
+  "bestand": "z179.mp3",
+  "duur": 1.66
+ },
+ "De auto ziet hem pas heel laat.": {
+  "bestand": "z180.mp3",
+  "duur": 2.38
+ },
+ "En jij ook.": {
+  "bestand": "z181.mp3",
+  "duur": 1.01
+ },
+ "Uit de bus.": {
+  "bestand": "z182.mp3",
+  "duur": 1.3
+ },
+ "Je wilt de straat oversteken.": {
+  "bestand": "z183.mp3",
+  "duur": 2.26
+ },
+ "A: wachten tot de bus weg is. Of B: voor de bus langs oversteken.": {
+  "bestand": "z184.mp3",
+  "duur": 5.66
+ },
+ "Die zie je niet achter de bus.": {
+  "bestand": "z185.mp3",
+  "duur": 2.14
+ },
+ "Telefoon op de fiets.": {
+  "bestand": "z186.mp3",
+  "duur": 1.9
+ },
+ "Wie is in gevaar?": {
+  "bestand": "z187.mp3",
+  "duur": 1.61
+ },
+ "Twee fietsers rijden naar een zijweg.": {
+  "bestand": "z188.mp3",
+  "duur": 2.54
+ },
+ "Uit de zijweg komt een auto.": {
+  "bestand": "z189.mp3",
+  "duur": 2.3
+ },
+ "A: de fietser met telefoon. Of B: de fietser zonder telefoon.": {
+  "bestand": "z190.mp3",
+  "duur": 5.21
+ },
+ "Fietser A met telefoon.": {
+  "bestand": "z191.mp3",
+  "duur": 2.21
+ },
+ "Hij kijkt op zijn scherm.": {
+  "bestand": "z192.mp3",
+  "duur": 1.73
+ },
+ "De auto ziet hij te laat.": {
+  "bestand": "z193.mp3",
+  "duur": 1.85
  }
 };

@@ -1,4 +1,4 @@
-const BOUW = 'd14773557b';
+const BOUW = '53daa27ab0';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -1296,7 +1296,7 @@ Object.assign(FILMS, {
       antwoord: ['Remmen en ruim om de deur heen.', 'Snel erlangs is gevaarlijk. Het portier kan helemaal opengaan.'], eind: ZEG_EIND },
     na: [
       { t: 'mk', v: 'Waarom fiets je niet vlak langs geparkeerde auto\'s?', o: ['Er kan een portier opengaan', 'Dan word je vies', 'Dat is altijd verboden'], a: 0, u: 'Iemand in de auto kan zomaar het portier openen. Houd dus afstand.' },
-      { t: 'wn', v: 'Wie uit een auto stapt, kijkt altijd eerst of er een fietser aankomt.', a: false, u: 'Vaak wel, maar niet altijd. Reken er dus niet op.' },
+      { t: 'wn', v: 'Wie uitstapt, kijkt altijd eerst naar fietsers.', a: false, u: 'Vaak wel, maar niet altijd. Reken er dus niet op.' },
       { t: 'in', v: 'Wat kan er opengaan bij een geparkeerde auto?', sub: 'Typ één woord.', a: ['portier', 'het portier', 'deur', 'de deur', 'autodeur', 'portieren'], getal: false, u: 'Het portier: de deur van de auto.' },
     ],
   },
@@ -1315,7 +1315,7 @@ Object.assign(FILMS, {
     na: [
       { t: 'wn', v: 'Een auto kan altijd meteen stoppen.', a: false, u: 'Nee. Een auto heeft tijd nodig om te stoppen.' },
       { t: 'mk', v: 'Je bal ligt op straat. Wat doe je eerst?', o: ['Kijken of er iets komt', 'Meteen de straat op', 'Hard roepen'], a: 0, u: 'Eerst kijken. Is de straat vrij? Dan pak je de bal.' },
-      { t: 'in', v: 'Waar wacht je tot de auto weg is?', sub: 'Typ één woord.', a: ['stoep', 'op de stoep', 'de stoep'], getal: false, u: 'Op de stoep. Daar ben je veilig.' },
+      { t: 'in', v: 'Een auto rijdt hard. Wat kan hij niet meteen?', sub: 'Typ één woord.', a: ['stoppen', 'stilstaan', 'stil staan'], getal: false, u: 'Stoppen. Een auto rijdt eerst nog een stuk door.' },
     ],
   },
   'gevaar-uitrit': {
@@ -1402,7 +1402,7 @@ Object.assign(FILMS, {
     na: [
       { t: 'mk', v: 'Wanneer haal je een fietser in?', o: ['Als er genoeg ruimte is', 'Als je haast hebt', 'Als hij langzaam fietst'], a: 0, u: 'Alleen als er ruimte is en er niets van voren of van achteren komt.' },
       { t: 'wn', v: 'Voor je inhaalt, kijk je even achterom.', a: true, u: 'Zo zie je of er iemand achter je zit die al aan het inhalen is.' },
-      { t: 'in', v: 'Aan welke kant haal je een fietser in?', sub: 'Typ één woord.', a: ['links', 'linkerkant', 'de linkerkant', 'aan de linkerkant', 'links langs'], getal: false, u: 'Links. Je haalt in aan de linkerkant.' },
+      { t: 'in', v: 'Je wilt inhalen. Waar kijk je eerst even?', sub: 'Typ één woord.', a: ['achterom', 'achter je', 'naar achteren', 'achter'], getal: false, u: 'Achterom. Zo zie je of er iemand achter je rijdt.' },
     ],
   },
   'gevaar-donker': {
@@ -1436,9 +1436,9 @@ Object.assign(FILMS, {
       vraag: ['Wat doe je nu?', 'A: wachten tot de bus weg is. Of B: voor de bus langs oversteken.', 'Denk even na.'],
       antwoord: ['Wachten tot de bus weg is.', 'Er komt een auto aan.', 'Die zie je niet achter de bus.'], eind: ZEG_EIND },
     na: [
-      { t: 'wn', v: 'Naast een bus zie je goed of er een auto komt.', a: false, u: 'Nee. De bus staat in de weg. Je ziet de auto niet.' },
+      { t: 'wn', v: 'Naast een bus zie je de auto\'s goed.', a: false, u: 'Nee. De bus staat in de weg. Je ziet de auto niet.' },
       { t: 'mk', v: 'Waar wacht je tot de bus weg is?', o: ['Op de stoep', 'Voor de bus', 'Op de straat'], a: 0, u: 'Op de stoep. Daar ben je veilig.' },
-      { t: 'in', v: 'De bus is weg. Wat doe je dan eerst?', sub: 'Typ één woord.', a: ['kijken', 'goed kijken', 'kijk', 'links en rechts kijken', 'om je heen kijken'], getal: false, u: 'Eerst goed kijken. Is het veilig? Dan steek je over.' },
+      { t: 'in', v: 'De bus is weg. Wat kun je nu weer goed?', sub: 'Typ één woord.', a: ['zien', 'kijken', 'alles zien', 'goed zien'], getal: false, u: 'Zien. De bus staat niet meer in de weg. Kijk goed en steek dan over.' },
     ],
   },
   'gevaar-telefoon': {
@@ -1454,7 +1454,7 @@ Object.assign(FILMS, {
       vraag: ['Wie is in gevaar?', 'A: de fietser met telefoon. Of B: de fietser zonder telefoon.', 'Denk even na.'],
       antwoord: ['Fietser A met telefoon.', 'Hij kijkt op zijn scherm.', 'De auto ziet hij te laat.'], eind: ZEG_EIND },
     na: [
-      { t: 'wn', v: 'Op de fiets mag je je telefoon in je hand houden als je alleen muziek luistert.', a: false, u: 'Een telefoon vasthouden op de fiets is verboden. Ook voor muziek.' },
+      { t: 'wn', v: 'Met muziek aan mag je telefoon in je hand.', a: false, u: 'Een telefoon vasthouden op de fiets is verboden. Ook voor muziek.' },
       { t: 'mk', v: 'Je krijgt een bericht terwijl je fietst. Wat doe je?', o: ['Je stopt eerst op een veilige plek', 'Je leest het snel onder het fietsen', 'Je typt met één hand terug'], a: 0, u: 'Eerst stoppen op een veilige plek. Pas dan pak je je telefoon.' },
       { t: 'in', v: 'Waar kijkt een fietser met telefoon vaak naar in plaats van naar de weg?', sub: 'Typ één woord.', a: ['scherm', 'het scherm', 'telefoon', 'zijn telefoon', 'de telefoon', 'mobiel'], getal: false, u: 'Naar het scherm. Dan zie je gevaar te laat.' },
     ],
@@ -2000,6 +2000,266 @@ const STEMDUUR = {
  "Wachten tot de bus weg is.": {
   "bestand": "z128.mp3",
   "duur": 2.5
+ },
+ "Pas op: een portier.": {
+  "bestand": "z129.mp3",
+  "duur": 2.26
+ },
+ "Wat doe je nu?": {
+  "bestand": "z130.mp3",
+  "duur": 1.46
+ },
+ "Je fietst langs geparkeerde auto's.": {
+  "bestand": "z131.mp3",
+  "duur": 2.54
+ },
+ "Kijk goed naar de blauwe auto.": {
+  "bestand": "z132.mp3",
+  "duur": 2.09
+ },
+ "Het portier gaat open. Wat doe je nu?": {
+  "bestand": "z133.mp3",
+  "duur": 3.1
+ },
+ "A: remmen en ruim om de deur heen. Of B: snel erlangs.": {
+  "bestand": "z134.mp3",
+  "duur": 5.14
+ },
+ "Remmen en ruim om de deur heen.": {
+  "bestand": "z135.mp3",
+  "duur": 2.3
+ },
+ "Snel erlangs is gevaarlijk. Het portier kan helemaal opengaan.": {
+  "bestand": "z136.mp3",
+  "duur": 4.58
+ },
+ "Je bal rolt weg.": {
+  "bestand": "z137.mp3",
+  "duur": 1.54
+ },
+ "A: op de stoep blijven. Of B: snel de bal pakken.": {
+  "bestand": "z138.mp3",
+  "duur": 4.54
+ },
+ "Op de stoep blijven.": {
+  "bestand": "z139.mp3",
+  "duur": 1.54
+ },
+ "Een auto kan niet meteen stoppen.": {
+  "bestand": "z140.mp3",
+  "duur": 2.14
+ },
+ "Pak de bal als de auto weg is.": {
+  "bestand": "z141.mp3",
+  "duur": 2.42
+ },
+ "Een auto uit de uitrit.": {
+  "bestand": "z142.mp3",
+  "duur": 1.85
+ },
+ "Wat gebeurt er nu?": {
+  "bestand": "z143.mp3",
+  "duur": 1.54
+ },
+ "Een auto rijdt achteruit een uitrit uit.": {
+  "bestand": "z144.mp3",
+  "duur": 2.81
+ },
+ "A: de auto rijdt het fietspad op. Of B: de auto blijft staan.": {
+  "bestand": "z145.mp3",
+  "duur": 5.14
+ },
+ "De auto rijdt achteruit het fietspad op.": {
+  "bestand": "z146.mp3",
+  "duur": 2.62
+ },
+ "De bestuurder ziet je niet goed.": {
+  "bestand": "z147.mp3",
+  "duur": 2.38
+ },
+ "Rem af en laat hem gaan.": {
+  "bestand": "z148.mp3",
+  "duur": 2.33
+ },
+ "De bus bij de halte.": {
+  "bestand": "z149.mp3",
+  "duur": 2.09
+ },
+ "Je fietst achter een bus.": {
+  "bestand": "z150.mp3",
+  "duur": 1.78
+ },
+ "Kijk naar het knipperlicht. Wat gebeurt er nu?": {
+  "bestand": "z151.mp3",
+  "duur": 3.86
+ },
+ "A: de bus rijdt weg. Of B: de bus blijft staan.": {
+  "bestand": "z152.mp3",
+  "duur": 4.94
+ },
+ "De bus rijdt weg van de halte.": {
+  "bestand": "z153.mp3",
+  "duur": 2.06
+ },
+ "Het knipperlicht zegt: ik ga rijden.": {
+  "bestand": "z154.mp3",
+  "duur": 2.57
+ },
+ "Laat de bus voorgaan.": {
+  "bestand": "z155.mp3",
+  "duur": 1.82
+ },
+ "Stopt de auto?": {
+  "bestand": "z156.mp3",
+  "duur": 1.78
+ },
+ "A: wachten en kijken. Of B: meteen oversteken.": {
+  "bestand": "z157.mp3",
+  "duur": 5.38
+ },
+ "Wachten en kijken.": {
+  "bestand": "z158.mp3",
+  "duur": 2.06
+ },
+ "Deze auto stopt niet!": {
+  "bestand": "z159.mp3",
+  "duur": 1.85
+ },
+ "Steek pas over als het veilig is.": {
+  "bestand": "z160.mp3",
+  "duur": 2.5
+ },
+ "Een losse hond.": {
+  "bestand": "z161.mp3",
+  "duur": 1.37
+ },
+ "Je fietst naar school.": {
+  "bestand": "z162.mp3",
+  "duur": 1.9
+ },
+ "Op de stoep loopt een hond zonder lijn.": {
+  "bestand": "z163.mp3",
+  "duur": 3.02
+ },
+ "A: de hond rent het fietspad op. Of B: de hond blijft op de stoep.": {
+  "bestand": "z164.mp3",
+  "duur": 5.9
+ },
+ "De hond rent het fietspad op.": {
+  "bestand": "z165.mp3",
+  "duur": 2.74
+ },
+ "Een los dier doet wat het wil.": {
+  "bestand": "z166.mp3",
+  "duur": 2.14
+ },
+ "Rem af en wees klaar om te stoppen.": {
+  "bestand": "z167.mp3",
+  "duur": 2.5
+ },
+ "Inhalen.": {
+  "bestand": "z168.mp3",
+  "duur": 0.82
+ },
+ "Er komt een auto van voren.": {
+  "bestand": "z169.mp3",
+  "duur": 2.14
+ },
+ "A: wachten tot de auto voorbij is. Of B: nu snel inhalen.": {
+  "bestand": "z170.mp3",
+  "duur": 5.02
+ },
+ "Wachten tot de auto voorbij is.": {
+  "bestand": "z171.mp3",
+  "duur": 2.21
+ },
+ "Pas daarna is er ruimte.": {
+  "bestand": "z172.mp3",
+  "duur": 2.57
+ },
+ "Kijk ook even achterom.": {
+  "bestand": "z173.mp3",
+  "duur": 2.14
+ },
+ "Fietsen in het donker.": {
+  "bestand": "z174.mp3",
+  "duur": 1.58
+ },
+ "Waar zit het gevaar?": {
+  "bestand": "z175.mp3",
+  "duur": 1.66
+ },
+ "Het is donker. Jij fietst met licht.": {
+  "bestand": "z176.mp3",
+  "duur": 3.1
+ },
+ "Van voren komen een fietser en een auto.": {
+  "bestand": "z177.mp3",
+  "duur": 3.17
+ },
+ "A: de fietser zonder licht. Of B: de auto met licht.": {
+  "bestand": "z178.mp3",
+  "duur": 5.78
+ },
+ "Fietser A zonder licht.": {
+  "bestand": "z179.mp3",
+  "duur": 1.66
+ },
+ "De auto ziet hem pas heel laat.": {
+  "bestand": "z180.mp3",
+  "duur": 2.38
+ },
+ "En jij ook.": {
+  "bestand": "z181.mp3",
+  "duur": 1.01
+ },
+ "Uit de bus.": {
+  "bestand": "z182.mp3",
+  "duur": 1.3
+ },
+ "Je wilt de straat oversteken.": {
+  "bestand": "z183.mp3",
+  "duur": 2.26
+ },
+ "A: wachten tot de bus weg is. Of B: voor de bus langs oversteken.": {
+  "bestand": "z184.mp3",
+  "duur": 5.66
+ },
+ "Die zie je niet achter de bus.": {
+  "bestand": "z185.mp3",
+  "duur": 2.14
+ },
+ "Telefoon op de fiets.": {
+  "bestand": "z186.mp3",
+  "duur": 1.9
+ },
+ "Wie is in gevaar?": {
+  "bestand": "z187.mp3",
+  "duur": 1.61
+ },
+ "Twee fietsers rijden naar een zijweg.": {
+  "bestand": "z188.mp3",
+  "duur": 2.54
+ },
+ "Uit de zijweg komt een auto.": {
+  "bestand": "z189.mp3",
+  "duur": 2.3
+ },
+ "A: de fietser met telefoon. Of B: de fietser zonder telefoon.": {
+  "bestand": "z190.mp3",
+  "duur": 5.21
+ },
+ "Fietser A met telefoon.": {
+  "bestand": "z191.mp3",
+  "duur": 2.21
+ },
+ "Hij kijkt op zijn scherm.": {
+  "bestand": "z192.mp3",
+  "duur": 1.73
+ },
+ "De auto ziet hij te laat.": {
+  "bestand": "z193.mp3",
+  "duur": 1.85
  }
 };
 
@@ -3185,7 +3445,7 @@ function filmVragen(ld) {
     // een filmpje komt pas in de app als alle zinnen met Aoede zijn opgenomen (anders is er nog geen mp4)
     if (typeof STEMDUUR !== 'undefined' && Object.values(F.zeg || {}).some(l => l.some(z => !STEMDUUR[z]))) continue;
     const r = F.volgorde || F.gevaar ? null : voorrangVolgorde(Object.assign({}, F.kruis, { wie: F.wie.map(w => Object.assign({}, w)) }));
-    if (!F.volgorde && !r) throw new Error('filmpje ' + fid + ': geen eenduidige volgorde');
+    if (!F.volgorde && !F.gevaar && !r) throw new Error('filmpje ' + fid + ': geen eenduidige volgorde');
     const goed = F.goed || (F.volgorde ? F.volgorde[0] : r.volgorde[0].l);
     const TL = filmTijdlijn(F, z => (typeof STEMDUUR !== 'undefined' && STEMDUUR[z] || {}).duur || 0);
     const na = F.na.map((x, i) => Object.assign(maakVaria(ld.id, Object.assign({}, x, { k: 'film-' + fid + '-n' + (i + 1) })), { bij: fid }));
