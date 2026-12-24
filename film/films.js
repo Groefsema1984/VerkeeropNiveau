@@ -461,22 +461,19 @@ const FILMS = {
 const ZEG_EIND = ['Nu jij! Drie vragen over dit filmpje.'];
 Object.assign(FILMS, {
   'gevaar-portier': {
-    ld: '2F1', les: 'Waar fiets je?', groep: 'Groep 5 – 6', titel: 'Pas op: een portier', ondertitel: 'Wat doe je nu?',
+    bron: 'zorgplicht: art. 5 WVW 1994 (nagekeken 24-12-2026)', ld: '2F1', les: 'Waar fiets je?', groep: 'Groep 5 – 6', titel: 'Pas op: een portier', ondertitel: 'Wat doe je nu?',
     gevaar: { weg: { parkeren: true }, portierY: 132, gevaarPlek: [236, 122], wie: [
       { soort: 'auto', baan: 'parkeer', x: [150, 150, 150], kleur: '#6544B8' },
       { soort: 'auto', baan: 'parkeer', x: [250, 250, 250], kleur: '#2F6FB3', deurOpen: 'stop' },
       { soort: 'auto', baan: 'parkeer', x: [352, 352, 352], kleur: '#127F76' },
-      { soort: 'fiets', baan: 'rechts', jij: true, kleur: '#C8651A', x: [20, 196, 390], dy: [13, 13, -12], wacht: 0.5 }] },
-    goed: 'A', vraag: 'Wat doe je nu?', opties: [['A', 'Remmen en ruim om de deur heen'], ['B', 'Snel erlangs, voor hij helemaal open is']],
+      { soort: 'fiets', baan: 'rechts', jij: true, kleur: '#C8651A', x: [20, 196, 214, 300, 380], dy: [13, 13, -34, -34, -12], wacht: 1.5 }] },
+    goed: 'A', vraag: 'Wat doe je nu?', opties: [['A', 'Remmen en ruim om de deur heen'], ['B', 'Gewoon doorfietsen langs de deur']],
     intro: ['Je fietst langs geparkeerde auto\'s', 'Kijk goed naar de blauwe auto.'],
     antwoord: 'Remmen en ruim om de deur heen', regel: ['Houd afstand van geparkeerde auto\'s.', 'Een portier kan zomaar opengaan. Fiets niet vlak langs de auto\'s.'],
-    zeg: { titel: ['Pas op: een portier.', 'Wat doe je nu?'], kijk: ['Je fietst langs geparkeerde auto\'s.', 'Kijk goed naar de blauwe auto.'],
-      vraag: ['Het portier gaat open. Wat doe je nu?', 'A: remmen en ruim om de deur heen. Of B: snel erlangs.', 'Denk even na.'],
-      antwoord: ['Remmen en ruim om de deur heen.', 'Snel erlangs is gevaarlijk. Het portier kan helemaal opengaan.'], eind: ZEG_EIND },
     na: [
-      { t: 'mk', v: 'Waarom fiets je niet vlak langs geparkeerde auto\'s?', o: ['Er kan een portier opengaan', 'Dan word je vies', 'Dat is altijd verboden'], a: 0, u: 'Iemand in de auto kan zomaar het portier openen. Houd dus afstand.' },
+      { t: 'mk', v: 'Hoe fiets je langs geparkeerde auto\'s?', o: ['Met ruimte ertussen', 'Zo dicht mogelijk erlangs', 'Over de stoep ernaast'], a: 0, u: 'Houd ruimte tussen jou en de auto\'s. De stoep is voor voetgangers.' },
       { t: 'wn', v: 'Wie uitstapt, kijkt altijd eerst naar fietsers.', a: false, u: 'Vaak wel, maar niet altijd. Reken er dus niet op.' },
-      { t: 'in', v: 'Wat kan er opengaan bij een geparkeerde auto?', sub: 'Typ één woord.', a: ['portier', 'het portier', 'deur', 'de deur', 'autodeur', 'portieren'], getal: false, u: 'Het portier: de deur van de auto.' },
+      { t: 'in', v: 'Een auto staat geparkeerd. Iemand stapt uit. Wat gaat er open?', sub: 'Typ één woord.', a: ['portier', 'het portier', 'deur', 'de deur', 'autodeur', 'portieren'], getal: false, u: 'Het portier: de deur van de auto.' },
     ],
   },
   'gevaar-bal': {
@@ -484,30 +481,24 @@ Object.assign(FILMS, {
     gevaar: { weg: {}, gevaarPlek: [200, 96], wie: [
       { soort: 'voetganger', baan: 'stoep', jij: true, kleur: '#C8651A', x: [70, 176, 176], richting: 'o' },
       { soort: 'bal', baan: 'rechts', x: [186, 204, 212], dy: [30, -2, -8] },
-      { soort: 'auto', baan: 'links', richting: 'w', kleur: '#2F6FB3', x: [560, 360, -80] }] },
-    goed: 'A', vraag: 'Wat doe je nu?', opties: [['A', 'Op de stoep blijven'], ['B', 'Snel de bal pakken']],
+      { soort: 'auto', baan: 'links', richting: 'w', kleur: '#2F6FB3', x: [520, 320, -80] }] },
+    goed: 'B', vraag: 'Wat doe je nu?', opties: [['A', 'De bal pakken'], ['B', 'Op de stoep blijven']],
     intro: ['Je bal rolt de straat op', 'Er komt een auto aan.'],
     antwoord: 'Op de stoep blijven', regel: ['Eerst kijken, dan de bal.', 'Wacht tot de auto weg is.'],
-    zeg: { titel: ['Je bal rolt weg.', 'Wat doe je nu?'], kijk: ['Je bal rolt de straat op.', 'Er komt een auto aan.'],
-      vraag: ['Wat doe je nu?', 'A: op de stoep blijven. Of B: snel de bal pakken.', 'Denk even na.'],
-      antwoord: ['Op de stoep blijven.', 'Een auto kan niet meteen stoppen.', 'Pak de bal als de auto weg is.'], eind: ZEG_EIND },
     na: [
-      { t: 'wn', v: 'Een auto kan altijd meteen stoppen.', a: false, u: 'Nee. Een auto heeft tijd nodig om te stoppen.' },
-      { t: 'mk', v: 'Je bal ligt op straat. Wat doe je eerst?', o: ['Kijken of er iets komt', 'Meteen de straat op', 'Hard roepen'], a: 0, u: 'Eerst kijken. Is de straat vrij? Dan pak je de bal.' },
       { t: 'in', v: 'Een auto rijdt hard. Wat kan hij niet meteen?', sub: 'Typ één woord.', a: ['stoppen', 'stilstaan', 'stil staan'], getal: false, u: 'Stoppen. Een auto rijdt eerst nog een stuk door.' },
+      { t: 'mk', v: 'Je bal ligt op straat. Wat doe je eerst?', o: ['Eerst kijken', 'Meteen de straat op', 'Heel hard roepen'], a: 0, u: 'Eerst kijken. Is de straat vrij? Dan pak je de bal.' },
+      { t: 'wn', v: 'Ligt je bal ver op straat? Vraag dan een grote mens om hulp.', a: true, u: 'Een grote mens helpt je. Zo blijf jij veilig op de stoep.' },
     ],
   },
   'gevaar-uitrit': {
-    ld: '3V2', les: 'De uitrit', groep: 'Groep 7', titel: 'Een auto uit de uitrit', ondertitel: 'Wat gebeurt er nu?',
+    bron: 'RVV 1990 art. 54 (nagekeken 24-12-2026)', ld: '3V2', les: 'De uitrit', groep: 'Groep 7', titel: 'Een auto uit de uitrit', ondertitel: 'Wat gebeurt er nu?',
     gevaar: { weg: { fietspad: true, zijweg: [{ x: 230, uitrit: true }] }, gevaarPlek: [230, 149], duur: 3.6, wie: [
       { soort: 'auto', baan: 'stoep', richting: 's', kleur: '#2F6FB3', x: [230, 230, 230], dy: [40, 8, -60] },
       { soort: 'fiets', baan: 'fietspad', jij: true, kleur: '#C8651A', x: [10, 150, 390], wacht: 2.2 }] },
     goed: 'A', vraag: 'Wat gebeurt er nu?', opties: [['A', 'De auto rijdt achteruit het fietspad op'], ['B', 'De auto blijft staan tot jij voorbij bent']],
     intro: ['Een auto rijdt achteruit een uitrit uit', 'Jij fietst op het fietspad.'],
     antwoord: 'De auto rijdt achteruit het fietspad op', regel: ['Rem af bij een uitrit.', 'Wie uit een uitrit komt, moet voorrang geven aan jou. Toch ziet een bestuurder die achteruitrijdt je slecht.'],
-    zeg: { titel: ['Een auto uit de uitrit.', 'Wat gebeurt er nu?'], kijk: ['Een auto rijdt achteruit een uitrit uit.', 'Jij fietst op het fietspad.'],
-      vraag: ['Wat gebeurt er nu?', 'A: de auto rijdt het fietspad op. Of B: de auto blijft staan.', 'Denk even na.'],
-      antwoord: ['De auto rijdt achteruit het fietspad op.', 'De bestuurder ziet je niet goed.', 'Rem af en laat hem gaan.'], eind: ZEG_EIND },
     na: [
       { t: 'mk', v: 'Wie heeft voorrang: jij op het fietspad of de auto uit de uitrit?', o: ['Jij op het fietspad', 'De auto uit de uitrit', 'Wie het eerst komt'], a: 0, u: 'Wie uit een uitrit komt, geeft voorrang aan iedereen. Jij hebt dus voorrang.' },
       { t: 'wn', v: 'Een bestuurder die achteruitrijdt, ziet fietsers altijd goed.', a: false, u: 'Achteruit zie je veel minder. Een fietser valt dan makkelijk weg.' },
@@ -515,130 +506,115 @@ Object.assign(FILMS, {
     ],
   },
   'gevaar-bus': {
-    ld: '4S2', les: 'Bus, tram en trein', groep: 'Groep 8', titel: 'De bus bij de halte', ondertitel: 'Wat gebeurt er nu?',
+    bron: 'RVV 1990 art. 56 (nagekeken 24-12-2026)', ld: '4S2', les: 'Bus, tram en trein', groep: 'Groep 8', titel: 'De bus bij de halte', ondertitel: 'Wat gebeurt er nu?',
     gevaar: { weg: { bushalte: 196 }, duur: 3.4, wie: [
       { soort: 'bus', baan: 'rechts', kleur: '#2F6FB3', x: [232, 232, 470], dy: [8, 8, 0], knipper: 'l' },
       { soort: 'fiets', baan: 'rechts', jij: true, kleur: '#C8651A', x: [10, 140, 390], dy: [8, 8, 8], wacht: 2.4 }] },
-    goed: 'A', vraag: 'Wat gebeurt er nu?', opties: [['A', 'De bus rijdt weg van de halte'], ['B', 'De bus blijft nog lang staan']],
-    intro: ['Je fietst achter een bus', 'De bus staat bij de halte.'],
+    goed: 'B', vraag: 'Wat gebeurt er nu?', opties: [['A', 'De bus blijft nog lang staan'], ['B', 'De bus rijdt weg van de halte']],
+    intro: ['Je fietst achter een bus', 'De bus staat bij de halte. Kijk naar het knipperlicht.'],
     antwoord: 'De bus rijdt weg van de halte', regel: ['Laat de bus voorgaan.', 'Binnen de bebouwde kom laat je een lijnbus voorgaan die van de halte wegrijdt.'],
-    zeg: { titel: ['De bus bij de halte.', 'Wat gebeurt er nu?'], kijk: ['Je fietst achter een bus.', 'De bus staat bij de halte.'],
-      vraag: ['Kijk naar het knipperlicht. Wat gebeurt er nu?', 'A: de bus rijdt weg. Of B: de bus blijft staan.', 'Denk even na.'],
-      antwoord: ['De bus rijdt weg van de halte.', 'Het knipperlicht zegt: ik ga rijden.', 'Laat de bus voorgaan.'], eind: ZEG_EIND },
     na: [
-      { t: 'mk', v: 'Een lijnbus knippert om weg te rijden van de halte. Wat doe jij?', o: ['Je laat de bus voorgaan', 'Je haalt de bus snel in', 'Je belt en rijdt door'], a: 0, u: 'Binnen de bebouwde kom laat je de bus voorgaan. Wacht even achter de bus.' },
+      { t: 'mk', v: 'Een lijnbus wil wegrijden van de halte. Wat doe jij?', o: ['Je laat de bus voorgaan', 'Je haalt de bus snel in', 'Je belt en rijdt door'], a: 0, u: 'Binnen de bebouwde kom laat je de bus voorgaan. Wacht even achter de bus.' },
       { t: 'wn', v: 'Achter een stilstaande bus zie je goed wat er voor de bus gebeurt.', a: false, u: 'Een bus is groot. Je ziet niet wat er voor de bus gebeurt.' },
       { t: 'in', v: 'Wat laat de bus zien als hij wil wegrijden?', sub: 'Typ één woord.', a: ['knipperlicht', 'het knipperlicht', 'knipperlichten', 'richtingaanwijzer', 'de richtingaanwijzer', 'knipperen'], getal: false, u: 'Het knipperlicht. Zo zegt de chauffeur: ik ga rijden.' },
     ],
   },
   'gevaar-zebrapad': {
-    ld: '1L3', les: 'Zebrapad', groep: 'Groep 3 – 4', titel: 'Stopt de auto?', ondertitel: 'Wat doe je nu?',
-    gevaar: { weg: { zebra: 200 }, gevaarPlek: [150, 104], duur: 3.0, wie: [
+    bron: 'RVV 1990 art. 49 lid 2 (nagekeken 24-12-2026)', ld: '1L3', les: 'Zebrapad', groep: 'Groep 3 – 4', titel: 'Stopt de auto?', ondertitel: 'Wat doe je nu?',
+    gevaar: { weg: { zebra: 200 }, gevaarPlek: [150, 104], gevaarWeg: 0.45, duur: 3.0, wie: [
       { soort: 'voetganger', baan: 'stoep', jij: true, kleur: '#C8651A', richting: 'n', x: [200, 200, 200], dy: [0, 0, -100], wacht: 2.6 },
       { soort: 'auto', baan: 'rechts', kleur: '#2F6FB3', x: [-160, 120, 520] }] },
     goed: 'A', vraag: 'Wat doe je nu?', opties: [['A', 'Wachten en kijken'], ['B', 'Meteen oversteken']],
     intro: ['Je wilt oversteken bij het zebrapad', 'Er komt een auto aan.'],
-    antwoord: 'Wachten en kijken', regel: ['Kijk of de auto echt stopt.', 'Pas dan steek je over.'],
-    zeg: { titel: ['Stopt de auto?', 'Wat doe je nu?'], kijk: ['Je wilt oversteken bij het zebrapad.', 'Er komt een auto aan.'],
-      vraag: ['Wat doe je nu?', 'A: wachten en kijken. Of B: meteen oversteken.', 'Denk even na.'],
-      antwoord: ['Wachten en kijken.', 'Deze auto stopt niet!', 'Steek pas over als het veilig is.'], eind: ZEG_EIND },
+    antwoord: 'Wachten en kijken', regel: ['Een auto moet stoppen. Deze doet het niet.', 'Kijk dus of de auto echt stopt.'],
     na: [
-      { t: 'wn', v: 'Bij een zebrapad stopt elke auto.', a: false, u: 'Bijna alle auto\'s stoppen. Maar niet allemaal. Kijk dus goed.' },
+      { t: 'wn', v: 'Bij een zebrapad stopt elke auto.', a: false, u: 'Een auto moet stoppen. Maar niet elke auto doet het. Kijk dus goed.' },
       { t: 'mk', v: 'De auto stopt niet. Wat doe je?', o: ['Je wacht op de stoep', 'Je rent snel over', 'Je zwaait en loopt'], a: 0, u: 'Je wacht. Pas als het veilig is, steek je over.' },
       { t: 'in', v: 'De auto is weg. Wat doe je eerst?', sub: 'Typ één woord.', a: ['kijken', 'goed kijken', 'kijk', 'opnieuw kijken', 'nog een keer kijken', 'links en rechts kijken'], getal: false, u: 'Eerst nog een keer kijken. Is het veilig? Dan steek je over.' },
     ],
   },
   'gevaar-hond': {
-    ld: '4F1', les: 'Je nieuwe schoolroute', groep: 'Groep 8', titel: 'Een losse hond', ondertitel: 'Wat gebeurt er nu?',
+    ld: '4F1', les: 'Je nieuwe schoolroute', groep: 'Groep 8', titel: 'Een losse hond', ondertitel: 'Wat kan er gebeuren?',
     gevaar: { weg: { fietspad: true }, gevaarPlek: [200, 148], duur: 3.2, wie: [
       { soort: 'voetganger', baan: 'stoep', kleur: '#6544B8', richting: 'w', x: [380, 350, 340] },
-      { soort: 'hond', baan: 'stoep', richting: 'w', x: [340, 240, 200], dy: [2, -6, -22] },
+      { soort: 'hond', baan: 'stoep', richting: 'w', x: [340, 236, 200], dy: [4, -8, -22] },
       { soort: 'fiets', baan: 'fietspad', jij: true, kleur: '#C8651A', x: [0, 120, 150] }] },
-    goed: 'A', vraag: 'Wat gebeurt er nu?', opties: [['A', 'De hond rent het fietspad op'], ['B', 'De hond blijft op de stoep']],
+    goed: 'B', vraag: 'Wat kan er nu gebeuren?', opties: [['A', 'De hond blijft gewoon op de stoep'], ['B', 'De hond rent het fietspad op']],
     intro: ['Je fietst naar school', 'Op de stoep loopt een hond zonder lijn.'],
     antwoord: 'De hond rent het fietspad op', regel: ['Zie je een los dier? Rem af.', 'Een hond of een kind kan zomaar de weg op komen.'],
-    zeg: { titel: ['Een losse hond.', 'Wat gebeurt er nu?'], kijk: ['Je fietst naar school.', 'Op de stoep loopt een hond zonder lijn.'],
-      vraag: ['Wat gebeurt er nu?', 'A: de hond rent het fietspad op. Of B: de hond blijft op de stoep.', 'Denk even na.'],
-      antwoord: ['De hond rent het fietspad op.', 'Een los dier doet wat het wil.', 'Rem af en wees klaar om te stoppen.'], eind: ZEG_EIND },
     na: [
       { t: 'mk', v: 'Je ziet een kind met een bal op de stoep. Wat doe je?', o: ['Afremmen en goed opletten', 'Harder fietsen om voorbij te zijn', 'Hard bellen en doorrijden'], a: 0, u: 'Een kind kan zomaar achter de bal aan rennen. Rem af en let goed op.' },
       { t: 'wn', v: 'Een hond zonder lijn blijft altijd bij zijn baasje.', a: false, u: 'Een losse hond kan zomaar wegrennen, ook de weg op.' },
-      { t: 'in', v: 'Je ziet een gevaar aankomen. Wat doe je met je snelheid?', sub: 'Typ één woord.', a: ['afremmen', 'remmen', 'minderen', 'langzamer', 'langzamer fietsen', 'vaart minderen', 'omlaag'], getal: false, u: 'Afremmen. Dan kun je op tijd stoppen.' },
+      { t: 'in', v: 'Je ziet gevaar. Waar leg je je vingers alvast op?', sub: 'Typ één woord.', a: ['rem', 'remmen', 'de rem', 'de remmen', 'op de rem', 'op de remmen', 'handrem', 'remhendel', 'remhendels'], getal: false, u: 'Op de remmen. Dan kun je meteen stoppen.' },
     ],
   },
   'gevaar-inhalen': {
-    ld: '3F1', les: 'Inhalen', groep: 'Groep 7', titel: 'Inhalen', ondertitel: 'Wat doe je nu?',
-    gevaar: { weg: {}, gevaarPlek: [300, 60], duur: 3.2, wie: [
-      { soort: 'fiets', baan: 'rechts', kleur: '#6544B8', x: [150, 236, 320], dy: [8, 8, 8] },
-      { soort: 'fiets', baan: 'rechts', jij: true, kleur: '#C8651A', x: [20, 196, 400], dy: [8, 8, -12], wacht: 2.6 },
-      { soort: 'auto', baan: 'links', richting: 'w', kleur: '#2F6FB3', x: [600, 380, -80] }] },
-    goed: 'A', vraag: 'Wat doe je nu?', opties: [['A', 'Wachten tot de auto voorbij is'], ['B', 'Nu snel inhalen']],
+    bron: 'RVV 1990 art. 3 en 11 (nagekeken 24-12-2026)', ld: '3F1', les: 'Inhalen', groep: 'Groep 7', titel: 'Inhalen', ondertitel: 'Wat doe je nu?',
+    gevaar: { weg: {}, gevaarPlek: [290, 60], gevaarWeg: 0.6, duur: 3.2, wie: [
+      { soort: 'fiets', baan: 'rechts', kleur: '#6544B8', x: [150, 236, 244], dy: [8, 8, 8] },
+      { soort: 'fiets', baan: 'rechts', jij: true, kleur: '#C8651A', x: [20, 196, 222, 278, 300], dy: [8, 8, -26, -26, 8], wacht: 2.4 },
+      { soort: 'auto', baan: 'links', richting: 'w', kleur: '#2F6FB3', x: [520, 320, -80] }] },
+    goed: 'A', vraag: 'Wat doe je nu?', opties: [['A', 'Wachten tot de auto voorbij is'], ['B', 'Nu meteen inhalen']],
     intro: ['Je wilt een fietser inhalen', 'Er komt een auto van voren.'],
-    antwoord: 'Wachten tot de auto voorbij is', regel: ['Haal alleen in als het veilig is.', 'Kijk eerst of er iets van voren komt en of er ruimte is.'],
-    zeg: { titel: ['Inhalen.', 'Wat doe je nu?'], kijk: ['Je wilt een fietser inhalen.', 'Er komt een auto van voren.'],
-      vraag: ['Wat doe je nu?', 'A: wachten tot de auto voorbij is. Of B: nu snel inhalen.', 'Denk even na.'],
-      antwoord: ['Wachten tot de auto voorbij is.', 'Pas daarna is er ruimte.', 'Kijk ook even achterom.'], eind: ZEG_EIND },
+    antwoord: 'Wachten tot de auto voorbij is', regel: ['Haal alleen in als het veilig is.', 'Komt er iets van voren? Is er ruimte? Kijk ook achterom.'],
     na: [
-      { t: 'mk', v: 'Wanneer haal je een fietser in?', o: ['Als er genoeg ruimte is', 'Als je haast hebt', 'Als hij langzaam fietst'], a: 0, u: 'Alleen als er ruimte is en er niets van voren of van achteren komt.' },
+      { t: 'mk', v: 'Wanneer haal je een fietser in?', o: ['Als er genoeg ruimte is', 'Als je haast hebt', 'Als er een auto van voren komt'], a: 0, u: 'Alleen als er ruimte is en er niets van voren of van achteren komt.' },
       { t: 'wn', v: 'Voor je inhaalt, kijk je even achterom.', a: true, u: 'Zo zie je of er iemand achter je zit die al aan het inhalen is.' },
-      { t: 'in', v: 'Je wilt inhalen. Waar kijk je eerst even?', sub: 'Typ één woord.', a: ['achterom', 'achter je', 'naar achteren', 'achter'], getal: false, u: 'Achterom. Zo zie je of er iemand achter je rijdt.' },
+      { t: 'in', v: 'Je hebt de fietser ingehaald. Naar welke kant ga je dan weer?', sub: 'Typ één woord.', a: ['rechts', 'naar rechts', 'rechterkant', 'de rechterkant', 'terug naar rechts'], getal: false, u: 'Naar rechts. Je fietst altijd zo veel mogelijk rechts.' },
     ],
   },
   'gevaar-donker': {
-    ld: '4F2', les: 'Donker, regen en gladheid', groep: 'Groep 8', titel: 'Fietsen in het donker', ondertitel: 'Waar zit het gevaar?',
-    gevaar: { weg: { nacht: true }, gevaarPlek: [250, 48], duur: 3.2, wie: [
-      { l: 'A', soort: 'fiets', baan: 'links', richting: 'w', kleur: '#4A5262', x: [430, 250, 60], dy: [-17, -17, -17] },
-      { l: 'B', soort: 'auto', baan: 'links', richting: 'w', kleur: '#2F6FB3', licht: true, x: [700, 420, -80], dy: [8, 8, 8], wacht: 0.4 },
-      { soort: 'fiets', baan: 'rechts', jij: true, kleur: '#C8651A', licht: true, x: [20, 120, 360], dy: [8, 8, 8] }] },
-    goed: 'A', vraag: 'Waar zit het gevaar?', opties: [['A', 'Fietser A zonder licht'], ['B', 'Auto B met licht']],
+    bron: 'RVV 1990 art. 35 (nagekeken 24-12-2026)', ld: '4F2', les: 'Donker, regen en gladheid', groep: 'Groep 8', titel: 'Fietsen in het donker', ondertitel: 'Waar zit het gevaar?',
+    gevaar: { weg: { nacht: true }, gevaarPlek: [230, 48], gevaarWeg: 0.5, duur: 3.2, wie: [
+      { l: 'B', soort: 'fiets', baan: 'links', richting: 'w', kleur: '#4A5262', x: [430, 230, 60], dy: [-17, -17, -17] },
+      { l: 'A', soort: 'auto', baan: 'links', richting: 'w', kleur: '#2F6FB3', licht: true, x: [560, 316, -80], dy: [8, 8, 8], wacht: 0.4 },
+      { soort: 'fiets', baan: 'rechts', jij: true, kleur: '#C8651A', licht: true, x: [20, 120, 290], dy: [8, 8, 8] }] },
+    goed: 'B', vraag: 'Waar zit het gevaar?', opties: [['A', 'Auto A met licht'], ['B', 'Fietser B zonder licht']],
     intro: ['Het is donker. Jij fietst met licht', 'Van voren komen een fietser en een auto.'],
-    antwoord: 'Fietser A zonder licht', regel: ['Zet in het donker altijd je licht aan.', 'Een fietser zonder licht zie je pas heel laat.'],
-    zeg: { titel: ['Fietsen in het donker.', 'Waar zit het gevaar?'], kijk: ['Het is donker. Jij fietst met licht.', 'Van voren komen een fietser en een auto.'],
-      vraag: ['Waar zit het gevaar?', 'A: de fietser zonder licht. Of B: de auto met licht.', 'Denk even na.'],
-      antwoord: ['Fietser A zonder licht.', 'De auto ziet hem pas heel laat.', 'En jij ook.'], eind: ZEG_EIND },
+    antwoord: 'Fietser B zonder licht', regel: ['Zet in het donker altijd je licht aan.', 'Een fietser zonder licht zie je pas heel laat.'],
     na: [
       { t: 'mk', v: 'Waarom zie je een fietser zonder licht in het donker zo laat?', o: ['Hij valt weg in het donker', 'Hij fietst altijd te hard', 'Hij fietst op de stoep'], a: 0, u: 'Zonder licht valt een fietser weg tegen de donkere weg. Je ziet hem pas als hij dichtbij is.' },
       { t: 'wn', v: 'Met lichte of reflecterende kleren word je in het donker beter gezien.', a: true, u: 'Licht en reflecterend valt op in het licht van een auto.' },
-      { t: 'in', v: 'Wie zie je in het donker het laatst: een fietser met of zonder licht?', sub: 'Typ één woord.', a: ['zonder', 'zonder licht', 'een fietser zonder licht', 'fietser zonder licht'], getal: false, u: 'Een fietser zonder licht. Die zie je pas als hij heel dichtbij is.' },
+      { t: 'in', v: 'Welke kleur heeft het achterlicht van een fiets?', sub: 'Typ één woord.', a: ['rood', 'rode', 'rood licht'], getal: false, u: 'Rood. Voor zit een wit of geel licht, achter een rood licht.' },
     ],
   },
   'gevaar-uitstappen': {
     ld: '1S2', les: 'Meerijden in de auto en de bus', groep: 'Groep 3 – 4', titel: 'Uit de bus', ondertitel: 'Wat doe je nu?',
-    gevaar: { weg: { bushalte: 160 }, gevaarPlek: [262, 70], duur: 3.0, wie: [
-      { soort: 'bus', baan: 'rechts', kleur: '#2F6FB3', x: [200, 200, 480], dy: [8, 8, 8], wacht: 1.0 },
-      { soort: 'auto', baan: 'links', richting: 'w', kleur: '#6544B8', x: [620, 420, -80] },
-      { soort: 'voetganger', baan: 'stoep', jij: true, kleur: '#C8651A', richting: 'n', x: [244, 262, 262], dy: [0, 0, -100], wacht: 3.4 }] },
-    goed: 'A', vraag: 'Wat doe je nu?', opties: [['A', 'Wachten tot de bus weg is'], ['B', 'Voor de bus langs oversteken']],
+    gevaar: { weg: { bushalte: 300 }, gevaarPlek: [306, 66], gevaarWeg: 0.6, duur: 3.0, wie: [
+      { soort: 'bus', baan: 'rechts', kleur: '#2F6FB3', x: [236, 236, 236, 520], dy: [8, 8, 8, 8], wacht: 1.4 },
+      { soort: 'auto', baan: 'rechts', kleur: '#6544B8', x: [-140, 100, 180, 330, 560], dy: [8, 8, -36, -36, 8] },
+      { soort: 'voetganger', baan: 'stoep', jij: true, kleur: '#C8651A', richting: 'n', x: [250, 304, 304], dy: [0, 0, -150], wacht: 3.6 }] },
+    goed: 'B', vraag: 'Wat doe je nu?', opties: [['A', 'Voor de bus langs oversteken'], ['B', 'Wachten tot de bus weg is']],
     intro: ['Je stapt uit de bus', 'Je wilt de straat oversteken.'],
-    antwoord: 'Wachten tot de bus weg is', regel: ['Steek nooit voor een bus over.', 'Wacht tot de bus weg is. Dan zie je de hele straat.'],
-    zeg: { titel: ['Uit de bus.', 'Wat doe je nu?'], kijk: ['Je stapt uit de bus.', 'Je wilt de straat oversteken.'],
-      vraag: ['Wat doe je nu?', 'A: wachten tot de bus weg is. Of B: voor de bus langs oversteken.', 'Denk even na.'],
-      antwoord: ['Wachten tot de bus weg is.', 'Er komt een auto aan.', 'Die zie je niet achter de bus.'], eind: ZEG_EIND },
+    antwoord: 'Wachten tot de bus weg is', regel: ['Steek nooit voor of achter een bus over.', 'Wacht tot de bus weg is. Dan zie je de hele straat.'],
     na: [
       { t: 'wn', v: 'Naast een bus zie je de auto\'s goed.', a: false, u: 'Nee. De bus staat in de weg. Je ziet de auto niet.' },
       { t: 'mk', v: 'Waar wacht je tot de bus weg is?', o: ['Op de stoep', 'Voor de bus', 'Op de straat'], a: 0, u: 'Op de stoep. Daar ben je veilig.' },
-      { t: 'in', v: 'De bus is weg. Wat kun je nu weer goed?', sub: 'Typ één woord.', a: ['zien', 'kijken', 'alles zien', 'goed zien'], getal: false, u: 'Zien. De bus staat niet meer in de weg. Kijk goed en steek dan over.' },
+      { t: 'in', v: 'Waar steek je het veiligst over?', sub: 'Typ één woord.', a: ['zebrapad', 'het zebrapad', 'bij het zebrapad', 'een zebrapad', 'oversteekplaats', 'zebra'], getal: false, u: 'Bij het zebrapad. Daar moeten auto\'s stoppen.' },
     ],
   },
   'gevaar-telefoon': {
-    ld: '4S1', les: 'Afleiding onderweg', groep: 'Groep 8', titel: 'Telefoon op de fiets', ondertitel: 'Wie is in gevaar?',
+    bron: 'RVV 1990 art. 15 lid 1 en art. 61a (nagekeken 24-12-2026)', ld: '4S1', les: 'Afleiding onderweg', groep: 'Groep 8', titel: 'Telefoon op de fiets', ondertitel: 'Wie is in gevaar?',
     gevaar: { weg: { fietspad: true, zijweg: [{ x: 260 }] }, gevaarPlek: [260, 149], duur: 3.2, wie: [
-      { soort: 'auto', baan: 'stoep', richting: 'n', kleur: '#2F6FB3', x: [260, 260, 260], dy: [52, 22, 6], knipper: 'l' },
-      { l: 'A', soort: 'fiets', baan: 'fietspad', kleur: '#6544B8', telefoon: true, x: [60, 206, 400] },
+      { soort: 'auto', baan: 'stoep', richting: 'n', kleur: '#2F6FB3', x: [260, 260, 260], dy: [52, 22, -8], knipper: 'l' },
+      { l: 'A', soort: 'fiets', baan: 'fietspad', kleur: '#6544B8', telefoon: true, x: [60, 206, 232] },
       { l: 'B', soort: 'fiets', baan: 'fietspad', kleur: '#127F76', x: [0, 120, 190] }] },
     goed: 'A', vraag: 'Wie is in gevaar?', opties: [['A', 'Fietser A met telefoon'], ['B', 'Fietser B zonder telefoon']],
     intro: ['Twee fietsers rijden naar een zijweg', 'Uit de zijweg komt een auto.'],
-    antwoord: 'Fietser A met telefoon', regel: ['Telefoon weg op de fiets.', 'Zo zie je gevaar op tijd. Een telefoon vasthouden op de fiets is ook verboden.'],
-    zeg: { titel: ['Telefoon op de fiets.', 'Wie is in gevaar?'], kijk: ['Twee fietsers rijden naar een zijweg.', 'Uit de zijweg komt een auto.'],
-      vraag: ['Wie is in gevaar?', 'A: de fietser met telefoon. Of B: de fietser zonder telefoon.', 'Denk even na.'],
-      antwoord: ['Fietser A met telefoon.', 'Hij kijkt op zijn scherm.', 'De auto ziet hij te laat.'], eind: ZEG_EIND },
+    antwoord: 'Fietser A met telefoon', regel: ['De auto komt van rechts. Hij mag eerst.', 'A kijkt op zijn scherm en ziet hem te laat. Telefoon weg op de fiets.'],
     na: [
-      { t: 'wn', v: 'Met muziek aan mag je telefoon in je hand.', a: false, u: 'Een telefoon vasthouden op de fiets is verboden. Ook voor muziek.' },
+      { t: 'wn', v: 'Met muziek aan mag je je telefoon vasthouden.', a: false, u: 'Een telefoon vasthouden op de fiets is verboden. Ook voor muziek.' },
       { t: 'mk', v: 'Je krijgt een bericht terwijl je fietst. Wat doe je?', o: ['Je stopt eerst op een veilige plek', 'Je leest het snel onder het fietsen', 'Je typt met één hand terug'], a: 0, u: 'Eerst stoppen op een veilige plek. Pas dan pak je je telefoon.' },
       { t: 'in', v: 'Waar kijkt een fietser met telefoon vaak naar in plaats van naar de weg?', sub: 'Typ één woord.', a: ['scherm', 'het scherm', 'telefoon', 'zijn telefoon', 'de telefoon', 'mobiel'], getal: false, u: 'Naar het scherm. Dan zie je gevaar te laat.' },
     ],
   },
 });
+// Gevaarclips: de stem leest letterlijk voor wat er op het scherm staat (norm A8, keuring 16 V1).
+for (const F of Object.values(FILMS)) if (F.gevaar) {
+  const zin = t => /[.!?]$/.test(t) ? t : t + '.';
+  F.zeg = { titel: [zin(F.titel), F.ondertitel], kijk: F.intro.map(zin), vraag: [F.vraag, F.opties.map(([l, t]) => l + ': ' + t.charAt(0).toLowerCase() + t.slice(1) + '.').join(' Of '), 'Denk even na.'],
+    antwoord: [zin(F.antwoord), ...F.regel], eind: ZEG_EIND };
+}
 // Tijdlijn van een filmpje. duur(zin) geeft de lengte van de opname in seconden (0 als er geen is).
 // Geeft de tijden van de delen (T), wanneer elke zin begint (stem) en de stop- en hervatpunten voor de app.
 function filmTijdlijn(F, duur) {
