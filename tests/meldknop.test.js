@@ -24,7 +24,7 @@ let f = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if (!c
   ok(!JSON.stringify(m).includes('GETYPT') && Object.keys(m).every(k => ['actie', 'app', 'vc', 'sj', 'ld', 'niv', 'reden', 'vraag', 'opties'].includes(k)), 'niets wat het kind intypt en geen andere gegevens');
   // getypt antwoord (Sander 25-12-2026): alleen bij "Een ander antwoord is ook goed", door de witte lijst
   const stuur = async (reden, getypt) => { verstuurd.length = 0; await p.evaluate(([r, g]) => meldVerstuur({ t: 'melding', vc: 'vq:test2', ld: 'x', reden: r, vraag: 'Wat moet er voor en achter op je fiets aan?' }, g), [reden, getypt]); await p.waitForTimeout(4000); return verstuurd.length ? JSON.parse(verstuurd[0]) : null };
-  let g = await stuur('meer', 'lampjes aan'); ok(g && g.gegeven === 'lampjes aan', 'ander antwoord ook goed: het getypte antwoord gaat mee');
+  let g = await stuur('meer', 'Lampjes'); ok(g && g.gegeven === 'lampjes', 'ander antwoord ook goed: het getypte antwoord gaat mee');
   for (const x of ['Emma', 'ik ben emma', 'emma at gmail punt com', 'nul zes een twee']) { g = await stuur('meer', x); ok(g && !('gegeven' in g), '"' + x + '" gaat nooit mee'); }
   g = await stuur('taal', 'lampje'); ok(g && !('gegeven' in g), 'andere reden: geen getypt antwoord');
   ok(!fouten.length, 'geen fouten in de app' + (fouten.length ? ': ' + fouten[0] : ''));
