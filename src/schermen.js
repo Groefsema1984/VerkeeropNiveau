@@ -8,7 +8,9 @@ function go(s, a, b) {
   s = gezinBlok(s);
   if (gezinAan() && !S.gezin && !S.school && !ZONDER_ACCOUNT.includes(s) && !(s === 'spel' && R && R.soort === 'instap')) s = 'welkom'; SCHERM = s; try { aoedeStop(); } catch (e) { } try { speechSynthesis.cancel(); } catch (e) { } if (R && R.klok) clearInterval(R.klok);
   window.scrollTo(0, 0); document.body.dataset.scherm = s; profiel(); band('');
-  ({ welkom: schWelkom, home: schHome, niveau: schNiveau, les: schLes, spel: schSpel, uitslag: schUitslag, ouder: schOuder, gezinKoppel: schGezinKoppel, schoolLogin: schSchoolLogin, gezinGesloten: schGezinGesloten, instapKlas: schInstapKlas, films: schFilms })[s](a, b);
+  ({ welkom: schWelkom, home: schHome, niveau: schNiveau, les: schLes, spel: schSpel, uitslag: schUitslag, ouder: schOuder, gezinKoppel: schGezinKoppel, schoolLogin: schSchoolLogin, gezinGesloten: schGezinGesloten, instapKlas: schInstapKlas, films: schFilms,
+    niveaus: schNiveaus, planning: schPlanning, fouten: schFoutenbank, oefentoets: schOefentoets, account: schAccount, docent: schDocent })[s](a, b);
+  try { kopBalk(); } catch (e) { }
   try { opnKnop(s); } catch (e) { }
 }
 // vaste navigatie zoals op de andere vaksites, alleen voor bezoekers (niet in de app en niet als een kind oefent)
@@ -56,32 +58,48 @@ function schWelkomAccount() {
 }
 
 // ---------- dashboard ----------
-function schHome() {
-  if (!S.naam) { go('welkom'); return; }
-  const d = vandaag(), gedaan = Math.min(3, S.dag[d] || 0);
-  const aan = aanbevolen();
-  band(NIVEAUS[(S.niveau || 1) - 1].naam + ' · ' + NIVEAUS[(S.niveau || 1) - 1].titel, (S.naam === 'Jij' ? 'Hallo!' : 'Hallo ' + esc(S.naam) + '!'), 'Lees een korte les en oefen daarna. Zo word je stap voor stap een slimme verkeersdeelnemer.');
-  let h = '<div class="wrap"><div class="dash"><div>';
-  if (S.examendatum && !S.dicht.n3) {
-    const n = Math.round((new Date(S.examendatum + 'T12:00') - new Date(d + 'T12:00')) / DAG);
-    if (n >= 0) h += '<div class="kaart overhoring" style="margin-bottom:18px"><div class="rij"><div><span class="eyebrow">Verkeersexamen</span><h2 style="font-size:24px;margin-top:4px">Oefen voor je examen</h2><p class="zacht klein" style="margin:4px 0 0">Doe het proefexamen: 25 vragen, 16 goed is geslaagd.</p></div><span class="sp"></span><div class="aftel"><span class="n">' + n + '</span><span class="klein">' + (n === 0 ? 'vandaag is<br>het examen' : n === 1 ? 'dag tot<br>het examen' : 'dagen tot<br>het examen') + '</span></div><button class="knop" data-ex="vvn">Proefexamen</button></div></div>';
-  }
-  const nh = teHerhalen().length, nf = foutenNu().length;
-  if (nh || nf) h += '<div class="kaart" style="margin-bottom:18px"><span class="eyebrow">' + (nh ? 'Herhalen' : 'Leer van je fouten') + '</span><div class="rij" style="margin-top:6px"><div><h2 style="font-size:24px">' + (nh ? nh + (nh === 1 ? ' vraag' : ' vragen') + ' om te herhalen' : nf + (nf === 1 ? ' vraag' : ' vragen') + ' die nog niet lukten') + '</h2><p class="zacht klein" style="margin:4px 0 0">' + (nh ? 'Zo onthoud je het echt.' : 'Oefen ze nog een keer, met uitleg.') + '</p></div><span class="sp"></span><button class="knop" id="fouten">Oefen nu</button></div></div>';
-  if (!S.instap) h += '<div class="kaart" style="margin-bottom:18px"><span class="eyebrow">Instaptoets</span><div class="rij" style="margin-top:6px"><div><h2 style="font-size:24px">Op welk niveau zit jij?</h2><p class="zacht klein" style="margin:4px 0 0">12 vragen. Daarna weet je waar je kunt beginnen.</p></div><span class="sp"></span><button class="knop zacht" id="instap">Doe de test</button></div></div>';
-  if (aan) h += '<div class="kaart" style="margin-bottom:18px"><span class="eyebrow">Hier ga je verder</span><div class="rij" style="margin-top:6px"><div><h2 style="font-size:24px">' + esc(aan.naam) + '</h2><p class="zacht klein" style="margin:4px 0 0">' + NIVEAUS[aan.n - 1].naam + ' · ' + DOMNAAM[aan.d] + ' · ' + pctGekend(aan.items) + '% gekend</p></div><span class="sp"></span>' + (S.gelezen[aan.id] ? '' : '<button class="knop zacht" data-les="' + aan.id + '">Eerst de les</button>') + '<button class="knop" data-oef="' + aan.id + '">Oefenen</button></div><div style="margin-top:12px">' + balk(aan.items) + '</div></div>';
+// raster met niveaus en de proefexamens: op het dashboard en onder Niveaus en Oefentoets (balk bovenin, 25-12)
+function niveausHtml() {
+  let h = '';
   h += '<div class="sectie">Niveaus <small>alles staat open, kies wat je wilt</small></div><div class="niveaus">';
   for (const N of NIVEAUS) {
     if (S.dicht['n' + N.nr]) continue; const ids = idsVanNiveau(N.nr);
     h += '<button class="niv' + (N.nr === S.niveau ? ' eigen' : '') + '" data-n="' + N.nr + '"><span class="nr">' + N.nr + '</span><span class="gr">' + N.naam + '</span><h3>' + N.titel + '</h3><span class="zacht klein">' + N.sub + '</span>' + (N.nr === S.niveau ? '<span class="tip">Jouw niveau</span>' : '') + '<span class="pctrij"><b>' + pctGevuld(ids) + '%</b><span class="zacht">' + ldVanNiveau(N.nr).length + ' lessen · ' + ids.length + ' vragen</span></span>' + balk(ids) + '</button>';
   }
   h += '</div><div class="legenda" style="margin-top:12px"><span><i style="background:var(--s0)"></i>nog niet geoefend</span><span><i style="background:var(--s1)"></i>bezig</span><span><i style="background:var(--s2)"></i>gekend</span><span><i style="background:var(--s3)"></i>beheerst</span></div>';
+  return h;
+}
+function examensHtml(kop) {
   const ex = Object.entries(EXAMENS).filter(([, e]) => !S.dicht['n' + e.niveau]);
-  if (ex.length) h += '<div class="sectie">Proefexamens</div><div class="examens">' + ex.map(([k, e]) => '<button class="ld" data-ex="' + k + '"><span class="dom">' + NIVEAUS[e.niveau - 1].naam + '</span><b>' + e.naam + '</b><small>' + e.aantal + ' vragen' + (e.minuten ? ' · ' + Math.round(e.minuten * (leesSteun() ? 1.5 : 1)) + ' minuten' : '') + ' · geslaagd bij ' + e.goed + ' goed</small>' + (S.best['ex:' + k] != null ? '<small>Beste score: ' + S.best['ex:' + k] + ' goed</small>' : '') + (S.stempel['ex:' + k] ? '<span class="stempel">GESLAAGD</span>' : '') + '</button>').join('') + '</div>';
+  let h = ''; if (ex.length) h += (kop === false ? '' : '<div class="sectie">Proefexamens</div>') + '<div class="examens">' + ex.map(([k, e]) => '<button class="ld" data-ex="' + k + '"><span class="dom">' + NIVEAUS[e.niveau - 1].naam + '</span><b>' + e.naam + '</b><small>' + e.aantal + ' vragen' + (e.minuten ? ' · ' + Math.round(e.minuten * (leesSteun() ? 1.5 : 1)) + ' minuten' : '') + ' · geslaagd bij ' + e.goed + ' goed</small>' + (S.best['ex:' + k] != null ? '<small>Beste score: ' + S.best['ex:' + k] + ' goed</small>' : '') + (S.stempel['ex:' + k] ? '<span class="stempel">GESLAAGD</span>' : '') + '</button>').join('') + '</div>';
+  return h || '';
+}
+function schHome() {
+  if (!S.naam) { go('welkom'); return; }
+  const d = vandaag(), gedaan = Math.min(3, S.dag[d] || 0);
+  const aan = aanbevolen();
+  band(NIVEAUS[(S.niveau || 1) - 1].naam + ' · ' + NIVEAUS[(S.niveau || 1) - 1].titel, (S.naam === 'Jij' ? 'Hallo!' : 'Hallo ' + esc(S.naam) + '!'), 'Lees een korte les en oefen daarna. Zo word je stap voor stap een slimme verkeersdeelnemer.');
+  let h = '<div class="wrap"><div class="dash"><div>';
+  // instaptoets altijd op dezelfde plek: bovenaan het dashboard zolang hij niet gedaan is (balk bovenin, 25-12)
+  if (!S.instap) h += '<div class="kaart" style="margin-bottom:18px"><span class="eyebrow">Instaptoets</span><div class="rij" style="margin-top:6px"><div><h2 style="font-size:24px">Op welk niveau zit jij?</h2><p class="zacht klein" style="margin:4px 0 0">12 vragen. Daarna weet je waar je kunt beginnen.</p></div><span class="sp"></span><button class="knop zacht" id="instap">Doe de test</button></div></div>';
+  if (S.examendatum && !S.dicht.n3) {
+    const n = Math.round((new Date(S.examendatum + 'T12:00') - new Date(d + 'T12:00')) / DAG);
+    if (n >= 0) h += '<div class="kaart overhoring" style="margin-bottom:18px"><div class="rij"><div><span class="eyebrow">Verkeersexamen</span><h2 style="font-size:24px;margin-top:4px">Oefen voor je examen</h2><p class="zacht klein" style="margin:4px 0 0">Doe het proefexamen: 25 vragen, 16 goed is geslaagd.</p></div><span class="sp"></span><div class="aftel"><span class="n">' + n + '</span><span class="klein">' + (n === 0 ? 'vandaag is<br>het examen' : n === 1 ? 'dag tot<br>het examen' : 'dagen tot<br>het examen') + '</span></div><button class="knop" data-ex="vvn">Proefexamen</button></div></div>';
+  }
+  const nh = teHerhalen().length, nf = foutenNu().length;
+  if (nh || nf) h += '<div class="kaart" style="margin-bottom:18px"><span class="eyebrow">' + (nh ? 'Herhalen' : 'Leer van je fouten') + '</span><div class="rij" style="margin-top:6px"><div><h2 style="font-size:24px">' + (nh ? nh + (nh === 1 ? ' vraag' : ' vragen') + ' om te herhalen' : nf + (nf === 1 ? ' vraag' : ' vragen') + ' die nog niet lukten') + '</h2><p class="zacht klein" style="margin:4px 0 0">' + (nh ? 'Zo onthoud je het echt.' : 'Oefen ze nog een keer, met uitleg.') + '</p></div><span class="sp"></span><button class="knop" id="fouten">Oefen nu</button></div></div>';
+  if (aan) h += '<div class="kaart" style="margin-bottom:18px"><span class="eyebrow">Hier ga je verder</span><div class="rij" style="margin-top:6px"><div><h2 style="font-size:24px">' + esc(aan.naam) + '</h2><p class="zacht klein" style="margin:4px 0 0">' + NIVEAUS[aan.n - 1].naam + ' · ' + DOMNAAM[aan.d] + ' · ' + pctGekend(aan.items) + '% gekend</p></div><span class="sp"></span>' + (S.gelezen[aan.id] ? '' : '<button class="knop zacht" data-les="' + aan.id + '">Eerst de les</button>') + '<button class="knop" data-oef="' + aan.id + '">Oefenen</button></div><div style="margin-top:12px">' + balk(aan.items) + '</div></div>';
+  h += niveausHtml() + examensHtml();
   h += '</div><aside style="display:flex;flex-direction:column;gap:18px"><div class="kaart"><span class="eyebrow">Dagmissie</span><p style="margin:6px 0 10px">Doe vandaag drie oefenrondes. Dat is goed voor 30 extra punten.</p><div class="stip">' + [0, 1, 2].map(i => '<i class="' + (i < gedaan ? 'aan' : '') + '"></i>').join('') + '</div></div>' +
     '<div class="kaart"><span class="eyebrow">Sterren</span><div class="sterren" style="margin:8px 0">' + Array.from({ length: 10 }, (_, i) => ster(i < S.sterren % 10 || (S.sterren && S.sterren % 10 === 0))).join('') + '</div><p class="klein zacht" style="margin:0">' + S.meter + ' van de ' + PER_STER + ' punten tot je volgende ster. Je hebt er ' + S.sterren + '.</p></div>' +
     '<div class="kaart"><span class="eyebrow">Wat ken je al?</span><p class="klein zacht" style="margin:4px 0 0">Tot en met jouw niveau</p><div class="cats" style="margin-top:10px">' + DOMEINEN.map(([dm, n]) => { const ids = idsVanDomein(dm, Math.max(S.niveau || 1, 1)); return ids.length ? '<div class="cat"><b>' + n + '</b>' + balk(ids) + '<span>' + pctGekend(ids) + '%</span></div>' : ''; }).join('') + '</div></div></aside></div></div>';
   app().innerHTML = h;
+  dashKnoppen();
+}
+
+// ---------- niveau ----------
+// knoppen van het dashboard (ook op Niveaus, Planning, Foutenbank en Oefentoets)
+function dashKnoppen() {
   document.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { piep('tik'); go('niveau', +b.dataset.n); });
   document.querySelectorAll('[data-les]').forEach(b => b.onclick = () => { piep('tik'); go('les', b.dataset.les); });
   document.querySelectorAll('[data-oef]').forEach(b => b.onclick = () => { piep('tik'); startRonde(LD[b.dataset.oef], 'oef'); });
@@ -89,8 +107,6 @@ function schHome() {
   const fo = $('#fouten'); if (fo) fo.onclick = () => { piep('tik'); OPN_VAK.herhaal(); };
   const ins = $('#instap'); if (ins) ins.onclick = () => { piep('tik'); startInstap(); };
 }
-
-// ---------- niveau ----------
 function schNiveau(n) {
   const N = NIVEAUS[n - 1]; if (S.dicht['n' + n]) { go('home'); return; }
   const ids = idsVanNiveau(n);

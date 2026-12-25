@@ -37,8 +37,19 @@ let fouten = 0; const ok = (c, t) => { console.log((c ? '✓ ' : '✗ ') + t); i
       return S.niveau;
     });
     ok(r2 === 1, 'nog niet alle toetsen van het niveau gehaald: niveau blijft');
+    // balk bovenin (25-12): zeven knoppen plus Docent, elke knop opent zijn scherm en staat dan oranje; niet tijdens een vraag
+    await p.evaluate(() => { document.querySelectorAll('.feest').forEach(e => e.remove()); S = nieuweToestand(); Object.assign(S, { naam: 'Test', niveau: 3 }); go('home'); });
+    const knoppen = await p.evaluate(() => [...document.querySelectorAll('#appmenu [data-kop]')].map(b => b.textContent).join(','));
+    ok(knoppen === 'Dashboard,Niveaus,Planning,Foutenbank,Oefentoets,Ouders,Account,Docent', 'balk: ' + knoppen);
+    for (const [k, s] of [['niveaus', 'niveaus'], ['planning', 'planning'], ['fouten', 'fouten'], ['oefentoets', 'oefentoets'], ['account', 'account'], ['docent', 'docent'], ['home', 'home']]) {
+      await p.click('[data-kop="' + k + '"]'); await p.waitForTimeout(80);
+      ok(await p.evaluate(([k, s]) => SCHERM === s && document.querySelector('#appmenu .aan').dataset.kop === k, [k, s]), 'balk: ' + k + ' opent het scherm en staat aan'); }
+    ok(await p.evaluate(() => { go('niveaus'); return !!document.querySelector('#instap') && document.querySelector('.instapkaart') === document.querySelector('.wrap > .kaart'); }), 'Niveaus: instaptoets is de eerste kaart');
+    ok(await p.evaluate(() => { go('niveau', 2); return document.querySelector('#appmenu .aan').dataset.kop === 'niveaus'; }), 'een niveau valt onder Niveaus');
+    ok(await p.evaluate(() => getComputedStyle(document.querySelector('#ouderknop')).display === 'none'), 'Ouders niet nog een keer rechtsboven');
+    ok(await p.evaluate(() => { const id = LD['1L1'].items[0]; R = { soort: 'oef', ld: LD['1L1'], lijst: [id], i: 0, antw: [], naam: 'Test' }; go('spel'); return document.querySelector('.rij2').hidden; }), 'geen balk tijdens een vraag');
     ok(!errs.length, 'geen fouten op de pagina' + (errs.length ? ': ' + errs.join(' | ') : ''));
   } finally { await b.close(); srv.kill(); }
   if (fouten) { console.log(fouten + ' fout(en)'); process.exit(1); }
-  console.log('Niveau: kind kiest niet zelf met account, omhoog via de toetsen');
+  console.log('Niveau en balk: kind kiest niet zelf met account, omhoog via de toetsen, balk gelijk aan Rekenen');
 })();
