@@ -95,6 +95,20 @@ const OPN_VAK = {
   },
   teHerhalen() { return teHerhalen().length + foutenNu().length; },
   slim() { const ld = aanbevolen(); if (ld) startRonde(ld, 'oef'); },
+  // Slimme Start-blok (Sander 25-12): na een ronde verder in dit vak. Na herhalen nieuwe stof, bij voorkeur in het onderdeel
+  // dat het meest terugkwam; anders het volgende aanbevolen leerdoel. Nog klaarstaande herhaling gaat eerst.
+  verder(vorig) {
+    const herh = !!(vorig && vorig.fouten);
+    if (!herh && (teHerhalen().length || foutenNu().length)) { this.herhaal(); return; }
+    let ld = null;
+    if (herh && vorig.lijst) {
+      const tel = {}; for (const id of vorig.lijst) { const l = VRAGEN[id] && LD[VRAGEN[id].ld]; if (l) tel[l.d] = (tel[l.d] || 0) + 1; }
+      const dm = Object.keys(tel).sort((a, b) => tel[b] - tel[a])[0], start = S.niveau || 1;
+      if (dm) for (let n = start; n <= 6 && !ld; n++) ld = Object.values(LD).find(l => l.d === dm && l.n === n && !ldDicht(l) && !geparkeerd(l) && pctGekend(l.items) < 80) || null;
+    }
+    ld = ld || aanbevolen();
+    if (ld) startRonde(ld, 'oef'); else this.herhaal();
+  },
   herhaal() { if (teHerhalen().length) startHerhaal(); else if (foutenNu().length) startFouten(foutenNu()); else this.slim(); },
   test: {
     uitslagScherm: 'uitslag', wat: 'instaptoets',
