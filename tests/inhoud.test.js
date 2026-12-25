@@ -171,3 +171,14 @@ console.log('kerndoelen: ' + A.LEERDOELEN.length + ' leerdoelen gekoppeld');
   assert.deepStrictEqual(fout, [], 'onbekende richting op een kruispunt: ' + fout.join(', '));
   console.log('tekeningen: alle kruispuntrichtingen bekend'); }
 
+// getalvragen: getallen in woorden en eenheden zonder spatie (melding Sander 25-12, keuring/onterecht-fout-25-12.tsv)
+{
+  const V = A.VRAGEN, goed = [['2B1-x1', ['dertig', '30km', '30 km per uur', '30 kilometer per uur', '30 km/h', '30 km/u', 'Dertig.']], ['4F1-z5', ['vierentwintig', '24 min.', '24 minuten']],
+    ['4F2-z5', ['tien', '10 meter', '10m']], ['5B1-x1', ['vijftig']], ['5F1-x1', ['vijfentwintig']], ['5F1-x2', ['zestien', '16 jaar oud']], ['6M1-x2', ['vijfenveertig']],
+    ['4S3-z4', ['negen', '9 fietsen']], ['6M3-x1', ['2 seconden', 'twee seconden']], ['2F1-x2', ['2 mensen']], ['5S4-y4', ['0 verkeersdoden', 'nul']], ['3V1-film-drie-gelijk-2-n3', ['2 weggebruikers']]];
+  const fout = [['2B1-x1', ['dertien', '3', '300', '30 30', 'drieëndertig']], ['5F1-x1', ['vijftig', '52']], ['4F1-z5', ['twintig', '8.05']], ['6M1-x2', ['vijfenvijftig', '45 50']]];
+  for (const [id, xs] of goed) { assert.ok(V[id], 'getaltest kent ' + id + ' niet'); for (const x of xs) assert.ok(A.controleer(V[id], x), id + ' rekent "' + x + '" fout'); }
+  for (const [id, xs] of fout) for (const x of xs) assert.ok(!A.controleer(V[id], x), id + ' rekent "' + x + '" goed');
+  assert.strictEqual(A.getalWoord('honderdtwintig'), 120); assert.strictEqual(A.getalWoord('tweeëntwintig'), 22); assert.strictEqual(A.getalWoord('vijfhonderd'), 500);
+  console.log('getalvragen: getallen in woorden en eenheden tellen goed, andere getallen fout');
+}

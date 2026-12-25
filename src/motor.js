@@ -405,10 +405,32 @@ function invulSoepel(q, keuze) {
     });
   });
 }
+// Getalvragen (25-12, Sander: "dertig" bij 30 telde fout): getallen in woorden tellen als cijfers, en een eenheid of het
+// zelfstandig naamwoord uit de vraag erachter mag ("30km", "30 kilometer per uur", "16 jaar oud", "2 mensen", "24 min.").
+// Alleen als zowel het antwoord als het goede antwoord daarna één getal zijn; tijden (8.05) blijven precies.
+const GETAL_EEN = { nul: 0, een: 1, één: 1, twee: 2, drie: 3, vier: 4, vijf: 5, zes: 6, zeven: 7, acht: 8, negen: 9 };
+const GETAL_TIEN = { tien: 10, elf: 11, twaalf: 12, dertien: 13, veertien: 14, vijftien: 15, zestien: 16, zeventien: 17, achttien: 18, negentien: 19 };
+const GETAL_TIENTAL = { twintig: 20, dertig: 30, veertig: 40, vijftig: 50, zestig: 60, zeventig: 70, tachtig: 80, negentig: 90 };
+function getalWoord(w) {
+  w = w.replace(/ë/g, 'e').replace(/\s+/g, '');
+  const onder100 = x => { if (x === '') return 0; if (x in GETAL_EEN) return GETAL_EEN[x]; if (x in GETAL_TIEN) return GETAL_TIEN[x]; if (x in GETAL_TIENTAL) return GETAL_TIENTAL[x];
+    const m = x.match(/^(een|twee|drie|vier|vijf|zes|zeven|acht|negen)en(twintig|dertig|veertig|vijftig|zestig|zeventig|tachtig|negentig)$/); return m ? GETAL_EEN[m[1]] + GETAL_TIENTAL[m[2]] : null; };
+  const h = w.match(/^(.*?)honderd(.*)$/);
+  if (h) { const v = h[1] === '' ? 1 : onder100(h[1]), r = onder100(h[2]); return v == null || r == null || v < 1 || v > 9 ? null : v * 100 + r; }
+  const n = onder100(w); return w === '' ? null : n;
+}
+const GETAL_EENHEID = /(?:kilometers?|km)\s*(?:per uur|\/u|\/h|p\/u)?|meters?\b|\bm\b|minuten|minuut|\bmin\b\.?|seconden|seconde|\bsec\b\.?|jaar oud|jaar|mensen|personen|weggebruikers|fietsers|fietsen|verkeersdoden|keer\b/g;
+function getalKern(s) {
+  let x = String(s).toLowerCase().replace(/[’‘`´]/g, "'").replace(/(\d)([a-z])/g, '$1 $2').replace(GETAL_EENHEID, ' ').replace(/[.!]+\s*$/, '').replace(/\s+/g, ' ').trim();
+  if (/^\d+$/.test(x)) return x;
+  if (/^[a-zë ]+$/.test(x)) { const n = getalWoord(x); return n == null ? null : String(n); }
+  return null;
+}
+function invulGetal(q, keuze) { const k = getalKern(keuze); return k != null && q.a.some(x => getalKern(x) === k); }
 function controleer(q, keuze) {
   const t = q.t || 'mk';
   if (t === 'mm') return Array.isArray(keuze) && keuze.slice().sort().join() === q.a.slice().sort().join();
-  if (t === 'in') return q.a.some(x => normInvul(x) === normInvul(keuze)) || invulSoepel(q, keuze);
+  if (t === 'in') return q.a.some(x => normInvul(x) === normInvul(keuze)) || invulGetal(q, keuze) || invulSoepel(q, keuze);
   if (t === 'volg') return Array.isArray(keuze) && keuze.join() === q.o.map((_, k) => k).join();
   return keuze === q.a;
 }
