@@ -261,11 +261,15 @@ function genoegAnders(uit, ids) {
 // Zet de vragen in een volgorde zonder 3x meerkeuze op rij, zo dicht mogelijk bij de gekozen volgorde.
 // In één keer, zonder zoeken (keuring 22-12: het zoeken liep bij 50 vragen vast): neem steeds de eerstvolgende vraag,
 // behalve als er dan een derde meerkeuze op rij komt, of als er daarna te weinig andere vragen over zijn om de rest te spreiden.
+/* Slimme Start-blok: de laatste 2 vragen van de vorige ronde tellen mee, zodat er ook over de rondegrens nooit 3x
+   meerkeuze op rij komt (keuring 16 slimblok-eigen). OPN_VAK.verder zet SPREID_STAART, daarna weer null. */
+let SPREID_STAART = null;
 function spreidVormen(uit) {
-  const over = uit.slice(), r = []; let rij = 0;
+  const staart = (SPREID_STAART || []).filter(id => VRAGEN[id]).slice(-2), over = uit.slice(), r = [];
+  let rij = 0; for (const id of staart) rij = isMk(id) ? rij + 1 : 0;
   const pak = (wil, vorige) => { let k = over.findIndex(id => isMk(id) === wil && id !== vorige); if (k < 0) k = over.findIndex(id => isMk(id) === wil); return k; };
   while (over.length) {
-    const m = over.filter(isMk).length, a = over.length - m, vorige = r[r.length - 1];
+    const m = over.filter(isMk).length, a = over.length - m, vorige = r.length ? r[r.length - 1] : staart[staart.length - 1];
     let k = over.findIndex(id => id !== vorige); if (k < 0) k = 0;
     if (isMk(over[k]) && rij >= 2 && a) k = pak(false, vorige);              // geen derde meerkeuze op rij
     else if (!isMk(over[k]) && m && rij < 2 && m > 2 * a) k = pak(true, vorige);   // anders blijven er te veel meerkeuze over

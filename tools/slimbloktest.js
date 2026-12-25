@@ -28,6 +28,16 @@ let fouten=0; const ok=(c,t)=>{ console.log((c?'✓ ':'✗ ')+t); if(!c) fouten+
   const na=await p.evaluate(()=>({scherm:SCHERM, soort:R&&R.soort, d:R&&R.ld&&R.ld.d}));
   ok(na.scherm==='spel'&&na.soort==='oef'&&na.d==='V','verder: nieuwe stof in hetzelfde onderdeel ('+na.d+', '+na.scherm+')');
   ok(await p.evaluate(()=>{ R.slimTot=Date.now()-1; R.antw.push({id:R.lijst[0],goed:true}); volgende(); return SCHERM==="uitslag"&&R.lijst.length===1 }),'tijd om midden in een ronde: de ronde stopt na de vraag van nu');
+  // over de rondegrens: eindigt de vorige ronde met 2x meerkeuze, dan begint de volgende niet met meerkeuze (keuring 16)
+  const grens=await p.evaluate(()=>{ let fout=0; const mk=Object.keys(VRAGEN).filter(id=>isMk(id)&&!VRAGEN[id].bij);
+    for(let k=0;k<25;k++){ const vorig={soort:'oef',fouten:false,lijst:[mk[k%mk.length],mk[(k+7)%mk.length]],antw:[{},{}],i:1};
+      sessionStorage.setItem('opn-slim-tot',String(Date.now()+600000)); OPN_VAK.verder(vorig); if(R&&R.lijst.length&&isMk(R.lijst[0])) fout++; }
+    return {fout, staart:SPREID_STAART}; });
+  ok(grens.fout===0&&grens.staart===null,'over de rondegrens nooit 3x meerkeuze op rij (25 rondes, '+grens.fout+' keer fout)');
+  // een herhaal- of foutenronde stopt ook na de tijd, na de vraag van nu (keuring 16)
+  ok(await p.evaluate(()=>{ sessionStorage.setItem('opn-slim-tot',String(Date.now()+600000)); const ids=Object.keys(VRAGEN).filter(id=>!VRAGEN[id].bij&&losseVraag(id)).slice(0,8);
+    startFouten(ids); if(!R||!R.fouten||!R.slimTot) return false; R.slimTot=Date.now()-1; R.antw.push({id:R.lijst[0],goed:true}); volgende(); return SCHERM==='uitslag'&&R.lijst.length===1 }),'herhalen na de tijd: de ronde stopt na de vraag van nu');
+  await p.evaluate(()=>sessionStorage.setItem('opn-slim-tot',String(Date.now()+600000)));
   r=await ronde(false);
   ok(r.knop&&/Goed bezig/.test(r.tekst),'daarna gaat het gewoon door tot de tijd om is');
   ok(await p.evaluate(()=>{ sessionStorage.setItem('opn-slim-tot',String(Date.now()+30000)); document.getElementById('opnSlimVerder').remove(); opnSlimNaRonde(document.querySelector('#app .kaart'),R); return /Nog even/.test(document.getElementById('opnSlimVerder').textContent) }),'onder een minuut: "Nog even" in plaats van "Nog 1 min"');

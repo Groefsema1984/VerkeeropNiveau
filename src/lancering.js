@@ -36,12 +36,14 @@ function startFouten(ids) {
   ids = spreidVormen(zonderTweelingen(schud(ids.filter(id => VRAGEN[id] && losseVraag(id)))).slice(0, 10));
   if (!ids.length) { toast('Er staan geen fouten klaar. Goed bezig!'); return; }
   R = { soort: 'oef', fouten: true, ld: null, lijst: ids, i: 0, antw: [], naam: 'Leer van je fouten' };
+  if (typeof opnSlimVoorbij === 'function') opnSlimVoorbij(R);   /* ook herhalen stopt na de tijd van de Slimme Start (keuring 16) */
   go('spel');
 }
 function startHerhaal() {
   const ids = spreidVormen(zonderTweelingen(schud(teHerhalen())).slice(0, 10));
   if (!ids.length) { startFouten(foutenNu()); return; }
   R = { soort: 'oef', fouten: true, ld: null, lijst: ids, i: 0, antw: [], naam: 'Herhalen' };
+  if (typeof opnSlimVoorbij === 'function') opnSlimVoorbij(R);
   go('spel');
 }
 
@@ -98,6 +100,10 @@ const OPN_VAK = {
   // Slimme Start-blok (Sander 25-12): na een ronde verder in dit vak. Na herhalen nieuwe stof, bij voorkeur in het onderdeel
   // dat het meest terugkwam; anders het volgende aanbevolen leerdoel. Nog klaarstaande herhaling gaat eerst.
   verder(vorig) {
+    SPREID_STAART = vorig && vorig.lijst ? vorig.lijst.slice(0, Math.max(vorig.antw ? vorig.antw.length : 0, vorig.i || 0)) : null;
+    try { this.verderIn(vorig); } finally { SPREID_STAART = null; }
+  },
+  verderIn(vorig) {
     const herh = !!(vorig && vorig.fouten);
     if (!herh && (teHerhalen().length || foutenNu().length)) { this.herhaal(); return; }
     let ld = null;
