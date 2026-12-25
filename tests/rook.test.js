@@ -71,7 +71,7 @@ const foto = (p, naam, vol) => p.screenshot({ path: path.join(MAP, naam + '.png'
       assert.ok(await p.evaluate(() => R.gehaald === false && document.querySelectorAll('.fouten .kaart').length === 10), 'examen: uitslag klopt niet');
       await foto(p, breed + '-9-examenuitslag', true);
       // ouderhoek
-      await p.click('#thuis'); await p.click('#ouderknop'); for (const k of '1234') await p.click('[data-p="' + k + '"]');
+      await p.click('#thuis'); await p.click('[data-kop="ouder"]'); for (const k of '1234') await p.click('[data-p="' + k + '"]');
       await p.waitForTimeout(200); await p.fill('#exd', '2027-04-08'); await p.click('#exok'); await p.waitForTimeout(150);
       await foto(p, breed + '-10-ouders', true);
       await p.click('#tr'); await p.waitForTimeout(200);

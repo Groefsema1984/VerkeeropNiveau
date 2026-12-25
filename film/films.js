@@ -608,6 +608,53 @@ Object.assign(FILMS, {
       { t: 'in', v: 'Waar kijkt een fietser met telefoon vaak naar in plaats van naar de weg?', sub: 'Typ één woord.', a: ['scherm', 'het scherm', 'telefoon', 'zijn telefoon', 'de telefoon', 'mobiel'], getal: false, u: 'Naar het scherm. Dan zie je gevaar te laat.' },
     ],
   },
+  // ---------- Voorspellen voor groep 3-4 (advies 16, 25-12): het filmpje stopt en vraagt "Wat gebeurt er nu?". Het kind voorspelt
+  // uit wat het ziet (de auto rijdt al achteruit, het knipperlicht, de geparkeerde auto's). proef: 'voorspel' = eerst bij de
+  // helft van de leerdoelen van elk kind (meting in motor.js).
+  'gevaar-achteruit': {
+    proef: 'voorspel', ld: '1L1', les: 'Stoep en straat', groep: 'Groep 3 – 4', titel: 'Een auto rijdt achteruit', ondertitel: 'Wat gebeurt er nu?',
+    gevaar: { weg: { zijweg: [{ x: 236, uitrit: true }] }, gevaarPlek: [236, 136], duur: 3.4, wie: [
+      { soort: 'auto', baan: 'stoep', richting: 's', kleur: '#2F6FB3', x: [236, 236, 236], dy: [44, 30, -54] },
+      { soort: 'voetganger', baan: 'stoep', jij: true, kleur: '#C8651A', richting: 'o', x: [70, 178, 178, 330], wacht: 2.2 }] },
+    goed: 'A', vraag: 'Wat gebeurt er nu?', opties: [['A', 'De auto rijdt over de stoep'], ['B', 'De auto blijft stilstaan']],
+    intro: ['Je loopt op de stoep', 'Kijk goed naar de blauwe auto.'],
+    antwoord: 'De auto rijdt over de stoep', regel: ['Blijf staan bij een uitrit.', 'De bestuurder ziet jou slecht. Wacht tot de auto weg is.'],
+    na: [
+      { t: 'wn', v: 'Achteruit ziet een bestuurder kinderen goed.', a: false, u: 'Nee. Achteruit zie je weinig. En een kind is klein.' },
+      { t: 'mk', v: 'De auto rijdt achteruit. Wat doe jij?', o: ['Ik blijf staan', 'Ik loop er snel langs', 'Ik ren achter de auto'], a: 0, u: 'Blijf staan. Loop pas als de auto weg is.' },
+      { t: 'in', v: 'Wat doe je altijd bij een uitrit?', sub: 'Typ één woord.', a: ['kijken', 'goed kijken', 'opletten', 'uitkijken', 'oppassen', 'kijk', 'ik kijk', 'stoppen', 'stop', 'blijven staan', 'blijf staan', 'staan', 'stilstaan', 'stil staan', 'wachten', 'wacht'], getal: false, u: 'Kijken en blijven staan. Komt er een auto? Dan wacht je.' },
+    ],
+  },
+  'gevaar-knipper': {
+    proef: 'voorspel', ld: '1L2', les: 'Oversteken', groep: 'Groep 3 – 4', titel: 'De auto knippert', ondertitel: 'Wat gebeurt er nu?',
+    gevaar: { weg: { zijweg: [{ x: 250 }] }, gevaarPlek: [250, 132], duur: 3.4, wie: [
+      { soort: 'auto', baan: 'rechts', richting: 'o', richtingNa: 's', draai: 0.5, kleur: '#2F6FB3', x: [-120, 150, 250, 250], dy: [0, 0, 0, 96], knipper: 'r' },
+      { soort: 'voetganger', baan: 'stoep', jij: true, kleur: '#C8651A', richting: 'o', x: [80, 206, 206, 330], wacht: 2.4 }] },
+    goed: 'A', vraag: 'Wat gebeurt er nu?', opties: [['A', 'De auto rijdt jouw straat in'], ['B', 'De auto rijdt rechtdoor']],
+    intro: ['Je wilt een straat oversteken', 'Kijk goed naar de blauwe auto.'],
+    antwoord: 'De auto rijdt jouw straat in', regel: ['Het knipperlicht zegt: ik ga afslaan.', 'Wacht tot de auto de straat in is.'],
+    na: [
+      { t: 'mk', v: 'Wat zegt het knipperlicht van een auto?', o: ['Ik ga afslaan', 'Ik ga stoppen', 'Ik ga harder rijden'], a: 0, u: 'Het knipperlicht zegt: ik ga die kant op.' },
+      { t: 'wn', v: 'Een auto met knipperlicht rijdt altijd rechtdoor.', a: false, u: 'Nee. Met knipperlicht gaat de auto afslaan.' },
+      { t: 'in', v: 'De auto knippert naar jouw straat. Wat doe je?', sub: 'Typ één woord.', a: ['wachten', 'ik wacht', 'wacht', 'stoppen', 'blijven staan', 'stilstaan', 'stil staan'], getal: false, u: 'Wachten. Steek pas over als de auto weg is.' },
+    ],
+  },
+  'gevaar-geparkeerd': {
+    proef: 'voorspel', ld: '1S1', les: 'Zien en gezien worden', groep: 'Groep 3 – 4', titel: 'Tussen geparkeerde auto\'s', ondertitel: 'Wat gebeurt er nu?',
+    gevaar: { weg: { parkeren: true }, gevaarPlek: [200, 106], duur: 3.2, wie: [
+      { soort: 'auto', baan: 'parkeer', x: [148, 148, 148], kleur: '#6544B8' },
+      { soort: 'auto', baan: 'parkeer', x: [252, 252, 252], kleur: '#127F76' },
+      { soort: 'voetganger', baan: 'stoep', jij: true, kleur: '#C8651A', richting: 'n', x: [200, 200, 200], dy: [0, -26, -26], wacht: 3.4 },
+      { soort: 'auto', baan: 'rechts', richting: 'o', kleur: '#2F6FB3', x: [-150, 96, 520] }] },
+    goed: 'A', vraag: 'Wat gebeurt er nu?', opties: [['A', 'De auto rijdt gewoon door'], ['B', 'De auto stopt voor jou']],
+    intro: ['Je wilt oversteken', 'Je staat tussen geparkeerde auto\'s.'],
+    antwoord: 'De auto rijdt gewoon door', regel: ['Hier ziet de bestuurder jou niet.', 'Zoek een plek waar je goed kunt kijken.'],
+    na: [
+      { t: 'wn', v: 'Tussen geparkeerde auto\'s steek je goed over.', a: false, u: 'Nee. Daar zie jij de auto\'s niet. En zij zien jou niet.' },
+      { t: 'mk', v: 'Waar steek je het best over?', o: ['Waar je ver kunt kijken', 'Tussen twee auto\'s', 'Vlak achter een bus'], a: 0, u: 'Kies een plek waar je ver kunt kijken.' },
+      { t: 'in', v: 'De auto ziet jou niet. Wat doe je?', sub: 'Typ één woord.', a: ['wachten', 'ik wacht', 'wacht', 'stoppen', 'blijven staan', 'stilstaan', 'stil staan', 'teruglopen', 'terug'], getal: false, u: 'Wachten. Loop dan naar een plek met zicht.' },
+    ],
+  },
 });
 // Gevaarclips: de stem leest letterlijk voor wat er op het scherm staat (norm A8, keuring 16 V1).
 for (const F of Object.values(FILMS)) if (F.gevaar) {

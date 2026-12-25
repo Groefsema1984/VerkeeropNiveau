@@ -82,7 +82,7 @@ const EXAMENNIVEAU = 3, EXAMEN_GEKEND = 70;
 function lesPctGoed(ld) { let g = 0, f = 0; for (const id of ld.items) { const x = S.w[id]; if (x) { g += x.g || 0; f += x.f || 0; } } return g + f ? Math.round(100 * g / (g + f)) : ''; }
 function herhaalTeLaat() { const grens = Date.now() - 7 * DAG; return LEERDOELEN.filter(ld => ld.items.some(id => { const x = S.w[id]; return x && x.k && x.due && x.due < grens; })).length; }
 function terugvalOpen() { return Object.values(S.w).filter(x => x && x.tv && !x.k).length; }
-function opExamenniveau() { const ids = [].concat(...LEERDOELEN.filter(l => l.n === EXAMENNIVEAU).map(l => l.items)).filter(id => VRAGEN[id] && !VRAGEN[id].bij); return ids.length && pctGekend(ids) >= EXAMEN_GEKEND ? 1 : 0; }
+function opExamenniveau() { const ids = [].concat(...LEERDOELEN.filter(l => l.n === EXAMENNIVEAU).map(l => l.items)).filter(id => VRAGEN[id] && !VRAGEN[id].bij && vraagAan(id)); return ids.length && pctGekend(ids) >= EXAMEN_GEKEND ? 1 : 0; }
 function samenvattingRij() {
   const w = Object.values(S.w || {});
   const r = {

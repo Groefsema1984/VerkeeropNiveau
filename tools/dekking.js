@@ -1,7 +1,7 @@
 // Verkeer op Niveau © 2026 Op Niveau. Maakt DEKKING.md: per niveau de kerndoelen, de leerdoelen per domein, en per leerdoel
 // het aantal vragen per vraagsoort. Gebruik: node tools/dekking.js
 const fs = require('fs'), path = require('path'); const A = require('../tests/laad')();
-const SOORT = { mk: 'meerkeuze', pl: 'kies het goede plaatje', film: 'filmpje', wn: 'waar/niet waar', mm: 'meer goed', in: 'invullen', volg: 'volgorde', klik: 'aantikken' };
+const SOORT = { mk: 'meerkeuze', pl: 'kies het goede plaatje', film: 'filmpje', wn: 'waar/niet waar', mm: 'meer goed', in: 'invullen', volg: 'volgorde', klik: 'aantikken', route: 'sleep naar de goede plek' };
 const V = Object.values(A.VRAGEN), DUN = 8;
 const perLd = id => { const t = {}; for (const q of V.filter(q => q.ld === id)) { const s = q.t || 'mk'; t[s] = (t[s] || 0) + 1; } return t; };
 const som = t => Object.values(t).reduce((a, b) => a + b, 0);

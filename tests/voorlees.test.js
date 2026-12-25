@@ -3,13 +3,13 @@
 // Eisen: geen emoji (plaatjes worden niet voorgelezen), geen bordcodes, geen lege tekst, hooguit 300 tekens (grens stemserver),
 // en geen woorden aan elkaar geplakt (zin die zonder spatie op de volgende begint).
 const assert = require('assert'); const A = require('./laad.js')();
-const SOORT = { mk: '', wn: 'Waar of niet waar?', mm: 'Er zijn meer goede antwoorden. Kies ze allemaal.', in: 'Typ het antwoord.', volg: 'Tik ze aan in de goede volgorde.', klik: 'Tik in de tekening.' };
+const SOORT = { mk: '', wn: 'Waar of niet waar?', mm: 'Er zijn meer goede antwoorden.', in: 'Typ het antwoord.', volg: 'Tik ze aan in de goede volgorde.', klik: 'Tik in de tekening.', route: '' };
 const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F000}-\u{1F2FF}]/u;
 let n = 0, max = 0; const fout = [];
 for (const q of Object.values(A.VRAGEN)) {
   if (q.t === 'film') continue;   // filmpjes hebben eigen opgenomen stem
   const t = q.t || 'mk';
-  const tekst = (q.v + ' ' + (q.sub || '') + ' ' + (SOORT[t] || '') + ' ' + (t === 'in' || t === 'klik' ? '' : (q.o || []).map(o => /^(bord|beeld):/.test(o) ? '' : o).join('. '))).replace(/\s+/g, ' ').trim();
+  const tekst = (q.v + ' ' + (q.sub || '') + ' ' + (SOORT[t] || '') + ' ' + (t === 'in' || t === 'klik' || t === 'route' ? '' : (q.o || []).map(o => /^(bord|beeld):/.test(o) ? '' : o).join('. '))).replace(/\s+/g, ' ').trim();
   n++; max = Math.max(max, tekst.length);
   if (!tekst) fout.push(q.id + ': lege tekst');
   if (EMOJI.test(tekst)) fout.push(q.id + ': emoji wordt voorgelezen');
