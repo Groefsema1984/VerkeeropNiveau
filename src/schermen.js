@@ -9,7 +9,7 @@ function go(s, a, b) {
   if (gezinAan() && !S.gezin && !S.school && !ZONDER_ACCOUNT.includes(s) && !(s === 'spel' && R && R.soort === 'instap')) s = 'welkom'; SCHERM = s; try { aoedeStop(); } catch (e) { } try { speechSynthesis.cancel(); } catch (e) { } if (R && R.klok) clearInterval(R.klok);
   window.scrollTo(0, 0); document.body.dataset.scherm = s; profiel(); band('');
   ({ welkom: schWelkom, home: schHome, niveau: schNiveau, les: schLes, spel: schSpel, uitslag: schUitslag, ouder: schOuder, gezinKoppel: schGezinKoppel, schoolLogin: schSchoolLogin, gezinGesloten: schGezinGesloten, instapKlas: schInstapKlas, films: schFilms,
-    niveaus: schNiveaus, planning: schPlanning, fouten: schFoutenbank, oefentoets: schOefentoets, account: schAccount, docent: schDocent })[s](a, b);
+    niveaus: schNiveaus, planning: schPlanning, fouten: schFoutenbank, oefentoets: schOefentoets, account: schAccount })[s](a, b);
   try { kopBalk(); } catch (e) { }
   try { opnKnop(s); } catch (e) { }
 }

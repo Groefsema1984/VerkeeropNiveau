@@ -1,25 +1,22 @@
 /* ===== Balk bovenin: in alle vakken gelijk (Sander 25-12, ontwerp thread 20, platform/balk/voorstel-balk.png) =====
-   Dashboard · Niveaus · Planning · Foutenbank · Oefentoets · Ouders · Account, rechts Docent. Zelfde stijl als Rekenen:
+   Dashboard · Niveaus · Planning · Foutenbank · Oefentoets · Ouders · Account. Docent valt weg: Verkeer heeft geen eigen
+   docentoverzicht (wat niet in een vak zit, hoort er niet bij; thread 20, 25-12). Zelfde stijl als Rekenen:
    pilknoppen onder de kop, de actieve knop oranje. Voor Verkeer:
    - Planning = herhalen en aftellen naar het verkeersexamen
    - Foutenbank = Leer van je fouten
    - Oefentoets = de proefexamens (verkeersexamen en brommer); de lestoets blijft bij de les
-   - Docent = uitleg voor de leerkracht, met een link naar het gedeelde docentenscherm
    De uitlegfilmpjes blijven bij de les (en onder Niveaus). */
 const KOP = {
   menu: [['home', 'Dashboard'], ['niveaus', 'Niveaus'], ['planning', 'Planning'], ['fouten', 'Foutenbank'], ['oefentoets', 'Oefentoets'], ['ouder', 'Ouders'], ['account', 'Account']],
   bij: { niveau: 'niveaus', les: 'niveaus', films: 'niveaus' },   // onder welk knop een scherm valt
   zonder: ['welkom', 'gezinKoppel', 'gezinGesloten', 'schoolLogin', 'instapKlas', 'spel'],   // geen balk (eerste keer, inloggen, tijdens een vraag)
 };
-// het gedeelde docentenscherm (Rekenen op Niveau, voor alle vakken)
-const DOCENT_URL = 'https://rekenenopniveau.nl/?docent=1';
 function kopBalk() {
   const m = $('#appmenu'); if (!m) return;
   const binnen = !!S.naam && !KOP.zonder.includes(SCHERM) && (typeof gezinToegang !== 'function' || gezinToegang());
   let aan = KOP.bij[SCHERM] || SCHERM;
   if (SCHERM === 'uitslag' && R) aan = R.soort === 'examen' ? 'oefentoets' : R.fouten ? (R.naam === 'Herhalen' ? 'planning' : 'fouten') : 'niveaus';
-  m.innerHTML = binnen ? KOP.menu.map(([k, t]) => '<button data-kop="' + k + '"' + (aan === k ? ' class="aan" aria-current="page"' : '') + '>' + t + '</button>').join('') +
-    '<button data-kop="docent" class="rechtsaf' + (aan === 'docent' ? ' aan" aria-current="page' : '') + '">Docent</button>' : '';
+  m.innerHTML = binnen ? KOP.menu.map(([k, t]) => '<button data-kop="' + k + '"' + (aan === k ? ' class="aan" aria-current="page"' : '') + '>' + t + '</button>').join('') : '';
   if (m.parentNode) m.parentNode.hidden = !binnen;   // oude iPads kennen :has() niet
   document.body.classList.toggle('metbalk', binnen);   // Ouders staat dan in de balk, niet nog een keer rechtsboven
   const actief = m.querySelector('.aan'); if (actief) m.scrollLeft = Math.max(0, actief.offsetLeft - 24);   // smal scherm: de actieve knop in beeld
@@ -82,11 +79,4 @@ function schAccount() {
   if (typeof schoolKnopHtml === 'function' && schoolKnopHtml()) h += '<div class="kaart" style="margin-top:16px"><span class="eyebrow">Op school</span><p class="klein" style="margin:6px 0 10px">Heb je een kaartje van school? Log dan in met de code op je kaartje.</p>' + schoolKnopHtml() + '</div>';
   h += '</div>';
   app().innerHTML = h; gezinOuderKnoppen(); if (typeof schoolKnopAan === 'function') schoolKnopAan();
-}
-
-// ---------- Docent: uitleg en het gedeelde docentenscherm ----------
-function schDocent() {
-  band('Voor leerkrachten', 'Docent', 'Verkeer op Niveau op school.');
-  app().innerHTML = '<div class="wrap smal"><div class="kaart"><span class="eyebrow">Zo werkt het op school</span><p style="margin:6px 0 12px">Leerlingen loggen in met de code op hun kaartje. De app stuurt alleen getallen naar school: niveau, aantal opgaven en per les hoeveel goed. Geen antwoorden en geen namen.</p>' +
-    '<p style="margin:0 0 14px">Het overzicht van uw klas staat in het docentenscherm van Op Niveau. Daar ziet u alle vakken samen.</p><a class="knop" href="' + DOCENT_URL + '">Naar het docentenscherm</a></div></div>';
 }

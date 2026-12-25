@@ -366,5 +366,5 @@ body.metbalk #ouderknop{display:none}
 .topnav .menu button{border:0;background:none;border-radius:999px;padding:8px 16px;font:600 15px Lexend,Arial,sans-serif;color:#fff;white-space:nowrap;cursor:pointer}
 .topnav .menu button:hover,.topnav .menu button:focus-visible{background:rgba(255,255,255,.12)}
 .topnav .menu button.aan{background:#F28C28;color:#0C1D48}
-.topnav .menu .rechtsaf{margin-left:auto}
+
 @media (max-width:640px){.topnav .menu{padding:6px 10px}.topnav .menu button{padding:7px 12px;font-size:14px}}

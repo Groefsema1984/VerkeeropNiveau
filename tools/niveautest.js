@@ -37,11 +37,11 @@ let fouten = 0; const ok = (c, t) => { console.log((c ? '✓ ' : '✗ ') + t); i
       return S.niveau;
     });
     ok(r2 === 1, 'nog niet alle toetsen van het niveau gehaald: niveau blijft');
-    // balk bovenin (25-12): zeven knoppen plus Docent, elke knop opent zijn scherm en staat dan oranje; niet tijdens een vraag
+    // balk bovenin (25-12): zeven knoppen (geen Docent: Verkeer heeft geen docentoverzicht), elke knop opent zijn scherm en staat dan oranje; niet tijdens een vraag
     await p.evaluate(() => { document.querySelectorAll('.feest').forEach(e => e.remove()); S = nieuweToestand(); Object.assign(S, { naam: 'Test', niveau: 3 }); go('home'); });
     const knoppen = await p.evaluate(() => [...document.querySelectorAll('#appmenu [data-kop]')].map(b => b.textContent).join(','));
-    ok(knoppen === 'Dashboard,Niveaus,Planning,Foutenbank,Oefentoets,Ouders,Account,Docent', 'balk: ' + knoppen);
-    for (const [k, s] of [['niveaus', 'niveaus'], ['planning', 'planning'], ['fouten', 'fouten'], ['oefentoets', 'oefentoets'], ['account', 'account'], ['docent', 'docent'], ['home', 'home']]) {
+    ok(knoppen === 'Dashboard,Niveaus,Planning,Foutenbank,Oefentoets,Ouders,Account', 'balk: ' + knoppen);
+    for (const [k, s] of [['niveaus', 'niveaus'], ['planning', 'planning'], ['fouten', 'fouten'], ['oefentoets', 'oefentoets'], ['account', 'account'], ['home', 'home']]) {
       await p.click('[data-kop="' + k + '"]'); await p.waitForTimeout(80);
       ok(await p.evaluate(([k, s]) => SCHERM === s && document.querySelector('#appmenu .aan').dataset.kop === k, [k, s]), 'balk: ' + k + ' opent het scherm en staat aan'); }
     ok(await p.evaluate(() => { go('niveaus'); return !!document.querySelector('#instap') && document.querySelector('.instapkaart') === document.querySelector('.wrap > .kaart'); }), 'Niveaus: instaptoets is de eerste kaart');
