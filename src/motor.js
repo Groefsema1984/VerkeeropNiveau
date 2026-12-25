@@ -409,10 +409,52 @@ function invulSoepel(q, keuze) {
     });
   });
 }
+// Getalvragen (25-12, Sander: "dertig" bij 30 telde fout): getallen in woorden tellen als cijfers, en een eenheid of het
+// zelfstandig naamwoord uit de vraag erachter mag ("30km", "30 kilometer per uur", "16 jaar oud", "2 mensen", "24 min.").
+// Alleen als zowel het antwoord als het goede antwoord daarna één getal zijn; tijden (8.05) blijven precies.
+const GETAL_EEN = { nul: 0, een: 1, één: 1, twee: 2, drie: 3, vier: 4, vijf: 5, zes: 6, zeven: 7, acht: 8, negen: 9 };
+const GETAL_TIEN = { tien: 10, elf: 11, twaalf: 12, dertien: 13, veertien: 14, vijftien: 15, zestien: 16, zeventien: 17, achttien: 18, negentien: 19 };
+const GETAL_TIENTAL = { twintig: 20, dertig: 30, veertig: 40, vijftig: 50, zestig: 60, zeventig: 70, tachtig: 80, negentig: 90 };
+function getalWoord(w) {
+  w = w.replace(/ë/g, 'e').replace(/\s+/g, '');
+  const onder100 = x => { if (x === '') return 0; if (x in GETAL_EEN) return GETAL_EEN[x]; if (x in GETAL_TIEN) return GETAL_TIEN[x]; if (x in GETAL_TIENTAL) return GETAL_TIENTAL[x];
+    const m = x.match(/^(een|twee|drie|vier|vijf|zes|zeven|acht|negen)en(twintig|dertig|veertig|vijftig|zestig|zeventig|tachtig|negentig)$/); return m ? GETAL_EEN[m[1]] + GETAL_TIENTAL[m[2]] : null; };
+  const h = w.match(/^(.*?)honderd(.*)$/);
+  if (h) { const v = h[1] === '' ? 1 : onder100(h[1]), r = onder100(h[2]); return v == null || r == null || v < 1 || v > 9 ? null : v * 100 + r; }
+  const n = onder100(w); return w === '' ? null : n;
+}
+// Eenheden per soort: een eenheid die het kind erachter zet, moet de gevraagde soort zijn (keuring 16: "2 minuten" bij seconden is fout).
+// De gevraagde soort staat in het goede antwoord of in de vraag; "hoe hard" = km per uur, "hoe oud"/"leeftijd" = jaar.
+const GETAL_SOORT = [['km', /(?:kilometers?|km)(?:\s*(?:per uur|\/u|\/h|p\/u))?/g], ['m', /\bmeters?\b|\bm\b/g], ['min', /\bminuten\b|\bminuut\b|\bmin\b\.?/g],
+  ['sec', /\bseconden\b|\bseconde\b|\bsec\b\.?|\bs\b/g], ['jaar', /\bjaar oud\b|\bjaar\b/g]];
+const GETAL_WOORD = /\b(?:mensen|personen|weggebruikers|fietsers|fietsen|verkeersdoden|keer)\b/g;
+function getalDelen(s) {
+  let x = String(s).toLowerCase().replace(/[’‘`´]/g, "'").replace(/(\d)([a-z])/g, '$1 $2'); const soort = new Set();
+  for (const [k, re] of GETAL_SOORT) x = x.replace(re, () => { soort.add(k); return ' '; });
+  x = x.replace(GETAL_WOORD, ' ').replace(/[.!]+\s*$/, '').replace(/\s+/g, ' ').trim();
+  let n = null; if (/^\d+$/.test(x)) n = x; else if (/^[a-zë ]+$/.test(x)) { const w = getalWoord(x); n = w == null ? null : String(w); }
+  return { n, soort };
+}
+function getalKern(s) { return getalDelen(s).n; }
+function gevraagdeSoort(q) {
+  const s = new Set(); q.a.forEach(x => getalDelen(x).soort.forEach(k => s.add(k)));
+  const v = String(q.v || '').toLowerCase();
+  if (/hoe hard|snelheid/.test(v)) s.add('km');
+  if (/hoe oud|leeftijd/.test(v)) s.add('jaar');
+  if (/\d+ meter of \d+ meter/.test(v)) s.add('m');
+  const h = v.match(/hoeveel (kilometers?|km|meters?|minuten|seconden|jaar)\b/); if (h) s.add(/^k/.test(h[1]) ? 'km' : /^me/.test(h[1]) ? 'm' : h[1] === 'minuten' ? 'min' : h[1] === 'seconden' ? 'sec' : 'jaar');
+  return s;
+}
+// een getal met een eenheid van een andere soort dan gevraagd is fout, ook als normInvul de eenheid weghaalt ("45 jaar" bij hoe hard)
+function verkeerdeEenheid(q, keuze) { const k = getalDelen(keuze); if (k.n == null || !k.soort.size) return false; const g = gevraagdeSoort(q); return ![...k.soort].every(x => g.has(x)); }
+function invulGetal(q, keuze) {
+  const k = getalDelen(keuze); if (k.n == null || !q.a.some(x => getalKern(x) === k.n)) return false;
+  if (!k.soort.size) return true; const g = gevraagdeSoort(q); return [...k.soort].every(x => g.has(x));
+}
 function controleer(q, keuze) {
   const t = q.t || 'mk';
   if (t === 'mm') return Array.isArray(keuze) && keuze.slice().sort().join() === q.a.slice().sort().join();
-  if (t === 'in') return q.a.some(x => normInvul(x) === normInvul(keuze)) || invulSoepel(q, keuze);
+  if (t === 'in') return !verkeerdeEenheid(q, keuze) && (q.a.some(x => normInvul(x) === normInvul(keuze)) || invulGetal(q, keuze) || invulSoepel(q, keuze));
   if (t === 'volg') return Array.isArray(keuze) && keuze.join() === q.o.map((_, k) => k).join();
   return keuze === q.a;
 }
