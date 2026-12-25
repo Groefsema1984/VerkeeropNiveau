@@ -426,13 +426,13 @@ function getalWoord(w) {
 // Eenheden per soort: een eenheid die het kind erachter zet, moet de gevraagde soort zijn (keuring 16: "2 minuten" bij seconden is fout).
 // De gevraagde soort staat in het goede antwoord of in de vraag; "hoe hard" = km per uur, "hoe oud"/"leeftijd" = jaar.
 const GETAL_SOORT = [['km', /(?:kilometers?|km)(?:\s*(?:per uur|\/u|\/h|p\/u))?/g], ['m', /\bmeters?\b|\bm\b/g], ['min', /\bminuten\b|\bminuut\b|\bmin\b\.?/g],
-  ['sec', /\bseconden\b|\bseconde\b|\bsec\b\.?|\bs\b/g], ['jaar', /\bjaar oud\b|\bjaar\b/g]];
+  ['sec', /\bseconden\b|\bseconde\b|\bsec\b\.?|\bs\b/g], ['jaar', /\bjaar oud\b|\bjaar\b/g], ['promille', /\bpromille\b/g], ['uur', /\buur\b/g]];
 const GETAL_WOORD = /\b(?:mensen|personen|weggebruikers|fietsers|fietsen|verkeersdoden|keer)\b/g;
 function getalDelen(s) {
   let x = String(s).toLowerCase().replace(/[’‘`´]/g, "'").replace(/(\d)([a-z])/g, '$1 $2'); const soort = new Set();
   for (const [k, re] of GETAL_SOORT) x = x.replace(re, () => { soort.add(k); return ' '; });
   x = x.replace(GETAL_WOORD, ' ').replace(/[.!]+\s*$/, '').replace(/\s+/g, ' ').trim();
-  let n = null; if (/^\d+$/.test(x)) n = x; else if (/^[a-zë ]+$/.test(x)) { const w = getalWoord(x); n = w == null ? null : String(w); }
+  let n = null; if (/^\d+(?:[.,:]\d+)?$/.test(x)) n = x.replace(/[,:]/, '.').replace(/^0+(?=\d)/, ''); else if (/^[a-zë ]+$/.test(x)) { const w = getalWoord(x); n = w == null ? null : String(w); }
   return { n, soort };
 }
 function getalKern(s) { return getalDelen(s).n; }
@@ -441,6 +441,8 @@ function gevraagdeSoort(q) {
   const v = String(q.v || '').toLowerCase();
   if (/hoe hard|snelheid/.test(v)) s.add('km');
   if (/hoe oud|leeftijd/.test(v)) s.add('jaar');
+  if (/hoe laat/.test(v)) s.add('uur');
+  if (/hoeveel promille/.test(v)) s.add('promille');
   if (/\d+ meter of \d+ meter/.test(v)) s.add('m');
   const h = v.match(/hoeveel (kilometers?|km|meters?|minuten|seconden|jaar)\b/); if (h) s.add(/^k/.test(h[1]) ? 'km' : /^me/.test(h[1]) ? 'm' : h[1] === 'minuten' ? 'min' : h[1] === 'seconden' ? 'sec' : 'jaar');
   return s;
