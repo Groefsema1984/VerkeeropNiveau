@@ -1,5 +1,5 @@
 // Getypt antwoord bij een melding (Sander 25-12-2026; keuring 16 MG-01 t/m MG-14, privacy 19): een witte lijst, dezelfde
-// regel als meldGegeven op de server (_shared/regels.js in Rekenen). De invoerset van ronde 3 (tools/meldwoorden/invoer-r3.tsv)
+// regel als meldGegeven op de server (_shared/regels.js in Rekenen). De invoerset van ronde 3 (tools/meldwoorden/invoer-r4.tsv)
 // letterlijk: elke "weg" blijft weg, elke "door" komt door. Met een getypt antwoord gaat alleen een losse melding zonder
 // koppeling; het gekoppelde meldevent slaan we dan over (MG-07).
 const fs = require('fs'), vm = require('vm'), path = require('path');
@@ -15,7 +15,7 @@ const ctx = { console, S: null, GEZIN_APP: 'verkeer', gezinEvent: e => events.pu
 vm.createContext(ctx);
 vm.runInContext(stuk('function meldAnoniem(m, gegeven, gekoppeld)', 'function meldKnop(q)') + '\nthis.meldGegeven=meldGegeven;this.meldLijstUitTekst=meldLijstUitTekst;this.meldVerstuur=meldVerstuur;this.reset=()=>{MELD_LIJST=null};', ctx);
 const W = ctx.meldLijstUitTekst(lijstTekst);
-const invoer = fs.readFileSync(root + '/tools/meldwoorden/invoer-r3.tsv', 'utf8').split('\n').filter(r => r && r[0] !== '#').map(r => r.split('\t'))
+const invoer = fs.readFileSync(root + '/tools/meldwoorden/invoer-r4.tsv', 'utf8').split('\n').filter(r => r && r[0] !== '#').map(r => r.split('\t'))
   .filter(([vak]) => vak === 'alle' || vak === 'verkeer').map(([vak, g, v]) => [JSON.parse(g), v]);
 const mis = invoer.filter(([g, v]) => (ctx.meldGegeven(g, '', '', W, false) !== null) !== (v === 'door'));
 ok(invoer.filter(x => x[1] === 'weg').length >= 250 && !mis.length, `invoerset ronde 3: ${invoer.length} waarden (mis: ${mis.map(x => JSON.stringify(x[0]) + '=' + x[1]).join(', ') || 'geen'})`);
