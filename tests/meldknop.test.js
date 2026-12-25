@@ -22,6 +22,11 @@ let f = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if (!c
   const m = verstuurd.length ? JSON.parse(verstuurd[0]) : {};
   ok(verstuurd.length === 1 && m.actie === 'melding' && m.reden === 'taal' && m.vc === 'vq:test1' && m.app && m.app !== 'onbekend', 'melding anoniem naar de server (app ' + m.app + ')');
   ok(!JSON.stringify(m).includes('GETYPT') && Object.keys(m).every(k => ['actie', 'app', 'vc', 'sj', 'ld', 'niv', 'reden', 'vraag', 'opties'].includes(k)), 'niets wat het kind intypt en geen andere gegevens');
+  // getypt antwoord (Sander 25-12-2026): alleen bij "Een ander antwoord is ook goed", kort en gefilterd
+  const stuur = async (reden, getypt) => { verstuurd.length = 0; await p.evaluate(([r, g]) => meldVerstuur({ t: 'melding', vc: 'vq:test2', ld: 'x', reden: r, vraag: 'Wat moet er voor en achter op je fiets aan?' }, g), [reden, getypt]); await p.waitForTimeout(300); return verstuurd.length ? JSON.parse(verstuurd[0]) : null };
+  let g = await stuur('meer', 'lampjes aan'); ok(g && g.gegeven === 'lampjes aan', 'ander antwoord ook goed: het getypte antwoord gaat mee');
+  for (const x of ['Lauren', 'ik heet Lauren', 'lauren@gmail.com', '0612345678']) { g = await stuur('meer', x); ok(g && !('gegeven' in g), '"' + x + '" gaat nooit mee'); }
+  g = await stuur('taal', 'lampje'); ok(g && !('gegeven' in g), 'andere reden: geen getypt antwoord');
   ok(!fouten.length, 'geen fouten in de app' + (fouten.length ? ': ' + fouten[0] : ''));
   await b.close(); console.log(f ? `${f} fout(en)` : 'Meldknoptest geslaagd'); process.exit(f ? 1 : 0);
 })();
