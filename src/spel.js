@@ -174,7 +174,7 @@ function hintToon(q, t, keuze) {
     if (q.o.length >= 4) { const nog = schud(fout.filter(b => !b.disabled))[0]; if (nog) { nog.disabled = true; nog.classList.add('weg'); } }
   }
   if (t === 'in') { const i = $('#invul'); if (i) { i.classList.add('fout'); i.select(); i.oninput = () => i.classList.remove('fout'); } }
-  if (t === 'route') { const id = (keuze || []).find((k, i) => k !== q.a[i]); const g = id && !q.a.includes(id) && document.querySelector('.plek[data-plek="' + id + '"]'); if (g) { g.classList.add('isfout'); g.onclick = null; g.onkeydown = null; g.removeAttribute('tabindex'); } if (R.routeReset) setTimeout(R.routeReset, 600); }
+  if (t === 'route') { const id = (keuze || []).find((k, i) => k !== q.a[i]); const g = id && !q.a.includes(id) && document.querySelector('.plek[data-plek="' + id + '"]'); if (R.routeReset) R.routeReset(); if (g) { g.classList.add('isfout'); g.onclick = null; g.onkeydown = null; g.removeAttribute('tabindex'); } }   // meteen terug naar het begin: een nieuwe keuze wordt niet meer gewist
   if (t === 'klik') { const g = document.querySelector('[data-wie="' + q.o[keuze] + '"]'); if (g) { g.classList.add('isfout'); g.classList.remove('klikbaar'); g.onclick = null; g.removeAttribute('tabindex'); } }
 }
 function volgende() { if (!R) return; noodrem(); instapVerder(); R.i++;
@@ -191,6 +191,9 @@ function klaar() {
     R.gehaald = R.soort === 'examen' ? goed >= R.ex.goed : pct >= 0.8;
     const sk = R.soort === 'examen' ? 'ex:' + R.exk : R.ld.id;
     if (R.gehaald && !S.stempel[sk]) { S.stempel[sk] = vandaag(); punten(R.soort === 'examen' ? 100 : 50); }
+    // omhoog via de toetsen (zoals Rekenen, 25-12): alle lessen van je niveau gehaald? Dan ga je naar het volgende niveau.
+    if (R.gehaald && R.soort === 'toets' && R.ld && R.ld.n === S.niveau && S.niveau < NIVEAUS.length && ldVanNiveau(S.niveau).filter(l => !ldDicht(l)).every(l => S.stempel[l.id]) && !S.dicht['n' + (S.niveau + 1)]) {
+      S.niveau++; R.omhoog = S.niveau; }
     S.best[sk] = Math.max(S.best[sk] || 0, R.soort === 'examen' ? goed : Math.round(100 * pct));
     S.toetsen.push({ datum: vandaag(), naam, goed, van, gehaald: R.gehaald }); if (S.toetsen.length > 200) S.toetsen = S.toetsen.slice(-200);
     gezinEvent({ t: 'uitslag', naam, goed, van });
@@ -206,7 +209,7 @@ function schUitslag() {
   if (R.soort === 'instap') { const N = NIVEAUS[R.instapN - 1]; kop = 'Jij zit op niveau ' + R.instapN; tekst = goed + ' van de ' + van + ' goed. Begin bij ' + N.naam + ': ' + N.titel.toLowerCase() + '.' + (fout.length ? ' Wat fout ging, zie je hieronder.' : ''); }
   else if (R.soort === 'oef') { kop = goed + ' van de ' + van + ' goed'; tekst = goed === van ? 'Alles goed! Knap gedaan.' : 'Wat fout ging, komt de volgende keer vaker terug.'; }
   else if (R.soort === 'examen') { kop = R.gehaald ? 'Geslaagd!' : 'Nog niet geslaagd'; tekst = goed + ' van de ' + van + ' goed. Je had er ' + R.ex.goed + ' nodig.' + (niet ? ' ' + niet + ' vragen had je niet meer gemaakt.' : ''); }
-  else { kop = R.gehaald ? 'Toets gehaald!' : 'Toets nog niet gehaald'; tekst = goed + ' van de ' + van + ' goed. Met 80% goed haal je de stempel.'; }
+  else { kop = R.gehaald ? 'Toets gehaald!' : 'Toets nog niet gehaald'; tekst = goed + ' van de ' + van + ' goed. Met 80% goed haal je de stempel.' + (R.omhoog ? ' Alle toetsen van je niveau gehaald. Je gaat nu naar niveau ' + R.omhoog + ': ' + NIVEAUS[R.omhoog - 1].naam.toLowerCase() + '!' : ''); }
   let h = '<div class="wrap" style="max-width:980px"><div class="kaart" style="text-align:center"><span class="eyebrow">' + esc(R.naam) + '</span><h1 style="font-size:34px;margin:6px 0">' + kop + '</h1><p class="zacht" style="margin:0 0 14px">' + tekst + '</p><div class="rij" style="justify-content:center">' +
     (R.soort === 'instap' ? '' : R.ld ? '<button class="knop" id="nog">Nog een ronde</button><button class="knop zacht" id="les">Terug naar de les</button>' : R.exk ? '<button class="knop" id="nogex">Nog een keer</button>' : '') + (fout.length && R.soort !== 'oef' && (!gezinAan() || S.gezin) ? '<button class="knop" id="oeffout">Oefen je fouten</button>' : '') + '<button class="knop zacht" id="thuis">Naar het begin</button></div></div>';
   if (fout.length && R.soort !== 'oef') h += '<div class="sectie">Dit ging fout</div><div class="fouten">' + fout.map(a => { const q = VRAGEN[a.id]; return '<div class="kaart"><div class="rij" style="align-items:flex-start;gap:16px">' + (q.beeld ? '<div style="flex:0 0 min(300px,100%)">' + beeldSvg(q.beeld) + '</div>' : '') + '<div style="flex:1;min-width:220px"><b>' + esc(q.v) + '</b>' + (q.sub ? '<p class="sub" style="font-size:15px">' + esc(q.sub) + '</p>' : '') + '<p class="klein" style="margin:8px 0 4px">Jouw antwoord: ' + antwTekst(q, a.keuze) + '</p><p class="klein" style="margin:0 0 8px">Goed antwoord: <b>' + goedTekst(q) + '</b></p><div class="uitleg fout" style="font-size:15px">' + esc(q.u || '') + '</div></div></div></div>'; }).join('') + '</div>';

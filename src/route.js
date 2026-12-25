@@ -1,4 +1,4 @@
-/* ===== Vraagsoort 'route': sleep jij naar de goede plek (Sander 25-12, voorstel I1, literatuur 16) =====
+/* ===== Vraagsoort 'route': sleep het poppetje naar de goede plek (Sander 25-12, voorstel I1, literatuur 16) =====
    Het kind sleept zichzelf (jij) over de tekening naar een genummerde plek, of tikt op de plek (zonder slepen, ook met
    het toetsenbord: Tab en Enter, of het cijfer). Bij twee of drie stappen zet het kind de plekken na elkaar; de lijn laat
    de route zien. Pas als alle stappen gezet zijn, wordt nagekeken. Telt niet als meerkeuze.
@@ -22,11 +22,12 @@ function routeBeeldHtml(q) {
   const st = routePunt(q.start);
   const plekken = q.plekken.map(p => { const c = routePunt(p); return `<g class="plek" data-plek="${esc(p.id)}" tabindex="0" role="button" aria-label="Plek ${esc(p.id)}"><circle class="raak" cx="${c.x}" cy="${c.y}" r="24" fill="transparent"/><circle class="rond" cx="${c.x}" cy="${c.y}" r="13"/><text x="${c.x}" y="${c.y + 5}" text-anchor="middle">${esc(p.id)}</text></g>`; }).join('');
   const laag = `<g class="routelaag"><path id="routeLijn" d="M${st.x} ${st.y}" fill="none" stroke="#C8651A" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round"/>${plekken}<g id="routeJij" class="routejij" transform="translate(${st.x} ${st.y})" aria-hidden="true">${routeJijSvg(q.jij)}</g></g>`;
+  html = html.replace('role="img"', 'role="group"');   // schermlezers moeten de plekken (knoppen) in de tekening kunnen vinden
   const i = html.lastIndexOf('</svg>');
   return i < 0 ? html : html.slice(0, i) + laag + html.slice(i);
 }
 function routeVak(q) {
-  return '<p class="soortuitleg" id="routeTip">' + (q.a.length > 1 ? 'Stap 1 van ' + q.a.length + '. ' : '') + 'Sleep jij naar een plek, of tik op de plek.</p>' +
+  return '<p class="soortuitleg" id="routeTip">' + (q.a.length > 1 ? 'Stap 1 van ' + q.a.length + '. ' : '') + 'Sleep het poppetje naar een plek, of tik op de plek.</p>' +
     '<div class="rij"><button class="knop zacht" id="opnieuw">Opnieuw</button></div>';
 }
 // Interactie. kies(keuze) wordt aangeroepen met de rij gekozen plekken zodra alle stappen gezet zijn.
@@ -40,11 +41,12 @@ function routeStart(q, kies, klaar) {
     lijn.setAttribute('d', pts.map((p, i) => (i ? 'L' : 'M') + p.x + ' ' + p.y).join(' '));
     const nu = pts[pts.length - 1]; zetJij(nu.x, nu.y);
     document.querySelectorAll('.plek').forEach(g => { const n = rij.indexOf(g.dataset.plek); g.classList.toggle('gekozen', n >= 0); });
-    const tip = $('#routeTip'); if (tip && !klaar()) tip.textContent = (q.a.length > 1 ? 'Stap ' + Math.min(rij.length + 1, q.a.length) + ' van ' + q.a.length + '. ' : '') + 'Sleep jij naar een plek, of tik op de plek.';
+    const tip = $('#routeTip'); if (tip && !klaar()) tip.textContent = (q.a.length > 1 ? 'Stap ' + Math.min(rij.length + 1, q.a.length) + ' van ' + q.a.length + '. ' : '') + 'Sleep het poppetje naar een plek, of tik op de plek.';
   };
   const zet = id => {
     if (klaar() || rij.length >= q.a.length || !punt[id]) return;
     if (rij[rij.length - 1] === id) return;   // twee keer dezelfde plek achter elkaar telt niet
+    const g = document.querySelector('.plek[data-plek="' + id + '"]'); if (g && g.classList.contains('isfout')) { teken(); return; }   // rood na de hint: niet meer te kiezen (ook niet met slepen of een cijfer)
     rij.push(id); teken();
     if (rij.length === q.a.length) kies(rij.slice());
   };
@@ -59,7 +61,7 @@ function routeStart(q, kies, klaar) {
   jij.addEventListener('pointerup', los); jij.addEventListener('pointercancel', () => { sleep = false; jij.classList.remove('sleept'); teken(); });
   document.querySelectorAll('.plek').forEach(g => {
     g.onclick = () => zet(g.dataset.plek);
-    g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zet(g.dataset.plek); } };
+    g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); zet(g.dataset.plek); } };   // niet doorgeven: anders slaat Enter de uitleg over
   });
   const knop = $('#opnieuw'); if (knop) knop.onclick = reset;
   R.routeToets = k => { if (punt[k]) zet(k); };
@@ -69,7 +71,7 @@ function routeStart(q, kies, klaar) {
 function routeNakijk(q, keuze) {
   document.querySelectorAll('.plek').forEach(g => { g.onclick = null; g.onkeydown = null; g.removeAttribute('tabindex'); const id = g.dataset.plek; if (q.a.includes(id)) g.classList.add('isgoed'); else if ((keuze || []).includes(id)) g.classList.add('isfout'); });
   const laag = document.querySelector('.routelaag'); if (!laag) return;
-  const pts = [routePunt(q.start)].concat(q.a.map(id => routePunt(q.plekken.find(p => p.id === id))));
+  const pts = [routePunt(q.start)].concat(q.lijn ? q.lijn.map(routePunt) : q.a.map(id => routePunt(q.plekken.find(p => p.id === id))));   // q.lijn: de echte route (bijv. een ruime bocht)
   const goed = document.createElementNS('http://www.w3.org/2000/svg', 'path');
   goed.setAttribute('d', pts.map((p, i) => (i ? 'L' : 'M') + p.x + ' ' + p.y).join(' ')); goed.setAttribute('class', 'routegoed');
   laag.insertBefore(goed, laag.firstChild);

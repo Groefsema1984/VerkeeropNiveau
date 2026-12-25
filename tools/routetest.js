@@ -1,4 +1,4 @@
-// Vraagsoort 'route' (sleep jij naar de goede plek, 25-12): slepen met de muis of vinger, tikken op een plek en het
+// Vraagsoort 'route' (sleep het poppetje naar de goede plek, 25-12): slepen met de muis of vinger, tikken op een plek en het
 // toetsenbord werken; pas na alle stappen wordt nagekeken; bij oefenen eerst een hint en nog een kans, daarna de goede route
 // in groen. Draai: node tools/routetest.js (start zelf een server op poort 8797)
 const { chromium } = require('playwright'); const { spawn } = require('child_process'); const path = require('path');
@@ -56,6 +56,16 @@ let fouten = 0; const ok = (c, t) => { console.log((c ? '✓ ' : '✗ ') + t); i
     // 6. toetsenbord: cijfers zetten de plekken
     await zet('3V2-r1'); for (const k of ['3', '1', '4']) await p.keyboard.press(k);
     ok(await p.evaluate(() => R.antw[0] && R.antw[0].goed), w + 'px: met de cijfertoetsen de route zetten');
+    // 6b. keuring 16 (25-12): Enter op de laatste plek slaat de uitleg niet over
+    await zet('1S2-r1'); await p.focus('.plek[data-plek="2"]'); await p.keyboard.press('Enter');
+    ok(await p.evaluate(() => R.antw.length === 1 && R.i === 0 && !!document.querySelector('#verder')), w + 'px: Enter op de laatste plek: uitleg blijft staan');
+    // 6c. na de hint: de rode plek ook niet met een cijfer of slepen, en een snelle nieuwe keuze wordt niet gewist
+    await zet('3S1-r1'); await p.click('.plek[data-plek="1"]'); await p.keyboard.press('1');
+    ok(await p.evaluate(() => R.antw.length === 0 && !document.querySelector('.plek.gekozen')), w + 'px: rode plek niet meer te kiezen met een cijfer');
+    await p.keyboard.press('3');
+    ok(await p.evaluate(() => R.antw[0] && R.antw[0].goed && R.antw[0].hulp), w + 'px: meteen na de hint kiezen wordt niet gewist');
+    // 6d. het zaad van de proef blijft op het apparaat (gaat niet mee met de opslag)
+    ok(await p.evaluate(() => { S.zaad = 12345; return !('zaad' in teVersturen()); }), w + 'px: zaad van de proef gaat niet mee naar de server');
     // 7. opnieuw-knop zet alles terug
     await zet('3V2-r1'); await p.click('.plek[data-plek="3"]'); await p.click('#opnieuw');
     ok(await p.evaluate(() => !document.querySelector('.plek.gekozen') && /Stap 1 van 3/.test(document.querySelector('#routeTip').textContent)), w + 'px: Opnieuw zet de route terug');

@@ -96,7 +96,9 @@ function schNiveau(n) {
   const ids = idsVanNiveau(n);
   band(N.naam, N.titel, N.sub);
   let h = '<div class="wrap"><div class="rij" style="margin-bottom:14px"><button class="terug" data-terug>← Terug</button><span class="sp"></span><span class="chip">' + pctGevuld(ids) + '% gevuld</span></div>';
-  if (n !== S.niveau) h += '<div class="rij" style="margin-bottom:14px"><button class="knop klein zacht" id="mijn">Dit is mijn niveau</button></div>';
+  // met een account kiest de ouder (ouderhoek) of de school het niveau; omhoog gaat via de toetsen (zoals Rekenen, 25-12)
+  if (n !== S.niveau) h += S.gezin || S.school ? '<p class="zacht klein" style="margin:0 0 14px">' + (S.school ? 'Je niveau past je juf of meester aan.' : 'Je niveau past je ouder aan.') + ' Haal je alle toetsen van je niveau? Dan ga je vanzelf omhoog.</p>'
+    : '<div class="rij" style="margin-bottom:14px"><button class="knop klein zacht" id="mijn">Dit is mijn niveau</button></div>';
   for (const [dm, dn] of DOMEINEN) {
     const lds = ldVanNiveau(n).filter(l => l.d === dm && !ldDicht(l)); if (!lds.length) continue;
     h += '<div class="sectie">' + dn + '</div><div class="lds">' + lds.map(l => '<button class="ld" data-ld="' + l.id + '"><b>' + esc(l.naam) + '</b><small>' + l.items.filter(vraagAan).length + ' vragen · ' + pctGekend(l.items) + '% gekend' + (S.gelezen[l.id] ? ' · les gelezen' : '') + '</small>' + balk(l.items) + (S.stempel[l.id] ? '<span class="stempel">TOETS GEHAALD</span>' : '') + '</button>').join('') + '</div>';

@@ -19,7 +19,7 @@ for (const q of V) {
   else if (t === 'route') { }   // eigen controle hieronder
   else assert.ok(q.a >= 0 && q.a < q.o.length, q.id + ': antwoord');
   if (t === 'wn') assert.strictEqual(q.o.join('|'), 'Waar|Niet waar', q.id + ': waar/niet waar');
-  if (t === 'route') {   // sleep jij naar de goede plek (route.js)
+  if (t === 'route') {   // sleep het poppetje naar de goede plek (route.js)
     assert.ok(q.beeld && (q.beeld.kruis || q.beeld.weg) && q.start && q.plekken && q.plekken.length >= 2, q.id + ': routevraag zonder tekening, start of plekken');
     assert.strictEqual(new Set(q.o).size, q.o.length, q.id + ': dubbele plek');
     assert.ok(q.a.length >= 1 && q.a.length <= 3 && q.a.every(id => q.o.includes(id)) && q.a.every((id, i) => id !== q.a[i - 1]), q.id + ': route klopt niet');
@@ -204,6 +204,11 @@ console.log('kerndoelen: ' + A.LEERDOELEN.length + ' leerdoelen gekoppeld');
   assert.ok(aan / tot > 0.4 && aan / tot < 0.6, 'ongeveer de helft aan: ' + aan + '/' + tot);
   A.S.zaad = 7; const ld = lds.find(l => A.proefArm(l, 'route') === 'o');
   for (let i = 0; i < 30; i++) assert.ok(!A.kiesRonde(A.LD[ld].items, 10).some(id => A.VRAGEN[id].t === 'route'), 'arm uit: geen routevraag in de ronde');
+  // voorspel-filmpjes groep 3-4: filmpje en zijn drie vragen samen aan of uit
+  const vs = Object.values(A.VRAGEN).filter(q => q.proef === 'voorspel');
+  assert.ok(vs.filter(q => q.t === 'film').length >= 3, 'voorspel-filmpjes in de app (alle zinnen opgenomen)');
+  for (const q of vs.filter(q => q.t === 'film')) { assert.ok(/^1/.test(q.ld), 'voorspellen voor groep 3-4');
+    for (const n of q.na) assert.strictEqual(A.VRAGEN[n].proef, 'voorspel', 'vragen bij het filmpje horen bij de proef'); }
   delete A.S.zaad;
 }
 console.log('proef werkvormen: helft aan, vast per kind');

@@ -79,7 +79,8 @@ function scene(t) {
   const wie = [], extra = [];
   for (const w of G.wie) {
     const q = positie(w, t), o = Object.assign({}, w, { x: q.x, dy: q.dy });
-    delete o.wacht; delete o.deurOpen;
+    delete o.wacht; delete o.deurOpen; delete o.richtingNa; delete o.draai;
+    if (w.richtingNa && q.p > (w.draai == null ? 1 : w.draai)) o.richting = w.richtingNa;   // afslaan: na het antwoord een andere kant op
     if (w.knipper && (t > T.nadert + 6 || Math.floor(t * 2.4) % 2)) delete o.knipper;   // knippert tot het antwoord
     if (w.deurOpen) { const d = w.deurOpen === 'na' ? q.p : Math.min(1, q.voor * 1.0 > .98 ? .35 + q.p * .65 : 0); if (d > 0) extra.push({ x: q.x, baan: w.baan, d, kleur: w.kleur }); }
     if (w.weg && q.p >= 1) continue;

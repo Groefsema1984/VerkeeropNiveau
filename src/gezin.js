@@ -25,7 +25,7 @@ function gezinEvent(e) {
 function gezinVuil() { _vuil = true; }
 
 // ---------- samenvoegen (zelfde regels als de server: nieuwste wint, tellers het hoogste) ----------
-const GZ_MAX = new Set(['pt', 'sterren', 'g', 'f', 'zaad']);   // zaad: proef werkvormen, op elk apparaat hetzelfde (het hoogste)
+const GZ_MAX = new Set(['pt', 'sterren', 'g', 'f']);
 function gzMerge(a, b, k) {
   if (a === undefined || a === null) return b; if (b === undefined || b === null) return a;
   if (Array.isArray(a) && Array.isArray(b)) {
@@ -39,7 +39,7 @@ function gzMerge(a, b, k) {
 }
 function gezinNeemOver(staat) {
   if (!staat || typeof staat !== 'object') return;
-  const eigen = { pin: S.pin, stem: S.stem, gezin: S.gezin, toegang: S.toegang, school: S.school };
+  const eigen = { pin: S.pin, stem: S.stem, gezin: S.gezin, toegang: S.toegang, school: S.school, zaad: S.zaad };
   if (S.school) eigen.leessteun = S.leessteun;   // schoolaccount: dyslexiemodus alleen op dit apparaat
   const [oud, nieuw] = (S.upd || 0) <= (staat.upd || 0) ? [S, staat] : [staat, S];
   const m = gzMerge(oud, nieuw); m.upd = Math.max(S.upd || 0, staat.upd || 0);
@@ -47,7 +47,7 @@ function gezinNeemOver(staat) {
   S = Object.assign(nieuweToestand(), m, eigen, { naam: staat.naam || S.naam });
   try { localStorage.setItem(SLEUTEL, JSON.stringify(S)); } catch (e) { }
 }
-function teVersturen() { const o = Object.assign({}, S); for (const k of ['pin', 'gezin', 'toegang', 'stem', 'opnTest', 'school']) delete o[k]; return o; }
+function teVersturen() { const o = Object.assign({}, S); for (const k of ['pin', 'gezin', 'toegang', 'stem', 'opnTest', 'school', 'zaad']) delete o[k]; return o; }   // zaad (proef werkvormen) blijft op het apparaat: alleen de arm gaat mee met een item
 
 async function gezinPost(d) {
   const r = await fetch(gezinUrl(), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });

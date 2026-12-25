@@ -1,4 +1,4 @@
-const BOUW = '06fbcb602f';
+const BOUW = '04854fe2e1';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -1429,6 +1429,53 @@ Object.assign(FILMS, {
       { t: 'in', v: 'Waar kijkt een fietser met telefoon vaak naar in plaats van naar de weg?', sub: 'Typ één woord.', a: ['scherm', 'het scherm', 'telefoon', 'zijn telefoon', 'de telefoon', 'mobiel'], getal: false, u: 'Naar het scherm. Dan zie je gevaar te laat.' },
     ],
   },
+  // ---------- Voorspellen voor groep 3-4 (advies 16, 25-12): het filmpje stopt en vraagt "Wat gebeurt er nu?". Het kind voorspelt
+  // uit wat het ziet (de auto rijdt al achteruit, het knipperlicht, de geparkeerde auto's). proef: 'voorspel' = eerst bij de
+  // helft van de leerdoelen van elk kind (meting in motor.js).
+  'gevaar-achteruit': {
+    proef: 'voorspel', ld: '1L1', les: 'Stoep en straat', groep: 'Groep 3 – 4', titel: 'Een auto rijdt achteruit', ondertitel: 'Wat gebeurt er nu?',
+    gevaar: { weg: { zijweg: [{ x: 236, uitrit: true }] }, gevaarPlek: [236, 136], duur: 3.4, wie: [
+      { soort: 'auto', baan: 'stoep', richting: 's', kleur: '#2F6FB3', x: [236, 236, 236], dy: [44, 30, -54] },
+      { soort: 'voetganger', baan: 'stoep', jij: true, kleur: '#C8651A', richting: 'o', x: [70, 178, 178, 330], wacht: 2.2 }] },
+    goed: 'A', vraag: 'Wat gebeurt er nu?', opties: [['A', 'De auto rijdt over de stoep'], ['B', 'De auto blijft stilstaan']],
+    intro: ['Je loopt op de stoep', 'Kijk goed naar de blauwe auto.'],
+    antwoord: 'De auto rijdt over de stoep', regel: ['Blijf staan bij een uitrit.', 'De bestuurder ziet jou slecht. Wacht tot de auto weg is.'],
+    na: [
+      { t: 'wn', v: 'Achteruit ziet een bestuurder kinderen goed.', a: false, u: 'Nee. Achteruit zie je weinig. En een kind is klein.' },
+      { t: 'mk', v: 'De auto rijdt achteruit. Wat doe jij?', o: ['Ik blijf staan', 'Ik loop er snel langs', 'Ik ren achter de auto'], a: 0, u: 'Blijf staan. Loop pas als de auto weg is.' },
+      { t: 'in', v: 'Wat doe je altijd bij een uitrit?', sub: 'Typ één woord.', a: ['kijken', 'goed kijken', 'opletten', 'uitkijken', 'oppassen', 'kijk', 'ik kijk'], getal: false, u: 'Kijken. Komt er een auto? Dan wacht je.' },
+    ],
+  },
+  'gevaar-knipper': {
+    proef: 'voorspel', ld: '1L2', les: 'Oversteken', groep: 'Groep 3 – 4', titel: 'De auto knippert', ondertitel: 'Wat gebeurt er nu?',
+    gevaar: { weg: { zijweg: [{ x: 250 }] }, gevaarPlek: [250, 132], duur: 3.4, wie: [
+      { soort: 'auto', baan: 'rechts', richting: 'o', richtingNa: 's', draai: 0.5, kleur: '#2F6FB3', x: [-120, 150, 250, 250], dy: [0, 0, 0, 96], knipper: 'r' },
+      { soort: 'voetganger', baan: 'stoep', jij: true, kleur: '#C8651A', richting: 'o', x: [80, 206, 206, 330], wacht: 2.4 }] },
+    goed: 'A', vraag: 'Wat gebeurt er nu?', opties: [['A', 'De auto rijdt jouw straat in'], ['B', 'De auto rijdt rechtdoor']],
+    intro: ['Je wilt een straat oversteken', 'Kijk goed naar de blauwe auto.'],
+    antwoord: 'De auto rijdt jouw straat in', regel: ['Het knipperlicht zegt: ik ga afslaan.', 'Wacht tot de auto de straat in is.'],
+    na: [
+      { t: 'mk', v: 'Wat zegt het knipperlicht van een auto?', o: ['Ik ga afslaan', 'Ik ga stoppen', 'Ik ga harder rijden'], a: 0, u: 'Het knipperlicht zegt: ik ga die kant op.' },
+      { t: 'wn', v: 'Een auto met knipperlicht rijdt altijd rechtdoor.', a: false, u: 'Nee. Met knipperlicht gaat de auto afslaan.' },
+      { t: 'in', v: 'De auto knippert naar jouw straat. Wat doe je?', sub: 'Typ één woord.', a: ['wachten', 'ik wacht', 'wacht', 'stoppen', 'blijven staan', 'stilstaan', 'stil staan'], getal: false, u: 'Wachten. Steek pas over als de auto weg is.' },
+    ],
+  },
+  'gevaar-geparkeerd': {
+    proef: 'voorspel', ld: '1S1', les: 'Zien en gezien worden', groep: 'Groep 3 – 4', titel: 'Tussen geparkeerde auto\'s', ondertitel: 'Wat gebeurt er nu?',
+    gevaar: { weg: { parkeren: true }, gevaarPlek: [200, 106], duur: 3.2, wie: [
+      { soort: 'auto', baan: 'parkeer', x: [148, 148, 148], kleur: '#6544B8' },
+      { soort: 'auto', baan: 'parkeer', x: [252, 252, 252], kleur: '#127F76' },
+      { soort: 'voetganger', baan: 'stoep', jij: true, kleur: '#C8651A', richting: 'n', x: [200, 200, 200], dy: [0, -26, -26], wacht: 3.4 },
+      { soort: 'auto', baan: 'rechts', richting: 'o', kleur: '#2F6FB3', x: [-150, 96, 520] }] },
+    goed: 'A', vraag: 'Wat gebeurt er nu?', opties: [['A', 'De auto rijdt gewoon door'], ['B', 'De auto stopt voor jou']],
+    intro: ['Je wilt oversteken', 'Je staat tussen geparkeerde auto\'s.'],
+    antwoord: 'De auto rijdt gewoon door', regel: ['Hier ziet de bestuurder jou niet.', 'Zoek een plek waar je goed kunt kijken.'],
+    na: [
+      { t: 'wn', v: 'Tussen geparkeerde auto\'s steek je goed over.', a: false, u: 'Nee. Daar zie jij de auto\'s niet. En zij zien jou niet.' },
+      { t: 'mk', v: 'Waar steek je het best over?', o: ['Waar je ver kunt kijken', 'Tussen twee auto\'s', 'Vlak achter een bus'], a: 0, u: 'Kies een plek waar je ver kunt kijken.' },
+      { t: 'in', v: 'De auto ziet jou niet. Wat doe je?', sub: 'Typ één woord.', a: ['wachten', 'ik wacht', 'wacht', 'stoppen', 'blijven staan', 'stilstaan', 'stil staan', 'teruglopen', 'terug'], getal: false, u: 'Wachten. Loop dan naar een plek met zicht.' },
+    ],
+  },
 });
 // Gevaarclips: de stem leest letterlijk voor wat er op het scherm staat (norm A8, keuring 16 V1).
 for (const F of Object.values(FILMS)) if (F.gevaar) {
@@ -2368,6 +2415,82 @@ const STEMDUUR = {
  "A: niets, een hond blijft altijd op de stoep. Of B: de hond rent het fietspad op.": {
   "bestand": "z226.mp3",
   "duur": 7.18
+ },
+ "Een auto rijdt achteruit.": {
+  "bestand": "z227.mp3",
+  "duur": 2.5
+ },
+ "Je loopt op de stoep.": {
+  "bestand": "z228.mp3",
+  "duur": 1.9
+ },
+ "A: de auto rijdt over de stoep. Of B: de auto blijft stilstaan.": {
+  "bestand": "z229.mp3",
+  "duur": 5.18
+ },
+ "De auto rijdt over de stoep.": {
+  "bestand": "z230.mp3",
+  "duur": 2.18
+ },
+ "Blijf staan bij een uitrit.": {
+  "bestand": "z231.mp3",
+  "duur": 1.85
+ },
+ "De bestuurder ziet jou slecht. Wacht tot de auto weg is.": {
+  "bestand": "z232.mp3",
+  "duur": 3.94
+ },
+ "De auto knippert.": {
+  "bestand": "z233.mp3",
+  "duur": 1.94
+ },
+ "Je wilt een straat oversteken.": {
+  "bestand": "z234.mp3",
+  "duur": 2.33
+ },
+ "A: de auto rijdt jouw straat in. Of B: de auto rijdt rechtdoor.": {
+  "bestand": "z235.mp3",
+  "duur": 5.42
+ },
+ "De auto rijdt jouw straat in.": {
+  "bestand": "z236.mp3",
+  "duur": 2.21
+ },
+ "Het knipperlicht zegt: ik ga afslaan.": {
+  "bestand": "z237.mp3",
+  "duur": 2.98
+ },
+ "Wacht tot de auto de straat in is.": {
+  "bestand": "z238.mp3",
+  "duur": 2.74
+ },
+ "Tussen geparkeerde auto's.": {
+  "bestand": "z239.mp3",
+  "duur": 2.14
+ },
+ "Je wilt oversteken.": {
+  "bestand": "z240.mp3",
+  "duur": 1.73
+ },
+ "Je staat tussen geparkeerde auto's.": {
+  "bestand": "z241.mp3",
+  "duur": 2.54
+ },
+ "A: de auto rijdt gewoon door. Of B: de auto stopt voor jou.": {
+  "bestand": "z242.mp3",
+  "duur": 5.86
+ },
+ "De auto rijdt gewoon door.": {
+  "bestand": "z243.mp3",
+  "duur": 1.97
+ },
+ "Hier ziet de bestuurder jou niet.": {
+  "bestand": "z244.mp3",
+  "duur": 2.57
+ },
+ "Zoek een plek waar je goed kunt kijken.": {
+  "bestand": "z245.mp3",
+  "duur": 2.38
  }
 };
 
@@ -3451,54 +3574,55 @@ function fotoHtml(b) {
     '<figcaption>Foto: ' + esc(bron.maker || '') + ' · ' + esc(bron.licentie || '') + ' · Wikimedia Commons' + (bron.bewerkt ? ' (bewerkt)' : '') + ' · <a href="uitleg/fotos.html" target="_blank" rel="noopener">bronnen</a></figcaption></figure>';
 }
 
-/* ===== Route slepen: sleep jij naar de goede plek (Sander 25-12, voorstel I1 in 09-verkeer.md, literatuur thread 16) =====
+/* ===== Route slepen: sleep het poppetje naar de goede plek (Sander 25-12, voorstel I1 in 09-verkeer.md, literatuur thread 16) =====
    Gesimuleerd oefenen met directe uitleg: het kind kiest zelf waar het gaat staan of rijdt, en ziet daarna de goede
    route in groen. Plekken staan in de tekening (kruispunt 300 x 300, weg 400 x 220; bij een weg mag een plek op een baan
    liggen: { x, baan, dy }). De nummers staan niet in de goede volgorde, zodat ze niets verklappen.
    Zelfde opbouw als VARIA (zie inhoud-varia.js), vraagsoort 'route' (zie route.js). */
 const ROUTE = {
   '1L2': [
-    { k: 'r1', t: 'route', jij: 'voetganger', v: 'Je wilt oversteken. Sleep jij naar de beste plek. Sleep jij dan naar de overkant.',
+    { k: 'r1', t: 'route', jij: 'voetganger', v: 'Je wilt oversteken. Sleep het poppetje naar de beste plek. Sleep het daarna naar de overkant.',
       beeld: { weg: { parkeren: true, zebra: 310, wie: [{ soort: 'auto', x: 40, baan: 'parkeer', richting: 'o', kleur: '#2F6FB3' }, { soort: 'auto', x: 95, baan: 'parkeer', richting: 'o', kleur: '#6544B8' }, { soort: 'auto', x: 185, baan: 'parkeer', richting: 'o', kleur: '#127F76' }, { soort: 'auto', x: 240, baan: 'parkeer', richting: 'o', kleur: '#8A5A2B' }] } },
       start: { x: 140, baan: 'stoep' }, plekken: [{ id: '2', x: 140, baan: 'parkeer' }, { id: '1', x: 310, baan: 'stoep' }, { id: '3', x: 310, baan: 'stoep-boven' }, { id: '4', x: 375, baan: 'stoep-boven' }],
       a: ['1', '3'], fout: { '2': 'Tussen auto\'s zien ze jou niet.', '4': 'Loop recht over. Schuin duurt langer.' },
       u: 'Steek over bij het zebrapad. Loop recht naar de overkant. Dan ben je snel over.' },
   ],
   '1S2': [
-    { k: 'r1', t: 'route', jij: 'voetganger', v: 'Je stapt uit de bus. Je wilt naar de overkant. Sleep jij naar waar je wacht.',
+    { k: 'r1', t: 'route', jij: 'voetganger', v: 'Je stapt uit de bus. Je wilt naar de overkant. Sleep het poppetje naar waar je wacht.',
       beeld: { weg: { bushalte: 200, wie: [{ soort: 'bus', x: 235, baan: 'rechts', richting: 'o' }] } },
       start: { x: 240, baan: 'stoep' }, plekken: [{ id: '3', x: 310, baan: 'rechts' }, { id: '1', x: 160, baan: 'rechts' }, { id: '2', x: 120, baan: 'stoep' }],
       a: ['2'], fout: { '3': 'Voor de bus zien auto\'s jou niet.', '1': 'Achter de bus zien auto\'s jou niet.' },
       u: 'Wacht op de stoep. Wacht tot de bus weg is. Dan zie je de hele straat.' },
   ],
   '2F2': [
-    { k: 'r1', t: 'route', jij: 'fiets', v: 'Je fietst op straat en wilt linksaf. Er is geen fietspad. Sleep jij eerst naar waar je gaat staan. Sleep daarna naar de straat waar je heen gaat.',
+    { k: 'r1', t: 'route', jij: 'fiets', v: 'Je fietst op straat en wilt linksaf. Er is geen fietspad. Sleep het poppetje eerst naar waar je gaat staan. Sleep daarna naar de straat waar je heen gaat.',
       beeld: { kruis: { soort: 'gelijk' } },
       start: [178, 272], plekken: [{ id: '2', x: 186, y: 214 }, { id: '1', x: 160, y: 214 }, { id: '4', x: 48, y: 132 }, { id: '3', x: 48, y: 168 }],
-      a: ['1', '4'], fout: { '2': 'Vanaf de kant moet je straks schuin voor het verkeer langs.', '3': 'In de nieuwe straat rijd je ook rechts.' },
+      a: ['1', '4'], lijn: [[160, 214], [158, 142], [130, 132], [48, 132]],   // ruime bocht: eerst tot voorbij het midden
+      fout: { '2': 'Vanaf de kant moet je straks schuin voor het verkeer langs.', '3': 'In de nieuwe straat rijd je ook rechts.' },
       u: 'Je gaat vlak rechts van de middenstreep staan. Zo kan het verkeer achter je rechts langs. Daarna rijd je rechts in de nieuwe straat.' },
-    { k: 'r2', t: 'route', jij: 'fiets', v: 'Je fietst op straat en gaat rechtsaf. Er is geen fietspad. Sleep jij eerst naar waar je fietst voor de bocht. Sleep daarna naar de nieuwe straat.',
+    { k: 'r2', t: 'route', jij: 'fiets', v: 'Je fietst op straat en gaat rechtsaf. Er is geen fietspad. Sleep het poppetje eerst naar waar je fietst voor de bocht. Sleep daarna naar de nieuwe straat.',
       beeld: { kruis: { soort: 'gelijk' } },
       start: [178, 272], plekken: [{ id: '2', x: 186, y: 214 }, { id: '1', x: 160, y: 214 }, { id: '4', x: 252, y: 168 }, { id: '3', x: 252, y: 132 }],
       a: ['2', '4'], fout: { '1': 'Naar het midden ga je alleen als je linksaf gaat.', '3': 'Links in de straat komt het verkeer je tegemoet.' },
       u: 'Bij rechtsaf blijf je rechts aan de kant. Je neemt een korte bocht en fietst rechts verder.' },
   ],
   '2V2': [
-    { k: 'r1', t: 'route', jij: 'fiets', v: 'Jij komt uit de zijstraat. Er liggen haaientanden. Sleep jij naar de plek waar je wacht.',
+    { k: 'r1', t: 'route', jij: 'fiets', v: 'Jij komt uit de zijstraat. Er liggen haaientanden. Sleep het poppetje naar de plek waar je wacht.',
       beeld: { weg: { zijweg: [{ x: 200, haai: true }], wie: [{ soort: 'auto', x: 70, baan: 'rechts', richting: 'o', kleur: '#2F6FB3' }] } },
       start: { x: 200, baan: 'rechts', dy: 96 }, plekken: [{ id: '2', x: 200, baan: 'rechts', dy: 0 }, { id: '1', x: 200, baan: 'rechts', dy: 50 }, { id: '3', x: 200, baan: 'links', dy: 0 }],
       a: ['1'], fout: { '2': 'Daar sta je op de grote weg. Wacht ervoor.', '3': 'Daar sta je midden op de grote weg.' },
       u: 'Je wacht vóór de haaientanden. Het verkeer op de grote weg gaat eerst.' },
   ],
   '3S1': [
-    { k: 'r1', t: 'route', jij: 'fiets', v: 'Een vrachtwagen wil rechtsaf de zijstraat in. Jij fietst rechtdoor op het fietspad. Sleep jij naar de plek waar je wacht.',
+    { k: 'r1', t: 'route', jij: 'fiets', v: 'Een vrachtwagen wil rechtsaf de zijstraat in. Jij fietst rechtdoor op het fietspad. Sleep het poppetje naar de plek waar je wacht.',
       beeld: { weg: { fietspad: true, zijweg: [{ x: 330 }], wie: [{ soort: 'vrachtwagen', x: 220, baan: 'rechts', richting: 'o', knipper: 'r' }] } },
-      start: { x: 30, baan: 'fietspad' }, plekken: [{ id: '4', x: 292, baan: 'fietspad' }, { id: '1', x: 248, baan: 'fietspad' }, { id: '2', x: 175, baan: 'fietspad' }, { id: '3', x: 95, baan: 'fietspad' }],
+      start: { x: 30, baan: 'fietspad' }, plekken: [{ id: '4', x: 292, baan: 'fietspad' }, { id: '1', x: 248, baan: 'fietspad' }, { id: '2', x: 205, baan: 'fietspad' }, { id: '3', x: 95, baan: 'fietspad' }],
       a: ['3'], fout: { '4': 'Voor de vrachtwagen uit is gevaarlijk. Hij kan elk moment afslaan.', '1': 'Naast de cabine zit je in de dode hoek.', '2': 'Naast de vrachtwagen ziet de chauffeur je niet. In de bocht kan hij je raken.' },
       u: 'Wacht achter de vrachtwagen. Naast de vrachtwagen zit je in de dode hoek. De chauffeur ziet je dan niet.' },
   ],
   '3V2': [
-    { k: 'r1', t: 'route', jij: 'fiets', v: 'Je fietst op het fietspad naar de rotonde. Je wilt linksaf. Het fietspad gaat maar één kant op. Sleep jij in drie stappen naar de straat links.',
+    { k: 'r1', t: 'route', jij: 'fiets', v: 'Je fietst op het fietspad naar de rotonde. Je wilt linksaf. Het fietspad gaat maar één kant op. Sleep het poppetje in drie stappen naar de straat links.',
       beeld: { kruis: { soort: 'rotonde', fietspaden: true } },
       start: [200, 272], plekken: [{ id: '3', x: 214, y: 86 }, { id: '1', x: 86, y: 86 }, { id: '4', x: 30, y: 100 }, { id: '2', x: 30, y: 200 }],
       a: ['3', '1', '4'], fout: { '2': 'Dat fietspad is voor wie naar de rotonde toe fietst. Daar fiets je tegen het verkeer in.' },
@@ -3613,8 +3737,8 @@ function filmVragen(ld) {
     if (!F.volgorde && !F.gevaar && !r) throw new Error('filmpje ' + fid + ': geen eenduidige volgorde');
     const goed = F.goed || (F.volgorde ? F.volgorde[0] : r.volgorde[0].l);
     const TL = filmTijdlijn(F, z => (typeof STEMDUUR !== 'undefined' && STEMDUUR[z] || {}).duur || 0);
-    const na = F.na.map((x, i) => Object.assign(maakVaria(ld.id, Object.assign({}, x, { k: 'film-' + fid + '-n' + (i + 1) })), { bij: fid }));
-    uit.push({ id: ld.id + '-film-' + fid, ld: ld.id, t: 'film', film: fid, bron: FILMMAP + fid + '.mp4', bronStaand: FILMMAP + fid + '-staand.mp4', poster: FILMMAP + fid + '.jpg', posterStaand: FILMMAP + fid + '-staand.jpg', v: F.vraag, o: F.opties.map(o => o[1]),
+    const na = F.na.map((x, i) => Object.assign(maakVaria(ld.id, Object.assign({}, x, { k: 'film-' + fid + '-n' + (i + 1) })), { bij: fid }, F.proef ? { proef: F.proef } : {}));
+    uit.push({ id: ld.id + '-film-' + fid, ld: ld.id, t: 'film', film: fid, proef: F.proef || undefined, bron: FILMMAP + fid + '.mp4', bronStaand: FILMMAP + fid + '-staand.mp4', poster: FILMMAP + fid + '.jpg', posterStaand: FILMMAP + fid + '-staand.jpg', v: F.vraag, o: F.opties.map(o => o[1]),
       a: F.opties.findIndex(o => o[0] === goed), u: F.regel.join(' '), stop: TL.stop, door: TL.door, tot: TL.tot, na: na.map(q => q.id) }, ...na);
   }
   return uit;
@@ -3638,10 +3762,11 @@ function houdbaarVan(id, ld) { return HOUDBAAR[id] || HOUDBAAR[ld] || null; }
 const PROEF_VORM = { route: 'route' };
 function proefZaad() { if (typeof S === 'undefined' || !S) return 1; if (!S.zaad) S.zaad = 1 + Math.floor(Math.random() * 2147483646); return S.zaad; }
 function proefArm(ld, vorm) { return (hashTekst(proefZaad() + '|' + vorm + '|' + ld) & 1) ? 'n' : 'o'; }
-function vraagAan(id) { const q = VRAGEN[id], p = q && PROEF_VORM[q.t]; return !p || proefArm(q.ld, p) === 'n'; }
-// welke proef loopt er in dit leerdoel, en in welke arm zit het kind (voor het item-event)
+const proefVanVraag = q => q && (q.proef || PROEF_VORM[q.t]);   // q.proef: een vraag (of filmpje met zijn vragen) in een proef
+function vraagAan(id) { const q = VRAGEN[id], p = proefVanVraag(q); return !p || proefArm(q.ld, p) === 'n'; }
+// welke proeven lopen er in dit leerdoel, en in welke arm zit het kind (voor het item-event): { route: 'n', voorspel: 'o' }
 const PROEF_LD = {};
-function proefVan(ld) { const p = PROEF_LD[ld]; return p ? { pf: p, arm: proefArm(ld, p) } : null; }
+function proefVan(ld) { const p = PROEF_LD[ld]; if (!p) return null; const uit = {}; for (const pf of p) uit[pf] = proefArm(ld, pf); return uit; }
 const losseVraag = id => !VRAGEN[id].bij && VRAGEN[id].t !== 'film' && vraagAan(id); // voor toetsen en examens
 function bouwVragen() {
   for (const ld of LEERDOELEN) {
@@ -3653,7 +3778,7 @@ function bouwVragen() {
     lijst.push(...filmVragen(ld));
     lijst.push(...bordVragen(ld));
     if (ld.voorrang) lijst.push(...maakVoorrangVragen(Object.assign({ zaad: hashTekst(ld.id), ld: ld.id, prefix: ld.id + '-v' }, ld.voorrang)));
-    for (const q of lijst) { if (VRAGEN[q.id]) throw new Error('dubbele vraag ' + q.id); if (q.t === 'mm') q.v = mmVraag(q); const h = houdbaarVan(q.id, ld.id); if (h) q.houdbaar = h.datum; if (!q.beeld && typeof BIJBEELD !== 'undefined' && BIJBEELD[q.id]) q.beeld = BIJBEELD[q.id]; if (q.beelden && typeof PL_ALT !== 'undefined' && PL_ALT[q.id]) q.beelden.forEach((b, i) => { b.alt = PL_ALT[q.id][i]; }); VRAGEN[q.id] = q; ld.items.push(q.id); if (PROEF_VORM[q.t]) PROEF_LD[ld.id] = PROEF_VORM[q.t]; }
+    for (const q of lijst) { if (VRAGEN[q.id]) throw new Error('dubbele vraag ' + q.id); if (q.t === 'mm') q.v = mmVraag(q); const h = houdbaarVan(q.id, ld.id); if (h) q.houdbaar = h.datum; if (!q.beeld && typeof BIJBEELD !== 'undefined' && BIJBEELD[q.id]) q.beeld = BIJBEELD[q.id]; if (q.beelden && typeof PL_ALT !== 'undefined' && PL_ALT[q.id]) q.beelden.forEach((b, i) => { b.alt = PL_ALT[q.id][i]; }); VRAGEN[q.id] = q; ld.items.push(q.id); const pf = proefVanVraag(q); if (pf) (PROEF_LD[ld.id] || (PROEF_LD[ld.id] = new Set())).add(pf); }
   }
 }
 bouwVragen();
@@ -3713,18 +3838,18 @@ const TWEELINGEN = [
   ['3B1-f2', '3B1-f3', '3B1-b-erf', '3B1-w-erf'],   // zelfde straatje (fietsers uitgezonderd en woonerf); f3 noemt het woonerf
   ['2F1-f2', '2F1-fs1'],   // foto fietsstraat: auto's mogen er rijden
   ['3F1-b', '3F1-film-gevaar-inhalen'], ['4F2-z7', '4F2-film-gevaar-donker'], ['2F1-g1', '2F1-film-gevaar-portier'],   // gevaarclips (keuring 16, T1): film + na-vragen tegen de vraag over hetzelfde feit
-  ['2F1-f1', '2F1-y2'], ['2V2-f1', '2V2-film-haaientanden-n2'], ['3B1-f1', '3B1-x3', '3B1-b-voorrang-geven', '3B1-w-voorrang-geven'],   // fotovragen (keuring 16, R11)
+  ['2F1-f1', '2F1-y2'], ['2V2-f1', '2V2-film-haaientanden-n2', '2V2-r1'], ['3B1-f1', '3B1-x3', '3B1-b-voorrang-geven', '3B1-w-voorrang-geven'],   // fotovragen (keuring 16, R11)
   ['3F1-a', '3F1-x1', '3F1-y1'], ['1L1-a', '1L1-y1'], ['1L1-y2', '1L1-g6'], ['2B1-x1', '2B1-b-max30'],   // grote ronde 22-12: plaatjes- en typvragen naast hun meerkeuzevraag
   ['1L1-c', '1L1-x2'], ['4S1-d', '4S1-y4'], ['1L3-a', '1L3-film-zebrapad', '1L3-f1', '1L3-g6', '1L3-film-gevaar-zebrapad', '1L3-x1', '1L3-d'], ['1S2-c', '1S2-y1'], ['1F1-a', '1F1-x1'],
   ['1B1-x2', '1B1-s-waarschuwing'], ['2B1-x3', '2B1-s-verbod'],
   ['2F2-a', '2F2-y1', '2F2-film-linksaf-hand-n1'], ['2F2-d', '2F2-x3'],
-  ['3F1-c', '3F1-x2'], ['3S1-b', '3S1-film-dode-hoek-n3', '3S1-film-dode-hoek', '3S1-r1'], ['3V2-film-rotonde-n2', '3V2-r1'], ['2F2-x1', '2F2-r1'], ['3S1-e', '3S1-film-dode-hoek-2-n3'],
+  ['3F1-c', '3F1-x2'], ['3S1-b', '3S1-film-dode-hoek-n3', '3S1-film-dode-hoek', '3S1-r1', '3S1-d'], ['3V2-film-rotonde-n2', '3V2-r1'], ['2F2-x1', '2F2-r1'], ['1L2-film-gevaar-knipper-n3', '1S1-film-gevaar-geparkeerd-n3', '1L1-film-gevaar-bal-n1'], ['1L1-film-gevaar-achteruit-n3', '1L3-film-gevaar-zebrapad-n3'], ['3S1-e', '3S1-film-dode-hoek-2-n3'],
   ['5S2-b', '5S2-y2'], ['5B1-a', '5B1-x1', '5B1-b-bebouwde-kom'], ['5B1-d', '5B1-x2'], ['5F1-x2', '5F1-es1'], ['5F1-b', '5F1-x3', '5F1-y1', '5F1-y3'],
   ['6M1-a', '6M1-x1'], ['6M1-c', '6S1-y3'], ['6M1-x2', '6M2-d'], ['6M2-e', '6M2-x1'], ['6M2-f', '6M2-x2'],
   ['6S1-a', '6S1-x1'], ['6M3-a', '6M3-x2', '6M3-x4'], ['6M3-b', '6M3-x1'],
   ['2F1-c', '2F1-x2', '2S1-y3'], ['2S1-x2', '2S1-y2'], ['3F1-d', '3F1-y3'], ['5F1-x1', '5F1-y2', '5F1-a', '5F1-d', '5F1-e', '5F1-x4'],
   ['5S2-e', '5S2-x2'], ['6M1-f', '6M1-x3'],
-  ['1L1-b', '1L1-e', '1L1-x1'], ['1L2-c', '1L2-x2', '1L2-x4'], ['1S2-b', '1S2-x2'], ['1S2-a', '1S2-x1'], ['1F1-c', '1F1-x2'], ['1F1-d', '1F1-x3'],
+  ['1L1-b', '1L1-e', '1L1-x1'], ['1L2-c', '1L2-x2', '1L2-x4', '1L2-r1'], ['1S2-b', '1S2-x2'], ['1S2-a', '1S2-x1'], ['1F1-c', '1F1-x2'], ['1F1-d', '1F1-x3'],
   ['2F2-c', '2F2-y3', '2F2-x2', '2F2-film-linksaf-hand-n2'], ['1L3-g1', '1L3-g4'], ['4F2-y1', '4F2-z6'], ['4F2-z4', '4F2-x2'], ['3S2-a', '3S2-e', '3S2-x1', '3S2-y1', '4V1-z5'], ['3F1-x3', '3F1-y2'], ['3S1-c', '3S1-x2'], ['3L1-a', '3L1-x1', '1S2-g2', '1S2-film-gevaar-uitstappen', '1S2-r1'],
   ['1L1-g4', '1L1-d', '1L1-film-gevaar-bal'], ['1S1-y1', '1S1-a'], ['3L1-y3', '3L1-y4'], ['4S2-z4', '4S2-z5'], ['5S3-x2', '5S3-b', '5S3-y1', '5S3-y2'],
   ['6S1-c', '6S1-x3'], ['4S1-a', '4S1-x1', '4S1-y1', '4S1-film-gevaar-telefoon'], ['4S1-b', '4S1-z4', '4S1-film-gevaar-telefoon-n2'], ['4V1-g1', '4S1-g2'], ['3V2-g1', '3V2-film-gevaar-uitrit', '3V2-film-gevaar-uitrit-n1'], ['4F2-a', '4F2-x1', '4F2-z2', '4F2-film-gevaar-donker-n3'],
@@ -3828,7 +3953,7 @@ function kiesExamen(ex) {
 
 // ---------- vraagsoorten ----------
 // mk meerkeuze · wn waar/niet waar · mm meer goede antwoorden · in invullen · volg goede volgorde · klik tik op de tekening
-const SOORTUITLEG = { pl: 'Kies het goede plaatje.', mk: '', wn: 'Waar of niet waar?', mm: 'Er zijn meer goede antwoorden. Kies ze allemaal.', in: 'Typ het antwoord.', volg: 'Tik ze aan in de goede volgorde.', klik: 'Tik in de tekening.', route: 'Sleep jij naar de goede plek.' };
+const SOORTUITLEG = { pl: 'Kies het goede plaatje.', mk: '', wn: 'Waar of niet waar?', mm: 'Er zijn meer goede antwoorden. Kies ze allemaal.', in: 'Typ het antwoord.', volg: 'Tik ze aan in de goede volgorde.', klik: 'Tik in de tekening.', route: 'Sleep het poppetje naar de goede plek.' };
 function normInvul(s) { return String(s).replace(/[’‘`´]/g, "'").toLowerCase().replace(/km\/u|\bkm\b|promille|jaar|meter|\bm\b|%/g, '').replace(/,/g, '.').replace(/\s+/g, ' ').trim(); }
 // 25-12 (Sander: "lampje" bij licht; voorstel en keuring 16): bij een woordvraag (geen getal) tellen enkelvoud, meervoud,
 // verkleinwoord en de vorm met -e als hetzelfde woord (lamp, lampen, lampje, lampjes; rood, rode), mag er "je" voor of "aan" achter
@@ -3903,7 +4028,7 @@ function nlZelfdeWoord(t, g) {
   for (const b of new Set([...nlGrondwoorden(t), ...nlGrondwoorden(g)])) { const v = nlVormen(b); if (v.has(t) && v.has(g)) return true; }
   return false;
 }
-const ECHTWOORDEN = new Set("aanbevelen aandijken aandragen aandrijver aangever aanhangen aankomend aankomst aankopen aanmelder aanrijgen aanrijpen aanval aanvanger aanvetten aanvrage aanvrager aanwetten aanwinst aanwrijven aanzetter aanzitten aapje accept achten achterbak achterbalk achterban achterband achtereen achteren achtergaan achterin achterkaft achterlap achterman achternicht achterom achterop achterruit acteren actief adder adderen ader aderen afgeleide aflaat afleider afslaan afspreken afstaan afstaand afstampen afstel afstelling afstippen afstoppen aftappen afweiden agens agente agentes albast alert alle allee altemaal amen ander andere anderen anders andoren anjer anker ankeren anonymus aparte apert aren argument aria aride arme armee arren auctie audit automobiliste baadje baar baden bader baken baksis balderen balen ballen bamis bande banden banen bank banken bannen baren baseliner basen bassen baten bazen bazig beaat beat bebaard bebouwd bedaard bedaren bede bedelen bedijken beeldend beemd been beentje beer beestje begeleiden begijn begin beginner begon begonnen behaard behalen beharen beiaard beiden beier beige bejaard bekekene bekende beker bekeren bekijven bekken beklag beladen beleden belegen belle beller bemalen beminnen bende bengelen benig bepaald bepalen bepalend beperkt bepreken berecht bereid bereiden bereids bereizen berekenen beren berin berken berokken berucht beschermd besje bespreker bessen best bestaand bestek bestel bestuurder betaald betalen betaler betamen bete betel betelen beten betrekken betrokkene beulen beunen beurs beurt bevak beval bevaren bevek bevelend beven bever beviel bevoelen bevolen bewaakt bewaarde bewaasd bewaken beweger bewenen bewening beweren bewering bewogen bezie bezinnen bezit bezwaar bezwaard bezwaren bidet bies biest biet bietje bijzonder biker billen binden binken bissen blaar blaasje bladderen bladen blak blaken blakeren blameren blanke blaren blaten blauw blauwen blazen blekken blieven blij blijf blijft blijk blijken blijvend blijver blikken blinde blink blode bloei bloem bloes blok blokker blond blonk blussen bock boden boede boenen boertje boete boeten boeter bogen bojaar bokken bolder bollen bomen bomer bommen bonden bonder boor boorden boost borden border bordes boren borgen borst bosje bossen bost boten boter bots botte bouwplaat boven bovenal bovien boxen bozig braak braden brak branden brandend brander breek brein breuk briet broed brokken bromfietsen bromfietser brommen brommer brommers bronzen brugge brugklasser brui bruid bruine bruis buien buigen buiken builen buisje buizen bullen bulten bundelen burin bushalte bussel buste buten butsen buur buurt buut cachet catchy categoriek charta checken checks chick cijfer claus closet complet consent contant contest context continu controle controleur controller convent crypt crypte daardoor daarmede daarop daarvan daarvoor daarzonder dabben dacht dagen dager daken dalen danken datanet daten datums dauwen dazen dealen decaliter decameter deciel decimaal deden deftig degen deken dekken deler deleten deletie delgen delven denkend denker dennen deren detail deugen deuken deunen dezen diaken dialoog dicht dichten dichter dichtzitten diezelfde dinges directe displays dixit docht doelen doge doken dokker dolen domen donder donker donkeren donkerte donkey doodlopen doodrijden doodtrappen doorlopend doorloper doornat doorrijder doortrapper douw douwen draad draai draaier draak draden dragee dragen drager dragon dralen drang draven drenken driegen driekaart dringen drinker droeg drogen droger drong dronken droom droop drug drukken drukkend drukker drukte drums druus dubbel dubbelen dunken duren durf duur duurte duwer dwingen echt echten echter eender eenduidig eerst eerste eest eggen eiken eind einden einder eindje einze eisen elektrisch elkaars ellips engel enigen enten entrijs eraan erachten erdoor erker ermede ernstig ervan erven ervoer ester eter etter ever evers examen export falie falset fase ficus fiets fietsen fietser filekaart film filmer filmpje filmvlak fits fitter flank flets flik floer floot flor florist fluor foor fort forte forto foto foton fout futloos gaden gamen gapen garages garen gashandel gasten gate gaven gazen gebaar gebal gebed gebedel gebeente gebeft gebel gebied gebieden geblaseerd gebobd gebod geboren geborgen gebruiker gebruis gedaas gedicht gedogen gedrongen geduld geen geest gefaseerd gegeerd gegeven gehaaid gehaakt gehoon geien gein gekken gekkerd gekozene gelaagd gelal geld geldend gelding geleden geleed geleerde gelegen geleid geleiden gelen gelid gelieerd gelig gelijkaardig gelijke gelik gelubd gelui geluimd gemarkeerd gemeden gemis gemond genezen genist gepaald geraakt geraden geregel gereken geren gericht geroep geroepen gerst geruit geruststellend geslaagde gesmaakt gestaagd gestart getalm getapt getogen getrek gevaarlijk geval gevallen gevallene geveerd gevel gever gevoeg gevorderde gewaar gewand gewend geweven gewezen gewicht gewin gewold gewond gewonde geworden gewricht gezegeld gezicht gezien gezin gezind gezocht gezoden gezond gladden glanzen godin goed goedje goelijk gokker golden gondel goot gorden gorgel gouden grafen granen gratie gratig gratin graven grazen green greep grepen gres griep gries grijn grijns grijp grind griot groede groef groei groeien groen groene groenen groep groet groeten groeven grofte grootje groots grootte grot grote groter gulden haagt haal haarde haas haast haat hadden hagen haken haler hall hallen halo halt halte halter halve halzen handeg handel hangen hanzen hard harden harder haren harst harsten haten have haven hazen hebber hebbes heden heeft heen heenweg heet heft heften heiden heien helen helft helhond hellen helmen helper henen henry herder herhaald hert hertalen hese hesen heten hevig hinder hoede hoeden hoeder hoef hoen hoeren hoest hoeven hogen holding holen holte honen hoofdwet hoofs hoogst hoogte hoogzit hoon hoor hoorn hopen horde horden horen horren hort horten houden houder housen houten houting houwen houwer hoven hozen http huiden huiken huilen huiven huren hypo icon ijdel ijzen ijzer indalen informatief ingoed inhaken inkoud inleggen inrijgen insect instaan instampen instant instapper instoppen intron inval invallen invers inversie invoegen invoelen invuller inwijden inwit inzet issue item jarig jarige jogger jonge jongen jonger jongere jongeren jongleren jonker jouwe juiste jurist kaal kaantje kaar kaard kaars kaart kaats kabel kade kadee kaden kader kadet kaften kakel kaker kalmeren kalot kamer kamfer kamper kanaal kanen kansen kanton kapel kapen kaper kapo kapok kareel karen karet karot kart kartel karten kassen kasten kater katten kavel kazer keen keer keet keken kelen kenen kennel kennen kenner kenteren kepen keppel kerel keren kering kerken kermen kern kerndeel kernen kersen kerven keten ketsen keur keuren keurig keurling keuze keuzen keuzes keven kezen kicken kieken kielen kiemen kienen kiepen kieren kiezel kiezer kijk kijker kijven kikken kilometer kindeken kinken kipper klaaf klaas klappen klaren klasse klaveren kleden klei kleien klein kleine kleinen kleinte kleppen kleren kletser kleumen kleun kleunen kleuren kleuring kleven klieren klinker klipper klissen kloet klont kloot klop klopje kloppen klopper klossen klotsen kluis klussen klutsen knal knappen knapper knapperen kniezen knijper knippen knipper knipperen knippers knisperen knoeien knopen knoppen knotje koeken koelen koen koepel koeren koetsen koken kolen komen komend kommen kompel kooien koopje kopen koper koppen kopper kopt kopten koren koriste kort korten korter kortte koster koten koter kotter kouter kozen kramer krassen krijg krijger krijn krijs krijsen krijt krijten kring kringen kris kropen kroppen kruid kruiding kruif kruik kruim kruin kruit kubiek kuis kunnen kuren kwaal kwader kwadrant kwant kwark kwart kwartje kwarto kwarts kwast kwetsen kwijl kwint laagjes laagte laatje laatst laatste label labiel lade laden lader lading lage lagen lager laken lambel lamel lammen lamoen landelijk landen landing lang lange langen langer langoer langs langst lans lapel lappen laren large laser lassen lasten laster lastig latei laten latent later latex lating latten lauden laven lazen lazer leasen lede leden leder leegte leen leer leerdoek leerlinge leertijd leesdoel leest leestest leestijd legen legende leger leggen leiden leien leken lekken lekker lekkere lekkers lemen lenen lengte lente lenzen leren lest letten letter leuk leus leuter leuzen leven levend lever lezen lezer libel licht lichten lichter lichtpen lieden liegen lier lieve lieven lieverd lifter liggend ligger lijden lijkbus lijmen lijnen lijs lijven lijzen likken likker link linken linkerd linkerrand linkerwand linkse lissen list listig liter loden loding loepen loever logen loggen loken lokker lompen lonen lonend loop loops loot lopen lopend loper lossen losser loten loven lozen lucht luchten luis luister lukken lussen lusten luster lustig luwte maagd maan maart maat mach macht mager maken maker makken makker malen maler mand manen maner manken mankeren maren marina maripa marker markt marmel marmer marter masker massage mastel masten matchen maten mater matter mazen medegaan medica medina medio meedoen meegaand meelijden meer meerijder meers meest meester meesteren meier melkkan melklijst menen mengen mennen merker messen mest mester meten meter methode metier metsen metser metten middel mieter mieters mijden mindere minste misser missive mist misten mitsen mobile modaal modder model modest moede moeders moeien moeilijke moeken moeren moes moet moker molen molest moor moren morgen mossen most moto motten mouten moven naakt naaste nachts nader naken namen namens natie natten neen neet negen neger neggen neigen nekton nemen nemer nepen neren neten neven nicht niet nietes nieuw nieuws nimmer niveau niveaus noemen noest nomen nood noor noords noot numeri nummer oeverkant officieel omdat omdijken omdolen omdopen omgaand omgekeerd omhalen omkat omstaan omvallen omvoeren onbekend onbekende onder onderbouwd onderbreken onderdaan onderdeken onderen ondergaan onderhoudend onderhouder onderhout onderwijl ondier oneer onfris ongekend ongeslagen onverhard onverlicht onzer oogsten oortje ootje ootjes opalen opdat opdoen opeen open openbaren opendoen opener opengaan opeten opgaan opgave opgaven opgeven opgraven ophaler opkijken oplassen opleg oplettend oplichter opluchten opmalen oppassend oppasser oprichten oproeren opslaan opstaand opstapper opsteker opstoken opstoppen optassen optie optiek opvallend opveren opvoeden opvullen opwassen opzet opzetten orante orde order ordner orgaan origine oude ouder ouderdeel oudere ouderen ouders over overall overeen overlang overschot oversteek oversteker overtal overval overwal paaps paar paard paart paas pacen padden paden pakker pakket palen panden panding panen parel paren pareren paret parkeerdak pars parsen parten paspen passagiere passend passer passie passiva patch pater patsen pauken paus pausen pauze peer pekken penter peper peren permutatie pester peuter pieken pielen piep piepa piepel pieper pieren piesen piet pijler pijnen pijnpunt pijpen pikken pillen pimpen pint pinten pipet pissen plaat plaatje placet plaid plakken plan plane plassen platen platje plein pleit pleuren plint plokken plukken poef poepen pointe pokken politieagente politiek polster pompsteen popster porfier porfieren porster portal porteren portie portiek portier positie positron postaal posten poter potter praatje prakken pralen pramen prater precieus pref pressen prijken prins print printer proefexamen proefvak prof profiel profiler pudding punch punter puren pussen putdeksel putten raak raat racen raden radijs radium radix ragen rail raio rake rakel raken raket rakken ramen rammen ranken rapen ratio raven razen reactief rebel rebels recent recht rechte rechten rechter rechthoekig rechts rechtse rechtte rechute redactie redden rede reden reder reel reen reet refactie reflecteren reflectief regel regelbaar regelgen regels regen regenen regent regeren regest reien reiken reilen reis reizend rekel reken rekenen rekest rekken remhendel remmer remover renderen renen renet rennen renner renten repel repelaar repelen repen resem rest resten reten revelaar revelen reven revers rexist rezen richter richtig rieken rietje rijdek rijder rijen rijgen rijken rijmen rijpen rijst rijten rijtje rijven rijzen risico rist risten rite ritme rode roden roede roeien roeipen roemen roeper roeren roerpen roeten roeven roezen roken rond rondas ronde ronden rondje rondo rondom rondte rotatie rotje rotonde rotte rouge router ruften ruigte ruiten ruizen rund rundleren runnen russen rustig rusting sagen salet satan saven scala scalp schaaf schaak schaap schaar schab schadde schaden schaft schaften schalen schande schap schar scharde schare schart schatter schede scheen scheien schel schelen schelm schelp schemering schenen schep schepel scheper scheppen schepper scheren scherf scherm schermer scherp scherpen scheten schiep schieter schiften schijf schijn schijt schijten schijven schik schil schild schim schimp schip schoen schoepen schol schold schonen schoof schoolgaan schoolman schools schoon schoor schoot schop schoren schot schoten schouwer schoven schraal schreeuw schrijn schrijnen schril schub schuif schuim schuins schuit schuld schulp schut schutten schuw scone scope scoren scorer scrip scullen seconde sectio seraf serie sering serve servet shaken shirt shit shoppen short sids signaal silene sinas sinus sirene sits situatie situatief sjappen sjoel sjoelen skaat slaaf slaak slaan slaap slacht slachter slager slagpen slaken slangen slapen slappen slat slaven slecht slechten slechtje slechts sleden slee sleep sleet sleeuw slemp slet sleten slice sliep slim sloep sloor slopen sloven sluiken sluipen sluit sluiter sluizen smaden smaken smal smaler small smalt smalte smart smarten smeden smeder smeken smeren smeten smoel smoeltje smoor smukken smullen smuller snaken snappen sneden sneep snellen sneven snoep snorfietser snoten snuit snuiten soep solide solied sommig soppen spaak spaan spaat spade spaden spalken spalling spanen sparen sparing spats specht speed speek speels speeltuig speen speer speet spek speken spel spelden spelen speler speling spellen speller spelles spenen sperren speten spiegel spiegelglas spies spiets spijs spijts spillen spit spleen splits spoel spoelen spoken spoog spook spoorboot spoot spore sport sporten spoten spread sprei spreng spring sprint sprits sproke spuit spuiten spullen staaf staag staak staal staan staand staande staar staart staarten staat staats stage stagen staken stalen stampen stand stap stappen stapper star staren starren start starten starter stater statie statten steak steden stee steef steeg steek steel steels steen stegen stek stekel steken steker stekken stel stele stelen stellen steller stelling sten stenen steng stenig step steppen ster sterk sterke sterken stern sterven steunen steur steuren steven stiel stift stikken stilstaan stilstaand stilzetten stippen stipt stoefen stoeien stoel stoep stoepa stoepband stoepen stoer stoet stoken stokken stol stollen stolp stolpen stomp stompen stonde stoned stonk stool stoop stoot stop stoppel stoppen stopper store storen storing stort storten stoten stout stoven straal straat straatkat strak stralen strand stras straten stratus streed streek strek streken streks strelen streng strepen streven strike string strofe stroken stronk stroom stroop stropen stroppen struiken stuiken stuit stuiten stuken sturing stuurs stuwen stylen stylo sullen systeem tabee tabel tabla tablet taboe taken takken tanen tapen tappen tassen tast teen tegel tegemoetkomen tegen tegenligger tehuis teken telefoonnummer telen teler teling telkens tellen temen temer tenen tengel tenten tepel teren tergen terig test tets teug teugel teugen tevens tezen thee tiend tienden tienen tier tijken tikkel tikker tiktak time timen tinken tintel titel titels titer tittel tjappen toch tochtig toekeren toen toestaan toet toeten toeter toeters toetser toezang togen token tokken tolken tomen tonen toost toren tossen touche train tram tramp tramrail trans translatie transparant trant trap trapper tras tree treil trek trekkar trekken trekker trekpen triangel trien trippen truck tuisen tukken tunnel tweed tweern twijfel type uitboeken uitdeler uitdelgen uitdelven uitgeloten uitgestoten uitglijder uithoeken uitkijken uitleggen uitlogen uitrotten uitstampen uitstap uitstekend uitstekken uitstoppen uittappen uitweg uitwijzen uitzieken uitzitten vaag vader vagen vake vale valies vallei vamen vandaag vandaal vandaan vandaar vang vangst varen variante varken vasten vasthoudend vatten veder veest veevoer veilig veiling velgen vellen verachten verantwoord verantwoorden verbeiden verbenen verbinden verblijden verblinding verbodene verbond verbonden verbood verdek verdere verderf verdichting verdijd verdragen vereelt veren verenen vergiet vergoden verhangen verhard verharden verharder verhouting verkeerd verkeersdeelnemer verkeersdode verkeersregel verkeersregelaar verkeersteken verlakt verlangen verleden verleed verlegen verleider verleien verlenen verlener verlengen verleren verlezen verlicht verloden verlonen verluchting verluiden vermenen vernachten verpachten verplichting verrel verrichting vers verslinden verso verst verstellen verstoren verstuwen verte verteller vertillen vertrekken vertrokkene vervagen vervanger vervellen vervenen verver verwachter verweer verweiden verwelkt verzachten verzekerde verzenen verziend verzorgen vest vide vierel vierkant vierkanten vigeren vijfje villen vinder vinger vink vinken vinkje viseren vlaag vlagen vlakken vlieden vliegden vliegend vliegens vlieger vliemen vlieten vliezen vloeien vlogen voeden voeg voegen voelen voerder voeren voerplaats voetbad voetganger vogel voile volgen volgend volgende volgens volger volgorden volgordes volkoren vollen voller volleren volley volte volwassen vonden vonken vooraan vooraf vooras voorbil voorgaan voorgaand voorgang voorhal voorhang voorlang voorleden voorleer voorleven voorlezer voorman voorn voorrand voorrangsregel voorruit voorspelden voorspelen voorspellen voorspeller voorst voorstellen voorsteller voortaan voortellen voortgaan voorval voorwal voorzang voorzanger voorzij vore voren vorig vorken vormen vormend vormer vorsen vorst vort vozen vraagstaart vraat vrachtwagen vrachtwagenchauffeur vrager vreten vriendin vrind vroed vuiligheid vullen vuren vurig waardoor waarmede waarop waarschuwend waarvan waarvoor wachtel wachter waden wagen wagon waken walen walgen wallen wamen wanen wangen wankel wapen ware waren warm warmen warmer warmte wassen watten wecken weel ween wegel wegen wegens weger wegeren weggebruiker wegrenner weken wekken welk welken welker wellen wenen wenken weren werk werken werkend werker werpen werst werven wespen westelijk westen western weten wetland wetten weven wezel wezen wicht wieden wiegen wieken wielen wiemen wijd wijde wijden wijdte wijken wijle wijlen wijs wijten wijze wijzen wijzer wikkel wilde wilgen willen willens winde windel winket winner winst winters wisse wissel wissen wisser wist witje witsel witten witter woeden woelen woerd wogen wollen wonden worden worgen worst wouden wreken zaaien zacht zachte zachts zaden zander zavel zede zeden zeen zeer zegen zegge zegger zeiden zeiker zeken zekere zekers zelfstandige zemen zender zenen zengen zepen zeper zetten zetter zever zich zicht zichter zieken ziften zijnen zingen zinken zitten zittend zitter zoal zocht zoeker zoelen zoemen zoenen zoeten zoeven zogen zolder zondags zonde zonden zondig zonnen zonnig zorg zowaar zowat zucht zuigen zuipen zwaai zwaan zwaard zwaarte zwakte zware zwart zwarte zwarten zwartje zweven zwiep".split(' '));
+const ECHTWOORDEN = new Set("aanbevelen aandijken aandragen aandrijver aangever aanhangen aankomend aankomst aankopen aanmelder aanrijgen aanrijpen aanval aanvanger aanvetten aanvrage aanvrager aanwetten aanwinst aanwrijven aanzetter aanzitten aapje accept achten achterbak achterbalk achterban achterband achtereen achteren achtergaan achterin achterkaft achterlap achterman achternicht achterom achterop achterruit acteren actief adder adderen ader aderen afgeleide aflaat afleider afslaan afspreken afstaan afstaand afstampen afstel afstelling afstippen afstoppen aftappen afweiden agens agente agentes albast alert alle allee altemaal amen ander andere anderen anders andoren anjer anker ankeren anonymus aparte apert aren argument aria aride arme armee arren auctie audit automobiliste baadje baar baden bader baken baksis balderen balen ballen bamis bande banden banen bank banken bannen baren baseliner basen bassen baten bazen bazig beaat beat bebaard bebouwd bedaard bedaren bede bedelen bedijken beeldend beemd been beentje beer beestje begeleiden begijn begin beginner begon begonnen behaard behalen beharen beiaard beiden beier beige bejaard bekekene bekende beker bekeren bekijven bekken beklag beladen beleden belegen belle beller bemalen beminnen bende bengelen benig bepaald bepalen bepalend beperkt bepreken berecht bereid bereiden bereids bereizen berekenen beren berin berken berokken berucht beschermd besje bespreker bessen best bestaand bestek bestel bestuurder betaald betalen betaler betamen bete betel betelen beten betrekken betrokkene beulen beunen beurs beurt bevak beval bevaren bevek bevelend beven bever beviel bevoelen bevolen bewaakt bewaarde bewaasd bewaken beweger bewenen bewening beweren bewering bewogen bezie bezinnen bezit bezwaar bezwaard bezwaren bidet bies biest biet bietje bijzonder biker billen binden binken bissen blaar blaasje bladderen bladen blak blaken blakeren blameren blanke blaren blaten blauw blauwen blazen blekken blieven blij blijf blijft blijk blijken blijvend blijver blikken blinde blink blode bloei bloem bloes blok blokker blond blonk blussen bock boden boede boenen boertje boete boeten boeter bogen bojaar bokken bolder bollen bomen bomer bommen bonden bonder boor boorden boost borden border bordes boren borgen borst bosje bossen bost boten boter bots botte bouwplaat boven bovenal bovien boxen bozig braak braden brak branden brandend brander breek brein breuk briet broed brokken bromfietsen bromfietser brommen brommer brommers bronzen brugge brugklasser brui bruid bruine bruis buien buigen buiken builen buisje buizen bullen bulten bundelen burin bushalte bussel buste buten butsen buur buurt buut cachet catchy categoriek charta checken checks chick cijfer claus closet complet consent contant contest context continu controle controleur controller convent crypt crypte daardoor daarmede daarop daarvan daarvoor daarzonder dabben dacht dagen dager daken dalen danken datanet daten datums dauwen dazen dealen decaliter decameter deciel decimaal deden deftig degen deken dekken deler deleten deletie delgen delven denkend denker dennen deren detail deugen deuken deunen dezen diaken dialoog dicht dichten dichter dichtzitten diezelfde dinges directe displays dixit docht doelen doge doken dokker dolen domen donder donker donkeren donkerte donkey doodlopen doodrijden doodtrappen doorlopend doorloper doornat doorrijder doortrapper douw douwen draad draai draaier draak draden dragee dragen drager dragon dralen drang draven drenken driegen driekaart dringen drinker droeg drogen droger drong dronken droom droop drug drukken drukkend drukker drukte drums druus dubbel dubbelen dunken duren durf duur duurte duwer dwingen echt echten echter eender eenduidig eerst eerste eest eggen eiken eind einden einder eindje einze eisen elektrisch elkaars ellips engel enigen enten entrijs eraan erachten erdoor erker ermede ernstig ervan erven ervoer ester eter etter ever evers examen export falie falset fase ficus fiets fietsen fietser filekaart film filmer filmpje filmvlak fits fitter flank flets flik floer floot flor florist fluor foor fort forte forto foto foton fout futloos gaden gamen gapen garages garen gashandel gasten gate gaven gazen gebaar gebal gebed gebedel gebeente gebeft gebel gebied gebieden geblaseerd gebobd gebod geboren geborgen gebruiker gebruis gedaas gedicht gedogen gedrongen geduld geen geest gefaseerd gegeerd gegeven gehaaid gehaakt gehoon geien gein gekken gekkerd gekozene gelaagd gelal geld geldend gelding geleden geleed geleerde gelegen geleid geleiden gelen gelid gelieerd gelig gelijkaardig gelijke gelik gelubd gelui geluimd gemarkeerd gemeden gemis gemond genezen genist gepaald geraakt geraden geregel gereken geren gericht geroep geroepen gerst geruit geruststellend geslaagde gesmaakt gestaagd gestart getalm getapt getogen getrek gevaarlijk geval gevallen gevallene geveerd gevel gever gevoeg gevorderde gewaar gewand gewend geweven gewezen gewicht gewin gewold gewond gewonde geworden gewricht gezegeld gezicht gezien gezin gezind gezocht gezoden gezond gladden glanzen godin goed goedje goelijk gokker golden gondel goot gorden gorgel gouden grafen granen gratie gratig gratin graven grazen green greep grepen gres griep gries grijn grijns grijp grind griot groede groef groei groeien groen groene groenen groep groet groeten groeven grofte grootje groots grootte grot grote groter gulden haagt haal haarde haas haast haat hadden hagen haken haler hall hallen halo halt halte halter halve halzen handeg handel hangen hanzen hard harden harder haren harst harsten haten have haven hazen hebber hebbes heden heeft heen heenweg heet heft heften heiden heien helen helft helhond hellen helmen helper henen henry herder herhaald hert hertalen hese hesen heten hevig hinder hoede hoeden hoeder hoef hoen hoeren hoest hoeven hogen holding holen holte honen hoofdwet hoofs hoogst hoogte hoogzit hoon hoor hoorn hopen horde horden horen horren hort horten houden houder housen houten houting houwen houwer hoven hozen http huiden huiken huilen huiven huren hypo icon ijdel ijzen ijzer indalen informatief ingoed inhaken inkoud inleggen inrijgen insect instaan instampen instant instapper instoppen intron inval invallen invers inversie invoegen invoelen invuller inwijden inwit inzet issue item jarig jarige jogger jonge jongen jonger jongere jongeren jongleren jonker jouwe juiste jurist kaal kaantje kaar kaard kaars kaart kaats kabel kade kadee kaden kader kadet kaften kakel kaker kalmeren kalot kamer kamfer kamper kanaal kanen kansen kanton kapel kapen kaper kapo kapok kareel karen karet karot kart kartel karten kassen kasten kater katten kavel kazer keen keer keet keken kelen kenen kennel kennen kenner kenteren kepen keppel kerel keren kering kerken kermen kern kerndeel kernen kersen kerven keten ketsen keur keuren keurig keurling keuze keuzen keuzes keven kezen kicken kieken kielen kiemen kienen kiepen kieren kiezel kiezer kijk kijker kijven kikken kilometer kindeken kinken kipper klaaf klaas klappen klaren klasse klaveren kleden klei kleien klein kleine kleinen kleinte kleppen kleren kletser kleumen kleun kleunen kleuren kleuring kleven klieren klinker klipper klissen kloet klont kloot klop klopje kloppen klopper klossen klotsen kluis klussen klutsen knal knappen knapper knapperen kniezen knijper knippen knipper knipperen knippers knisperen knoeien knopen knoppen knotje koeken koelen koen koepel koeren koetsen koken kolen komen komend kommen kompel kooien koopje kopen koper koppen kopper kopt kopten koren koriste kort korten korter kortte koster koten koter kotter kouter kozen kramer krassen krijg krijger krijn krijs krijsen krijt krijten kring kringen kris kropen kroppen kruid kruiding kruif kruik kruim kruin kruit kubiek kuis kunnen kuren kwaal kwader kwadrant kwant kwark kwart kwartje kwarto kwarts kwast kwetsen kwijl kwint laagjes laagte laatje laatst laatste label labiel lade laden lader lading lage lagen lager laken lambel lamel lammen lamoen landelijk landen landing lang lange langen langer langoer langs langst lans lapel lappen laren large laser lassen lasten laster lastig latei laten latent later latex lating latten lauden laven lazen lazer leasen lede leden leder leegte leen leer leerdoek leerlinge leertijd leesdoel leest leestest leestijd legen legende leger leggen leiden leien leken lekken lekker lekkere lekkers lemen lenen lengte lente lenzen leren lest letten letter leuk leus leuter leuzen leven levend lever lezen lezer libel licht lichten lichter lichtpen lieden liegen lier lieve lieven lieverd lifter liggend ligger lijden lijkbus lijmen lijnen lijs lijven lijzen likken likker link linken linkerd linkerrand linkerwand linkse lissen list listig liter loden loding loepen loever logen loggen loken lokker lompen lonen lonend loop loops loot lopen lopend loper lossen losser loten loven lozen lucht luchten luis luister lukken lussen lusten luster lustig luwte maagd maan maart maat mach macht mager maken maker makken makker malen maler mand manen maner manken mankeren maren marina maripa marker markt marmel marmer marter masker massage mastel masten matchen maten mater matter mazen medegaan medica medina medio meedoen meegaand meelijden meer meerijder meers meest meester meesteren meier melkkan melklijst menen mengen mennen merker messen mest mester meten meter methode metier metsen metser metten middel mieter mieters mijden mindere minste misser missive mist misten mitsen mobile modaal modder model modest moede moeders moeien moeilijke moeken moeren moes moet moker molen molest moor moren morgen mossen most moto motten mouten moven naakt naaste nachts nader naken namen namens natie natten neen neet negen neger neggen neigen nekton nemen nemer nepen neren neten neven nicht niet nietes nieuw nieuws nimmer niveau niveaus noemen noest nomen nood noor noords noot numeri nummer oeverkant officieel omdat omdijken omdolen omdopen omgaand omgekeerd omhalen omkat omstaan omvallen omvoeren onbekend onbekende onder onderbouwd onderbreken onderdaan onderdeken onderen ondergaan onderhoudend onderhouder onderhout onderwijl ondier oneer onfris ongekend ongeslagen onverhard onverlicht onzer oogsten oortje ootje ootjes opalen opdat opdoen opeen open openbaren opendoen opener opengaan opeten opgaan opgave opgaven opgeven opgraven ophaler opkijken oplassen opleg oplettend oplichter opluchten opmalen oppassend oppasser oprichten oproeren opslaan opstaand opstapper opsteker opstoken opstoppen optassen optie optiek opvallend opveren opvoeden opvullen opwassen opzet opzetten orante orde order ordner orgaan origine oude ouder ouderdeel oudere ouderen ouders over overall overeen overlang overschot oversteek oversteker overtal overval overwal paaps paar paard paart paas pacen padden paden pakker pakket palen panden panding panen parel paren pareren paret parkeerdak pars parsen parten paspen passagiere passend passer passie passiva patch pater patsen pauken paus pausen pauze peer pekken penter peper peren permutatie pester peuter pieken pielen piep piepa piepel pieper pieren piesen piet pijler pijnen pijnpunt pijpen pikken pillen pimpen pint pinten pipet pissen plaat plaatje placet plaid plakken plan plane plassen platen platje plein pleit pleuren plint plokken plukken poef poepen pointe pokken politieagente politiek polster pompsteen popster porfier porfieren porster portal porteren portie portiek portier positie positron postaal posten poter potter praatje prakken pralen pramen prater precieus pref pressen prijken prins print printer proefexamen proefvak prof profiel profiler pudding punch punter puren pussen putdeksel putten raak raat racen raden radijs radium radix ragen rail raio rake rakel raken raket rakken ramen rammen ranken rapen ratio raven razen reactief rebel rebels recent recht rechte rechten rechter rechthoekig rechts rechtse rechtte rechute redactie redden rede reden reder reel reen reet refactie reflecteren reflectief regel regelbaar regelgen regels regen regenen regent regeren regest reien reiken reilen reis reizend rekel reken rekenen rekest rekken remhendel remmer remover renderen renen renet rennen renner renten repel repelaar repelen repen resem rest resten reten revelaar revelen reven revers rexist rezen richter richtig rieken rietje rijdek rijder rijen rijgen rijken rijmen rijpen rijst rijten rijtje rijven rijzen risico rist risten rite ritme rode roden roede roeien roeipen roemen roeper roeren roerpen roeten roeven roezen roken rond rondas ronde ronden rondje rondo rondom rondte rotatie rotje rotonde rotte rouge router ruften ruigte ruiten ruizen rund rundleren runnen russen rustig rusting sagen salet satan saven scala scalp schaaf schaak schaap schaar schab schadde schaden schaft schaften schalen schande schap schar scharde schare schart schatter schede scheen scheien schel schelen schelm schelp schemering schenen schep schepel scheper scheppen schepper scheren scherf scherm schermer scherp scherpen scheten schiep schieter schiften schijf schijn schijt schijten schijven schik schil schild schim schimp schip schoen schoepen schol schold schonen schoof schoolgaan schoolman schools schoon schoor schoot schop schoren schot schoten schouwer schoven schraal schreeuw schrijn schrijnen schril schub schuif schuim schuins schuit schuld schulp schut schutten schuw scone scope scoren scorer scrip scullen seconde sectio seraf serie sering serve servet shaken shirt shit shoppen short sids signaal silene sinas sinus sirene sits situatie situatief sjappen sjoel sjoelen skaat slaaf slaak slaan slaap slacht slachter slager slagpen slaken slangen slapen slappen slat slaven slecht slechten slechtje slechts sleden slee sleep sleet sleeuw slemp slet sleten slice sliep slim sloep sloor slopen sloven sluiken sluipen sluit sluiter sluizen smaden smaken smal smaler small smalt smalte smart smarten smeden smeder smeken smeren smeten smoel smoeltje smoor smukken smullen smuller snaken snappen sneden sneep snellen sneven snoep snorfietser snoten snuit snuiten soep solide solied sommig soppen spaak spaan spaat spade spaden spalken spalling spanen sparen sparing spats specht speed speek speels speeltuig speen speer speet spek speken spel spelden spelen speler speling spellen speller spelles spenen sperren speten spiegel spiegelglas spies spiets spijs spijts spillen spit spleen splits spoel spoelen spoken spoog spook spoorboot spoot spore sport sporten spoten spread sprei spreng spring sprint sprits sproke spuit spuiten spullen staaf staag staak staal staan staand staande staar staart staarten staat staats stage stagen staken stalen stampen stand stap stappen stapper star staren starren start starten starter stater statie statten steak steden stee steef steeg steek steel steels steen stegen stek stekel steken steker stekken stel stele stelen stellen steller stelling sten stenen steng stenig step steppen ster sterk sterke sterken stern sterven steunen steur steuren steven stiel stift stikken stilstaan stilstaand stilzetten stippen stipt stoefen stoeien stoel stoep stoepa stoepband stoepen stoer stoet stoken stokken stol stollen stolp stolpen stomp stompen stonde stoned stonk stool stoop stoot stop stoppel stoppen stopper store storen storing stort storten stoten stout stoven straal straat straatkat strak stralen strand stras straten stratus streed streek strek streken streks strelen streng strepen streven strike string strofe stroken stronk stroom stroop stropen stroppen struiken stuiken stuit stuiten stuken sturing stuurs stuwen stylen stylo sullen systeem tabee tabel tabla tablet taboe taken takken tanen tapen tappen tassen tast teen tegel tegemoetkomen tegen tegenligger tehuis teken telefoonnummer telen teler teling telkens tellen temen temer tenen tengel tenten tepel teren tergen terig terugkopen test tets teug teugel teugen tevens tezen thee tiend tienden tienen tier tijken tikkel tikker tiktak time timen tinken tintel titel titels titer tittel tjappen toch tochtig toekeren toen toestaan toet toeten toeter toeters toetser toezang togen token tokken tolken tomen tonen toost toren tossen touche train tram tramp tramrail trans translatie transparant trant trap trapper tras tree treil trek trekkar trekken trekker trekpen triangel trien trippen truck tuisen tukken tunnel tweed tweern twijfel type uitboeken uitdeler uitdelgen uitdelven uitgeloten uitgestoten uitglijder uithoeken uitkijken uitkijker uitleggen uitlogen uitrotten uitstampen uitstap uitstekend uitstekken uitstoppen uittappen uitweg uitwijken uitwijzen uitzieken uitzitten vaag vader vagen vake vale valies vallei vamen vandaag vandaal vandaan vandaar vang vangst varen variante varken vasten vasthoudend vatten veder veest veevoer veilig veiling velgen vellen verachten verantwoord verantwoorden verbeiden verbenen verbinden verblijden verblinding verbodene verbond verbonden verbood verdek verdere verderf verdichting verdijd verdragen vereelt veren verenen vergiet vergoden verhangen verhard verharden verharder verhouting verkeerd verkeersdeelnemer verkeersdode verkeersregel verkeersregelaar verkeersteken verlakt verlangen verleden verleed verlegen verleider verleien verlenen verlener verlengen verleren verlezen verlicht verloden verlonen verluchting verluiden vermenen vernachten verpachten verplichting verrel verrichting vers verslinden verso verst verstellen verstoren verstuwen verte verteller vertillen vertrekken vertrokkene vervagen vervanger vervellen vervenen verver verwachter verweer verweiden verwelkt verzachten verzekerde verzenen verziend verzorgen vest vide vierel vierkant vierkanten vigeren vijfje villen vinder vinger vink vinken vinkje viseren vlaag vlagen vlakken vlieden vliegden vliegend vliegens vlieger vliemen vlieten vliezen vloeien vlogen voeden voeg voegen voelen voerder voeren voerplaats voetbad voetganger vogel voile volgen volgend volgende volgens volger volgorden volgordes volkoren vollen voller volleren volley volte volwassen vonden vonken vooraan vooraf vooras voorbil voorgaan voorgaand voorgang voorhal voorhang voorlang voorleden voorleer voorleven voorlezer voorman voorn voorrand voorrangsregel voorruit voorspeld voorspelden voorspelen voorspellen voorspeller voorst voorstel voorstellen voorsteller voortaan voortellen voortgaan voorval voorwal voorzang voorzanger voorzij vore voren vorig vorken vormen vormend vormer vorsen vorst vort vozen vraagstaart vraat vrachtwagen vrachtwagenchauffeur vrager vreten vriendin vrind vroed vuiligheid vullen vuren vurig waardoor waarmede waarop waarschuwend waarvan waarvoor wachtel wachter waden wagen wagon waken walen walgen wallen wamen wanen wangen wankel wapen ware waren warm warmen warmer warmte wassen watten wecken weel ween wegel wegen wegens weger wegeren weggebruiker wegrenner weken wekken welk welken welker wellen wenen wenken weren werk werken werkend werker werpen werst werven wespen westelijk westen western weten wetland wetten weven wezel wezen wicht wieden wiegen wieken wielen wiemen wijd wijde wijden wijdte wijken wijle wijlen wijs wijten wijze wijzen wijzer wikkel wilde wilgen willen willens winde windel winket winner winst winters wisse wissel wissen wisser wist witje witsel witten witter woeden woelen woerd wogen wollen wonden worden worgen worst wouden wreken zaaien zacht zachte zachts zaden zander zavel zede zeden zeen zeer zegen zegge zegger zeiden zeiker zeken zekere zekers zelfstandige zemen zender zenen zengen zepen zeper zetten zetter zever zich zicht zichter zieken ziften zijnen zingen zinken zitten zittend zitter zoal zocht zoeker zoelen zoemen zoenen zoeten zoeven zogen zolder zondags zonde zonden zondig zonnen zonnig zorg zowaar zowat zucht zuigen zuipen zwaai zwaan zwaard zwaarte zwakte zware zwart zwarte zwarten zwartje zweven zwiep".split(' '));
 const STRENG_IN = new Set(['6M3-g', '2V2-film-haaientanden-n2', '3B1-x3', '4F2-z3']);   // langer/lager, voorrang verlenen/verleden, ijs/ijsjes (keuring 16)
 const RICHTING_WOORD = /^(?:links|rechts|linksaf|rechtsaf|rechtdoor|linksom|rechtsom|voor|achter|boven|onder|noord|oost|zuid|west|noorden|oosten|zuiden|westen|links-|rechts-)$/;
 function invulWoorden(x) { return normInvul(x).normalize('NFD').replace(/\p{M}/gu, '').replace(/'/g, '').replace(/[.!?;:]+$/, '').replace(/^(?:de|het|een|t)\s+/, '').split(/[\s/]+/).filter(Boolean); }
@@ -4189,7 +4314,9 @@ function schNiveau(n) {
   const ids = idsVanNiveau(n);
   band(N.naam, N.titel, N.sub);
   let h = '<div class="wrap"><div class="rij" style="margin-bottom:14px"><button class="terug" data-terug>← Terug</button><span class="sp"></span><span class="chip">' + pctGevuld(ids) + '% gevuld</span></div>';
-  if (n !== S.niveau) h += '<div class="rij" style="margin-bottom:14px"><button class="knop klein zacht" id="mijn">Dit is mijn niveau</button></div>';
+  // met een account kiest de ouder (ouderhoek) of de school het niveau; omhoog gaat via de toetsen (zoals Rekenen, 25-12)
+  if (n !== S.niveau) h += S.gezin || S.school ? '<p class="zacht klein" style="margin:0 0 14px">' + (S.school ? 'Je niveau past je juf of meester aan.' : 'Je niveau past je ouder aan.') + ' Haal je alle toetsen van je niveau? Dan ga je vanzelf omhoog.</p>'
+    : '<div class="rij" style="margin-bottom:14px"><button class="knop klein zacht" id="mijn">Dit is mijn niveau</button></div>';
   for (const [dm, dn] of DOMEINEN) {
     const lds = ldVanNiveau(n).filter(l => l.d === dm && !ldDicht(l)); if (!lds.length) continue;
     h += '<div class="sectie">' + dn + '</div><div class="lds">' + lds.map(l => '<button class="ld" data-ld="' + l.id + '"><b>' + esc(l.naam) + '</b><small>' + l.items.filter(vraagAan).length + ' vragen · ' + pctGekend(l.items) + '% gekend' + (S.gelezen[l.id] ? ' · les gelezen' : '') + '</small>' + balk(l.items) + (S.stempel[l.id] ? '<span class="stempel">TOETS GEHAALD</span>' : '') + '</button>').join('') + '</div>';
@@ -4400,7 +4527,7 @@ function hintToon(q, t, keuze) {
     if (q.o.length >= 4) { const nog = schud(fout.filter(b => !b.disabled))[0]; if (nog) { nog.disabled = true; nog.classList.add('weg'); } }
   }
   if (t === 'in') { const i = $('#invul'); if (i) { i.classList.add('fout'); i.select(); i.oninput = () => i.classList.remove('fout'); } }
-  if (t === 'route') { const id = (keuze || []).find((k, i) => k !== q.a[i]); const g = id && !q.a.includes(id) && document.querySelector('.plek[data-plek="' + id + '"]'); if (g) { g.classList.add('isfout'); g.onclick = null; g.onkeydown = null; g.removeAttribute('tabindex'); } if (R.routeReset) setTimeout(R.routeReset, 600); }
+  if (t === 'route') { const id = (keuze || []).find((k, i) => k !== q.a[i]); const g = id && !q.a.includes(id) && document.querySelector('.plek[data-plek="' + id + '"]'); if (R.routeReset) R.routeReset(); if (g) { g.classList.add('isfout'); g.onclick = null; g.onkeydown = null; g.removeAttribute('tabindex'); } }   // meteen terug naar het begin: een nieuwe keuze wordt niet meer gewist
   if (t === 'klik') { const g = document.querySelector('[data-wie="' + q.o[keuze] + '"]'); if (g) { g.classList.add('isfout'); g.classList.remove('klikbaar'); g.onclick = null; g.removeAttribute('tabindex'); } }
 }
 function volgende() { if (!R) return; noodrem(); instapVerder(); R.i++;
@@ -4417,6 +4544,9 @@ function klaar() {
     R.gehaald = R.soort === 'examen' ? goed >= R.ex.goed : pct >= 0.8;
     const sk = R.soort === 'examen' ? 'ex:' + R.exk : R.ld.id;
     if (R.gehaald && !S.stempel[sk]) { S.stempel[sk] = vandaag(); punten(R.soort === 'examen' ? 100 : 50); }
+    // omhoog via de toetsen (zoals Rekenen, 25-12): alle lessen van je niveau gehaald? Dan ga je naar het volgende niveau.
+    if (R.gehaald && R.soort === 'toets' && R.ld && R.ld.n === S.niveau && S.niveau < NIVEAUS.length && ldVanNiveau(S.niveau).filter(l => !ldDicht(l)).every(l => S.stempel[l.id]) && !S.dicht['n' + (S.niveau + 1)]) {
+      S.niveau++; R.omhoog = S.niveau; }
     S.best[sk] = Math.max(S.best[sk] || 0, R.soort === 'examen' ? goed : Math.round(100 * pct));
     S.toetsen.push({ datum: vandaag(), naam, goed, van, gehaald: R.gehaald }); if (S.toetsen.length > 200) S.toetsen = S.toetsen.slice(-200);
     gezinEvent({ t: 'uitslag', naam, goed, van });
@@ -4432,7 +4562,7 @@ function schUitslag() {
   if (R.soort === 'instap') { const N = NIVEAUS[R.instapN - 1]; kop = 'Jij zit op niveau ' + R.instapN; tekst = goed + ' van de ' + van + ' goed. Begin bij ' + N.naam + ': ' + N.titel.toLowerCase() + '.' + (fout.length ? ' Wat fout ging, zie je hieronder.' : ''); }
   else if (R.soort === 'oef') { kop = goed + ' van de ' + van + ' goed'; tekst = goed === van ? 'Alles goed! Knap gedaan.' : 'Wat fout ging, komt de volgende keer vaker terug.'; }
   else if (R.soort === 'examen') { kop = R.gehaald ? 'Geslaagd!' : 'Nog niet geslaagd'; tekst = goed + ' van de ' + van + ' goed. Je had er ' + R.ex.goed + ' nodig.' + (niet ? ' ' + niet + ' vragen had je niet meer gemaakt.' : ''); }
-  else { kop = R.gehaald ? 'Toets gehaald!' : 'Toets nog niet gehaald'; tekst = goed + ' van de ' + van + ' goed. Met 80% goed haal je de stempel.'; }
+  else { kop = R.gehaald ? 'Toets gehaald!' : 'Toets nog niet gehaald'; tekst = goed + ' van de ' + van + ' goed. Met 80% goed haal je de stempel.' + (R.omhoog ? ' Alle toetsen van je niveau gehaald. Je gaat nu naar niveau ' + R.omhoog + ': ' + NIVEAUS[R.omhoog - 1].naam.toLowerCase() + '!' : ''); }
   let h = '<div class="wrap" style="max-width:980px"><div class="kaart" style="text-align:center"><span class="eyebrow">' + esc(R.naam) + '</span><h1 style="font-size:34px;margin:6px 0">' + kop + '</h1><p class="zacht" style="margin:0 0 14px">' + tekst + '</p><div class="rij" style="justify-content:center">' +
     (R.soort === 'instap' ? '' : R.ld ? '<button class="knop" id="nog">Nog een ronde</button><button class="knop zacht" id="les">Terug naar de les</button>' : R.exk ? '<button class="knop" id="nogex">Nog een keer</button>' : '') + (fout.length && R.soort !== 'oef' && (!gezinAan() || S.gezin) ? '<button class="knop" id="oeffout">Oefen je fouten</button>' : '') + '<button class="knop zacht" id="thuis">Naar het begin</button></div></div>';
   if (fout.length && R.soort !== 'oef') h += '<div class="sectie">Dit ging fout</div><div class="fouten">' + fout.map(a => { const q = VRAGEN[a.id]; return '<div class="kaart"><div class="rij" style="align-items:flex-start;gap:16px">' + (q.beeld ? '<div style="flex:0 0 min(300px,100%)">' + beeldSvg(q.beeld) + '</div>' : '') + '<div style="flex:1;min-width:220px"><b>' + esc(q.v) + '</b>' + (q.sub ? '<p class="sub" style="font-size:15px">' + esc(q.sub) + '</p>' : '') + '<p class="klein" style="margin:8px 0 4px">Jouw antwoord: ' + antwTekst(q, a.keuze) + '</p><p class="klein" style="margin:0 0 8px">Goed antwoord: <b>' + goedTekst(q) + '</b></p><div class="uitleg fout" style="font-size:15px">' + esc(q.u || '') + '</div></div></div></div>'; }).join('') + '</div>';
@@ -4496,7 +4626,7 @@ function start() {
   go(gz || (S.naam ? 'home' : 'welkom'));
 }
 
-/* ===== Vraagsoort 'route': sleep jij naar de goede plek (Sander 25-12, voorstel I1, literatuur 16) =====
+/* ===== Vraagsoort 'route': sleep het poppetje naar de goede plek (Sander 25-12, voorstel I1, literatuur 16) =====
    Het kind sleept zichzelf (jij) over de tekening naar een genummerde plek, of tikt op de plek (zonder slepen, ook met
    het toetsenbord: Tab en Enter, of het cijfer). Bij twee of drie stappen zet het kind de plekken na elkaar; de lijn laat
    de route zien. Pas als alle stappen gezet zijn, wordt nagekeken. Telt niet als meerkeuze.
@@ -4520,11 +4650,12 @@ function routeBeeldHtml(q) {
   const st = routePunt(q.start);
   const plekken = q.plekken.map(p => { const c = routePunt(p); return `<g class="plek" data-plek="${esc(p.id)}" tabindex="0" role="button" aria-label="Plek ${esc(p.id)}"><circle class="raak" cx="${c.x}" cy="${c.y}" r="24" fill="transparent"/><circle class="rond" cx="${c.x}" cy="${c.y}" r="13"/><text x="${c.x}" y="${c.y + 5}" text-anchor="middle">${esc(p.id)}</text></g>`; }).join('');
   const laag = `<g class="routelaag"><path id="routeLijn" d="M${st.x} ${st.y}" fill="none" stroke="#C8651A" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round"/>${plekken}<g id="routeJij" class="routejij" transform="translate(${st.x} ${st.y})" aria-hidden="true">${routeJijSvg(q.jij)}</g></g>`;
+  html = html.replace('role="img"', 'role="group"');   // schermlezers moeten de plekken (knoppen) in de tekening kunnen vinden
   const i = html.lastIndexOf('</svg>');
   return i < 0 ? html : html.slice(0, i) + laag + html.slice(i);
 }
 function routeVak(q) {
-  return '<p class="soortuitleg" id="routeTip">' + (q.a.length > 1 ? 'Stap 1 van ' + q.a.length + '. ' : '') + 'Sleep jij naar een plek, of tik op de plek.</p>' +
+  return '<p class="soortuitleg" id="routeTip">' + (q.a.length > 1 ? 'Stap 1 van ' + q.a.length + '. ' : '') + 'Sleep het poppetje naar een plek, of tik op de plek.</p>' +
     '<div class="rij"><button class="knop zacht" id="opnieuw">Opnieuw</button></div>';
 }
 // Interactie. kies(keuze) wordt aangeroepen met de rij gekozen plekken zodra alle stappen gezet zijn.
@@ -4538,11 +4669,12 @@ function routeStart(q, kies, klaar) {
     lijn.setAttribute('d', pts.map((p, i) => (i ? 'L' : 'M') + p.x + ' ' + p.y).join(' '));
     const nu = pts[pts.length - 1]; zetJij(nu.x, nu.y);
     document.querySelectorAll('.plek').forEach(g => { const n = rij.indexOf(g.dataset.plek); g.classList.toggle('gekozen', n >= 0); });
-    const tip = $('#routeTip'); if (tip && !klaar()) tip.textContent = (q.a.length > 1 ? 'Stap ' + Math.min(rij.length + 1, q.a.length) + ' van ' + q.a.length + '. ' : '') + 'Sleep jij naar een plek, of tik op de plek.';
+    const tip = $('#routeTip'); if (tip && !klaar()) tip.textContent = (q.a.length > 1 ? 'Stap ' + Math.min(rij.length + 1, q.a.length) + ' van ' + q.a.length + '. ' : '') + 'Sleep het poppetje naar een plek, of tik op de plek.';
   };
   const zet = id => {
     if (klaar() || rij.length >= q.a.length || !punt[id]) return;
     if (rij[rij.length - 1] === id) return;   // twee keer dezelfde plek achter elkaar telt niet
+    const g = document.querySelector('.plek[data-plek="' + id + '"]'); if (g && g.classList.contains('isfout')) { teken(); return; }   // rood na de hint: niet meer te kiezen (ook niet met slepen of een cijfer)
     rij.push(id); teken();
     if (rij.length === q.a.length) kies(rij.slice());
   };
@@ -4557,7 +4689,7 @@ function routeStart(q, kies, klaar) {
   jij.addEventListener('pointerup', los); jij.addEventListener('pointercancel', () => { sleep = false; jij.classList.remove('sleept'); teken(); });
   document.querySelectorAll('.plek').forEach(g => {
     g.onclick = () => zet(g.dataset.plek);
-    g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zet(g.dataset.plek); } };
+    g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); zet(g.dataset.plek); } };   // niet doorgeven: anders slaat Enter de uitleg over
   });
   const knop = $('#opnieuw'); if (knop) knop.onclick = reset;
   R.routeToets = k => { if (punt[k]) zet(k); };
@@ -4567,7 +4699,7 @@ function routeStart(q, kies, klaar) {
 function routeNakijk(q, keuze) {
   document.querySelectorAll('.plek').forEach(g => { g.onclick = null; g.onkeydown = null; g.removeAttribute('tabindex'); const id = g.dataset.plek; if (q.a.includes(id)) g.classList.add('isgoed'); else if ((keuze || []).includes(id)) g.classList.add('isfout'); });
   const laag = document.querySelector('.routelaag'); if (!laag) return;
-  const pts = [routePunt(q.start)].concat(q.a.map(id => routePunt(q.plekken.find(p => p.id === id))));
+  const pts = [routePunt(q.start)].concat(q.lijn ? q.lijn.map(routePunt) : q.a.map(id => routePunt(q.plekken.find(p => p.id === id))));   // q.lijn: de echte route (bijv. een ruime bocht)
   const goed = document.createElementNS('http://www.w3.org/2000/svg', 'path');
   goed.setAttribute('d', pts.map((p, i) => (i ? 'L' : 'M') + p.x + ' ' + p.y).join(' ')); goed.setAttribute('class', 'routegoed');
   laag.insertBefore(goed, laag.firstChild);
@@ -4771,7 +4903,7 @@ function gezinEvent(e) {
 function gezinVuil() { _vuil = true; }
 
 // ---------- samenvoegen (zelfde regels als de server: nieuwste wint, tellers het hoogste) ----------
-const GZ_MAX = new Set(['pt', 'sterren', 'g', 'f', 'zaad']);   // zaad: proef werkvormen, op elk apparaat hetzelfde (het hoogste)
+const GZ_MAX = new Set(['pt', 'sterren', 'g', 'f']);
 function gzMerge(a, b, k) {
   if (a === undefined || a === null) return b; if (b === undefined || b === null) return a;
   if (Array.isArray(a) && Array.isArray(b)) {
@@ -4785,7 +4917,7 @@ function gzMerge(a, b, k) {
 }
 function gezinNeemOver(staat) {
   if (!staat || typeof staat !== 'object') return;
-  const eigen = { pin: S.pin, stem: S.stem, gezin: S.gezin, toegang: S.toegang, school: S.school };
+  const eigen = { pin: S.pin, stem: S.stem, gezin: S.gezin, toegang: S.toegang, school: S.school, zaad: S.zaad };
   if (S.school) eigen.leessteun = S.leessteun;   // schoolaccount: dyslexiemodus alleen op dit apparaat
   const [oud, nieuw] = (S.upd || 0) <= (staat.upd || 0) ? [S, staat] : [staat, S];
   const m = gzMerge(oud, nieuw); m.upd = Math.max(S.upd || 0, staat.upd || 0);
@@ -4793,7 +4925,7 @@ function gezinNeemOver(staat) {
   S = Object.assign(nieuweToestand(), m, eigen, { naam: staat.naam || S.naam });
   try { localStorage.setItem(SLEUTEL, JSON.stringify(S)); } catch (e) { }
 }
-function teVersturen() { const o = Object.assign({}, S); for (const k of ['pin', 'gezin', 'toegang', 'stem', 'opnTest', 'school']) delete o[k]; return o; }
+function teVersturen() { const o = Object.assign({}, S); for (const k of ['pin', 'gezin', 'toegang', 'stem', 'opnTest', 'school', 'zaad']) delete o[k]; return o; }   // zaad (proef werkvormen) blijft op het apparaat: alleen de arm gaat mee met een item
 
 async function gezinPost(d) {
   const r = await fetch(gezinUrl(), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
@@ -5033,7 +5165,7 @@ function itemEvent(q, goed, keuze, sec, herh) {
   if (!q || typeof gezinEvent !== 'function') return;
   const e = { t: 'item', vc: kwVraagCode(q), sj: q.ld + '|' + (q.t || 'mk'), ld: q.ld, vorm: q.t || 'mk', goed: !!goed, vt: kwKaal(q.v).slice(0, 120) };
   if (Number.isInteger(herh) && herh >= 0) { e.bron = 'onderhoud'; e.h = Math.min(herh, 4); }   // leereffect: onthouden na 2, 7, 14, 30, 60 dagen
-  const p = typeof proefVan === 'function' ? proefVan(q.ld) : null; if (p) { e.pf = p.pf; e.arm = p.arm; }   // proef nieuwe werkvorm (n = aan, o = uit)
+  const p = typeof proefVan === 'function' ? proefVan(q.ld) : null; if (p) e.proef = p;   // proef nieuwe werkvorm per leerdoel: { route: 'n' (aan) | 'o' (uit) }
   if (Number.isFinite(sec)) e.sec = Math.min(90, Math.max(0, Math.round(sec)));   // denktijd: de server telt hiermee de minuten per week
   if (!goed && ['mk', 'pl', 'wn', 'klik'].includes(q.t || 'mk') && Array.isArray(q.o) && Number.isInteger(keuze) && q.o[keuze] !== undefined) e.kz = kwKaal(kwOptie(q.o[keuze])).slice(0, 80);
   gezinEvent(e);
