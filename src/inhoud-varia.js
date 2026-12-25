@@ -78,7 +78,7 @@ const VARIA = {
   '3B1': [
     { k: 'x1', t: 'mk', v: 'Wat doe je altijd bij een stopbord?', o: ['Helemaal stoppen', 'Langzaam doorrijden', 'Alleen even kijken'], a: 0, u: 'Bij een stopbord stop je altijd helemaal, ook als er niemand aankomt. Daarna geef je voorrang.' },
     { k: 'x2', t: 'mm', v: 'Welke borden geven informatie? Kies ze allemaal.', o: ['bord:doodlopend', 'bord:bushalte', 'bord:stop', 'bord:inhaalverbod'], a: [0, 1], u: 'Blauwe rechthoekige borden geven informatie, zoals een doodlopende weg of een bushalte.' },
-    { k: 'x3', t: 'in', v: 'Je ziet een bord met een omgekeerde driehoek. Je moet voorrang …', a: ['geven', 'verlenen'], getal: false, u: 'Het bord met de omgekeerde driehoek betekent: voorrang geven (verlenen).' },
+    { k: 'x3', t: 'in', v: 'Je ziet een bord met een omgekeerde driehoek. Je moet voorrang …', a: ['geven', 'verlenen', 'geef', 'geeft'], getal: false, u: 'Het bord met de omgekeerde driehoek betekent: voorrang geven (verlenen).' },
   ],
   '3V1': [
     { k: 'x1', t: 'wn', v: 'Komen twee auto\'s recht tegenover elkaar, dan gaat linksaf voor rechtdoor.', a: false, u: 'Het is andersom: rechtdoor gaat voor linksaf.' },
