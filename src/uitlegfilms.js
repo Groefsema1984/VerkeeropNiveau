@@ -38,16 +38,25 @@ function ufNaFout(q, vak) {
   const d = ufLocal(); if (d.a && d.a[q.ld] === ufDag()) return false;
   ufLocalZet(x => { x.a = Object.assign({}, x.a, { [q.ld]: ufDag() }); });
   const k = document.createElement('div'); k.className = 'kaart filmkaart'; k.style.marginTop = '12px';
-  k.innerHTML = '<span class="eyebrow">Uitlegfilmpje</span><p class="klein" style="margin:6px 0 10px">Lastig? In het filmpje "' + esc(f.titel) + '" zie je hoe het werkt.</p><button class="knop zacht klein" type="button">▶ Bekijk de uitleg</button>';
-  k.querySelector('button').addEventListener('click', () => ufOpen(f.id)); vak.appendChild(k); return true;
+  k.innerHTML = '<span class="eyebrow">Uitlegfilmpje</span><p class="klein" style="margin:6px 0 10px">Lastig? In het filmpje "' + esc(f.titel) + '" zie je hoe het werkt.</p><div class="filmbeeld">' + ufVideo(f) + '</div>';
+  vak.appendChild(k); return true;
 }
-// knop in de les (scherm 'les')
+// filmpje in de les (scherm 'les'), meteen als beeld
 function ufLesKnop(ld) {
   const f = ufVoorLd(ld), plek = document.querySelector('.kaart.les'); if (!f || !plek || plek.querySelector('.ufknop')) return;
-  const p = document.createElement('p'); p.style.margin = '10px 0 0';
-  p.innerHTML = '<button class="knop zacht klein ufknop" type="button">▶ Bekijk ook het uitlegfilmpje</button>';
-  p.querySelector('button').addEventListener('click', () => ufOpen(f.id)); plek.appendChild(p);
+  const p = document.createElement('div'); p.className = 'filmbeeld ufknop';
+  p.innerHTML = ufVideo(f); plek.appendChild(p);
 }
+// Het filmpje staat meteen als beeld (poster): één tik en het speelt af (wens Sander 25-12). Geen knop of venster meer.
+function ufVideo(f) {
+  return '<video class="filmvideo" controls playsinline preload="none" crossorigin="anonymous" data-ufv="' + f.id + '" aria-label="Uitlegfilmpje: ' + esc(f.titel) + '" poster="' + ufUrl(f, '-poster.jpg') + '"><source src="' + ufUrl(f, '.mp4') + '" type="video/mp4"><track kind="captions" srclang="nl" label="Nederlands" src="' + ufUrl(f, '.vtt') + '" default></video>';
+}
+document.addEventListener('play', e => {
+  const v = e.target; if (!v || !v.dataset || !v.dataset.ufv) return;
+  try { aoedeStop(); } catch (x) { }
+  document.querySelectorAll('video').forEach(w => { if (w !== v) try { w.pause(); } catch (x) { } });
+  const id = v.dataset.ufv; ufLocalZet(x => { x.b = Object.assign({}, x.b, { [id]: 1 }); });
+}, true);
 function ufOpen(id) {
   const f = UF && UF.perId[id]; if (!f) return;
   try { aoedeStop(); } catch (e) { }
@@ -83,7 +92,7 @@ function schFilms() {
   else if (!UF) h += '<div class="kaart"><p>De filmpjes zijn nu niet te laden. Probeer het later nog eens.</p></div>';
   else {
     const b = ufLocal().b || {}, g = ufGroep(S.niveau || 1);
-    const tegel = f => '<button class="filmtegel" type="button" data-uf="' + f.id + '"><img src="' + ufUrl(f, '-poster.jpg') + '" alt="" loading="lazy"><span><b>' + esc(f.titel) + '</b>' + (b[f.id] ? '<small>✓ bekeken</small>' : '') + '</span></button>';
+    const tegel = f => '<div class="filmtegel">' + ufVideo(f) + '<span><b>' + esc(f.titel) + '</b>' + (b[f.id] ? '<small>✓ bekeken</small>' : '') + '</span></div>';
     const groepen = [...new Set(UF.lijst.map(f => f.groep))].sort((x, y) => Math.abs(x - g) - Math.abs(y - g) || x - y);
     const naam = x => x <= 8 ? 'groep ' + x : 'klas ' + (x - 8);
     const blok = x => '<div class="filmrij">' + UF.lijst.filter(f => f.groep === x).map(tegel).join('') + '</div>';

@@ -339,3 +339,10 @@ body.filmopen{overflow:hidden}
 .opmenu a:hover,.opmenu a:focus-visible{background:rgba(255,255,255,.1);color:#fff}
 @media (max-width:900px){.topnav .rij1{flex-wrap:wrap}.opmenu{order:3;width:100%;margin-left:-14px}}
 @media (max-width:640px){.opmenu{margin-left:-9px}.opmenu a{padding:6px 8px;font-size:13.5px}}
+/* filmpje als beeld: één tik speelt af (25-12) */
+.filmbeeld{margin:10px 0 4px}
+.filmvideo{width:100%;aspect-ratio:16/9;border-radius:10px;background:#0f1c3f;display:block}
+.filmrij{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.filmtegel{cursor:default}
+.filmtegel .filmvideo{border-radius:0}
+.filmtegel span{padding:8px 10px}
