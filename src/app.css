@@ -368,3 +368,5 @@ body.metbalk #ouderknop{display:none}
 .topnav .menu button.aan{background:#F28C28;color:#0C1D48}
 
 @media (max-width:640px){.topnav .menu{padding:6px 10px}.topnav .menu button{padding:7px 12px;font-size:14px}}
+/* smal scherm: vervaging rechts zolang er nog knoppen buiten beeld staan (keuring 16, 25-12) */
+.topnav .menu.meer{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}

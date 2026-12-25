@@ -3,7 +3,7 @@
 // Eisen: geen emoji (plaatjes worden niet voorgelezen), geen bordcodes, geen lege tekst, hooguit 300 tekens (grens stemserver),
 // en geen woorden aan elkaar geplakt (zin die zonder spatie op de volgende begint).
 const assert = require('assert'); const A = require('./laad.js')();
-const SOORT = { mk: '', wn: 'Waar of niet waar?', mm: 'Er zijn meer goede antwoorden. Kies ze allemaal.', in: 'Typ het antwoord.', volg: 'Tik ze aan in de goede volgorde.', klik: 'Tik in de tekening.', route: '' };
+const SOORT = { mk: '', wn: 'Waar of niet waar?', mm: 'Er zijn meer goede antwoorden.', in: 'Typ het antwoord.', volg: 'Tik ze aan in de goede volgorde.', klik: 'Tik in de tekening.', route: '' };
 const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F000}-\u{1F2FF}]/u;
 let n = 0, max = 0; const fout = [];
 for (const q of Object.values(A.VRAGEN)) {

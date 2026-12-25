@@ -79,7 +79,9 @@ function instapKlaar() {
   const I = R.instap, gehaald = I.uitslag.filter(b => b.goed >= 3).map(b => b.n);
   const n = gehaald.length ? Math.max(...gehaald) : Math.max(1, I.start - 1);
   const d = DOMEINEN.map(([dm]) => { const a = R.antw.filter(x => VRAGEN[x.id].ld && LD[VRAGEN[x.id].ld].d === dm); return a.length ? Math.round(100 * a.filter(x => x.goed).length / a.length) : null; });
-  S.instap = { n, d, t: Date.now() }; S.niveau = n; R.instapN = n;
+  // met een account (ouder of school) laat de instaptoets het niveau nooit zakken: alleen omhoog (keuring 16, 25-12)
+  const vast = (S.gezin || S.school) && S.niveau ? S.niveau : 0;
+  S.instap = { n, d, t: Date.now() }; S.niveau = Math.max(n, vast); R.instapN = S.niveau;
 }
 
 // ---------- startscherm van de Op Niveau-app (zie opnapp.js) ----------

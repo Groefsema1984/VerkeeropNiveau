@@ -5,7 +5,7 @@
 //   node tools/stem-zinnen.js --check  -> faalt als stem-zinnen.json niet bij de vragen past (in npm test)
 const fs = require('fs'), path = require('path');
 const A = require('../tests/laad.js')();
-const SOORT = { mk: '', wn: 'Waar of niet waar?', mm: 'Er zijn meer goede antwoorden. Kies ze allemaal.', in: 'Typ het antwoord.', volg: 'Tik ze aan in de goede volgorde.', klik: 'Tik in de tekening.' };
+const SOORT = { mk: '', wn: 'Waar of niet waar?', mm: 'Er zijn meer goede antwoorden.', in: 'Typ het antwoord.', volg: 'Tik ze aan in de goede volgorde.', klik: 'Tik in de tekening.' };
 const zinnen = t => String(t).replace(/([.!?])\s+/g, '$1\n').split('\n').map(z => z.replace(/\s+/g, ' ').trim()).filter(z => z && z.length <= 300 && /[A-Za-zÀ-ÿ0-9]/.test(z));
 const tel = new Map();
 const voeg = (t, niv) => zinnen(A.uitspraak(t)).forEach(z => { const o = tel.get(z); if (o) { o.n++; o.niv = Math.min(o.niv, niv); } else tel.set(z, { n: 1, niv }); });

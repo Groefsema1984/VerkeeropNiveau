@@ -622,7 +622,7 @@ Object.assign(FILMS, {
     na: [
       { t: 'wn', v: 'Achteruit ziet een bestuurder kinderen goed.', a: false, u: 'Nee. Achteruit zie je weinig. En een kind is klein.' },
       { t: 'mk', v: 'De auto rijdt achteruit. Wat doe jij?', o: ['Ik blijf staan', 'Ik loop er snel langs', 'Ik ren achter de auto'], a: 0, u: 'Blijf staan. Loop pas als de auto weg is.' },
-      { t: 'in', v: 'Wat doe je altijd bij een uitrit?', sub: 'Typ één woord.', a: ['kijken', 'goed kijken', 'opletten', 'uitkijken', 'oppassen', 'kijk', 'ik kijk'], getal: false, u: 'Kijken. Komt er een auto? Dan wacht je.' },
+      { t: 'in', v: 'Wat doe je altijd bij een uitrit?', sub: 'Typ één woord.', a: ['kijken', 'goed kijken', 'opletten', 'uitkijken', 'oppassen', 'kijk', 'ik kijk', 'stoppen', 'stop', 'blijven staan', 'blijf staan', 'staan', 'stilstaan', 'stil staan', 'wachten', 'wacht'], getal: false, u: 'Kijken en blijven staan. Komt er een auto? Dan wacht je.' },
     ],
   },
   'gevaar-knipper': {

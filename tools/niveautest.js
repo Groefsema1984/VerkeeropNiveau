@@ -37,6 +37,10 @@ let fouten = 0; const ok = (c, t) => { console.log((c ? '✓ ' : '✗ ') + t); i
       return S.niveau;
     });
     ok(r2 === 1, 'nog niet alle toetsen van het niveau gehaald: niveau blijft');
+    // instaptoets met account laat het niveau nooit zakken (keuring 16, 25-12)
+    ok(await p.evaluate(() => { S = nieuweToestand(); Object.assign(S, { naam: 'Test', niveau: 3, gezin: { id: 'x' } }); R = { instap: { uitslag: [{ n: 1, goed: 3 }, { n: 2, goed: 1 }], start: 2 }, antw: [] }; instapKlaar(); return S.niveau === 3 && R.instapN === 3; }), 'instaptoets met account: niveau blijft 3');
+    ok(await p.evaluate(() => { S = nieuweToestand(); Object.assign(S, { naam: 'Test', niveau: 2, gezin: { id: 'x' } }); R = { instap: { uitslag: [{ n: 4, goed: 4 }], start: 4 }, antw: [] }; instapKlaar(); return S.niveau === 4; }), 'instaptoets met account: omhoog mag');
+    ok(await p.evaluate(() => { S = nieuweToestand(); Object.assign(S, { naam: 'Test', niveau: 3 }); R = { instap: { uitslag: [{ n: 1, goed: 3 }], start: 2 }, antw: [] }; instapKlaar(); return S.niveau === 1; }), 'zonder account: instaptoets bepaalt het niveau');
     // balk bovenin (25-12): zeven knoppen (geen Docent: Verkeer heeft geen docentoverzicht), elke knop opent zijn scherm en staat dan oranje; niet tijdens een vraag
     await p.evaluate(() => { document.querySelectorAll('.feest').forEach(e => e.remove()); S = nieuweToestand(); Object.assign(S, { naam: 'Test', niveau: 3 }); go('home'); });
     const knoppen = await p.evaluate(() => [...document.querySelectorAll('#appmenu [data-kop]')].map(b => b.textContent).join(','));

@@ -20,6 +20,8 @@ function kopBalk() {
   if (m.parentNode) m.parentNode.hidden = !binnen;   // oude iPads kennen :has() niet
   document.body.classList.toggle('metbalk', binnen);   // Ouders staat dan in de balk, niet nog een keer rechtsboven
   const actief = m.querySelector('.aan'); if (actief) m.scrollLeft = Math.max(0, actief.offsetLeft - 24);   // smal scherm: de actieve knop in beeld
+  const meer = () => m.classList.toggle('meer', m.scrollLeft + m.clientWidth < m.scrollWidth - 4);
+  m.onscroll = meer; meer();
   m.querySelectorAll('[data-kop]').forEach(b => b.onclick = () => { piep('tik'); if (b.dataset.kop !== 'ouder') OUDER_OPEN = false; if (R && R.klok) clearInterval(R.klok); go(b.dataset.kop); });
 }
 
@@ -27,7 +29,9 @@ function kopBalk() {
 function schNiveaus() {
   band('Alle niveaus', 'Niveaus', 'Van groep 3 tot en met klas 4. Kies een niveau en dan een les.');
   let h = '<div class="wrap">';
-  h += '<div class="kaart instapkaart" style="margin-bottom:18px"><div class="rij"><div><span class="eyebrow">Instaptoets</span><h2 style="font-size:24px;margin-top:4px">' + (S.instap ? 'Doe de instaptoets opnieuw' : 'Doe de instaptoets') + '</h2><p class="zacht klein" style="margin:4px 0 0">12 vragen. Daarna weet je op welk niveau je kunt beginnen.</p></div><span class="sp"></span><button class="knop" id="instap">' + (S.instap ? 'Opnieuw' : 'Doe de test') + '</button></div></div>';
+  // met een account (ouder of school) geen knop "instaptoets opnieuw": het niveau past de ouder of juf aan (IP-5, keuring 16, 25-12)
+  if (S.gezin || S.school) h += '<div class="kaart instapkaart" style="margin-bottom:18px"><span class="eyebrow">Jouw niveau</span><p style="margin:6px 0 0">' + (S.school ? 'Je niveau past je juf of meester aan.' : 'Je niveau past je ouder aan.') + ' Haal je alle toetsen van je niveau? Dan ga je vanzelf omhoog.</p></div>';
+  else h += '<div class="kaart instapkaart" style="margin-bottom:18px"><div class="rij"><div><span class="eyebrow">Instaptoets</span><h2 style="font-size:24px;margin-top:4px">' + (S.instap ? 'Doe de instaptoets opnieuw' : 'Doe de instaptoets') + '</h2><p class="zacht klein" style="margin:4px 0 0">12 vragen. Daarna weet je op welk niveau je kunt beginnen.</p></div><span class="sp"></span><button class="knop" id="instap">' + (S.instap ? 'Opnieuw' : 'Doe de test') + '</button></div></div>';
   h += niveausHtml() + '</div>';
   app().innerHTML = h; dashKnoppen();
 }
