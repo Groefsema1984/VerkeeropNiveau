@@ -350,3 +350,10 @@ body.filmopen{overflow:hidden}
 .plek.isfout .rond{fill:#F8D5D2;stroke:#B3261E;stroke-width:3.5}
 .routejij{cursor:grab}.routejij.sleept{cursor:grabbing;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
 .routegoed{fill:none;stroke:#1E7B34;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+/* filmpje als beeld: één tik speelt af (25-12) */
+.filmbeeld{margin:10px 0 4px}
+.filmvideo{width:100%;aspect-ratio:16/9;border-radius:10px;background:#0f1c3f;display:block}
+.filmrij{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.filmtegel{cursor:default}
+.filmtegel .filmvideo{border-radius:0}
+.filmtegel span{padding:8px 10px}

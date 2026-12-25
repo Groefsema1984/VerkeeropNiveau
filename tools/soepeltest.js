@@ -19,7 +19,8 @@ const TOEGESTAAN = new Set(require('./soepel-toegestaan.json'));
     const los = (a, x) => controleer({ id: 'test', t: 'in', a }, x);
     [[['licht', 'lamp'], 'lampje', true], [['licht'], 'lichtje', true], [['rood'], 'rode', true], [['wit'], 'witte', true], [['boom'], 'bomen', true], [['slagboom'], 'slagbomen', true],
      [['rechts'], 'recht', false], [['links'], 'link', false], [['rechtsaf'], 'rechtsafs', false], [['langer'], 'lager', false], [['verlenen'], 'verleden', false], [['streep'], 'streek', false], [['stoppen'], 'steppen', false],
-     [['bom'], 'bomen', false], [['wit'], 'witten', false], [['blauw'], 'blauws', false], [['zeef'], 'zeven', false], [['remmen'], 'renmen', true]]
+     [['bom'], 'bomen', false], [['wit'], 'witten', false], [['blauw'], 'blauws', false], [['zeef'], 'zeven', false], [['remmen'], 'renmen', true],
+     [['zebrapad'], 'zebrapaden', true], [['reflector'], 'reflectoren', true], [['toeslag'], 'toeslagen', true], [['sector'], 'sectoren', true], [['zebrapad'], 'zebrapadden', false], [['reflector'], 'reflectorren', false], [['toeslag'], 'toeslaggen', false]]
       .forEach(([a, x, m]) => vb.push([x + ' (bij ' + a.join('/') + ')', !!los(a, x), m]));
     // alle nieuwe vormen van de goede woorden (niet in de lijst) tellen goed, behalve richtingen en strenge vragen
     let pv = 0, pvGoed = 0; const mis = [];
