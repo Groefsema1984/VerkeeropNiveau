@@ -304,10 +304,52 @@ function kiesExamen(ex) {
 // mk meerkeuze · wn waar/niet waar · mm meer goede antwoorden · in invullen · volg goede volgorde · klik tik op de tekening
 const SOORTUITLEG = { pl: 'Kies het goede plaatje.', mk: '', wn: 'Waar of niet waar?', mm: 'Er zijn meer goede antwoorden. Kies ze allemaal.', in: 'Typ het antwoord.', volg: 'Tik ze aan in de goede volgorde.', klik: 'Tik in de tekening.' };
 function normInvul(s) { return String(s).replace(/[’‘`´]/g, "'").toLowerCase().replace(/km\/u|\bkm\b|promille|jaar|meter|\bm\b|%/g, '').replace(/,/g, '.').replace(/\s+/g, ' ').trim(); }
+// 25-12 (Sander: "lampje" bij licht; voorstel 16): bij een woordvraag (geen getal, niet q.streng) tellen enkelvoud, meervoud en
+// verkleinwoord als hetzelfde woord (lamp, lampen, lampje, lampjes), mag er "je" voor of "aan" achter staan ("je lampjes aan"),
+// en mag één tikfout in een woord vanaf 6 letters, zolang de eerste letter klopt en het geen woord wordt dat ergens in Verkeer staat.
+function woordStammen(w) {
+  const s = new Set([w]); if (w.length < 4) return s;
+  const d = w.replace(/(?:etjes|etje|tjes|tje|pjes|pje|jes|je)$/, ''); if (d !== w && d.length >= 3) s.add(d);
+  const m = w.replace(/(?:en|s)$/, ''); if (m !== w && m.length >= 3 && !(/en$/.test(w) && /(?:el|er|en)$/.test(m))) {   /* spiegelen is geen meervoud van spiegel */ s.add(m); if (/(.)\1$/.test(m)) s.add(m.slice(0, -1)); }
+  return s;
+}
+function invulWoorden(x) { return normInvul(x).normalize('NFD').replace(/\p{M}/gu, '').replace(/[.!?;:]+$/, '').replace(/^(?:de|het|een|'t)\s+/, '').split(/[\s/]+/).filter(Boolean); }
+let ALLE_INVUL = null;
+// alle woorden die ergens in Verkeer staan (vragen, keuzes, antwoorden, uitleg): een tikfout die zo'n woord oplevert telt niet (licht/lucht)
+function alleInvul() {
+  if (!ALLE_INVUL) {
+    ALLE_INVUL = new Set(); const voeg = x => { if (typeof x === 'string') invulWoorden(x.replace(/<[^>]+>/g, ' ').replace(/[^\p{L}\s'-]+/gu, ' ')).forEach(w => ALLE_INVUL.add(w)); };
+    Object.values(VRAGEN).forEach(v => { if (!v) return; [v.v, v.sub, v.u].forEach(voeg); [].concat(v.a || [], v.o || []).forEach(voeg); });
+  }
+  return ALLE_INVUL;
+}
+function eenLetterAnders(a, b) {
+  if (a === b || Math.abs(a.length - b.length) > 1) return false;
+  let i = 0; while (i < a.length && a[i] === b[i]) i++;
+  if (a.length === b.length) return a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+  return a.length > b.length ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+}
+function invulSoepel(q, keuze) {
+  if (q.streng || /\d/.test(String(keuze))) return false;
+  let wa = invulWoorden(keuze); if (!wa.length) return false;
+  return q.a.some(x => {
+    if (/\d/.test(x)) return false; const wb = invulWoorden(x); let w = wa.slice();
+    if (w[0] === 'je' && wb[0] !== 'je') w = invulWoorden(w.slice(1).join(' '));
+    if (w.length > 1 && w[w.length - 1] === 'aan' && wb[wb.length - 1] !== 'aan') w = w.slice(0, -1);
+    if (!w.length || w.length !== wb.length) return false;
+    let tik = 0;
+    return w.every((y, i) => {
+      const z = wb[i]; if (y === z) return true;
+      const sa = woordStammen(y), sb = woordStammen(z); for (const k of sa) if (sb.has(k)) return true;
+      if (tik === 0 && z.length >= 6 && y[0] === z[0] && eenLetterAnders(y, z) && !alleInvul().has(y)) { tik++; return true; }   /* één tikfout in een woord vanaf 6 letters */
+      return false;
+    });
+  });
+}
 function controleer(q, keuze) {
   const t = q.t || 'mk';
   if (t === 'mm') return Array.isArray(keuze) && keuze.slice().sort().join() === q.a.slice().sort().join();
-  if (t === 'in') return q.a.some(x => normInvul(x) === normInvul(keuze));
+  if (t === 'in') return q.a.some(x => normInvul(x) === normInvul(keuze)) || invulSoepel(q, keuze);
   if (t === 'volg') return Array.isArray(keuze) && keuze.join() === q.o.map((_, k) => k).join();
   return keuze === q.a;
 }

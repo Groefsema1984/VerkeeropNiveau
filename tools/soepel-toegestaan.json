@@ -1,0 +1,17 @@
+[
+ "1S1-x1 | licht <- de lampen",
+ "1S1-x1 | licht <- je licht",
+ "1S1-y1 | reflectoren <- je licht",
+ "2B2-a | stoppen <- rem",
+ "2B2-a | stoppen <- wacht",
+ "2F1-f | rechts <- de rechterkant",
+ "2F2-y1 | links <- de linkerhand",
+ "3S2-b | stoppen <- rem",
+ "3S2-b | stoppen <- wacht",
+ "4F1-z2 | licht <- een lamp",
+ "4F1-z2 | licht <- lamp",
+ "4F2-z1 | licht <- de lampen",
+ "4F2-z1 | licht <- je licht",
+ "4F2-z1 | licht <- lampen",
+ "4V1-z2 | rechts <- rechterkant"
+]
