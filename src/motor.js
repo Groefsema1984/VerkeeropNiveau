@@ -305,10 +305,30 @@ function kiesExamen(ex) {
 // mk meerkeuze · wn waar/niet waar · mm meer goede antwoorden · in invullen · volg goede volgorde · klik tik op de tekening
 const SOORTUITLEG = { pl: 'Kies het goede plaatje.', mk: '', wn: 'Waar of niet waar?', mm: 'Er zijn meer goede antwoorden. Kies ze allemaal.', in: 'Typ het antwoord.', volg: 'Tik ze aan in de goede volgorde.', klik: 'Tik in de tekening.' };
 function normInvul(s) { return String(s).replace(/[’‘`´]/g, "'").toLowerCase().replace(/km\/u|\bkm\b|promille|jaar|meter|\bm\b|%/g, '').replace(/,/g, '.').replace(/\s+/g, ' ').trim(); }
+// Invulvragen: een lidwoord ervoor ("de", "een", "je") of "aan" erachter maakt een goed antwoord niet fout.
+function invulKern(s) { return normInvul(s).replace(/[.!]+$/, '').replace(/\s+(?:aan|aandoen|aanzetten)$/, '').replace(/^(?:op )?(?:de|het|een|je|jouw|mijn) /, '').trim(); }
+// Meer goede vormen (enkelvoud, meervoud, verkleinwoord) per invulvraag. Ids worden getest in tests/inhoud.test.js.
+const INVUL_EXTRA = {
+  '4F1-z2': ['lamp', 'lampje', 'lichtje', 'lichtjes', 'lichten', 'fietslamp', 'fietslampje', 'fietslampjes', 'fietslicht', 'fietslichten', 'fietsverlichting', 'voorlicht en achterlicht', 'koplamp en achterlicht'],
+  '1S1-x1': ['lampje', 'lampjes', 'lichtje', 'koplamp', 'koplampen', 'zaklamp', 'lichten'],
+  '4F2-z1': ['lampje', 'lampjes', 'lampen', 'lichtje', 'koplamp', 'zaklamp', 'lichten'],
+  '1S1-y1': ['reflectorhesje', 'reflectiehesje', 'reflecterend hesje', 'reflecterende kleding', 'fluo', 'fluohesjes', 'hesjes', 'reflectorvest', 'reflectoren', 'reflectortjes'],
+  '1L1-g4': ['stoeprandje'],
+  '2F1-film-gevaar-portier-n3': ['autoportier', 'deuren', 'deurtje', 'autodeuren'],
+  '3L1-y3': ['gordels', 'autogordel', 'veiligheidsgordels', 'riem', 'autoriem'],
+  '4S2-z4': ['slagboom', 'boom', 'bomen'],
+  '4S2-a': ['lijnen', 'streepje', 'witte streep', 'gele streep'],
+  '2B2-e': ['stoplijn'],
+  '4S2-film-gevaar-bus-n3': ['knipperlichtje', 'knipperlichtjes', 'richtingaanwijzers', 'knipperlamp', 'knipperlampje', 'knipper'],
+  '4F1-film-gevaar-hond-n3': ['rems', 'remmetje', 'remmetjes', 'remhandels', 'handremmen'],
+  '4V1-film-voorrangsweg-linksaf-n3': ['haaientandjes'],
+  '4S1-film-gevaar-telefoon-n3': ['schermpje', 'beeldscherm', 'telefoontje', 'mobieltje'],
+  '1L3-b': ['stilstaan', 'stil staan', 'blijven staan'],
+};
 function controleer(q, keuze) {
   const t = q.t || 'mk';
   if (t === 'mm') return Array.isArray(keuze) && keuze.slice().sort().join() === q.a.slice().sort().join();
-  if (t === 'in') return q.a.some(x => normInvul(x) === normInvul(keuze));
+  if (t === 'in') { const k = invulKern(keuze); return q.a.concat(INVUL_EXTRA[q.id] || []).some(x => normInvul(x) === normInvul(keuze) || (k && invulKern(x) === k)); }
   if (t === 'volg') return Array.isArray(keuze) && keuze.join() === q.o.map((_, k) => k).join();
   return keuze === q.a;
 }
