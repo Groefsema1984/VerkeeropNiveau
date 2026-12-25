@@ -339,3 +339,14 @@ body.filmopen{overflow:hidden}
 .opmenu a:hover,.opmenu a:focus-visible{background:rgba(255,255,255,.1);color:#fff}
 @media (max-width:900px){.topnav .rij1{flex-wrap:wrap}.opmenu{order:3;width:100%;margin-left:-14px}}
 @media (max-width:640px){.opmenu{margin-left:-9px}.opmenu a{padding:6px 8px;font-size:13.5px}}
+/* vraagsoort route: sleep jij naar de goede plek */
+.plek{cursor:pointer}
+.plek .rond{fill:#fff;stroke:#0C1D48;stroke-width:2.5}
+.plek text{font:800 14px Montserrat,Arial,sans-serif;fill:#0C1D48;pointer-events:none}
+.plek:hover .rond,.plek:focus .rond{fill:#FFE27A}
+.plek:focus{outline:none}.plek:focus .rond{stroke-width:3.5}
+.plek.gekozen .rond{fill:#F6C79E;stroke:#C8651A}
+.plek.isgoed .rond{fill:#D7F0DA;stroke:#1E7B34;stroke-width:3.5}
+.plek.isfout .rond{fill:#F8D5D2;stroke:#B3261E;stroke-width:3.5}
+.routejij{cursor:grab}.routejij.sleept{cursor:grabbing;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.routegoed{fill:none;stroke:#1E7B34;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.8}

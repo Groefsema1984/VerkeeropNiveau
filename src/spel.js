@@ -29,22 +29,23 @@ function schSpel() {
   const stappen = Array.from({ length: R.soort === 'instap' ? INSTAP_BLOK * INSTAP_BLOKKEN : R.lijst.length }, (_, k) => '<i class="' + (k < R.antw.length ? (R.soort === 'oef' ? (R.antw[k].goed ? 'ok' : 'x') : 'ok') : k === R.i ? 'nu' : '') + '"></i>').join('');
   let vak;
   if (t === 'in') vak = '<div class="invul"><input id="invul" inputmode="' + (q.getal === false ? 'text' : 'decimal') + '" autocomplete="off" aria-label="Jouw antwoord" placeholder="Jouw antwoord">' + (q.eenheid ? '<span class="eenheid">' + esc(q.eenheid) + '</span>' : '') + '</div><div class="rij"><button class="knop" id="check">Controleer</button></div>';
+  else if (t === 'route') vak = routeVak(q);
   else if (t === 'klik') vak = /tik/i.test(q.v) ? '' : '<p class="zacht klein" style="margin:0">Tik op ' + (q.wat || 'de goede weggebruiker') + ' in de tekening.</p>';
   else {
     vak = '<div class="opties' + (allesBord ? ' borden' : '') + (q.t === 'pl' ? ' plaatjes' : '') + (t === 'wn' ? ' wn' : '') + '">' + volg.map((k, nr) => '<button class="optie" data-k="' + k + '" aria-label="Antwoord ' + (nr + 1) + plaatjeAlt(q, k) + '"' + (t === 'mm' ? ' aria-pressed="false"' : '') + '>' + (t === 'mm' ? '<span class="vink" aria-hidden="true"></span>' : t === 'volg' ? '<span class="lt" aria-hidden="true"></span>' : '') + '<span>' + (t === 'film' ? '<b class="filmlt">' + FILMS[q.film].opties[k][0] + '</b> ' : '') + optieHtml(q.o[k], q) + '</span></button>').join('') + '</div>';
     if (t === 'mm' || t === 'volg') vak += '<div class="rij">' + (t === 'volg' ? '<button class="knop zacht" id="opnieuw">Opnieuw</button>' : '') + '<button class="knop" id="check" disabled>Controleer</button></div>';
   }
   if (t === 'film') vak = '<p class="soortuitleg" id="filmtip">Kijk goed. Het filmpje stopt bij de vraag. Daarna kies je.</p>' + vak.replace('<div class="opties', '<div class="opties wacht');
-  const uitleg = q.t === 'pl' && !soortZin(q, 'pl') ? '' : q.t === 'pl' ? '<p class="soortuitleg">' + SOORTUITLEG.pl + '</p>' : SOORTUITLEG[t] && t !== 'klik' && t !== 'in' ? '<p class="soortuitleg">' + SOORTUITLEG[t] + '</p>' : '';
+  const uitleg = q.t === 'pl' && !soortZin(q, 'pl') ? '' : q.t === 'pl' ? '<p class="soortuitleg">' + SOORTUITLEG.pl + '</p>' : SOORTUITLEG[t] && t !== 'klik' && t !== 'in' && t !== 'route' ? '<p class="soortuitleg">' + SOORTUITLEG[t] + '</p>' : '';
   let h = '<div class="wrap"><div class="spelkop"><button class="terug" id="stop">✕ Stoppen</button><div class="voortgang">' + stappen + '</div>' + (R.eind ? '<span class="klok" id="klok"></span>' : '<span class="zacht klein">' + (R.i + 1) + ' / ' + R.lijst.length + '</span>') + '</div>' +
     (t === 'film' ? '<div class="filmvak' + (filmStaand() ? ' staand' : '') + '"><video id="film" src="' + (filmStaand() ? q.bronStaand : q.bron) + '" poster="' + (filmStaand() ? q.posterStaand : q.poster) + '" playsinline controls preload="auto" aria-label="Filmpje: ' + esc(FILMS[q.film].les) + '"></video></div>' : '') +
-    '<div class="vraagvak' + (metBeeld ? '' : ' zonder') + (t === 'klik' ? ' klikvak' : '') + '">' + (metBeeld ? '<div id="beeld">' + beeldSvg(q.beeld) + '</div>' : '') +
+    '<div class="vraagvak' + (metBeeld ? '' : ' zonder') + (t === 'klik' || t === 'route' ? ' klikvak' : '') + '">' + (metBeeld ? '<div id="beeld">' + (t === 'route' ? routeBeeldHtml(q) : beeldSvg(q.beeld)) + '</div>' : '') +
     '<div style="display:flex;flex-direction:column;gap:14px"><div><div class="rij" style="margin-bottom:6px"><span class="eyebrow">' + esc(R.naam) + '</span><span class="sp"></span>' + (t === 'film' ? '' : '<button class="voorlees" id="lees">🔊</button>') + '</div><h2 class="vraag">' + esc(q.v) + '</h2>' + (q.sub ? '<p class="sub">' + esc(q.sub) + '</p>' : '') + uitleg + '</div>' +
     vak + '<div id="na"></div></div></div></div>';
   app().innerHTML = h;
   $('#stop').onclick = () => { R = null; go('home'); };
   // Voorleestekst: vraag, soortuitleg en antwoorden. Verkeersborden lezen we niet voor (dat is juist wat je moet herkennen).
-  const leesTekst = () => [...[q.v, q.sub || '', soortZin(q, q.t || t)].filter(Boolean).map(zinEind), t === 'in' || t === 'klik' ? '' : volg.map(k => isPlaatje(q.o[k]) ? '' : q.o[k]).filter(Boolean).join('. ')].filter(Boolean).join(' ');
+  const leesTekst = () => [...[q.v, q.sub || '', soortZin(q, q.t || t)].filter(Boolean).map(zinEind), t === 'in' || t === 'klik' || t === 'route' ? '' : volg.map(k => isPlaatje(q.o[k]) ? '' : q.o[k]).filter(Boolean).join('. ')].filter(Boolean).join(' ');
   if ($('#lees')) $('#lees').onclick = () => { const was = S.stem; S.stem = true; zeg(leesTekst()); S.stem = was; };
   if (R.eind) { const tik = () => { const s = Math.max(0, Math.round((R.eind - Date.now()) / 1000)); const k = $('#klok'); if (k) k.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); if (!s) { clearInterval(R.klok); klaar(); } }; R.klok = setInterval(tik, 1000); tik(); }
   let beantwoord = false;
@@ -74,6 +75,7 @@ function schSpel() {
     if (t === 'mk' || t === 'wn' || t === 'film') knoppen().forEach(b => { if (+b.dataset.k === keuze) b.classList.add('gekozen'); });
     if (t === 'film') filmVerder(q);
     if (t === 'klik') { const g = document.querySelector('[data-wie="' + q.o[keuze] + '"]'); if (g) g.classList.add('gekozen'); }
+    if (t === 'route') document.querySelectorAll('.plek').forEach(g => { g.onclick = null; g.onkeydown = null; g.removeAttribute('tabindex'); });
     if (R.soort === 'oef') {
       if (!tweede) { noteer(id, goed); itemEvent(q, goed, keuze, sec()); } if (goed) punten(tweede ? 5 : 10);   // na een hint telt de vraag niet als gekend (al als fout genoteerd)
       if (t === 'mk' || t === 'wn' || t === 'film') knoppen().forEach(b => { if (+b.dataset.k === q.a) b.classList.add('goed'); else if (+b.dataset.k === keuze) b.classList.add('fout'); });
@@ -81,8 +83,9 @@ function schSpel() {
       if (t === 'volg') knoppen().forEach(b => { const k = +b.dataset.k; b.classList.add(keuze[k] === k ? 'goed' : 'fout'); b.querySelector('.lt').textContent = k + 1; });
       if (t === 'klik') { const g = document.querySelector('[data-wie="' + q.o[q.a] + '"]'); if (g) g.classList.add('isgoed'); if (!goed) { const f = document.querySelector('[data-wie="' + q.o[keuze] + '"]'); if (f) f.classList.add('isfout'); } }
       if (t === 'in') $('#invul').classList.add(goed ? 'goed' : 'fout');
+      if (t === 'route') routeNakijk(q, keuze);
       piep(goed ? 'goed' : 'fout');
-      const wat = goed ? (t === 'film' ? 'Goed zo! Kijk hoe het verder gaat.' : tweede ? 'Goed zo! Nu klopt het.' : 'Goed zo!') : t === 'film' ? 'Niet goed. Kijk in het filmpje hoe het zit.' : t === 'mk' || t === 'wn' ? 'Niet goed. Het goede antwoord is groen.' : t === 'volg' ? 'Niet goed. De goede volgorde is: ' + goedTekst(q) + '.' : t === 'mm' ? 'Niet helemaal. Goed is: ' + goedTekst(q) + '.' : t === 'in' ? 'Niet goed. Het goede antwoord is ' + goedTekst(q) + '.' : 'Niet goed. Het goede antwoord is ' + esc(q.o[q.a]) + '.';
+      const wat = goed ? (t === 'film' ? 'Goed zo! Kijk hoe het verder gaat.' : tweede ? 'Goed zo! Nu klopt het.' : 'Goed zo!') : t === 'film' ? 'Niet goed. Kijk in het filmpje hoe het zit.' : t === 'mk' || t === 'wn' ? 'Niet goed. Het goede antwoord is groen.' : t === 'volg' ? 'Niet goed. De goede volgorde is: ' + goedTekst(q) + '.' : t === 'mm' ? 'Niet helemaal. Goed is: ' + goedTekst(q) + '.' : t === 'in' ? 'Niet goed. Het goede antwoord is ' + goedTekst(q) + '.' : t === 'route' ? 'Niet goed. De goede ' + (q.a.length > 1 ? 'route' : 'plek') + ' is groen.' + (routeFoutTekst(q, keuze) ? ' ' + esc(routeFoutTekst(q, keuze)) : '') : 'Niet goed. Het goede antwoord is ' + esc(q.o[q.a]) + '.';
       $('#na').innerHTML = '<div class="uitleg ' + (goed ? 'goed' : 'fout') + '"><b>' + wat + '</b><br>' + esc(q.u || '') + '</div><div class="rij" style="margin-top:12px"><button class="knop" id="verder">' + (R.i + 1 < R.lijst.length ? 'Volgende' : 'Klaar') + '</button></div>';
       if (leesSteun()) zeg(((goed ? (tweede ? 'Goed zo! Nu klopt het.' : 'Goed zo!') : 'Niet goed.') + ' ' + (q.u || '')).trim());   // dyslexiemodus: ook de uitleg voorlezen
       if (!goed) ufNaFout(q, $('#na')); meldKnop(q); bewaar(); $('#verder').focus(t === 'film' ? { preventScroll: true } : undefined); $('#verder').onclick = volgende;
@@ -111,6 +114,7 @@ function schSpel() {
     $('#check').onclick = stuur; inv.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); stuur(); } };
     setTimeout(() => inv.focus(), 50);
   }
+  if (t === 'route') routeStart(q, kies, () => beantwoord);
   if (t === 'klik') document.querySelectorAll('#beeld [data-wie]').forEach(g => {
     const k = q.o.indexOf(g.dataset.wie); if (k < 0) return;
     g.classList.add('klikbaar'); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', 'Weggebruiker ' + g.dataset.wie);
@@ -120,6 +124,7 @@ function schSpel() {
     if (SCHERM !== 'spel') return;
     if (!beantwoord && (t === 'mk' || t === 'wn' || t === 'film') && !document.querySelector('.opties.wacht') && /^[1-4]$/.test(e.key) && volg[+e.key - 1] != null) { const b = document.querySelector('[data-k="' + volg[+e.key - 1] + '"]'); if (!b || !b.disabled) kies(volg[+e.key - 1]); }
     else if (!beantwoord && t === 'wn' && /^[wWnN]$/.test(e.key)) kies(/w/i.test(e.key) ? 0 : 1);
+    else if (!beantwoord && t === 'route' && /^[1-9]$/.test(e.key) && R.routeToets) R.routeToets(e.key);
     else if (!beantwoord && t === 'klik' && /^[a-dA-D]$/.test(e.key) && q.o.includes(e.key.toUpperCase())) kies(q.o.indexOf(e.key.toUpperCase()));
     else if (beantwoord && e.key === 'Enter' && $('#verder')) { e.preventDefault(); volgende(); }
   };
@@ -156,6 +161,7 @@ function hintTekst(q, t, keuze) {
     return 'Lees de vraag nog eens goed.';
   }
   if (t === 'volg') { const n = keuze.filter((k, i) => k === i).length; return (n === 0 ? 'Er staat er nog geen op de goede plek.' : n === 1 ? 'Eén staat al op de goede plek.' : n + ' staan al op de goede plek.') + ' Tik op Opnieuw en probeer het nog een keer.'; }
+  if (t === 'route') { const id = (keuze || []).find((k, i) => k !== q.a[i]); return id && !q.a.includes(id) ? 'Plek ' + id + ' is niet goed. Die is nu rood.' : 'De plekken kloppen, maar de volgorde niet.'; }
   if (t === 'klik') return LD[q.ld] && LD[q.ld].d === 'V' ? 'Kijk eerst wie er van rechts komt.' : 'Kijk nog eens goed naar de tekening.';
   return '';
 }
@@ -167,6 +173,7 @@ function hintToon(q, t, keuze) {
     if (q.o.length >= 4) { const nog = schud(fout.filter(b => !b.disabled))[0]; if (nog) { nog.disabled = true; nog.classList.add('weg'); } }
   }
   if (t === 'in') { const i = $('#invul'); if (i) { i.classList.add('fout'); i.select(); i.oninput = () => i.classList.remove('fout'); } }
+  if (t === 'route') { const id = (keuze || []).find((k, i) => k !== q.a[i]); const g = id && !q.a.includes(id) && document.querySelector('.plek[data-plek="' + id + '"]'); if (g) { g.classList.add('isfout'); g.onclick = null; g.onkeydown = null; g.removeAttribute('tabindex'); } if (R.routeReset) setTimeout(R.routeReset, 600); }
   if (t === 'klik') { const g = document.querySelector('[data-wie="' + q.o[keuze] + '"]'); if (g) { g.classList.add('isfout'); g.classList.remove('klikbaar'); g.onclick = null; g.removeAttribute('tabindex'); } }
 }
 function volgende() { if (!R) return; noodrem(); instapVerder(); R.i++;

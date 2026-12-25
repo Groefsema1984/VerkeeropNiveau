@@ -2,7 +2,7 @@
 import os, glob, hashlib, re, base64
 d = os.path.dirname(os.path.abspath(__file__)); root = os.path.join(d, '..')
 r = lambda f: open(os.path.join(d, f), encoding='utf-8').read()
-delen = ['master.js', 'sociaal.js', 'uitspraak.js','aoede.js', 'rvv.js', 'teken.js', 'voorrang.js', '../film/films.js', '../film/stem/stem.js', 'inhoud.js', 'inhoud-vo.js', 'inhoud-varia.js', 'inhoud-extra.js', 'inhoud-gevaar.js', 'inhoud-groep8.js', 'inhoud-groep34.js', 'inhoud-beeld.js', 'inhoud-foto.js', 'motor.js', 'hulpstand.js', 'schermen.js', 'spel.js', 'lancering.js', 'gezin.js', 'school.js', 'kwaliteit.js', 'uitlegfilms.js', 'opnapp.js', 'maker.js']
+delen = ['master.js', 'sociaal.js', 'uitspraak.js','aoede.js', 'rvv.js', 'teken.js', 'voorrang.js', '../film/films.js', '../film/stem/stem.js', 'inhoud.js', 'inhoud-vo.js', 'inhoud-varia.js', 'inhoud-extra.js', 'inhoud-gevaar.js', 'inhoud-groep8.js', 'inhoud-groep34.js', 'inhoud-beeld.js', 'inhoud-foto.js', 'inhoud-route.js', 'motor.js', 'hulpstand.js', 'schermen.js', 'spel.js', 'route.js', 'lancering.js', 'gezin.js', 'school.js', 'kwaliteit.js', 'uitlegfilms.js', 'opnapp.js', 'maker.js']
 js = "const BOUW = '/*BOUW*/';\n" + '\n'.join(r(f) for f in delen)
 # echte Nederlandse woorden (OpenTaal, tools/bron/opentaal-woorden.txt.gz) op één letter afstand van een woord uit Verkeer
 # (erbij, eraf, anders of twee omgedraaid; zelfde eerste letter): een tikfout die zo'n woord oplevert telt niet goed (licht/lucht, langer/lager)

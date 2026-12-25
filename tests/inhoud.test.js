@@ -4,7 +4,7 @@ const V = Object.values(A.VRAGEN); const soort = {};
 for (const q of V) {
   assert.ok(q.v && q.v.length > 5, q.id + ': geen vraag');
   const t = q.t || 'mk'; soort[t] = (soort[t] || 0) + 1;
-  assert.ok(['mk', 'pl', 'wn', 'mm', 'in', 'volg', 'klik', 'film'].includes(t), q.id + ': onbekende soort ' + t);
+  assert.ok(['mk', 'pl', 'wn', 'mm', 'in', 'volg', 'klik', 'film', 'route'].includes(t), q.id + ': onbekende soort ' + t);
   assert.ok(q.u && q.u.length > 15, q.id + ': geen uitleg');
   if (t === 'in') {
     assert.ok(Array.isArray(q.a) && q.a.length && q.a.every(x => typeof x === 'string' && A.normInvul(x)), q.id + ': invulantwoord');
@@ -16,8 +16,19 @@ for (const q of V) {
   if (t === 'mm') assert.ok(Array.isArray(q.a) && q.a.length >= 2 && q.a.length < q.o.length && q.a.every(k => k >= 0 && k < q.o.length), q.id + ': meer-goed-antwoorden');
   if (t === 'mm') assert.ok(A.noemtAantal(q.v, q.a.length), q.id + ': het aantal goede antwoorden (' + q.a.length + ') staat niet in de vraag: ' + q.v);   // vaste regel 21-12
   else if (t === 'volg') assert.ok(q.o.length >= 3 || q.beeld, q.id + ': volgorde te kort');
+  else if (t === 'route') { }   // eigen controle hieronder
   else assert.ok(q.a >= 0 && q.a < q.o.length, q.id + ': antwoord');
   if (t === 'wn') assert.strictEqual(q.o.join('|'), 'Waar|Niet waar', q.id + ': waar/niet waar');
+  if (t === 'route') {   // sleep jij naar de goede plek (route.js)
+    assert.ok(q.beeld && (q.beeld.kruis || q.beeld.weg) && q.start && q.plekken && q.plekken.length >= 2, q.id + ': routevraag zonder tekening, start of plekken');
+    assert.strictEqual(new Set(q.o).size, q.o.length, q.id + ': dubbele plek');
+    assert.ok(q.a.length >= 1 && q.a.length <= 3 && q.a.every(id => q.o.includes(id)) && q.a.every((id, i) => id !== q.a[i - 1]), q.id + ': route klopt niet');
+    assert.ok(q.o.length > q.a.length, q.id + ': geen foute plek om te kiezen');
+    if (q.a.length > 1) assert.ok(q.a.join() !== q.o.slice().sort().slice(0, q.a.length).join(), q.id + ': de nummers verklappen de route (1, 2, 3)');
+    for (const k of Object.keys(q.fout || {})) assert.ok(q.o.includes(k) && !q.a.includes(k), q.id + ': uitleg bij een plek die niet fout is: ' + k);
+    A.beeldSvg(q.beeld); const pts = q.plekken.map(p => A.routePunt(p));
+    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) assert.ok(Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y) >= 25, q.id + ': plekken ' + q.o[i] + ' en ' + q.o[j] + ' liggen over elkaar');
+  }
   if (t === 'klik') { assert.ok(q.beeld, q.id + ': klikvraag zonder tekening'); const s = A.beeldSvg(q.beeld); for (const l of q.o) assert.ok(s.includes('data-wie="' + l + '"'), q.id + ': ' + l + ' niet aan te tikken'); }
   assert.ok(A.controleer(q, A.goedeKeuze(q)) && !A.controleer(q, A.fouteKeuze(q)), q.id + ': controle klopt niet');
   for (const o of q.o) { assert.ok(!/undefined|null/.test(o), q.id + ': rare optie ' + o); if (o.startsWith('bord:')) assert.ok(A.BORDEN[o.slice(5)], q.id + ': onbekend bord'); }
