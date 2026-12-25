@@ -19,6 +19,7 @@ assert.strictEqual(ctx.ufVerwerk([], kop), false, 'zonder films: niets tonen');
 const q = A.VRAGEN[A.LD['1L2'].items[0]];
 assert.strictEqual(ctx.ufNaFout(q, vak), false, '1 fout: nog geen kaartje');
 assert.strictEqual(ctx.ufNaFout(q, vak), true, '2 fouten: kaartje');
+assert.ok(/<video class="filmvideo"[^>]*poster=/.test(kaarten[kaarten.length - 1].innerHTML) && !/<button/.test(kaarten[kaarten.length - 1].innerHTML), 'kaartje: filmpje meteen als beeld, geen knop');
 ctx.R = { soort: 'oef' }; ctx.ufNaFout(q, vak); assert.strictEqual(ctx.ufNaFout(q, vak), false, 'hoogstens 1x per dag per les');
 ctx.R = { soort: 'toets' }; assert.strictEqual(ctx.ufNaFout(A.VRAGEN[A.LD['2V1'].items[0]], vak), false, 'nooit in een toets');
 assert.ok(/^\{"a":\{"1L2":\d+\}\}$/.test(opslag['opn-films-verkeer']), 'alleen les en dag in localStorage');
