@@ -171,8 +171,3 @@ console.log('kerndoelen: ' + A.LEERDOELEN.length + ' leerdoelen gekoppeld');
   assert.deepStrictEqual(fout, [], 'onbekende richting op een kruispunt: ' + fout.join(', '));
   console.log('tekeningen: alle kruispuntrichtingen bekend'); }
 
-// invulvragen: extra goede vormen en lidwoord/"aan" (melding 25-12, z2 groep 6)
-for (const id of Object.keys(A.INVUL_EXTRA)) assert.ok(A.VRAGEN[id] && A.VRAGEN[id].t === 'in', 'INVUL_EXTRA kent ' + id + ' niet');
-for (const x of ['lampje', 'lamp', 'een lampje', 'lichtjes', 'lichten', 'fietslampjes', 'lampjes aan', 'licht aan', 'De lampen.']) assert.ok(A.controleer(A.VRAGEN['4F1-z2'], x), '4F1-z2 rekent ' + x + ' fout');
-for (const x of ['donker', 'aan', 'de']) assert.ok(!A.controleer(A.VRAGEN['4F1-z2'], x), '4F1-z2 rekent ' + x + ' goed');
-console.log('invulvragen: ' + Object.keys(A.INVUL_EXTRA).length + ' vragen met extra vormen, lidwoord en "aan" tellen niet');

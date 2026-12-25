@@ -305,30 +305,110 @@ function kiesExamen(ex) {
 // mk meerkeuze · wn waar/niet waar · mm meer goede antwoorden · in invullen · volg goede volgorde · klik tik op de tekening
 const SOORTUITLEG = { pl: 'Kies het goede plaatje.', mk: '', wn: 'Waar of niet waar?', mm: 'Er zijn meer goede antwoorden. Kies ze allemaal.', in: 'Typ het antwoord.', volg: 'Tik ze aan in de goede volgorde.', klik: 'Tik in de tekening.' };
 function normInvul(s) { return String(s).replace(/[’‘`´]/g, "'").toLowerCase().replace(/km\/u|\bkm\b|promille|jaar|meter|\bm\b|%/g, '').replace(/,/g, '.').replace(/\s+/g, ' ').trim(); }
-// Invulvragen: een lidwoord ervoor ("de", "een", "je") of "aan" erachter maakt een goed antwoord niet fout.
-function invulKern(s) { return normInvul(s).replace(/[.!]+$/, '').replace(/\s+(?:aan|aandoen|aanzetten)$/, '').replace(/^(?:op )?(?:de|het|een|je|jouw|mijn) /, '').trim(); }
-// Meer goede vormen (enkelvoud, meervoud, verkleinwoord) per invulvraag. Ids worden getest in tests/inhoud.test.js.
-const INVUL_EXTRA = {
-  '4F1-z2': ['lamp', 'lampje', 'lichtje', 'lichtjes', 'lichten', 'fietslamp', 'fietslampje', 'fietslampjes', 'fietslicht', 'fietslichten', 'fietsverlichting', 'voorlicht en achterlicht', 'koplamp en achterlicht'],
-  '1S1-x1': ['lampje', 'lampjes', 'lichtje', 'koplamp', 'koplampen', 'zaklamp', 'lichten'],
-  '4F2-z1': ['lampje', 'lampjes', 'lampen', 'lichtje', 'koplamp', 'zaklamp', 'lichten'],
-  '1S1-y1': ['reflectorhesje', 'reflectiehesje', 'reflecterend hesje', 'reflecterende kleding', 'fluo', 'fluohesjes', 'hesjes', 'reflectorvest', 'reflectoren', 'reflectortjes'],
-  '1L1-g4': ['stoeprandje'],
-  '2F1-film-gevaar-portier-n3': ['autoportier', 'deuren', 'deurtje', 'autodeuren'],
-  '3L1-y3': ['gordels', 'autogordel', 'veiligheidsgordels', 'riem', 'autoriem'],
-  '4S2-z4': ['slagboom', 'boom', 'bomen'],
-  '4S2-a': ['lijnen', 'streepje', 'witte streep', 'gele streep'],
-  '2B2-e': ['stoplijn'],
-  '4S2-film-gevaar-bus-n3': ['knipperlichtje', 'knipperlichtjes', 'richtingaanwijzers', 'knipperlamp', 'knipperlampje', 'knipper'],
-  '4F1-film-gevaar-hond-n3': ['rems', 'remmetje', 'remmetjes', 'remhandels', 'handremmen'],
-  '4V1-film-voorrangsweg-linksaf-n3': ['haaientandjes'],
-  '4S1-film-gevaar-telefoon-n3': ['schermpje', 'beeldscherm', 'telefoontje', 'mobieltje'],
-  '1L3-b': ['stilstaan', 'stil staan', 'blijven staan'],
-};
+// 25-12 (Sander: "lampje" bij licht; voorstel en keuring 16): bij een woordvraag (geen getal) tellen enkelvoud, meervoud,
+// verkleinwoord en de vorm met -e als hetzelfde woord (lamp, lampen, lampje, lampjes; rood, rode), mag er "je" voor of "aan" achter
+// staan ("je lampjes aan"), en mag één tikfout in een woord vanaf 6 letters (zelfde eerste letter), maar nooit als de tikfout een
+// bestaand Nederlands woord is (ECHTWOORDEN uit OpenTaal, build.py) of een woord dat in Verkeer staat. Richtingen altijd precies.
+// Niet bij q.streng en niet bij de vragen in STRENG_IN, waar een andere vorm een ander antwoord is.
+// ---------- Nederlandse woordvormen (soepel nakijken, keuring 16 r2, 25-12) ----------
+// Twee woorden zijn "hetzelfde woord" als ze allebei een vorm zijn van één grondwoord: het woord zelf, het meervoud,
+// het verkleinwoord (ook meervoud) of de vorm met -e (rode, witte). De vormen worden met de echte spellingregels gemaakt,
+// dus lamp/lampen/lampje/lampjes en boom/bomen/boompje tellen gelijk, maar mol/molen, kok/koken en bom/bomen niet.
+const nlOnbeklemtoond = w => /[^aeiou]e[lnrm]$/.test(w) && (w.match(/[aeiouy]+/g) || []).length >= 2;   // tafel, vader, bezem, wagen
+const NL_KORT_RE = /^(.*[^aeiou])?([aeiou])([bdfgklmnprst])$/;
+const NL_KORT = { test: w => NL_KORT_RE.test(w) && !nlOnbeklemtoond(w), exec: w => nlOnbeklemtoond(w) ? null : w.match(NL_KORT_RE) };   // korte klinker + één medeklinker: bal, mol, kat
+// meervoud met een lange klinker na een korte (vat/vaten, dag/dagen) en andere uitzonderingen
+const NL_ONREGELMATIG = { dag: ['dagen'], vat: ['vaten'], glas: ['glazen'], pad: ['paden'], gat: ['gaten'], slot: ['sloten'], schip: ['schepen'], lid: ['leden'], weg: ['wegen'], bad: ['baden'], blad: ['bladen', 'bladeren'], dak: ['daken'], hof: ['hoven'], god: ['goden'], staf: ['staven'], spel: ['spelen'], verbod: ['verboden'], gebod: ['geboden'], gebed: ['gebeden'], oorlog: ['oorlogen'], kind: ['kinderen'], ei: ['eieren'], kalf: ['kalveren'], lam: ['lammeren'], rund: ['runderen'], volk: ['volken', 'volkeren'], stad: ['steden'], smid: ['smeden'], koe: ['koeien'], vlo: ['vlooien'], stoel: ['stoelen'] };
+// kleuren zijn bijvoeglijke naamwoorden: alleen de vorm met -e (rode), geen meervoud of verkleinwoord (witten, blauws)
+const NL_KLEUR = new Set(['rood', 'wit', 'geel', 'groen', 'blauw', 'zwart', 'oranje', 'paars', 'roze', 'grijs', 'bruin']);
+const NL_LANG = /^(.*[^aeiou])?(aa|ee|oo|uu)([^aeiouyj])$/;          // lange klinker + één medeklinker: boom, maag, been
+const nlZv = x => x.replace(/s$/, 'z').replace(/f$/, 'v');
+function nlMeervouden(w) {
+  const r = [];
+  if (NL_ONREGELMATIG[w]) return NL_ONREGELMATIG[w];
+  if (/heid$/.test(w)) return [w.slice(0, -4) + 'heden'];
+  if (nlOnbeklemtoond(w) || /(?:je)$/.test(w)) return [w + 's'];   // tafels, vaders, bezems, lampjes
+  if (/[aiouy]$/.test(w)) return [w + 's'];                                          // auto's (zonder apostrof)
+  if (/e$/.test(w)) return [w + 's', w + 'n'];                                       // ziektes, ziekten, bacterie(e)n
+  let m = w.match(NL_LANG); if (m) return [(m[1] || '') + m[2][0] + nlZv(m[3]) + 'en'];  // bomen, magen, benen
+  m = NL_KORT.exec(w); if (m) return [w + m[3] + 'en'];                              // ballen, mollen, katten
+  r.push(w + 'en'); const z = nlZv(w); if (z !== w) r.push(z + 'en');                // lampen, huizen, brieven
+  return r;
+}
+function nlVerkleinwoorden(w) {
+  const r = [];
+  if (NL_KORT.test(w) && /[lnrm]$/.test(w) || /[aeiou]ng$/.test(w)) r.push((/ng$/.test(w) ? w : w + w.slice(-1)) + 'etje');   // balletje, kammetje, ringetje
+  if (/m$/.test(w) && !NL_KORT.test(w)) r.push(w + 'pje', w + 'etje');                // boompje, bloempje, bloemetje (niet lampje van lam)
+  if (/(?:[aeiouy]|[aeiou][lnrw]|[lnr]w|e[lnr])$/.test(w) && !NL_KORT.test(w)) r.push(w + 'tje');   // stoeltje, deurtje, tafeltje, beentje
+  if (/(?:[aiouy])$/.test(w)) r.push(w + w.slice(-1) + 'tje');                        // autootje
+  if (/[bcdfgkpstxz]$/.test(w)) r.push(w + 'je');                                     // lampje, hartje, lichtje
+  return r.concat(r.map(x => x + 's'));
+}
+function nlEvorm(w) {                                                                 // rode, witte, groene
+  let m = w.match(NL_LANG); if (m) return (m[1] || '') + m[2][0] + nlZv(m[3]) + 'e';
+  m = NL_KORT.exec(w); if (m) return w + m[3] + 'e';
+  return /[^aeiouy]$/.test(w) ? nlZv(w) + 'e' : w;
+}
+function nlVormen(b) { if (b.length < 3) return new Set([b]); if (NL_KLEUR.has(b)) return new Set([b, nlEvorm(b)]); return new Set([b, ...nlMeervouden(b), ...nlVerkleinwoorden(b), nlEvorm(b)]); }
+function nlGrondwoorden(x) {                                                          // mogelijke grondwoorden van een vorm
+  const s = new Set([x]), voeg = y => { if (y && y.length >= 3) { s.add(y); s.add(y.replace(/z$/, 's').replace(/v$/, 'f')); } };
+  const kaal = x.replace(/s$/, '');
+  [/etje$/, /pje$/, /tje$/, /je$/].forEach(re => { if (re.test(kaal)) { const y = kaal.replace(re, ''); voeg(y); if (/(.)\1$/.test(y)) voeg(y.slice(0, -1)); if (/(.)\1$/.test(y.slice(0, -1) + 'x')) { } } });
+  if (/heden$/.test(x)) voeg(x.slice(0, -5) + 'heid');
+  if (/en$/.test(x)) { const y = x.slice(0, -2); voeg(y); if (/(.)\1$/.test(y)) voeg(y.slice(0, -1)); const m = y.match(/^(.*[^aeiou])?([aeiou])([^aeiou])$/); if (m) voeg((m[1] || '') + m[2] + m[2] + m[3]); }
+  if (/n$/.test(x)) voeg(x.slice(0, -1));
+  if (/s$/.test(x)) voeg(x.slice(0, -1));
+  if (/e$/.test(x)) { const y = x.slice(0, -1); voeg(y); if (/(.)\1$/.test(y)) voeg(y.slice(0, -1)); const m = y.match(/^(.*[^aeiou])?([aeiou])([^aeiou])$/); if (m) voeg((m[1] || '') + m[2] + m[2] + m[3]); }
+  return s;
+}
+// getallen in woorden altijd precies (zeven is ook het meervoud van zeef)
+const NL_GETAL = /^(?:nul|een|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|dertien|veertien|vijftien|zestien|zeventien|achttien|negentien|twintig|dertig|veertig|vijftig|zestig|zeventig|tachtig|negentig|honderd|duizend|miljoen|miljard|eerste|tweede|derde|vierde|vijfde|zesde|zevende|achtste|negende|tiende|helft|kwart)$/;
+function nlZelfdeWoord(t, g) {
+  if (t === g) return true; if (t.length < 3 || g.length < 3 || NL_GETAL.test(t) || NL_GETAL.test(g)) return false;
+  for (const b of new Set([...nlGrondwoorden(t), ...nlGrondwoorden(g)])) { const v = nlVormen(b); if (v.has(t) && v.has(g)) return true; }
+  return false;
+}
+const ECHTWOORDEN = new Set('/*ECHTWOORDEN*/'.split(' '));
+const STRENG_IN = new Set(['6M3-g', '2V2-film-haaientanden-n2', '3B1-x3', '4F2-z3']);   // langer/lager, voorrang verlenen/verleden, ijs/ijsjes (keuring 16)
+const RICHTING_WOORD = /^(?:links|rechts|linksaf|rechtsaf|rechtdoor|linksom|rechtsom|voor|achter|boven|onder|noord|oost|zuid|west|noorden|oosten|zuiden|westen|links-|rechts-)$/;
+function invulWoorden(x) { return normInvul(x).normalize('NFD').replace(/\p{M}/gu, '').replace(/'/g, '').replace(/[.!?;:]+$/, '').replace(/^(?:de|het|een|t)\s+/, '').split(/[\s/]+/).filter(Boolean); }
+let ALLE_INVUL = null;
+// alle woorden die ergens in Verkeer staan (vragen, keuzes, antwoorden, uitleg)
+function alleInvul() {
+  if (!ALLE_INVUL) {
+    ALLE_INVUL = new Set(); const voeg = x => { if (typeof x === 'string') invulWoorden(x.replace(/<[^>]+>/g, ' ').replace(/[^\p{L}\s'-]+/gu, ' ')).forEach(w => ALLE_INVUL.add(w)); };
+    Object.values(VRAGEN).forEach(v => { if (!v) return; [v.v, v.sub, v.u].forEach(voeg); [].concat(v.a || [], v.o || []).forEach(voeg); });
+  }
+  return ALLE_INVUL;
+}
+function eenLetterAnders(a, b) {
+  if (a === b || Math.abs(a.length - b.length) > 1) return false;
+  let i = 0; while (i < a.length && a[i] === b[i]) i++;
+  if (a.length === b.length) return a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+  return a.length > b.length ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+}
+function invulSoepel(q, keuze) {
+  if (q.streng || STRENG_IN.has(q.id) || /\d/.test(String(keuze))) return false;
+  const wa = invulWoorden(keuze); if (!wa.length) return false;
+  return q.a.some(x => {
+    if (/\d/.test(x)) return false; const wb = invulWoorden(x); let w = wa.slice();
+    if (w[0] === 'je' && wb[0] !== 'je') w = invulWoorden(w.slice(1).join(' '));
+    if (w.length > 1 && w[w.length - 1] === 'aan' && wb[wb.length - 1] !== 'aan') w = w.slice(0, -1);
+    if (!w.length || w.length !== wb.length) return false;
+    let tik = 0;
+    return w.every((y, i) => {
+      const z = wb[i]; if (y === z) return true;
+      if (RICHTING_WOORD.test(y) || RICHTING_WOORD.test(z)) return false;
+      if (nlZelfdeWoord(y, z)) return true;
+      if (tik === 0 && z.length >= 6 && y[0] === z[0] && eenLetterAnders(y, z) && !ECHTWOORDEN.has(y) && !alleInvul().has(y)) { tik++; return true; }
+      return false;
+    });
+  });
+}
 function controleer(q, keuze) {
   const t = q.t || 'mk';
   if (t === 'mm') return Array.isArray(keuze) && keuze.slice().sort().join() === q.a.slice().sort().join();
-  if (t === 'in') { const k = invulKern(keuze); return q.a.concat(INVUL_EXTRA[q.id] || []).some(x => normInvul(x) === normInvul(keuze) || (k && invulKern(x) === k)); }
+  if (t === 'in') return q.a.some(x => normInvul(x) === normInvul(keuze)) || invulSoepel(q, keuze);
   if (t === 'volg') return Array.isArray(keuze) && keuze.join() === q.o.map((_, k) => k).join();
   return keuze === q.a;
 }
