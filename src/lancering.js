@@ -36,12 +36,14 @@ function startFouten(ids) {
   ids = spreidVormen(zonderTweelingen(schud(ids.filter(id => VRAGEN[id] && losseVraag(id)))).slice(0, 10));
   if (!ids.length) { toast('Er staan geen fouten klaar. Goed bezig!'); return; }
   R = { soort: 'oef', fouten: true, ld: null, lijst: ids, i: 0, antw: [], naam: 'Leer van je fouten' };
+  if (typeof opnSlimVoorbij === 'function') opnSlimVoorbij(R);   /* ook herhalen stopt na de tijd van de Slimme Start (keuring 16) */
   go('spel');
 }
 function startHerhaal() {
   const ids = spreidVormen(zonderTweelingen(schud(teHerhalen())).slice(0, 10));
   if (!ids.length) { startFouten(foutenNu()); return; }
   R = { soort: 'oef', fouten: true, ld: null, lijst: ids, i: 0, antw: [], naam: 'Herhalen' };
+  if (typeof opnSlimVoorbij === 'function') opnSlimVoorbij(R);
   go('spel');
 }
 
@@ -95,6 +97,24 @@ const OPN_VAK = {
   },
   teHerhalen() { return teHerhalen().length + foutenNu().length; },
   slim() { const ld = aanbevolen(); if (ld) startRonde(ld, 'oef'); },
+  // Slimme Start-blok (Sander 25-12): na een ronde verder in dit vak. Na herhalen nieuwe stof, bij voorkeur in het onderdeel
+  // dat het meest terugkwam; anders het volgende aanbevolen leerdoel. Nog klaarstaande herhaling gaat eerst.
+  verder(vorig) {
+    SPREID_STAART = vorig && vorig.lijst ? vorig.lijst.slice(0, Math.max(vorig.antw ? vorig.antw.length : 0, vorig.i || 0)) : null;
+    try { this.verderIn(vorig); } finally { SPREID_STAART = null; }
+  },
+  verderIn(vorig) {
+    const herh = !!(vorig && vorig.fouten);
+    if (!herh && (teHerhalen().length || foutenNu().length)) { this.herhaal(); return; }
+    let ld = null;
+    if (herh && vorig.lijst) {
+      const tel = {}; for (const id of vorig.lijst) { const l = VRAGEN[id] && LD[VRAGEN[id].ld]; if (l) tel[l.d] = (tel[l.d] || 0) + 1; }
+      const dm = Object.keys(tel).sort((a, b) => tel[b] - tel[a])[0], start = S.niveau || 1;
+      if (dm) for (let n = start; n <= 6 && !ld; n++) ld = Object.values(LD).find(l => l.d === dm && l.n === n && !ldDicht(l) && !geparkeerd(l) && pctGekend(l.items) < 80) || null;
+    }
+    ld = ld || aanbevolen();
+    if (ld) startRonde(ld, 'oef'); else this.herhaal();
+  },
   herhaal() { if (teHerhalen().length) startHerhaal(); else if (foutenNu().length) startFouten(foutenNu()); else this.slim(); },
   test: {
     uitslagScherm: 'uitslag', wat: 'instaptoets',
