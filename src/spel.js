@@ -2,6 +2,7 @@
 function startRonde(ld, soort) {
   const lijst = soort === 'toets' ? kiesToets(ld) : kiesRonde(ld.items, 10);
   R = { soort, ld, lijst, i: 0, antw: [], naam: (soort === 'toets' ? 'Toets: ' : '') + ld.naam };
+  if (typeof opnSlimVoorbij === 'function') opnSlimVoorbij(R);   /* onthoudt of de ronde binnen de Slimme Start begon */
   go('spel');
 }
 function startExamen(k) {
@@ -168,7 +169,10 @@ function hintToon(q, t, keuze) {
   if (t === 'in') { const i = $('#invul'); if (i) { i.classList.add('fout'); i.select(); i.oninput = () => i.classList.remove('fout'); } }
   if (t === 'klik') { const g = document.querySelector('[data-wie="' + q.o[keuze] + '"]'); if (g) { g.classList.add('isfout'); g.classList.remove('klikbaar'); g.onclick = null; g.removeAttribute('tabindex'); } }
 }
-function volgende() { if (!R) return; noodrem(); instapVerder(); R.i++; if (R.i >= R.lijst.length) klaar(); else go('spel'); }
+function volgende() { if (!R) return; noodrem(); instapVerder(); R.i++;
+  /* Slimme Start: tijd om tijdens een oefenronde, dan stopt de ronde na deze vraag (zelfde als Rekenen, keuring 16 SB2) */
+  if (R.soort === 'oef' && R.i < R.lijst.length && typeof opnSlimVoorbij === 'function' && opnSlimVoorbij(R)) R.lijst = R.lijst.slice(0, R.i);
+  if (R.i >= R.lijst.length) klaar(); else go('spel'); }
 function klaar() {
   if (!R || R.klaar) return; R.klaar = true; if (R.klok) clearInterval(R.klok);
   const goed = R.antw.filter(a => a.goed).length, van = R.lijst.length;
