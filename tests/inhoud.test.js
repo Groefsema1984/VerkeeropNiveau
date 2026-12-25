@@ -47,9 +47,10 @@ console.log('inhoud: ' + V.length + ' vragen, ' + A.LEERDOELEN.length + ' lessen
 const films = V.filter(q => q.t === 'film');
 assert.ok(films.length >= 12, 'te weinig filmvragen: ' + films.length);
 for (const q of films) {
-  const F = A.FILMS[q.film], r = A.voorrangVolgorde(Object.assign({}, F.kruis, { wie: F.wie }));
+  const F = A.FILMS[q.film], r = F.gevaar ? null : A.voorrangVolgorde(Object.assign({}, F.kruis, { wie: F.wie }));
   // zonder vaste volgorde rekent de voorrangsmotor het antwoord uit; met lichten, een dode hoek of een voetganger staat het vast in de film
-  if (!F.volgorde) assert.strictEqual(F.opties[q.a][0], r.volgorde[0].l, q.id + ': antwoord klopt niet met de voorrangsmotor');
+  if (F.gevaar) assert.ok(F.goed && F.opties.some(o => o[0] === F.goed) && F.opties[q.a][0] === F.goed, q.id + ': gevaarfilm: goed antwoord');
+  else if (!F.volgorde) assert.strictEqual(F.opties[q.a][0], r.volgorde[0].l, q.id + ': antwoord klopt niet met de voorrangsmotor');
   else { assert.strictEqual(F.opties[q.a][0], F.goed || F.volgorde[0], q.id + ': antwoord'); assert.ok(F.kruis.lichten || F.wie.some(w => w.soort === 'vrachtwagen' || w.soort === 'voetganger'), q.id + ': vaste volgorde zonder reden');
     if (F.kruis.lichten) assert.ok(F.volgorde.every((l, i) => !i || F.kruis.lichten[F.wie.find(w => w.l === l).van] !== 'groen' || F.kruis.lichten[F.wie.find(w => w.l === F.volgorde[i - 1]).van] === 'groen'), q.id + ': groen moet eerst'); }
   assert.ok(F.antwoord.includes(F.opties[q.a][1].toLowerCase().replace(/^de /, '')) || F.antwoord.toLowerCase().includes(F.opties[q.a][1].toLowerCase()), q.id + ': antwoordtekst noemt de verkeerde');
@@ -169,3 +170,4 @@ console.log('kerndoelen: ' + A.LEERDOELEN.length + ' leerdoelen gekoppeld');
   for (const q of V) { kijk(q.id, q.beeld); (q.beelden || []).forEach(b => kijk(q.id, b)); }
   assert.deepStrictEqual(fout, [], 'onbekende richting op een kruispunt: ' + fout.join(', '));
   console.log('tekeningen: alle kruispuntrichtingen bekend'); }
+

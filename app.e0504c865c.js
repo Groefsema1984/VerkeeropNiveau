@@ -1,4 +1,4 @@
-const BOUW = 'ff72095b7b';
+const BOUW = 'e0504c865c';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -1276,6 +1276,166 @@ const FILMS = {
     ],
   },
 };
+// ---------- Gevaar zien (grote ronde 22-12): het filmpje stopt vlak voor het gevaar. Wat gebeurt er nu? Wat doe je nu? ----------
+// Opname met film/gevaar.html (een straat van bovenaf, tekening uit de app). Elke weggebruiker: x = [begin, stopmoment, eind],
+// dy = verschuiving naar boven (-) of beneden (+) op zijn strook; wacht = seconden na de vraag voor hij verder gaat.
+const ZEG_EIND = ['Nu jij! Drie vragen over dit filmpje.'];
+Object.assign(FILMS, {
+  'gevaar-portier': {
+    bron: 'zorgplicht: art. 5 WVW 1994 (nagekeken 24-12-2026)', ld: '2F1', les: 'Waar fiets je?', groep: 'Groep 5 – 6', titel: 'Pas op: een portier', ondertitel: 'Wat doe je nu?',
+    gevaar: { weg: { parkeren: true }, portierY: 132, gevaarPlek: [236, 122], wie: [
+      { soort: 'auto', baan: 'parkeer', x: [150, 150, 150], kleur: '#6544B8' },
+      { soort: 'auto', baan: 'parkeer', x: [250, 250, 250], kleur: '#2F6FB3', deurOpen: 'stop' },
+      { soort: 'auto', baan: 'parkeer', x: [352, 352, 352], kleur: '#127F76' },
+      { soort: 'fiets', baan: 'rechts', jij: true, kleur: '#C8651A', x: [20, 196, 214, 300, 380], dy: [13, 13, -34, -34, -12], wacht: 1.5 }] },
+    goed: 'A', vraag: 'Wat doe je nu?', opties: [['A', 'Remmen en ruim om de deur heen'], ['B', 'Gewoon doorfietsen langs de deur']],
+    intro: ['Je fietst langs geparkeerde auto\'s', 'Kijk goed naar de blauwe auto.'],
+    antwoord: 'Remmen en ruim om de deur heen', regel: ['Houd afstand van geparkeerde auto\'s.', 'Een portier kan zomaar opengaan. Fiets niet vlak langs de auto\'s.'],
+    na: [
+      { t: 'mk', v: 'Hoe fiets je langs geparkeerde auto\'s?', o: ['Met ruimte ertussen', 'Zo dicht mogelijk erlangs', 'Over de stoep ernaast'], a: 0, u: 'Houd ruimte tussen jou en de auto\'s. De stoep is voor voetgangers.' },
+      { t: 'wn', v: 'Wie uitstapt, kijkt altijd eerst naar fietsers.', a: false, u: 'Vaak wel, maar niet altijd. Reken er dus niet op.' },
+      { t: 'in', v: 'Een auto staat geparkeerd. Iemand stapt uit. Wat gaat er open?', sub: 'Typ één woord.', a: ['portier', 'het portier', 'deur', 'de deur', 'autodeur', 'portieren'], getal: false, u: 'Het portier: de deur van de auto.' },
+    ],
+  },
+  'gevaar-bal': {
+    ld: '1L1', les: 'Stoep en straat', groep: 'Groep 3 – 4', titel: 'Je bal rolt weg', ondertitel: 'Wat doe je nu?',
+    gevaar: { weg: {}, gevaarPlek: [200, 96], wie: [
+      { soort: 'voetganger', baan: 'stoep', jij: true, kleur: '#C8651A', x: [70, 176, 176], richting: 'o' },
+      { soort: 'bal', baan: 'rechts', x: [186, 204, 212], dy: [30, -2, -8] },
+      { soort: 'auto', baan: 'links', richting: 'w', kleur: '#2F6FB3', x: [520, 320, -80] }] },
+    goed: 'B', vraag: 'Wat doe je nu?', opties: [['A', 'De bal pakken'], ['B', 'Op de stoep blijven']],
+    intro: ['Je bal rolt de straat op', 'Er komt een auto aan.'],
+    antwoord: 'Op de stoep blijven', regel: ['Eerst kijken, dan de bal.', 'Wacht tot de auto weg is.'],
+    na: [
+      { t: 'in', v: 'Een auto rijdt hard. Wat kan hij niet meteen?', sub: 'Typ één woord.', a: ['stoppen', 'stilstaan', 'stil staan'], getal: false, u: 'Stoppen. Een auto rijdt eerst nog een stuk door.' },
+      { t: 'mk', v: 'Je bal ligt op straat. Wat doe je eerst?', o: ['Eerst kijken', 'Meteen de straat op', 'Heel hard roepen'], a: 0, u: 'Eerst kijken. Is de straat vrij? Dan pak je de bal.' },
+      { t: 'wn', v: 'Ligt je bal ver op straat? Vraag dan een grote mens om hulp.', a: true, u: 'Een grote mens helpt je. Zo blijf jij veilig op de stoep.' },
+    ],
+  },
+  'gevaar-uitrit': {
+    bron: 'RVV 1990 art. 54 (nagekeken 24-12-2026)', ld: '3V2', les: 'De uitrit', groep: 'Groep 7', titel: 'Een auto uit de uitrit', ondertitel: 'Wat gebeurt er nu?',
+    gevaar: { weg: { fietspad: true, zijweg: [{ x: 230, uitrit: true }] }, gevaarPlek: [230, 149], duur: 3.6, wie: [
+      { soort: 'auto', baan: 'stoep', richting: 's', kleur: '#2F6FB3', x: [230, 230, 230], dy: [40, 8, -60] },
+      { soort: 'fiets', baan: 'fietspad', jij: true, kleur: '#C8651A', x: [10, 150, 390], wacht: 2.2 }] },
+    goed: 'A', vraag: 'Wat gebeurt er nu?', opties: [['A', 'De auto rijdt achteruit het fietspad op'], ['B', 'De auto blijft staan tot jij voorbij bent']],
+    intro: ['Een auto rijdt achteruit een uitrit uit', 'Jij fietst op het fietspad.'],
+    antwoord: 'De auto rijdt achteruit het fietspad op', regel: ['Rem af bij een uitrit.', 'Wie uit een uitrit komt, moet voorrang geven aan jou. Toch ziet een bestuurder die achteruitrijdt je slecht.'],
+    na: [
+      { t: 'mk', v: 'Wie heeft voorrang: jij op het fietspad of de auto uit de uitrit?', o: ['Jij op het fietspad', 'De auto uit de uitrit', 'Wie het eerst komt'], a: 0, u: 'Wie uit een uitrit komt, geeft voorrang aan iedereen. Jij hebt dus voorrang.' },
+      { t: 'wn', v: 'Een bestuurder die achteruitrijdt, ziet fietsers altijd goed.', a: false, u: 'Achteruit zie je veel minder. Een fietser valt dan makkelijk weg.' },
+      { t: 'in', v: 'Je hebt voorrang, maar de auto rijdt toch door. Wat doe je?', sub: 'Typ één woord.', a: ['remmen', 'afremmen', 'stoppen', 'wachten', 'rem', 'ik rem', 'ik stop', 'ik wacht'], getal: false, u: 'Remmen. Voorrang krijg je, je neemt hem niet.' },
+    ],
+  },
+  'gevaar-bus': {
+    bron: 'RVV 1990 art. 56 (nagekeken 24-12-2026)', ld: '4S2', les: 'Bus, tram en trein', groep: 'Groep 8', titel: 'De bus bij de halte', ondertitel: 'Wat gebeurt er nu?',
+    gevaar: { weg: { bushalte: 196 }, duur: 3.4, wie: [
+      { soort: 'bus', baan: 'rechts', kleur: '#2F6FB3', x: [232, 232, 470], dy: [8, 8, 0], knipper: 'l' },
+      { soort: 'fiets', baan: 'rechts', jij: true, kleur: '#C8651A', x: [10, 140, 390], dy: [8, 8, 8], wacht: 2.4 }] },
+    goed: 'B', vraag: 'Wat gebeurt er nu?', opties: [['A', 'De bus blijft nog lang staan'], ['B', 'De bus rijdt weg van de halte']],
+    intro: ['Je fietst achter een bus', 'De bus staat bij de halte. Kijk naar het knipperlicht.'],
+    antwoord: 'De bus rijdt weg van de halte', regel: ['Laat de bus voorgaan.', 'Binnen de bebouwde kom laat je een lijnbus voorgaan die van de halte wegrijdt.'],
+    na: [
+      { t: 'mk', v: 'Een lijnbus wil wegrijden van de halte. Wat doe jij?', o: ['Je laat de bus voorgaan', 'Je haalt de bus snel in', 'Je belt en rijdt door'], a: 0, u: 'Binnen de bebouwde kom laat je de bus voorgaan. Wacht even achter de bus.' },
+      { t: 'wn', v: 'Achter een stilstaande bus zie je goed wat er voor de bus gebeurt.', a: false, u: 'Een bus is groot. Je ziet niet wat er voor de bus gebeurt.' },
+      { t: 'in', v: 'Wat laat de bus zien als hij wil wegrijden?', sub: 'Typ één woord.', a: ['knipperlicht', 'het knipperlicht', 'knipperlichten', 'richtingaanwijzer', 'de richtingaanwijzer', 'knipperen'], getal: false, u: 'Het knipperlicht. Zo zegt de chauffeur: ik ga rijden.' },
+    ],
+  },
+  'gevaar-zebrapad': {
+    bron: 'RVV 1990 art. 49 lid 2 (nagekeken 24-12-2026)', ld: '1L3', les: 'Zebrapad', groep: 'Groep 3 – 4', titel: 'Stopt de auto?', ondertitel: 'Wat doe je nu?',
+    gevaar: { weg: { zebra: 200 }, gevaarPlek: [150, 104], gevaarWeg: 0.45, duur: 3.0, wie: [
+      { soort: 'voetganger', baan: 'stoep', jij: true, kleur: '#C8651A', richting: 'n', x: [200, 200, 200], dy: [0, 0, -100], wacht: 2.6 },
+      { soort: 'auto', baan: 'rechts', kleur: '#2F6FB3', x: [-160, 120, 520] }] },
+    goed: 'A', vraag: 'Wat doe je nu?', opties: [['A', 'Wachten en kijken'], ['B', 'Meteen oversteken']],
+    intro: ['Je wilt oversteken bij het zebrapad', 'Er komt een auto aan.'],
+    antwoord: 'Wachten en kijken', regel: ['Een auto moet stoppen. Deze doet het niet.', 'Kijk dus of de auto echt stopt.'],
+    na: [
+      { t: 'wn', v: 'Bij een zebrapad stopt elke auto.', a: false, u: 'Een auto moet stoppen. Maar niet elke auto doet het. Kijk dus goed.' },
+      { t: 'mk', v: 'De auto stopt niet. Wat doe je?', o: ['Je wacht op de stoep', 'Je rent snel over', 'Je zwaait en loopt'], a: 0, u: 'Je wacht. Pas als het veilig is, steek je over.' },
+      { t: 'in', v: 'De auto is weg. Wat doe je eerst?', sub: 'Typ één woord.', a: ['kijken', 'goed kijken', 'kijk', 'opnieuw kijken', 'nog een keer kijken', 'links en rechts kijken'], getal: false, u: 'Eerst nog een keer kijken. Is het veilig? Dan steek je over.' },
+    ],
+  },
+  'gevaar-hond': {
+    ld: '4F1', les: 'Je nieuwe schoolroute', groep: 'Groep 8', titel: 'Een losse hond', ondertitel: 'Wat kan er gebeuren?',
+    gevaar: { weg: { fietspad: true }, gevaarPlek: [200, 148], duur: 3.2, wie: [
+      { soort: 'voetganger', baan: 'stoep', kleur: '#6544B8', richting: 'w', x: [380, 350, 340] },
+      { soort: 'hond', baan: 'stoep', richting: 'w', x: [340, 236, 200], dy: [4, -8, -22] },
+      { soort: 'fiets', baan: 'fietspad', jij: true, kleur: '#C8651A', x: [0, 120, 150] }] },
+    goed: 'B', vraag: 'Wat kan er nu gebeuren?', opties: [['A', 'Niets, een hond blijft altijd op de stoep'], ['B', 'De hond rent het fietspad op']],
+    intro: ['Je fietst naar school', 'Op de stoep loopt een hond zonder lijn.'],
+    antwoord: 'De hond rent het fietspad op', regel: ['Zie je een los dier? Rem af.', 'Een hond of een kind kan zomaar de weg op komen.'],
+    na: [
+      { t: 'mk', v: 'Je ziet een kind met een bal op de stoep. Wat doe je?', o: ['Afremmen en goed opletten', 'Harder fietsen om voorbij te zijn', 'Hard bellen en doorrijden'], a: 0, u: 'Een kind kan zomaar achter de bal aan rennen. Rem af en let goed op.' },
+      { t: 'wn', v: 'Een hond zonder lijn blijft altijd bij zijn baasje.', a: false, u: 'Een losse hond kan zomaar wegrennen, ook de weg op.' },
+      { t: 'in', v: 'Je ziet gevaar. Waar leg je je vingers alvast op?', sub: 'Typ één woord.', a: ['rem', 'remmen', 'de rem', 'de remmen', 'op de rem', 'op de remmen', 'handrem', 'remhendel', 'remhendels'], getal: false, u: 'Op de remmen. Dan kun je meteen stoppen.' },
+    ],
+  },
+  'gevaar-inhalen': {
+    bron: 'RVV 1990 art. 3 en 11 (nagekeken 24-12-2026)', ld: '3F1', les: 'Inhalen', groep: 'Groep 7', titel: 'Inhalen', ondertitel: 'Wat doe je nu?',
+    gevaar: { weg: {}, gevaarPlek: [290, 60], gevaarWeg: 0.6, duur: 3.2, wie: [
+      { soort: 'fiets', baan: 'rechts', kleur: '#6544B8', x: [150, 236, 244], dy: [8, 8, 8] },
+      { soort: 'fiets', baan: 'rechts', jij: true, kleur: '#C8651A', x: [20, 196, 222, 278, 300], dy: [8, 8, -26, -26, 8], wacht: 2.4 },
+      { soort: 'auto', baan: 'links', richting: 'w', kleur: '#2F6FB3', x: [520, 320, -80] }] },
+    goed: 'A', vraag: 'Wat doe je nu?', opties: [['A', 'Wachten tot de auto voorbij is'], ['B', 'Nu meteen inhalen']],
+    intro: ['Je wilt een fietser inhalen', 'Er komt een auto van voren.'],
+    antwoord: 'Wachten tot de auto voorbij is', regel: ['Haal alleen in als het veilig is.', 'Komt er iets van voren? Is er ruimte? Kijk ook achterom.'],
+    na: [
+      { t: 'mk', v: 'Wanneer haal je een fietser in?', o: ['Als er genoeg ruimte is', 'Als je haast hebt', 'Als er een auto van voren komt'], a: 0, u: 'Alleen als er ruimte is en er niets van voren of van achteren komt.' },
+      { t: 'wn', v: 'Voor je inhaalt, kijk je even achterom.', a: true, u: 'Zo zie je of er iemand achter je zit die al aan het inhalen is.' },
+      { t: 'in', v: 'Je hebt de fietser ingehaald. Naar welke kant ga je dan weer?', sub: 'Typ één woord.', a: ['rechts', 'naar rechts', 'rechterkant', 'de rechterkant', 'terug naar rechts'], getal: false, u: 'Naar rechts. Je fietst altijd zo veel mogelijk rechts.' },
+    ],
+  },
+  'gevaar-donker': {
+    bron: 'RVV 1990 art. 35 (nagekeken 24-12-2026)', ld: '4F2', les: 'Donker, regen en gladheid', groep: 'Groep 8', titel: 'Fietsen in het donker', ondertitel: 'Waar zit het gevaar?',
+    gevaar: { weg: { nacht: true }, gevaarPlek: [230, 48], gevaarWeg: 0.5, duur: 3.2, wie: [
+      { l: 'B', soort: 'fiets', baan: 'links', richting: 'w', kleur: '#4A5262', x: [430, 230, 60], dy: [-17, -17, -17] },
+      { l: 'A', soort: 'auto', baan: 'links', richting: 'w', kleur: '#2F6FB3', licht: true, x: [560, 316, -80], dy: [8, 8, 8], wacht: 0.4 },
+      { soort: 'fiets', baan: 'rechts', jij: true, kleur: '#C8651A', licht: true, x: [20, 120, 290], dy: [8, 8, 8] }] },
+    goed: 'B', vraag: 'Waar zit het gevaar?', opties: [['A', 'Auto A met licht'], ['B', 'Fietser B zonder licht']],
+    intro: ['Het is donker. Jij fietst met licht', 'Van voren komen een fietser en een auto.'],
+    antwoord: 'Fietser B zonder licht', regel: ['Zet in het donker altijd je licht aan.', 'Een fietser zonder licht zie je pas heel laat.'],
+    na: [
+      { t: 'mk', v: 'Waarom zie je een fietser zonder licht in het donker zo laat?', o: ['Hij valt weg in het donker', 'Hij fietst altijd te hard', 'Hij fietst op de stoep'], a: 0, u: 'Zonder licht valt een fietser weg tegen de donkere weg. Je ziet hem pas als hij dichtbij is.' },
+      { t: 'wn', v: 'Met lichte of reflecterende kleren word je in het donker beter gezien.', a: true, u: 'Licht en reflecterend valt op in het licht van een auto.' },
+      { t: 'in', v: 'Welke kleur heeft het achterlicht van een fiets?', sub: 'Typ één woord.', a: ['rood', 'rode', 'rood licht'], getal: false, u: 'Rood. Zo zien anderen je van achteren.' },
+    ],
+  },
+  'gevaar-uitstappen': {
+    ld: '1S2', les: 'Meerijden in de auto en de bus', groep: 'Groep 3 – 4', titel: 'Uit de bus', ondertitel: 'Wat doe je nu?',
+    gevaar: { weg: { bushalte: 300 }, gevaarPlek: [306, 66], gevaarWeg: 0.6, duur: 3.0, wie: [
+      { soort: 'bus', baan: 'rechts', kleur: '#2F6FB3', x: [236, 236, 236, 520], dy: [8, 8, 8, 8], wacht: 1.4 },
+      { soort: 'auto', baan: 'rechts', kleur: '#6544B8', x: [-140, 100, 180, 330, 560], dy: [8, 8, -36, -36, 8] },
+      { soort: 'voetganger', baan: 'stoep', jij: true, kleur: '#C8651A', richting: 'n', x: [250, 304, 304], dy: [0, 0, -150], wacht: 3.6 }] },
+    goed: 'B', vraag: 'Wat doe je nu?', opties: [['A', 'Voor de bus langs oversteken'], ['B', 'Wachten tot de bus weg is']],
+    intro: ['Je stapt uit de bus', 'Je wilt de straat oversteken.'],
+    antwoord: 'Wachten tot de bus weg is', regel: ['Steek nooit voor of achter een bus over.', 'Wacht tot de bus weg is. Dan zie je de hele straat.'],
+    na: [
+      { t: 'wn', v: 'Naast een bus zie je de auto\'s goed.', a: false, u: 'Nee. De bus staat in de weg. Je ziet de auto niet.' },
+      { t: 'mk', v: 'Waar wacht je tot de bus weg is?', o: ['Op de stoep', 'Voor de bus', 'Op de straat'], a: 0, u: 'Op de stoep. Daar ben je veilig.' },
+      { t: 'in', v: 'Waar steek je het veiligst over?', sub: 'Typ één woord.', a: ['zebrapad', 'het zebrapad', 'bij het zebrapad', 'een zebrapad', 'oversteekplaats', 'zebra', 'zebra pad', 'stoplicht', 'verkeerslicht', 'voetgangerslicht', 'bij het stoplicht', 'bij het verkeerslicht'], getal: false, u: 'Bij een zebrapad of een stoplicht. Daar moeten auto\'s voor je stoppen.' },
+    ],
+  },
+  'gevaar-telefoon': {
+    bron: 'RVV 1990 art. 15 lid 1 en art. 61a (nagekeken 24-12-2026)', ld: '4S1', les: 'Afleiding onderweg', groep: 'Groep 8', titel: 'Telefoon op de fiets', ondertitel: 'Wie is in gevaar?',
+    gevaar: { weg: { fietspad: true, zijweg: [{ x: 260 }] }, gevaarPlek: [260, 149], duur: 3.2, wie: [
+      { soort: 'auto', baan: 'stoep', richting: 'n', kleur: '#2F6FB3', x: [260, 260, 260], dy: [52, 22, -8], knipper: 'l' },
+      { l: 'A', soort: 'fiets', baan: 'fietspad', kleur: '#6544B8', telefoon: true, x: [60, 206, 232] },
+      { l: 'B', soort: 'fiets', baan: 'fietspad', kleur: '#127F76', x: [0, 120, 190] }] },
+    goed: 'A', vraag: 'Wie is in gevaar?', opties: [['A', 'Fietser A met telefoon'], ['B', 'Fietser B zonder telefoon']],
+    intro: ['Twee fietsers rijden naar een zijweg', 'Uit de zijweg komt een auto.'],
+    antwoord: 'Fietser A met telefoon', regel: ['De auto komt van rechts. Hij mag eerst.', 'A kijkt op zijn scherm en ziet hem te laat. Telefoon weg op de fiets.'],
+    na: [
+      { t: 'wn', v: 'Op de fiets mag je je telefoon vasthouden als je muziek luistert.', a: false, u: 'Een telefoon vasthouden op de fiets is verboden. Ook voor muziek.' },
+      { t: 'mk', v: 'Je krijgt een bericht terwijl je fietst. Wat doe je?', o: ['Je stopt eerst op een veilige plek', 'Je leest het snel onder het fietsen', 'Je typt met één hand terug'], a: 0, u: 'Eerst stoppen op een veilige plek. Pas dan pak je je telefoon.' },
+      { t: 'in', v: 'Waar kijkt een fietser met telefoon vaak naar in plaats van naar de weg?', sub: 'Typ één woord.', a: ['scherm', 'het scherm', 'telefoon', 'zijn telefoon', 'de telefoon', 'mobiel'], getal: false, u: 'Naar het scherm. Dan zie je gevaar te laat.' },
+    ],
+  },
+});
+// Gevaarclips: de stem leest letterlijk voor wat er op het scherm staat (norm A8, keuring 16 V1).
+for (const F of Object.values(FILMS)) if (F.gevaar) {
+  const zin = t => /[.!?]$/.test(t) ? t : t + '.';
+  F.zeg = { titel: [zin(F.titel), F.ondertitel], kijk: F.intro.map(zin), vraag: [F.vraag, F.opties.map(([l, t]) => l + ': ' + t.charAt(0).toLowerCase() + t.slice(1) + '.').join(' Of '), 'Denk even na.'],
+    antwoord: [zin(F.antwoord), ...F.regel], eind: ZEG_EIND };
+}
 // Tijdlijn van een filmpje. duur(zin) geeft de lengte van de opname in seconden (0 als er geen is).
 // Geeft de tijden van de delen (T), wanneer elke zin begint (stem) en de stop- en hervatpunten voor de app.
 function filmTijdlijn(F, duur) {
@@ -1291,6 +1451,7 @@ function filmTijdlijn(F, duur) {
   const n = (F.wie || []).length;
   T.antwoord = T.vraag + 4.6;
   T.rijden = Math.max(antwEind + 0.6, T.antwoord + 0.2 + (n - 1) * 2.4 + 3.0 + 0.3);
+  if (F.gevaar) { const w = Math.max(0, ...F.gevaar.wie.map(x => x.wacht || 0)); T.rijden = Math.max(antwEind + 0.6, T.vraag + 0.4 + w + (F.gevaar.duur || 3.2) + 0.8); }   // gevaar zien: wacht tot iedereen klaar is
   T.eind = Math.max(T.rijden + 3.9, rij(zeg.eind, T.rijden + 0.4) + 1.3);
   for (const k in T) T[k] = +T[k].toFixed(2);
   // app: stop na de vraag, ga na het antwoord verder vlak voor het antwoorddeel, stop voor de eindkaart
@@ -1783,6 +1944,430 @@ const STEMDUUR = {
  "Dan wacht hij, ook als de auto afslaat.": {
   "bestand": "z120.mp3",
   "duur": 2.98
+ },
+ "Je bal rolt de straat op.": {
+  "bestand": "z121.mp3",
+  "duur": 2.18
+ },
+ "Er komt een auto aan.": {
+  "bestand": "z122.mp3",
+  "duur": 1.82
+ },
+ "Jij fietst op het fietspad.": {
+  "bestand": "z123.mp3",
+  "duur": 2.45
+ },
+ "De bus staat bij de halte.": {
+  "bestand": "z124.mp3",
+  "duur": 2.21
+ },
+ "Je wilt oversteken bij het zebrapad.": {
+  "bestand": "z125.mp3",
+  "duur": 2.54
+ },
+ "Je wilt een fietser inhalen.": {
+  "bestand": "z126.mp3",
+  "duur": 1.9
+ },
+ "Je stapt uit de bus.": {
+  "bestand": "z127.mp3",
+  "duur": 1.7
+ },
+ "Wachten tot de bus weg is.": {
+  "bestand": "z128.mp3",
+  "duur": 2.5
+ },
+ "Pas op: een portier.": {
+  "bestand": "z129.mp3",
+  "duur": 2.26
+ },
+ "Wat doe je nu?": {
+  "bestand": "z130.mp3",
+  "duur": 1.46
+ },
+ "Je fietst langs geparkeerde auto's.": {
+  "bestand": "z131.mp3",
+  "duur": 2.54
+ },
+ "Kijk goed naar de blauwe auto.": {
+  "bestand": "z132.mp3",
+  "duur": 2.09
+ },
+ "Het portier gaat open. Wat doe je nu?": {
+  "bestand": "z133.mp3",
+  "duur": 3.1
+ },
+ "A: remmen en ruim om de deur heen. Of B: snel erlangs.": {
+  "bestand": "z134.mp3",
+  "duur": 5.14
+ },
+ "Remmen en ruim om de deur heen.": {
+  "bestand": "z135.mp3",
+  "duur": 2.3
+ },
+ "Snel erlangs is gevaarlijk. Het portier kan helemaal opengaan.": {
+  "bestand": "z136.mp3",
+  "duur": 4.58
+ },
+ "Je bal rolt weg.": {
+  "bestand": "z137.mp3",
+  "duur": 1.54
+ },
+ "A: op de stoep blijven. Of B: snel de bal pakken.": {
+  "bestand": "z138.mp3",
+  "duur": 4.54
+ },
+ "Op de stoep blijven.": {
+  "bestand": "z139.mp3",
+  "duur": 1.54
+ },
+ "Een auto kan niet meteen stoppen.": {
+  "bestand": "z140.mp3",
+  "duur": 2.14
+ },
+ "Pak de bal als de auto weg is.": {
+  "bestand": "z141.mp3",
+  "duur": 2.42
+ },
+ "Een auto uit de uitrit.": {
+  "bestand": "z142.mp3",
+  "duur": 1.85
+ },
+ "Wat gebeurt er nu?": {
+  "bestand": "z143.mp3",
+  "duur": 1.54
+ },
+ "Een auto rijdt achteruit een uitrit uit.": {
+  "bestand": "z144.mp3",
+  "duur": 2.81
+ },
+ "A: de auto rijdt het fietspad op. Of B: de auto blijft staan.": {
+  "bestand": "z145.mp3",
+  "duur": 5.14
+ },
+ "De auto rijdt achteruit het fietspad op.": {
+  "bestand": "z146.mp3",
+  "duur": 2.62
+ },
+ "De bestuurder ziet je niet goed.": {
+  "bestand": "z147.mp3",
+  "duur": 2.38
+ },
+ "Rem af en laat hem gaan.": {
+  "bestand": "z148.mp3",
+  "duur": 2.33
+ },
+ "De bus bij de halte.": {
+  "bestand": "z149.mp3",
+  "duur": 2.09
+ },
+ "Je fietst achter een bus.": {
+  "bestand": "z150.mp3",
+  "duur": 1.78
+ },
+ "Kijk naar het knipperlicht. Wat gebeurt er nu?": {
+  "bestand": "z151.mp3",
+  "duur": 3.86
+ },
+ "A: de bus rijdt weg. Of B: de bus blijft staan.": {
+  "bestand": "z152.mp3",
+  "duur": 4.94
+ },
+ "De bus rijdt weg van de halte.": {
+  "bestand": "z153.mp3",
+  "duur": 2.06
+ },
+ "Het knipperlicht zegt: ik ga rijden.": {
+  "bestand": "z154.mp3",
+  "duur": 2.57
+ },
+ "Laat de bus voorgaan.": {
+  "bestand": "z155.mp3",
+  "duur": 1.82
+ },
+ "Stopt de auto?": {
+  "bestand": "z156.mp3",
+  "duur": 1.78
+ },
+ "A: wachten en kijken. Of B: meteen oversteken.": {
+  "bestand": "z157.mp3",
+  "duur": 5.38
+ },
+ "Wachten en kijken.": {
+  "bestand": "z158.mp3",
+  "duur": 2.06
+ },
+ "Deze auto stopt niet!": {
+  "bestand": "z159.mp3",
+  "duur": 1.85
+ },
+ "Steek pas over als het veilig is.": {
+  "bestand": "z160.mp3",
+  "duur": 2.5
+ },
+ "Een losse hond.": {
+  "bestand": "z161.mp3",
+  "duur": 1.37
+ },
+ "Je fietst naar school.": {
+  "bestand": "z162.mp3",
+  "duur": 1.9
+ },
+ "Op de stoep loopt een hond zonder lijn.": {
+  "bestand": "z163.mp3",
+  "duur": 3.02
+ },
+ "A: de hond rent het fietspad op. Of B: de hond blijft op de stoep.": {
+  "bestand": "z164.mp3",
+  "duur": 5.9
+ },
+ "De hond rent het fietspad op.": {
+  "bestand": "z165.mp3",
+  "duur": 2.74
+ },
+ "Een los dier doet wat het wil.": {
+  "bestand": "z166.mp3",
+  "duur": 2.14
+ },
+ "Rem af en wees klaar om te stoppen.": {
+  "bestand": "z167.mp3",
+  "duur": 2.5
+ },
+ "Inhalen.": {
+  "bestand": "z168.mp3",
+  "duur": 0.82
+ },
+ "Er komt een auto van voren.": {
+  "bestand": "z169.mp3",
+  "duur": 2.14
+ },
+ "A: wachten tot de auto voorbij is. Of B: nu snel inhalen.": {
+  "bestand": "z170.mp3",
+  "duur": 5.02
+ },
+ "Wachten tot de auto voorbij is.": {
+  "bestand": "z171.mp3",
+  "duur": 2.21
+ },
+ "Pas daarna is er ruimte.": {
+  "bestand": "z172.mp3",
+  "duur": 2.57
+ },
+ "Kijk ook even achterom.": {
+  "bestand": "z173.mp3",
+  "duur": 2.14
+ },
+ "Fietsen in het donker.": {
+  "bestand": "z174.mp3",
+  "duur": 1.58
+ },
+ "Waar zit het gevaar?": {
+  "bestand": "z175.mp3",
+  "duur": 1.66
+ },
+ "Het is donker. Jij fietst met licht.": {
+  "bestand": "z176.mp3",
+  "duur": 3.1
+ },
+ "Van voren komen een fietser en een auto.": {
+  "bestand": "z177.mp3",
+  "duur": 3.17
+ },
+ "A: de fietser zonder licht. Of B: de auto met licht.": {
+  "bestand": "z178.mp3",
+  "duur": 5.78
+ },
+ "Fietser A zonder licht.": {
+  "bestand": "z179.mp3",
+  "duur": 1.66
+ },
+ "De auto ziet hem pas heel laat.": {
+  "bestand": "z180.mp3",
+  "duur": 2.38
+ },
+ "En jij ook.": {
+  "bestand": "z181.mp3",
+  "duur": 1.01
+ },
+ "Uit de bus.": {
+  "bestand": "z182.mp3",
+  "duur": 1.3
+ },
+ "Je wilt de straat oversteken.": {
+  "bestand": "z183.mp3",
+  "duur": 2.26
+ },
+ "A: wachten tot de bus weg is. Of B: voor de bus langs oversteken.": {
+  "bestand": "z184.mp3",
+  "duur": 5.66
+ },
+ "Die zie je niet achter de bus.": {
+  "bestand": "z185.mp3",
+  "duur": 2.14
+ },
+ "Telefoon op de fiets.": {
+  "bestand": "z186.mp3",
+  "duur": 1.9
+ },
+ "Wie is in gevaar?": {
+  "bestand": "z187.mp3",
+  "duur": 1.61
+ },
+ "Twee fietsers rijden naar een zijweg.": {
+  "bestand": "z188.mp3",
+  "duur": 2.54
+ },
+ "Uit de zijweg komt een auto.": {
+  "bestand": "z189.mp3",
+  "duur": 2.3
+ },
+ "A: de fietser met telefoon. Of B: de fietser zonder telefoon.": {
+  "bestand": "z190.mp3",
+  "duur": 5.21
+ },
+ "Fietser A met telefoon.": {
+  "bestand": "z191.mp3",
+  "duur": 2.21
+ },
+ "Hij kijkt op zijn scherm.": {
+  "bestand": "z192.mp3",
+  "duur": 1.73
+ },
+ "De auto ziet hij te laat.": {
+  "bestand": "z193.mp3",
+  "duur": 1.85
+ },
+ "A: remmen en ruim om de deur heen. Of B: gewoon doorfietsen langs de deur.": {
+  "bestand": "z194.mp3",
+  "duur": 6.46
+ },
+ "Houd afstand van geparkeerde auto's.": {
+  "bestand": "z195.mp3",
+  "duur": 2.57
+ },
+ "Een portier kan zomaar opengaan. Fiets niet vlak langs de auto's.": {
+  "bestand": "z196.mp3",
+  "duur": 4.58
+ },
+ "A: de bal pakken. Of B: op de stoep blijven.": {
+  "bestand": "z197.mp3",
+  "duur": 5.5
+ },
+ "Eerst kijken, dan de bal.": {
+  "bestand": "z198.mp3",
+  "duur": 2.45
+ },
+ "Wacht tot de auto weg is.": {
+  "bestand": "z199.mp3",
+  "duur": 2.42
+ },
+ "A: de auto rijdt achteruit het fietspad op. Of B: de auto blijft staan tot jij voorbij bent.": {
+  "bestand": "z200.mp3",
+  "duur": 6.34
+ },
+ "Rem af bij een uitrit.": {
+  "bestand": "z201.mp3",
+  "duur": 1.7
+ },
+ "Wie uit een uitrit komt, moet voorrang geven aan jou. Toch ziet een bestuurder die achteruitrijdt je slecht.": {
+  "bestand": "z202.mp3",
+  "duur": 6.62
+ },
+ "De bus staat bij de halte. Kijk naar het knipperlicht.": {
+  "bestand": "z203.mp3",
+  "duur": 3.89
+ },
+ "A: de bus blijft nog lang staan. Of B: de bus rijdt weg van de halte.": {
+  "bestand": "z204.mp3",
+  "duur": 5.42
+ },
+ "Binnen de bebouwde kom laat je een lijnbus voorgaan die van de halte wegrijdt.": {
+  "bestand": "z205.mp3",
+  "duur": 4.54
+ },
+ "Een auto moet stoppen. Deze doet het niet.": {
+  "bestand": "z206.mp3",
+  "duur": 2.81
+ },
+ "Kijk dus of de auto echt stopt.": {
+  "bestand": "z207.mp3",
+  "duur": 2.21
+ },
+ "Wat kan er gebeuren?": {
+  "bestand": "z208.mp3",
+  "duur": 1.61
+ },
+ "Wat kan er nu gebeuren?": {
+  "bestand": "z209.mp3",
+  "duur": 1.82
+ },
+ "A: de hond blijft gewoon op de stoep. Of B: de hond rent het fietspad op.": {
+  "bestand": "z210.mp3",
+  "duur": 5.74
+ },
+ "Zie je een los dier? Rem af.": {
+  "bestand": "z211.mp3",
+  "duur": 2.57
+ },
+ "Een hond of een kind kan zomaar de weg op komen.": {
+  "bestand": "z212.mp3",
+  "duur": 3.05
+ },
+ "A: wachten tot de auto voorbij is. Of B: nu meteen inhalen.": {
+  "bestand": "z213.mp3",
+  "duur": 5.09
+ },
+ "Haal alleen in als het veilig is.": {
+  "bestand": "z214.mp3",
+  "duur": 2.5
+ },
+ "Komt er iets van voren? Is er ruimte? Kijk ook achterom.": {
+  "bestand": "z215.mp3",
+  "duur": 4.94
+ },
+ "A: auto A met licht. Of B: fietser B zonder licht.": {
+  "bestand": "z216.mp3",
+  "duur": 5.02
+ },
+ "Fietser B zonder licht.": {
+  "bestand": "z217.mp3",
+  "duur": 1.7
+ },
+ "Zet in het donker altijd je licht aan.": {
+  "bestand": "z218.mp3",
+  "duur": 2.9
+ },
+ "Een fietser zonder licht zie je pas heel laat.": {
+  "bestand": "z219.mp3",
+  "duur": 3.1
+ },
+ "A: voor de bus langs oversteken. Of B: wachten tot de bus weg is.": {
+  "bestand": "z220.mp3",
+  "duur": 5.57
+ },
+ "Steek nooit voor of achter een bus over.": {
+  "bestand": "z221.mp3",
+  "duur": 2.66
+ },
+ "Wacht tot de bus weg is. Dan zie je de hele straat.": {
+  "bestand": "z222.mp3",
+  "duur": 3.41
+ },
+ "A: fietser A met telefoon. Of B: fietser B zonder telefoon.": {
+  "bestand": "z223.mp3",
+  "duur": 5.66
+ },
+ "De auto komt van rechts. Hij mag eerst.": {
+  "bestand": "z224.mp3",
+  "duur": 3.89
+ },
+ "A kijkt op zijn scherm en ziet hem te laat. Telefoon weg op de fiets.": {
+  "bestand": "z225.mp3",
+  "duur": 4.9
+ },
+ "A: niets, een hond blijft altijd op de stoep. Of B: de hond rent het fietspad op.": {
+  "bestand": "z226.mp3",
+  "duur": 7.18
  }
 };
 
@@ -2600,8 +3185,8 @@ const GEVAAR = {
       beeld: { weg: { fietspad: true, wie: [{ soort: 'fiets', x: 80, baan: 'fietspad', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'fiets', x: 180, baan: 'fietspad', telefoon: true, kleur: '#6544B8' }, { l: 'B', soort: 'auto', x: 300, baan: 'rechts', kleur: '#127F76' }, { l: 'C', soort: 'voetganger', x: 330, baan: 'stoep', richting: 'o' }] } },
       a: 'A', u: 'Fietser A kijkt op zijn telefoon. Hij kan zomaar remmen of opzij gaan. Houd afstand en haal pas in als het veilig is.' },
     { k: 'g2', v: 'Zie jij het gevaar? Jij fietst op het fietspad.', hint: 'In welke auto let de bestuurder niet op?',
-      beeld: { weg: { fietspad: true, zijweg: [{ x: 300 }], wie: [{ soort: 'fiets', x: 140, baan: 'fietspad', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', x: 60, baan: 'rechts', kleur: '#127F76' }, { l: 'B', soort: 'auto', x: 300, y: 196, richting: 'n', telefoon: true, kleur: '#6544B8' }, { l: 'C', soort: 'auto', x: 330, baan: 'links', richting: 'w', kleur: '#2F6FB3' }] } },
-      a: 'B', u: 'De bestuurder van auto B kijkt op zijn telefoon. Hij moet jou voor laten gaan, maar ziet jou misschien niet. Kijk of hij stopt.' },
+      beeld: { weg: { fietspad: true, zijweg: [{ x: 300, haai: true }], wie: [{ soort: 'fiets', x: 140, baan: 'fietspad', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', x: 60, baan: 'rechts', kleur: '#127F76' }, { l: 'B', soort: 'auto', x: 300, y: 196, richting: 'n', telefoon: true, kleur: '#6544B8' }, { l: 'C', soort: 'auto', x: 330, baan: 'links', richting: 'w', kleur: '#2F6FB3' }] } },
+      a: 'B', u: 'De bestuurder van auto B kijkt op zijn telefoon. Hij heeft haaientanden en moet jou voor laten gaan. Maar hij ziet jou misschien niet. Kijk of hij stopt.' },
   ],
   '4S2': [
     { k: 'g1', v: 'Zie jij het gevaar? Jij fietst rechtdoor over de rails.', hint: 'Wie heeft hier altijd voorrang?',
@@ -2967,8 +3552,8 @@ function filmVragen(ld) {
     if (F.ld !== ld.id) continue;
     // een filmpje komt pas in de app als alle zinnen met Aoede zijn opgenomen (anders is er nog geen mp4)
     if (typeof STEMDUUR !== 'undefined' && Object.values(F.zeg || {}).some(l => l.some(z => !STEMDUUR[z]))) continue;
-    const r = F.volgorde ? null : voorrangVolgorde(Object.assign({}, F.kruis, { wie: F.wie.map(w => Object.assign({}, w)) }));
-    if (!F.volgorde && !r) throw new Error('filmpje ' + fid + ': geen eenduidige volgorde');
+    const r = F.volgorde || F.gevaar ? null : voorrangVolgorde(Object.assign({}, F.kruis, { wie: F.wie.map(w => Object.assign({}, w)) }));
+    if (!F.volgorde && !F.gevaar && !r) throw new Error('filmpje ' + fid + ': geen eenduidige volgorde');
     const goed = F.goed || (F.volgorde ? F.volgorde[0] : r.volgorde[0].l);
     const TL = filmTijdlijn(F, z => (typeof STEMDUUR !== 'undefined' && STEMDUUR[z] || {}).duur || 0);
     const na = F.na.map((x, i) => Object.assign(maakVaria(ld.id, Object.assign({}, x, { k: 'film-' + fid + '-n' + (i + 1) })), { bij: fid }));
@@ -3059,9 +3644,10 @@ function rondeKlaar() { const d = vandaag(); S.dag[d] = (S.dag[d] || 0) + 1; if 
 const TWEELINGEN = [
   ['3B1-f2', '3B1-f3', '3B1-b-erf', '3B1-w-erf'],   // zelfde straatje (fietsers uitgezonderd en woonerf); f3 noemt het woonerf
   ['2F1-f2', '2F1-fs1'],   // foto fietsstraat: auto's mogen er rijden
+  ['3F1-b', '3F1-film-gevaar-inhalen'], ['4F2-z7', '4F2-film-gevaar-donker'], ['2F1-g1', '2F1-film-gevaar-portier'],   // gevaarclips (keuring 16, T1): film + na-vragen tegen de vraag over hetzelfde feit
   ['2F1-f1', '2F1-y2'], ['2V2-f1', '2V2-film-haaientanden-n2'], ['3B1-f1', '3B1-x3', '3B1-b-voorrang-geven', '3B1-w-voorrang-geven'],   // fotovragen (keuring 16, R11)
   ['3F1-a', '3F1-x1', '3F1-y1'], ['1L1-a', '1L1-y1'], ['1L1-y2', '1L1-g6'], ['2B1-x1', '2B1-b-max30'],   // grote ronde 22-12: plaatjes- en typvragen naast hun meerkeuzevraag
-  ['1L1-c', '1L1-x2'], ['4S1-d', '4S1-y4'], ['1L3-a', '1L3-film-zebrapad-n1', '1L3-f1', '1L3-g6'], ['1S2-c', '1S2-y1'], ['1F1-a', '1F1-x1'],
+  ['1L1-c', '1L1-x2'], ['4S1-d', '4S1-y4'], ['1L3-a', '1L3-film-zebrapad', '1L3-f1', '1L3-g6', '1L3-film-gevaar-zebrapad', '1L3-x1', '1L3-d'], ['1S2-c', '1S2-y1'], ['1F1-a', '1F1-x1'],
   ['1B1-x2', '1B1-s-waarschuwing'], ['2B1-x3', '2B1-s-verbod'],
   ['2F2-a', '2F2-y1', '2F2-film-linksaf-hand-n1'], ['2F2-d', '2F2-x3'],
   ['3F1-c', '3F1-x2'], ['3S1-b', '3S1-film-dode-hoek-n3'], ['3S1-e', '3S1-film-dode-hoek-2-n3'],
@@ -3071,9 +3657,9 @@ const TWEELINGEN = [
   ['2F1-c', '2F1-x2', '2S1-y3'], ['2S1-x2', '2S1-y2'], ['3F1-d', '3F1-y3'], ['5F1-x1', '5F1-y2', '5F1-a', '5F1-d', '5F1-e', '5F1-x4'],
   ['5S2-e', '5S2-x2'], ['6M1-f', '6M1-x3'],
   ['1L1-b', '1L1-e', '1L1-x1'], ['1L2-c', '1L2-x2', '1L2-x4'], ['1S2-b', '1S2-x2'], ['1S2-a', '1S2-x1'], ['1F1-c', '1F1-x2'], ['1F1-d', '1F1-x3'],
-  ['2F2-c', '2F2-y3', '2F2-x2', '2F2-film-linksaf-hand-n2'], ['1L3-g1', '1L3-g4'], ['4F2-y1', '4F2-z6'], ['4F2-z4', '4F2-x2'], ['3S2-a', '3S2-e', '3S2-x1', '3S2-y1', '4V1-z5'], ['3F1-x3', '3F1-y2'], ['3S1-c', '3S1-x2'], ['3L1-a', '3L1-x1', '1S2-g2'],
-  ['1L1-g4', '1L1-d'], ['1S1-y1', '1S1-a'], ['3L1-y3', '3L1-y4'], ['4S2-z4', '4S2-z5'], ['5S3-x2', '5S3-b', '5S3-y1', '5S3-y2'],
-  ['6S1-c', '6S1-x3'], ['4S1-a', '4S1-x1', '4S1-y1'], ['4F2-a', '4F2-x1', '4F2-z2'],
+  ['2F2-c', '2F2-y3', '2F2-x2', '2F2-film-linksaf-hand-n2'], ['1L3-g1', '1L3-g4'], ['4F2-y1', '4F2-z6'], ['4F2-z4', '4F2-x2'], ['3S2-a', '3S2-e', '3S2-x1', '3S2-y1', '4V1-z5'], ['3F1-x3', '3F1-y2'], ['3S1-c', '3S1-x2'], ['3L1-a', '3L1-x1', '1S2-g2', '1S2-film-gevaar-uitstappen'],
+  ['1L1-g4', '1L1-d', '1L1-film-gevaar-bal'], ['1S1-y1', '1S1-a'], ['3L1-y3', '3L1-y4'], ['4S2-z4', '4S2-z5'], ['5S3-x2', '5S3-b', '5S3-y1', '5S3-y2'],
+  ['6S1-c', '6S1-x3'], ['4S1-a', '4S1-x1', '4S1-y1', '4S1-film-gevaar-telefoon'], ['4S1-b', '4S1-z4', '4S1-film-gevaar-telefoon-n2'], ['4V1-g1', '4S1-g2'], ['3V2-g1', '3V2-film-gevaar-uitrit', '3V2-film-gevaar-uitrit-n1'], ['4F2-a', '4F2-x1', '4F2-z2', '4F2-film-gevaar-donker-n3'],
   ['5S1-c', '5S1-y5'], ['5S2-a', '5S2-x1'], ['5S4-d', '5S4-y4'], ['6M2-b', '6M2-x3'], ['6S1-b', '6S1-x2', '6M1-z3'], ['6M1-x4', '6S1-y2'],
 ];
 const TWEELING = {}; TWEELINGEN.forEach((g, i) => g.forEach(id => { TWEELING[id] = i; }));
@@ -3235,7 +3821,7 @@ function nlZelfdeWoord(t, g) {
   for (const b of new Set([...nlGrondwoorden(t), ...nlGrondwoorden(g)])) { const v = nlVormen(b); if (v.has(t) && v.has(g)) return true; }
   return false;
 }
-const ECHTWOORDEN = new Set("aanbevelen aandijken aandragen aandrijver aangever aanhangen aankomend aankomst aankopen aanmelder aanrijgen aanrijpen aanval aanvanger aanvetten aanvrage aanvrager aanwetten aanwinst aanwrijven aanzetter aanzitten aapje achten achterbak achterbalk achterban achterband achtereen achteren achtergaan achterin achterkaft achterlap achterman achternicht achterom achterop achterruit acteren actief adder adderen ader aderen afgeleide aflaat afleider afslaan afspreken afstaan afstaand afstampen afstel afstelling afstippen afstoppen aftappen afweiden agens agente agentes albast alert alle allee altemaal amen ander andere anderen anders andoren anjer anker ankeren anonymus aparte apert aren argument aria aride arme armee arren auctie audit automobiliste baden bader baken baksis balderen balen ballen bamis bande banden banen bank banken bannen baren baseliner basen bassen baten bazen bazig bebaard bebouwd bedaard bedaren bede bedijken beeldend beemd been beentje beer beestje begeleiden begijn begin beginner begon begonnen behaard behalen beharen beiaard beiden beier beige bejaard bekekene bekende beker bekeren bekijven bekken beklag beladen beleden belegen belle beller bemalen beminnen bende bengelen benig bepaald bepalen bepalend beperkt bepreken berecht bereid bereiden bereids bereizen berekenen beren berin berken berokken berucht beschermd besje bespreker bessen best bestaand bestek bestel bestuurder betaald betalen betaler betamen bete betel betelen beten betrekken betrokkene beulen beunen beurs beurt bevaren beven bever bewaakt bewaarde bewaasd bewaken beweger bewenen bewening beweren bewering bewogen bezie bezinnen bezit bezwaar bezwaard bezwaren bidet bies biest biet bietje bijzonder biker billen binden binken bissen bladderen bladen blak blaken blakeren blameren blanke blaren blaten blauw blauwen blazen blekken blieven blij blijf blijft blijk blijken blijvend blijver blikken blinde blink blode bloei bloem bloes blok blokker blond blonk blussen bock boden boede boenen boertje boete boeten boeter bogen bokken bolder bollen bomen bomer bommen bonden bonder boor boorden boost borden border bordes boren borgen borst bosje bossen bost boten boter bots botte bouwplaat boven bovenal bovien boxen bozig braak braden brak branden brandend brander breek brein breuk briet broed brokken bromfietsen bromfietser brommen brommer brommers bronzen brugge brugklasser brui bruid bruine bruis buien buigen buiken builen buisje buizen bullen bulten bundelen burin bushalte bussel buste buten butsen buur buurt buut cachet catchy categoriek charta checken checks chick cijfer claus closet complet consent contant contest context continu controle controleur controller convent crypt crypte daardoor daarmede daarop daarvan daarvoor daarzonder dabben dacht dagen dager daken dalen danken datanet daten datums dauwen dazen dealen decaliter decameter deciel decimaal deden deftig degen deken dekken deler deleten deletie delgen delven denkend denker dennen deren detail deugen deuken deunen dezen diaken dialoog dicht dichten dichter dichtzitten diezelfde dinges directe displays dixit docht doelen doge doken dokker dolen domen donder donker donkeren donkerte donkey doodlopen doodrijden doodtrappen doorlopend doorloper doornat doorrijder doortrapper douw douwen draad draai draaier draak draden dragee dragen drager dragon dralen drang draven drenken driegen dringen drinker droeg drogen droger drong dronken droom droop drug drukken drukkend drukker drukte drums druus dubbel dubbelen dunken duren durf duur duurte duwer dwingen echt echten echter eender eenduidig eerst eerste eest eggen eiken eind einden einder eindje einze eisen elektrisch elkaars ellips engel enigen enten entrijs eraan erachten erdoor erker ermede ernstig ervan erven ervoer ester eter etter ever evers examen export falie falset fase ficus fiets fietsen fietser filekaart film filmer filmpje filmvlak fits fitter flank flets flik floer floot flor florist fluor foor fort forte forto foto foton fout gaden gamen gapen garages garen gashandel gasten gate gaven gazen gebaar gebal gebed gebedel gebeente gebeft gebel gebied gebieden geblaseerd gebobd gebod geboren geborgen gebruiker gebruis gedaas gedicht gedogen gedrongen geduld geen geest gefaseerd gegeerd gegeven gehaaid gehaakt gehoon geien gein gekken gekkerd gekozene gelaagd gelal geld geldend gelding geleden geleed geleerde gelegen geleid geleiden gelen gelid gelieerd gelig gelijkaardig gelijke gelik gelubd gelui geluimd gemarkeerd gemeden gemis gemond genezen genist gepaald geraakt geraden geregel gereken geren gericht geroep geroepen gerst geruit geruststellend geslaagde gesmaakt gestaagd gestart getalm getapt getogen gevaarlijk geval gevallen gevallene geveerd gevel gever gevoeg gevorderde gewaar gewand gewend geweven gewezen gewicht gewin gewold gewond gewonde geworden gewricht gezegeld gezicht gezien gezin gezind gezocht gezoden gezond gladden glanzen godin goed goedje goelijk gokker golden gondel goot gorden gorgel gouden grafen granen gratie gratig gratin graven grazen green greep grepen gres griep gries grijn grijns grijp grind griot groede groef groei groeien groen groene groenen groep groet groeten groeven grofte grootje groots grootte grot grote groter gulden haagt haal haarde haas haast haat hadden hagen haken haler hall hallen halo halt halte halter halve halzen handeg handel hangen hanzen hard harden harder haren harst harsten haten have haven hazen hebber hebbes heden heeft heen heenweg heet heft heften heiden heien helen helft helhond hellen helmen helper henen henry herder herhaald hert hertalen hese hesen heten hevig hinder hoede hoeden hoeder hoef hoen hoeren hoest hoeven hogen holding holen holte honen hoofdwet hoofs hoogst hoogte hoogzit hoon hoor hoorn hopen horde horden horen horren hort horten houden houder housen houten houting houwen houwer hoven hozen http huiden huiken huilen huiven huren hypo ijdel ijzen ijzer indalen informatief ingoed inhaken inkoud inleggen inrijgen insect instaan instampen instant instapper instoppen intron inval invallen invoegen invoelen invuller inwijden inwit inzet issue item jogger jonge jongen jonger jongere jongeren jongleren jonker jouwe juiste jurist kaal kaantje kaar kaard kaars kaart kaats kabel kade kadee kaden kader kadet kaften kakel kaker kalmeren kalot kamer kamfer kamper kanaal kanen kansen kanton kapel kapen kaper kapo kapok kareel karen karet karot kart kartel karten kassen kasten kater katten kavel kazer keen keer keet keken kelen kenen kennel kennen kenner kenteren kepen keppel kerel keren kering kerken kermen kern kerndeel kernen kersen kerven keten ketsen keur keuren keurig keurling keuze keuzen keuzes keven kezen kicken kieken kielen kiemen kienen kiepen kieren kiezel kiezer kijk kijker kijven kikken kindeken kinken kipper klaaf klaas klaren klasse klaveren kleden klei kleien klein kleine kleinen kleinte kleren kletser kleumen kleun kleunen kleuren kleuring kleven klieren klinker klipper klissen kloet klont kloot klop klopje kloppen klossen klotsen kluis klussen klutsen knal knappen knapper knapperen kniezen knijper knippen knipper knipperen knippers knisperen knoeien knopen knotje koeken koelen koen koepel koeren koetsen koken kolen komen komend kommen kompel kooien koopje kopen koper koppen kopper kopt kopten koren koriste kort korten korter kortte koster koten koter kotter kouter kozen kramer krassen krijg krijger krijn krijs krijsen krijt krijten kring kringen kris kropen kroppen kruid kruiding kruif kruik kruim kruin kruit kubiek kuis kunnen kuren kwaal kwader kwadrant kwant kwark kwart kwartiel kwartje kwarto kwarts kwast kwetsen kwijl kwint laagjes laagte laatje laatst laatste label labiel lade laden lader lading lage lagen lager laken lambel lamel lammen lamoen landelijk landen landing lang lange langen langer langoer langs langst lans lapel lappen laren large laser lassen lasten laster lastig latei laten latent later latex lating latten lauden laven lazen lazer leasen lede leden leder leegte leen leer leerdoek leerlinge leertijd leesdoel leest leestest leestijd legen legende leger leggen leiden leien leken lekken lekker lekkere lekkers lemen lenen lengte lente lenzen leren lest letten letter leuk leus leuter leuzen leven levend lever lezen lezer libel licht lichten lichter lichtpen lieden liegen lier lieve lieven lieverd lifter liggend ligger lijden lijmen lijnen lijs lijven lijzen likken likker link linken linkerd linkerrand linkerwand linkse lissen list listig liter loden loding loepen loever logen loggen loken lokker lompen lonen lonend loop loops loot lopen lopend loper lossen losser loten loven lozen lucht luchten luis luister lukken lussen lusten luster lustig luwte maagd maan maart maat mach macht mager maken maker makken makker malen maler mand manen maner manken mankeren maren marina maripa marker markt marmel marmer marter masker massage mastel masten matchen maten mater matter mazen medegaan medica medina medio meedoen meegaand meelijden meer meerijder meest meester meesteren meier melkkan melklijst menen mengen mennen merker messen mest mester meten methode metier metsen metser metten middel mieter mijden mindere minste misser missive mist misten mitsen modaal modder model modest moede moeders moeien moeilijke moeken moeren moes moet moker molen molest moor moren morgen mossen most moto motten mouten moven naakt naaste nachts nader naken namen namens natie natten neen neet negen neger neggen neigen nekton nemen nemer nepen neren neten neven nicht niet nietes nieuw nieuws nimmer niveau niveaus noemen noest nomen nood noor noords noot numeri nummer oeverkant officieel omdijken omdolen omdopen omgaand omgekeerd omhalen omkat omstaan omvallen omvoeren onbekend onbekende onder onderbouwd onderbreken onderdaan onderdeken onderen ondergaan onderhoudend onderhouder onderwijl ondier oneer ongekend ongeslagen onverhard onverlicht onzer oogsten oortje ootje ootjes opalen opdat opdoen opeen open openbaren opendoen opener opengaan opeten opgaan opgave opgaven opgeven opgraven ophaler opkijken oplassen opleg oplettend oplichter opluchten opmalen oppassend oppasser oprichten oproeren opslaan opstaand opstapper opsteker opstoken opstoppen optassen optie optiek opvallend opveren opvoeden opvullen opwassen opzet opzetten orante orde order ordner orgaan origine oude ouder ouderdeel oudere ouderen ouders over overall overeen overlang overschot oversteek oversteker overtal overval overwal paaps paar paard paart paas pacen padden paden pakker pakket palen panden panding panen parel paren pareren paret parkeerdak pars parsen parten paspen passagiere passend passer passie passiva patch pater patsen pauken paus pausen pauze peer pekken penter peper peren permutatie pester peuter pieken pielen piep piepa piepel pieper pieren piesen piet pijler pijnen pijnpunt pijpen pikken pillen pimpen pint pinten pipet pissen plaat plaatje placet plaid plakken plan plane plassen platen platje plein pleit pleuren plint plokken plukken poepen pointe pokken politieagente politiek polster pompsteen popster porster portal positie positron postaal posten poter potter praatje prakken pralen pramen prater precieus pressen prijken prins print printer proefexamen profiel profiler pudding punter puren pussen putdeksel putten raak raat racen raden radijs radium radix ragen rail raio rake rakel raket rakken ramen rammen ranken rapen ratio raven razen reactief rebel rebels recent recht rechte rechten rechter rechthoekig rechts rechtse rechtte rechute redactie redden rede reden reder reel reen reet refactie reflecteren reflectief regel regelbaar regelgen regels regen regenen regent regeren regest reien reiken reilen reis reizend rekel reken rekenen rekest remmer remover renderen renen renet rennen renner renten repel repelaar repelen repen resem rest resten reten revelaar revelen reven revers rexist rezen richter richtig rietje rijdek rijder rijen rijgen rijken rijmen rijpen rijst rijten rijtje rijven rijzen risico rist risten rite ritme rode roden roede roeien roeipen roemen roeper roeren roerpen roeten roeven roezen roken rond rondas ronde ronden rondje rondo rondom rondte rotatie rotje rotonde rotte rouge router ruften ruigte ruiten ruizen rund rundleren runnen russen rustig rusting sagen salet satan saven scala scalp schaaf schaak schaap schaar schab schadde schaden schaft schaften schalen schande schap schar scharde schare schart schatter schede scheen scheien schel schelen schelm schelp schemering schenen schep schepel scheper scheppen schepper scheren scherf scherm schermer scherp scherpen scheten schiep schieter schiften schijf schijn schijt schijten schijven schik schil schild schim schimp schip schoen schoepen schol schold schonen schoof schoolgaan schoolman schools schoon schoor schoot schop schoren schot schoten schouwer schoven schraal schreeuw schrijn schrijnen schril schub schuif schuim schuins schuit schuld schulp schut schutten schuw scone scope scoren scorer scrip scullen seconde sectio seraf serie sering serve servet shaken shirt shit shoppen short sids signaal silene sinas sinus sirene sits situatie situatief sjappen sjoel sjoelen skaat slaaf slaak slaan slaap slacht slachter slaken slappen slat slaven slecht slechten slechtje slechts sleden sleeuw slet sleten slice sloep sloor slopen sloven sluiken sluipen sluit sluiter sluizen smaden smaken smal smaler small smalt smalte smart smarten smeden smeder smeken smeren smeten smoel smoeltje smoor smukken smullen smuller snaken snappen sneden snellen sneven snoep snorfietser snoten snuit snuiten soep solide solied sommig soppen spaak spaan spaat spade spaden spalken spalling spanen sparen sparing spats specht speed speek speels speeltuig speen speer speet spek speken spel spelden speler speling spellen speller spenen sperren speten spiegel spiegelglas spies spiets spijs spijts spillen spit spleen splits spoel spoelen spoken spoog spook spoorboot spoot spore sport sporten spoten spreng spring sprint sprits sproke spuit spuiten staaf staag staak staal staan staand staande staar staart staarten staat staats stagen staken stalen stampen stand stap stappen stapper star staren starren start starten starter statten steak steden stee steef steeg steek steel steels steen stegen stek stekel steken steker stekken stel stele stelen steller stelling sten stenen steng stenig step steppen ster sterk sterke sterken stern sterven steunen steur steuren steven stiel stift stikken stilstaan stilstaand stilzetten stippen stipt stoefen stoeien stoel stoep stoepa stoepband stoepen stoer stoet stoken stokken stol stollen stolp stolpen stomp stompen stonde stoned stonk stool stoop stoot stop stoppel stoppen stopper store storen storing stort storten stoten stout stoven straal straat straatkat strak stralen strand stras straten stratus streed streek strek streken streks strelen streng strepen streven strike string strofe stroken stronk stroom stroop stropen stroppen struiken stuiken stuit stuiten stuken sturing stuurs stuwen stylen stylo sullen systeem tabee tabel tabla tablet taboe taken takken tanen tapen tappen tassen tast teen tegel tegemoetkomen tegen tegenligger tehuis teken telefoonnummer telen teler teling telkens tellen temen temer tenen tengel tenten tepel teren tergen terig test tets teug teugel teugen tevens tezen thee tiend tienden tienen tier tijken tikkel tikker tiktak time timen tinken tintel titel titels titer tittel tjappen tochtig toekeren toen toestaan toet toeten toeter toeters toetser toezang togen token tokken tolken tomen tonen toost toren tossen train tram tramp tramrail trans translatie transparant trant trap trapper tras tree treil trek trekkar trekken trekker trekpen triangel trien trippen truck tuisen tukken tunnel tweed tweern twijfel type uitboeken uitdeler uitdelgen uitdelven uitgeloten uitgestoten uitglijder uithoeken uitkijken uitleggen uitlogen uitrotten uitstampen uitstap uitstekend uitstekken uitstoppen uittappen uitweg uitwijzen uitzieken uitzitten vaag vader vagen vake vale valies vallei vamen vandaag vandaal vandaan vandaar vang vangst varen variante varken vasten vasthoudend vatten veder veest veevoer veilig veiling velgen vellen verachten verantwoord verantwoorden verbeiden verbenen verbinden verblijden verblinding verbodene verbond verbonden verbood verdek verdere verderf verdichting verdijd verdragen vereelt veren verenen vergiet vergoden verhangen verhard verharden verharder verhouting verkeerd verkeersdeelnemer verkeersdode verkeersregel verkeersregelaar verkeersteken verlakt verlangen verleden verleed verlegen verleider verleien verlenen verlener verlengen verleren verlezen verlicht verloden verlonen verluchting verluiden vermenen vernachten verpachten verplichting verrel verrichting vers verslinden verso verst verstellen verstoren verstuwen verte verteller vertillen vertrekken vertrokkene vervagen vervanger vervellen vervenen verver verwachter verweer verweiden verwelkt verzachten verzekerde verzenen verziend verzorgen vest vide vierel vierkant vierkanten vigeren vijfje villen vinder vink vinken vinkje viseren vlaag vlagen vlakken vlieden vliegden vliegend vliegens vlieger vliemen vlieten vliezen vloeien vlogen voeden voeg voegen voelen voerder voeren voerplaats voetbad voetganger vogel voile volgen volgend volgende volgens volger volgorden volgordes volkoren vollen voller volleren volley volte volwassen vonden vonken vooraan vooraf vooras voorbil voorgaan voorgaand voorgang voorhal voorhang voorlang voorleden voorleer voorleven voorlezer voorman voorn voorrand voorrangsregel voorruit voorspelden voorspelen voorspellen voorspeller voorst voorstellen voorsteller voortaan voortellen voortgaan voorval voorwal voorzang voorzanger voorzij vore voren vorig vorken vormen vormend vormer vorsen vorst vort vozen vraagstaart vraat vrachtwagen vrachtwagenchauffeur vrager vreten vriendin vrind vroed vuiligheid vullen vuren waardoor waarmede waarop waarschuwend waarvan waarvoor wachtel wachter waden wagen wagon waken walen walgen wallen wamen wanen wangen wankel wapen ware waren warm warmen warmer warmte wassen watten wecken ween wegel wegen wegens weger wegeren weggebruiker weken wekken welk welken welker wellen wenen wenken weren werk werken werkend werker werpen werst werven wespen westelijk westen western weten wetland wetten weven wezel wezen wicht wieden wiegen wieken wielen wiemen wijd wijde wijden wijdte wijken wijle wijlen wijs wijten wijze wijzen wijzer wikkel wilde wilgen willen willens winde windel winket winner winst winters wisse wissel wissen wisser wist witje witsel witten witter woeden woelen woerd wogen wollen wonden worden worgen worst wouden wreken zaaien zacht zachte zachts zaden zander zavel zede zeden zeen zeer zegen zegge zegger zeiden zeiker zeken zekere zekers zelfstandige zemen zender zenen zengen zepen zeper zetten zetter zever zich zicht zichter zieken ziften zijnen zingen zinken zitten zittend zitter zoal zocht zoeker zoelen zoemen zoenen zoeten zoeven zogen zolder zondags zonde zonden zondig zonnen zonnig zorg zowaar zowat zucht zuigen zuipen zwaai zwaan zwaard zwaarte zwakte zware zwart zwarte zwarten zwartje zweven zwiep".split(' '));
+const ECHTWOORDEN = new Set("aanbevelen aandijken aandragen aandrijver aangever aanhangen aankomend aankomst aankopen aanmelder aanrijgen aanrijpen aanval aanvanger aanvetten aanvrage aanvrager aanwetten aanwinst aanwrijven aanzetter aanzitten aapje achten achterbak achterbalk achterban achterband achtereen achteren achtergaan achterin achterkaft achterlap achterman achternicht achterom achterop achterruit acteren actief adder adderen ader aderen afgeleide aflaat afleider afslaan afspreken afstaan afstaand afstampen afstel afstelling afstippen afstoppen aftappen afweiden agens agente agentes albast alert alle allee altemaal amen ander andere anderen anders andoren anjer anker ankeren anonymus aparte apert aren argument aria aride arme armee arren auctie audit automobiliste baadje baden bader baken baksis balderen balen ballen bamis bande banden banen bank banken bannen baren baseliner basen bassen baten bazen bazig bebaard bebouwd bedaard bedaren bede bedijken beeldend beemd been beentje beer beestje begeleiden begijn begin beginner begon begonnen behaard behalen beharen beiaard beiden beier beige bejaard bekekene bekende beker bekeren bekijven bekken beklag beladen beleden belegen belle beller bemalen beminnen bende bengelen benig beogen bepaald bepalen bepalend beperkt bepreken berecht bereid bereiden bereids bereizen berekenen beren berger berin berken bermen berokken berucht beschermd besje bespreker bessen best bestaand bestek bestel bestuurder betaald betalen betaler betamen bete betel betelen beten betrekken betrokkene beugen beulen beunen beurs beurt bevaren beven bever bewaakt bewaarde bewaasd bewaken beweger bewenen bewening beweren bewering bewogen bezie bezinnen bezit bezwaar bezwaard bezwaren bidet bies biest biet bietje bijzonder biker billen binden binken bissen blaasje bladderen bladen blak blaken blakeren blameren blanke blaren blaten blauw blauwen blazen blekken blieven blij blijf blijft blijk blijken blijvend blijver blikken blinde blink blode bloei bloem bloes blok blokker blond blonk blussen bock boden boede boek boenen boertje boete boeten boeter bogen bokken bolder bollen bomen bomer bommen bonden bonder boor boorden boost borden border bordes boren borgen borst bosje bossen bost boten boter bots botte bouwplaat boven bovenal bovien boxen bozig braak braden brak branden brandend brander breek brein breuk briet broed broei broer broes brok brokken bromfietsen bromfietser brommen brommer brommers bronzen brugge brugklasser brui bruid bruine bruis buien buigen buiken builen buisje buizen bullen bulten bundelen burin bushalte bussel buste buten butsen buur buurt buut cachet catchy categoriek charta checken checks chick cijfer claus closet complet consent contant contest context continu controle controleur controller convent crypt crypte daardoor daarmede daarop daarvan daarvoor daarzonder dabben dacht dagen dager daken dalen danken datanet daten datums dauwen dazen dealen decaliter decameter deciel decimaal deden deftig degen deken dekken deler deleten deletie delgen delven denkend denker dennen deren detail deugen deuken deunen dezen diaken dialoog dicht dichten dichter dichtzitten diezelfde dinges directe displays dixit docht doelen doge doken dokker dolen domen donder donker donkeren donkerte donkey doodlopen doodrijden doodtrappen doorlopend doorloper doornat doorrijder doortrapper douw douwen draad draai draaier draak dracht draden dragee dragen drager dragon dralen drang draven drenken driegen dringen drinker droef droeg drogen droger drong dronken droom droop drug drukken drukkend drukker drukte drums druus dubbel dubbelen dunken duren durf duur duurte duwer dwingen echt echten echter eender eenduidig eerst eerste eest eggen eiken eind einden einder eindje einze eisen elektrisch elkaars ellips engel enigen enten entrijs eraan erachten erdoor erker ermede ernstig ervan erven ervoer ester eter etter ever evers examen export falie falset fase ficus fiets fietsen fietser filekaart film filmer filmpje filmvlak fits fitter flank flets flik floer floot flor florist fluor foor fort forte forto foto foton fout gaden gamen gapen garages garen gashandel gasten gate gaven gazen geacht gebaar gebal gebed gebedel gebeente gebeft gebel gebied gebieden geblaseerd gebobd gebod geboren geborgen gebruiker gebruis gedaas gedicht gedogen gedrongen geduld geen geest gefaseerd gegeerd gegeven gehaaid gehaakt gehoon geien gein gekken gekkerd gekozene gelaagd gelal geld geldend gelding geleden geleed geleerde gelegen geleid geleiden gelen gelid gelieerd gelig gelijkaardig gelijke gelik gelubd gelui geluimd gemarkeerd gemeden gemis gemond genezen genist gepaald geraakt geraden geregel gereken geren gericht geroep geroepen gerst geruit geruststellend geslaagde gesmaakt gestaagd gestart getalm getapt getogen gevaarlijk geval gevallen gevallene geveerd gevel gever gevoeg gevorderde gewaar gewand gewend geweven gewezen gewicht gewin gewold gewond gewonde geworden gewricht gezegeld gezicht gezien gezin gezind gezocht gezoden gezond gladden glanzen godin goed goedje goelijk gokker golden gondel goot gorden gorgel gouden grafen granen gratie gratig gratin graven grazen green greep grepen gres griep gries grijn grijns grijp grind griot groede groef groei groeien groen groene groenen groep groet groeten groeven grofte grootje groots grootte grot grote groter gulden haagt haal haarde haas haast haat hadden hagen haken haler hall hallen halo halt halte halter halve halzen handeg handel hangen hanzen hard harden harder haren harst harsten haten have haven hazen hebber hebbes heden heeft heen heenweg heet heft heften heiden heien helen helft helhond hellen helmen helper henen henry herder herhaald hert hertalen hese hesen heten hevig hinder hoede hoeden hoeder hoef hoen hoeren hoest hoeven hogen holding holen holte honen hoofdwet hoofs hoogst hoogte hoogzit hoon hoor hoorn hopen horde horden horen horren hort horten houden houder housen houten houting houwen houwer hoven hozen http huiden huiken huilen huiven huren hypo ijdel ijzen ijzer indalen informatief ingoed inhaken inkoud inleggen inrijgen insect instaan instampen instant instapper instoppen intron inval invallen invoegen invoelen invuller inwijden inwit inzet issue item jarig jarige jogger jonge jongen jonger jongere jongeren jongleren jonker jouwe juiste jurist kaal kaantje kaar kaard kaars kaart kaats kabel kade kadee kaden kader kadet kaften kakel kaker kalmeren kalot kamer kamfer kamper kanaal kanen kansen kanton kapel kapen kaper kapo kapok kareel karen karet karot kart kartel karten kassen kasten kater katten kavel kazer keen keer keet keken kelen kenen kennel kennen kenner kenteren kepen keppel kerel keren kering kerken kermen kern kerndeel kernen kersen kerven keten ketsen keur keuren keurig keurling keuze keuzen keuzes keven kezen kicken kieken kielen kiemen kienen kiepen kieren kiezel kiezer kijk kijker kijven kikken kindeken kinken kipper klaaf klaas klaren klasse klaveren kleden klei kleien klein kleine kleinen kleinte kleren kletser kleumen kleun kleunen kleuren kleuring kleven klieren klinker klipper klissen kloet klont kloot klop klopje kloppen klossen klotsen kluis klussen klutsen knal knappen knapper knapperen kniezen knijper knippen knipper knipperen knippers knisperen knoeien knopen knotje koeken koelen koen koepel koeren koetsen koken kolen komen komend kommen kompel kooien koopje kopen koper koppen kopper kopt kopten koren koriste kort korten korter kortte koster koten koter kotter kouter kozen kramer krassen krijg krijger krijn krijs krijsen krijt krijten kring kringen kris kropen kroppen kruid kruiding kruif kruik kruim kruin kruit kubiek kuis kunnen kuren kwaal kwader kwadrant kwant kwark kwart kwartiel kwartje kwarto kwarts kwast kwetsen kwijl kwint laagjes laagte laatje laatst laatste label labiel lade laden lader lading lage lagen lager laken lambel lamel lammen lamoen landelijk landen landing lang lange langen langer langoer langs langst lans lapel lappen laren large laser lassen lasten laster lastig latei laten latent later latex lating latten lauden laven lazen lazer leasen lede leden leder leegte leen leer leerdoek leerlinge leertijd leesdoel leest leestest leestijd legen legende leger leggen leiden leien leken lekken lekker lekkere lekkers lemen lenen lengte lente lenzen leren lest letten letter leuk leus leuter leuzen leven levend lever lezen lezer libel licht lichten lichter lichtpen lieden liegen lier lieve lieven lieverd lifter liggend ligger lijden lijkbus lijmen lijnen lijs lijven lijzen likken likker link linken linkerd linkerrand linkerwand linkse lissen list listig liter loden loding loepen loever logen loggen loken lokker lompen lonen lonend loop loops loot lopen lopend loper lossen losser loten loven lozen lucht luchten luis luister lukken lussen lusten luster lustig luwte maagd maan maart maat mach macht mager maken maker makken makker malen maler mand manen maner manken mankeren maren marina maripa marker markt marmel marmer marter masker massage mastel masten matchen maten mater matter mazen medegaan medica medina medio meedoen meegaand meelijden meer meerijder meest meester meesteren meier melkkan melklijst menen mengen mennen merker messen mest mester meten methode metier metsen metser metten middel mieter mijden mindere minste misser missive mist misten mitsen mobile modaal modder model modest moede moeders moeien moeilijke moeken moeren moes moet moker molen molest moor moren morgen mossen most moto motten mouten moven naakt naaste nachts nader naken namen namens natie natten neen neet negen neger neggen neigen nekton nemen nemer nepen neren neten neven nicht niet nietes nieuw nieuws nimmer niveau niveaus noemen noest nomen nood noor noords noot numeri nummer oeverkant officieel omdijken omdolen omdopen omgaand omgekeerd omhalen omkat omstaan omvallen omvoeren onbekend onbekende onder onderbouwd onderbreken onderdaan onderdeken onderen ondergaan onderhoudend onderhouder onderwijl ondier oneer ongekend ongeslagen onverhard onverlicht onzer oogsten oortje ootje ootjes opalen opdat opdoen opeen open openbaren opendoen opener opengaan opeten opgaan opgave opgaven opgeven opgraven ophaler opkijken oplassen opleg oplettend oplichter opluchten opmalen oppassend oppasser oprichten oproeren opslaan opstaand opstapper opsteker opstoken opstoppen optassen optie optiek opvallend opveren opvoeden opvullen opwassen opzet opzetten orante orde order ordner orgaan origine oude ouder ouderdeel oudere ouderen ouders over overall overeen overlang overschot oversteek oversteker overtal overval overwal paaps paar paard paart paas pacen padden paden pakker pakket palen panden panding panen parel paren pareren paret parkeerdak pars parsen parten paspen passagiere passend passer passie passiva patch pater patsen pauken paus pausen pauze peer pekken penter peper peren permutatie pester peuter pieken pielen piep piepa piepel pieper pieren piesen piet pijler pijnen pijnpunt pijpen pikken pillen pimpen pint pinten pipet pissen plaat plaatje placet plaid plakken plan plane plassen platen platje plein pleit pleuren plint plokken plukken poepen pointe pokken politieagente politiek polster pompsteen popster porfier porfieren porster portal porteren portie portiek portier positie positron postaal posten poter potter praatje prakken pralen pramen prater precieus pressen prijken prins print printer proefexamen profiel profiler pudding punter puren pussen putdeksel putten raak raat racen raden radijs radium radix ragen rail raio rake rakel raken raket rakken ramen rammen ranken rapen ratio raven razen reactief rebel rebels recent recht rechte rechten rechter rechthoekig rechts rechtse rechtte rechute redactie redden rede reden reder reel reen reet refactie reflecteren reflectief regel regelbaar regelgen regels regen regenen regent regeren regest reien reiken reilen reis reizend rekel reken rekenen rekest rekken remhendel remmer remover renderen renen renet rennen renner renten repel repelaar repelen repen resem rest resten reten revelaar revelen reven revers rexist rezen richter richtig rieken rietje rijdek rijder rijen rijgen rijken rijmen rijpen rijst rijten rijtje rijven rijzen risico rist risten rite ritme rode roden roede roeien roeipen roemen roeper roeren roerpen roeten roeven roezen roken rond rondas ronde ronden rondje rondo rondom rondte rotatie rotje rotonde rotte rouge router ruften ruigte ruiten ruizen rund rundleren runnen russen rustig rusting sagen salet satan saven scala scalp schaaf schaak schaap schaar schab schadde schaden schaft schaften schalen schande schap schar scharde schare schart schatter schede scheen scheien schel schelen schelm schelp schemering schenen schep schepel scheper scheppen schepper scheren scherf scherm schermer scherp scherpen scheten schiep schieter schiften schijf schijn schijt schijten schijven schik schil schild schim schimp schip schoen schoepen schol schold schonen schoof schoolgaan schoolman schools schoon schoor schoot schop schoren schot schoten schouwer schoven schraal schreeuw schrijn schrijnen schril schub schuif schuim schuins schuit schuld schulp schut schutten schuw scone scope scoren scorer scrip scullen seconde sectio seraf serie sering serve servet shaken shirt shit shoppen short sids signaal silene sinas single sintel sinus sirene sits situatie situatief sjappen sjoel sjoelen skaat slaaf slaak slaan slaap slacht slachter slaken slappen slat slaven slecht slechten slechtje slechts sleden sleeuw slet sleten slice sloep sloor slopen sloven sluiken sluipen sluit sluiter sluizen smaden smaken smal smaler small smalt smalte smart smarten smeden smeder smeken smeren smeten smoel smoeltje smoor smukken smullen smuller snaken snappen sneden snellen sneven snoep snorfietser snoten snuit snuiten soep solide solied sommig soppen spaak spaan spaat spade spaden spalken spalling spanen sparen sparing spats specht speed speek speels speeltuig speen speer speet spek speken spel spelden speler speling spellen speller spenen sperren speten spiegel spiegelglas spies spiets spijs spijts spillen spit spleen splits spoel spoelen spoken spoog spook spoorboot spoot spore sport sporten spoten spreng spring sprint sprits sproke spuit spuiten staaf staag staak staal staan staand staande staar staart staarten staat staats stagen staken stalen stampen stand stap stappen stapper star staren starren start starten starter statten steak steden stee steef steeg steek steel steels steen stegen stek stekel steken steker stekken stel stele stelen steller stelling sten stenen steng stenig step steppen ster sterk sterke sterken stern sterven steunen steur steuren steven stiel stift stikken stilstaan stilstaand stilzetten stippen stipt stoefen stoeien stoel stoep stoepa stoepband stoepen stoer stoet stoken stokken stol stollen stolp stolpen stomp stompen stonde stoned stonk stool stoop stoot stop stoppel stoppen stopper store storen storing stort storten stoten stout stoven straal straat straatkat strak stralen strand stras straten stratus streed streek strek streken streks strelen streng strepen streven strike string strofe stroken stronk stroom stroop stropen stroppen struiken stuiken stuit stuiten stuken sturing stuurs stuwen stylen stylo sullen systeem tabee tabel tabla tablet taboe taken takken tanen tapen tappen tassen tast teen tegel tegemoetkomen tegen tegenligger tehuis teken telefoonnummer telen teler teling telkens tellen temen temer tenen tengel tenten tepel teren tergen terig test tets teug teugel teugen tevens tezen thee tiend tienden tienen tier tijken tikkel tikker tiktak time timen tinken tintel titel titels titer tittel tjappen tochtig toekeren toen toestaan toet toeten toeter toeters toetser toezang togen token tokken tolken tomen tonen toost toren tossen train tram tramp tramrail trans translatie transparant trant trap trapper tras tree treil trek trekkar trekken trekker trekpen triangel trien trippen truck tuisen tukken tunnel tweed tweern twijfel type uitboeken uitdeler uitdelgen uitdelven uitgeloten uitgestoten uitglijder uithoeken uitkijken uitleggen uitlogen uitrotten uitstampen uitstap uitstekend uitstekken uitstoppen uittappen uitweg uitwijzen uitzieken uitzitten vaag vader vagen vake vale valies vallei vamen vandaag vandaal vandaan vandaar vang vangst varen variante varken vasten vasthoudend vatten veder veest veevoer veilig veiling velgen vellen verachten verantwoord verantwoorden verbeiden verbenen verbinden verblijden verblinding verbodene verbond verbonden verbood verdek verdere verderf verdichting verdijd verdragen vereelt veren verenen vergiet vergoden verhangen verhard verharden verharder verhouting verkeerd verkeersdeelnemer verkeersdode verkeersregel verkeersregelaar verkeersteken verlakt verlangen verleden verleed verlegen verleider verleien verlenen verlener verlengen verleren verlezen verlicht verloden verlonen verluchting verluiden vermenen vernachten verpachten verplichting verrel verrichting vers verslinden verso verst verstellen verstoren verstuwen verte verteller vertillen vertrekken vertrokkene vervagen vervanger vervellen vervenen verver verwachter verweer verweiden verwelkt verzachten verzekerde verzenen verziend verzorgen vest vide vierel vierkant vierkanten vigeren vijfje villen vinder vinger vink vinken vinkje viseren vlaag vlagen vlakken vlieden vliegden vliegend vliegens vlieger vliemen vlieten vliezen vloeien vlogen voeden voeg voegen voelen voerder voeren voerplaats voetbad voetganger vogel voile volgen volgend volgende volgens volger volgorden volgordes volkoren vollen voller volleren volley volte volwassen vonden vonken vooraan vooraf vooras voorbil voorgaan voorgaand voorgang voorhal voorhang voorlang voorleden voorleer voorleven voorlezer voorman voorn voorrand voorrangsregel voorruit voorspelden voorspelen voorspellen voorspeller voorst voorstellen voorsteller voortaan voortellen voortgaan voorval voorwal voorzang voorzanger voorzij vore voren vorig vorken vormen vormend vormer vorsen vorst vort vozen vraagstaart vraat vrachtwagen vrachtwagenchauffeur vrager vreten vriendin vrind vroed vuiligheid vullen vuren waar waarde waardoor waarmede waarop waarschuwend waarvan waarvoor wachtel wachter waden wagen wagon waken walen walgen wallen wamen wanen wangen wankel wapen ware waren warm warmen warmer warmte wassen watten wecken ween wegel wegen wegens weger wegeren weggebruiker wegrenner weken wekken welk welken welker wellen wenen wenken weren werk werken werkend werker werpen werst werven wespen westelijk westen western weten wetland wetten weven wezel wezen wicht wieden wiegen wieken wielen wiemen wijd wijde wijden wijdte wijken wijle wijlen wijs wijten wijze wijzen wijzer wikkel wilde wilgen willen willens winde windel winket winner winst winters wisse wissel wissen wisser wist witje witsel witten witter woede woeden woelen woerd wogen wollen wonde wonden worden worgen worst wouden wreken zaaien zacht zachte zachts zaden zander zavel zede zeden zeen zeer zegen zegge zegger zeiden zeiker zeken zekere zekers zelfstandige zemen zender zenen zengen zepen zeper zetten zetter zever zich zicht zichter zieken ziften zijnen zingen zinken zitten zittend zitter zoal zocht zoeker zoelen zoemen zoenen zoeten zoeven zogen zolder zondags zonde zonden zondig zonnen zonnig zorg zowaar zowat zucht zuigen zuipen zwaai zwaan zwaard zwaarte zwakte zware zwart zwarte zwarten zwartje zweven zwiep".split(' '));
 const STRENG_IN = new Set(['6M3-g', '2V2-film-haaientanden-n2', '3B1-x3', '4F2-z3']);   // langer/lager, voorrang verlenen/verleden, ijs/ijsjes (keuring 16)
 const RICHTING_WOORD = /^(?:links|rechts|linksaf|rechtsaf|rechtdoor|linksom|rechtsom|voor|achter|boven|onder|noord|oost|zuid|west|noorden|oosten|zuiden|westen|links-|rechts-)$/;
 function invulWoorden(x) { return normInvul(x).normalize('NFD').replace(/\p{M}/gu, '').replace(/'/g, '').replace(/[.!?;:]+$/, '').replace(/^(?:de|het|een|t)\s+/, '').split(/[\s/]+/).filter(Boolean); }
@@ -4213,27 +4799,46 @@ const meldKan = () => true;   // sinds 14-12 voor iedereen, ook zonder koppeling
 // Meldknop zonder koppeling (Sander 14-12-2026, thread 20): voor elk kind en elke ouder, ook in de demo. Gekoppeld gaat
 // de melding zoals altijd mee met de opslag; zonder koppeling anoniem naar de server. Geen tekstveld, geen account,
 // niets wat het kind intypt: alleen app, vraagcode, vaste reden en de vraag zoals de app hem toonde.
-function meldAnoniem(m, gegeven) {
+function meldAnoniem(m, gegeven, gekoppeld) {
   const basis = (typeof GEZIN !== 'undefined' && GEZIN && GEZIN.url) ? GEZIN.url.replace(/\/$/, '') : 'https://pgdnappzbdlukhtjpkhk.supabase.co';
   const d = { actie: 'melding', app: typeof GEZIN_APP !== 'undefined' ? GEZIN_APP : (typeof GEZIN !== 'undefined' && GEZIN && GEZIN.app) || 'onbekend' };
   ['vc', 'sj', 'ld', 'niv', 'reden', 'vraag', 'opties'].forEach(k => { if (m[k] != null && m[k] !== '') d[k] = String(m[k]); });
   // getypt antwoord alleen als apart argument dat al door de witte lijst kwam (nooit een veld uit het event zelf)
-  if (typeof gegeven === 'string' && gegeven && d.reden === 'meer') d.gegeven = gegeven;
+  if (typeof gegeven === 'string' && gegeven && d.reden === 'meer') { d.gegeven = gegeven; if (gekoppeld) d.kg = 1; }   // kg: van een gekoppeld kind (telt mee voor het uitzetten), zonder te zeggen welk kind
   try { fetch(basis + '/functions/v1/teller', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d), keepalive: true }).catch(() => {}); } catch (e) {}
 }
-// Getypt antwoord bij een melding "Er zijn meer goede antwoorden" (Sander 25-12-2026; keuring 16 MG-01 t/m MG-14 en
-// privacy 19): een WITTE LIJST. Mee gaat alleen een antwoord van hooguit 3 woorden met alleen letters (na NFKC), waarvan
-// elk woord in kleine letters in de woordenlijst staat (OpenTaal, alleen de kleine-letterwoorden; bij Engels ook de
-// Engelse lijst) of in de vraag of de opties. Een woord van de blokkeerlijst (voornamen, woonplaatsen, straatnamen,
-// contact, social, school, familie, 'ik', 'mijn') of een telwoord mag alleen als het in de vraag of de opties staat.
-// Al het andere wordt null. De lijst: tools/meldwoorden/meldwoorden.txt (app: /meldwoorden.txt). Opgeslagen in kleine
-// letters. Letterlijk dezelfde regel in de app (src/kwaliteit.js) en op de server (_shared/regels.js).
+// Getypt antwoord bij een melding "Er zijn meer goede antwoorden" (Sander 25-12-2026; keuring 16 en privacy 19, ronde 3):
+// een WITTE LIJST met alleen de woordenschat van DIT vak. Mee gaat alleen een antwoord van hooguit 2 woorden met alleen
+// letters (na NFKC), waarvan elk woord in de lesstof van het vak staat, of een gewone vorm daarvan is (lampjes, katten,
+// bomen, verdampt), of uit twee woorden van de lesstof bestaat (fietslampje). Woorden uit de vraag of de opties mogen
+// ook. Een woord van de stoplijst (contact, social, school, familie, 'ik', 'mijn') of een telwoord mag alleen als het in
+// de vraag of de opties staat. Een voornaam alleen als hij zelf in de lesstof staat (roos, merel), nooit via een
+// vorm of samenstelling. Al het andere wordt null. De lijst per vak: meldwoorden.txt (gemaakt door
+// tools/meldwoorden/maak.py in Rekenen). Opgeslagen in kleine letters. Letterlijk dezelfde regel in de app
+// (src/kwaliteit.js) en op de server (_shared/regels.js). In beheer is een getypt antwoord pas te zien als het minstens
+// 3 keer los gemeld is.
 const MELD_GEGEVEN_MAX=30;
-const MELD_TEL=/^(nul|één|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|dertien|veertien|vijftien|zestien|zeventien|achttien|negentien|twintig|dertig|veertig|vijftig|zestig|zeventig|tachtig|negentig|zero|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)$|(een|twee|drie|vier|vijf|zes|zeven|acht|negen)[eë]n(twintig|dertig|veertig|vijftig|zestig|zeventig|tachtig|negentig)$|honderd|duizend|miljoen|miljard|hundred|thousand|million/;
+const MELD_TEL=/^(nul|één|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|dertien|veertien|vijftien|zestien|zeventien|achttien|negentien|twintig|dertig|veertig|vijftig|zestig|zeventig|tachtig|negentig|honderd|duizend|miljoen|zero|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million)(de|ste|e|en|s)?$/;
 function meldLijstUitTekst(t){
-  const w={blok:new Set(),nl:new Set(),en:new Set()};let deel=null;
-  for(const r of String(t).split('\n')){ if(r==='#blok'||r==='#nl'||r==='#en'){deel=w[r.slice(1)];continue} if(deel&&r&&r[0]!=='#') deel.add(r) }
+  const w={blok:new Set(),naam:new Set(),nl:new Set(),en:new Set()};let deel=null;
+  for(const r of String(t).split('\n')){ if(r==='#blok'||r==='#naam'||r==='#nl'||r==='#en'){deel=w[r.slice(1)];continue} if(deel&&r&&r[0]!=='#') deel.add(r) }
   return w;
+}
+// de vormen van een getypt woord terug naar het woord uit de lesstof: lampjes -> lamp, katten -> kat, bomen -> boom,
+// verdampt -> verdampen. Alleen gewone uitgangen; een meervoud op -s alleen na -el, -er, -en, -em of -je (tafels).
+const MELD_AF=['etjes','etje','tjes','pjes','jes','tje','pje','je','en','e'], MELD_WW=['ten','den','te','de','t','d'], MELD_EN=['ies','es','ed','ing','s'];
+function meldStammen(k,engels){
+  const uit=new Set([k]);
+  const stam=b=>{ uit.add(b);
+    if(b.length>=4&&b[b.length-1]===b[b.length-2]) uit.add(b.slice(0,-1));
+    const l=/[^aeiou][aeiou][^aeiou]$/.test(b)?b.slice(0,-2)+b[b.length-2]+b.slice(-2):null;
+    for(const x of l?[b,l]:[b]){ uit.add(x); if(x.endsWith('v')) uit.add(x.slice(0,-1)+'f'); if(x.endsWith('z')) uit.add(x.slice(0,-1)+'s') } };
+  for(const s of MELD_AF) if(k.endsWith(s)&&k.length-s.length>=3) stam(k.slice(0,-s.length));
+  if(/(el|er|en|em|je)s$/.test(k)) uit.add(k.slice(0,-1));
+  for(const s of MELD_WW) if(k.endsWith(s)&&k.length-s.length>=3){ const b=k.slice(0,-s.length); uit.add(b+'en'); if(b.endsWith('v')) uit.add(b.slice(0,-1)+'ven'); if(b.endsWith('z')) uit.add(b.slice(0,-1)+'zen') }
+  if(k.length>=6&&k.startsWith('ge')) for(const s of ['t','d']) if(k.endsWith(s)) uit.add(k.slice(2,-1)+'en');
+  if(engels) for(const s of MELD_EN) if(k.endsWith(s)&&k.length-s.length>=3){ const b=k.slice(0,-s.length); uit.add(b); if(s==='ies'||s==='ied') uit.add(b+'y'); if(s==='ed'||s==='ing') uit.add(b+'e') }
+  return uit;
 }
 function meldGegeven(g,vraag,opties,w,engels){
   if(typeof g!=='string'||!w||!w.nl||!w.nl.size) return null;
@@ -4242,22 +4847,32 @@ function meldGegeven(g,vraag,opties,w,engels){
   const s=n.toLowerCase().replace(/\s+/g,' ').trim();
   if(s.length<2||s.length>MELD_GEGEVEN_MAX||!/^[a-zà-öø-ÿ' -]+$/.test(s)) return null;
   const woorden=s.split(' ');
-  if(woorden.length>3) return null;
+  if(woorden.length>2) return null;
   const bekend=new Set(String((vraag==null?'':vraag)+' '+(opties==null?'':opties)).normalize('NFKC').toLowerCase().split(/[^a-zà-öø-ÿ'-]+/));
+  const heeft=x=>{ for(const y of meldStammen(x,engels)) if(y.length>=2&&w.nl.has(y)&&!w.blok.has(y)) return true; return false };
+  // samenstelling van twee woorden uit de lesstof (fietslampje), maar nooit iets wat op een straatnaam eindigt (molenweg)
+  const samen=x=>{ if(x.length<8||/(straat|laan|weg|plein|pad|singel|dreef|gracht|kade|steeg|dijk|park|hof|plantsoen|erf|veld|baan|wijk|dorp|stad|school|waard|meer|broek|hout|horn|dam|dorp|zand|beek|berg|bergen|wolde|veen|hoek|oord|burg|huizen|kerk|woud|wouden|lo|loo|rode|drecht)$/.test(x)) return false;
+    for(let i=3;i<=x.length-3;i++) if(w.nl.has(x.slice(0,i))&&!(w.naam&&w.naam.has(x.slice(0,i)))&&heeft(x.slice(i))) return true; return false };
+  // twee losse stukjes die samen een naam zijn (em ma, lie ve): weg
+  if(woorden.length===2&&w.naam&&w.naam.has(woorden.join('').replace(/['-]/g,''))&&!w.nl.has(woorden.join(''))) return null;
   for(const x of woorden){
     const k=x.replace(/^['-]+|['-]+$/g,'');
-    if(k.length<2) return null;
-    if(bekend.has(k)) continue;
-    if(w.blok.has(k)||MELD_TEL.test(k)) return null;
-    if(!w.nl.has(k)&&!(engels&&w.en.has(k))) return null;
+    if(k.length<2&&!(engels&&k==='a')) return null;   // Engels: 'a rose'
+    if(k.length>2&&bekend.has(k)) continue;
+    if(MELD_TEL.test(k)||/^(een|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf)(jarig|jarige|jaar)/.test(k)) return null;
+    for(const y of meldStammen(k,engels)) if(w.blok.has(y)) return null;   // ook mailtje, appjes: de stoplijst geldt voor elke vorm
+    if(k==='a'||w.nl.has(k)) continue;
+    if(w.naam&&w.naam.has(k)) return null;   // een voornaam alleen als hij zelf in de lesstof staat, nooit via een vorm
+    if(!heeft(k)&&!(k.length>=7&&samen(k))) return null;
   }
   return s;
 }
-// De woordenlijst (/meldwoorden.txt, ruim 7 MB, gecomprimeerd 2 MB) laden we pas bij een melding met een getypt
-// antwoord. Lukt dat niet (offline, oude browser), dan gaat het getypte antwoord niet mee.
+// De woordenlijst van dit vak (meldwoorden.txt, rond 100 kB) laden we pas bij een melding met een getypt antwoord.
+// Lukt dat niet (offline, oude browser), dan gaat het getypte antwoord niet mee. Relatief pad: werkt ook als het vak
+// later onder op-niveau.nl/<vak>/ staat (privacy 19, R2-11).
 let MELD_LIJST=null;
 function meldLijst(){
-  if(!MELD_LIJST) MELD_LIJST=fetch('/meldwoorden.txt').then(r=>r.ok?r.text():Promise.reject(r.status)).then(meldLijstUitTekst).catch(()=>{MELD_LIJST=null;return null});
+  if(!MELD_LIJST) MELD_LIJST=fetch('meldwoorden.txt').then(r=>r.ok?r.text():Promise.reject(r.status)).then(meldLijstUitTekst).catch(()=>{MELD_LIJST=null;return null});
   return MELD_LIJST;
 }
 function meldVerstuur(e, getypt) {
@@ -4266,7 +4881,7 @@ function meldVerstuur(e, getypt) {
   // getypt antwoord (Sander 25-12-2026, keuring 16 + 19): door de witte lijst; gaat het mee, dan alleen in een losse
   // melding zonder koppeling, en slaan we het gekoppelde meldevent over (MG-07)
   if (typeof getypt !== 'string' || !getypt.trim() || e.reden !== 'meer') return gewoon();
-  return meldLijst().then(w => { const g = meldGegeven(getypt, e.vraag, e.opties, w, false); if (g) meldAnoniem(e, g); else gewoon(); });
+  return meldLijst().then(w => { const g = meldGegeven(getypt, e.vraag, e.opties, w, false); if (g) meldAnoniem(e, g, gekoppeld); else gewoon(); });
 }
 function meldKnop(q) {
   const na = document.getElementById('na'); if (!na || !meldKan() || !q) return;
