@@ -15,8 +15,12 @@ const bord = Object.values(A.VRAGEN).find(q => q.t === 'mk' && q.o.some(o => Str
 ctx.itemEvent(bord, false, 1); assert.ok(ev[2].kz.startsWith('Bord: '), 'bordkeuze als tekst');
 ctx.itemEvent(mk, true, mk.a, 12.4); assert.strictEqual(ev[3].sec, 12, 'denktijd in hele seconden (minuten in het ouderoverzicht)');
 ctx.itemEvent(mk, true, mk.a, 99999); assert.strictEqual(ev[4].sec, 90, 'denktijd hoogstens 90 seconden per vraag');
+ctx.itemEvent(mk, true, mk.a, 5, 1); assert.strictEqual(ev[5].bron, 'onderhoud'); assert.strictEqual(ev[5].h, 1, 'herhaling na 7 dagen telt mee voor het leereffect');
+ctx.itemEvent(mk, true, mk.a, 5, -1); assert.ok(!('bron' in ev[6]) && !('h' in ev[6]), 'gewone vraag is geen herhaling');
+ctx.proefVan = ld => ld === mk.ld ? { pf: 'route', arm: 'o' } : null; ctx.itemEvent(mk, true, mk.a, 5);
+assert.strictEqual(ev[7].pf, 'route'); assert.strictEqual(ev[7].arm, 'o', 'proefarm gaat mee met het item');
 for (const e of ev) assert.ok(!JSON.stringify(e).match(/naam|voornaam|email/i), 'geen persoonsgegevens');
 assert.strictEqual(ctx.meldKan(), true, 'meldknop ook zonder koppeling (sinds 14-12)');
 const spel = fs.readFileSync(path.join(__dirname, '..', 'src', 'spel.js'), 'utf8');
-assert.ok(/itemEvent\(q, goed, keuze, sec\(\)\)/.test(spel) && /itemEvent\(q, false, keuze, sec\(\)\)/.test(spel) && /meldKnop\(q\)/.test(spel), 'spel.js roept itemanalyse en meldknop aan');
+assert.ok(/itemEvent\(q, goed, keuze, sec\(\), herh\)/.test(spel) && /itemEvent\(q, false, keuze, sec\(\), herh\)/.test(spel) && /meldKnop\(q\)/.test(spel), 'spel.js roept itemanalyse en meldknop aan');
 console.log('kwaliteit: itemanalyse en meldknop in orde');

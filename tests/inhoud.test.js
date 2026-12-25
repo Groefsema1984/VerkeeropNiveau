@@ -193,3 +193,17 @@ console.log('kerndoelen: ' + A.LEERDOELEN.length + ' leerdoelen gekoppeld');
   assert.strictEqual(A.getalWoord('honderdtwintig'), 120); assert.strictEqual(A.getalWoord('tweeëntwintig'), 22); assert.strictEqual(A.getalWoord('vijfhonderd'), 500);
   console.log('getalvragen: getallen in woorden en eenheden tellen goed, andere getallen fout');
 }
+
+// proef nieuwe werkvorm (advies 16, 25-12): per kind en leerdoel staat de routevraag aan of uit, ongeveer de helft aan,
+// vast voor hetzelfde kind; staat hij uit, dan komt de routevraag nergens voor (oefenen, toets, examen, instaptoets)
+{
+  const lds = Object.keys(A.PROEF_LD); assert.ok(lds.length >= 5, 'leerdoelen met routevraag in de proef');
+  let aan = 0, tot = 0;
+  for (let z = 1; z <= 200; z++) { A.S.zaad = z; for (const ld of lds) { tot++; const arm = A.proefArm(ld, 'route'); if (arm === 'n') aan++; assert.strictEqual(arm, A.proefArm(ld, 'route'), 'arm ligt vast');
+    for (const id of A.LD[ld].items) if (A.VRAGEN[id].t === 'route') { assert.strictEqual(A.losseVraag(id), arm === 'n'); assert.strictEqual(A.vraagAan(id), arm === 'n'); } } }
+  assert.ok(aan / tot > 0.4 && aan / tot < 0.6, 'ongeveer de helft aan: ' + aan + '/' + tot);
+  A.S.zaad = 7; const ld = lds.find(l => A.proefArm(l, 'route') === 'o');
+  for (let i = 0; i < 30; i++) assert.ok(!A.kiesRonde(A.LD[ld].items, 10).some(id => A.VRAGEN[id].t === 'route'), 'arm uit: geen routevraag in de ronde');
+  delete A.S.zaad;
+}
+console.log('proef werkvormen: helft aan, vast per kind');

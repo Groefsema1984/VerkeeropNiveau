@@ -25,7 +25,7 @@ function gezinEvent(e) {
 function gezinVuil() { _vuil = true; }
 
 // ---------- samenvoegen (zelfde regels als de server: nieuwste wint, tellers het hoogste) ----------
-const GZ_MAX = new Set(['pt', 'sterren', 'g', 'f']);
+const GZ_MAX = new Set(['pt', 'sterren', 'g', 'f', 'zaad']);   // zaad: proef werkvormen, op elk apparaat hetzelfde (het hoogste)
 function gzMerge(a, b, k) {
   if (a === undefined || a === null) return b; if (b === undefined || b === null) return a;
   if (Array.isArray(a) && Array.isArray(b)) {

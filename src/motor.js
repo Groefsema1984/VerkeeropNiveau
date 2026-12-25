@@ -122,7 +122,18 @@ const HOUDBAAR = {
   '6M1-e': { datum: '2027-06-01', reden: 'Noemt de speedpedelec (zie 5F1).' },
 };
 function houdbaarVan(id, ld) { return HOUDBAAR[id] || HOUDBAAR[ld] || null; }
-const losseVraag = id => !VRAGEN[id].bij && VRAGEN[id].t !== 'film'; // voor toetsen en examens
+// Proef met nieuwe werkvormen (advies 16 "interactieve werkvormen die bewezen werken", Sander akkoord 25-12): een nieuwe vorm
+// komt eerst bij de helft van de leerdoelen van elk kind. Per kind en leerdoel ligt vast of de vorm aan staat ('n') of niet ('o'),
+// met een willekeurig getal dat alleen op het apparaat (en in de opslag van het kind) staat. Zo vergelijken we na 2 en 7 dagen of
+// kinderen het leerdoel beter onthouden met de nieuwe vorm. Alleen groepsgetallen; niets over één kind.
+const PROEF_VORM = { route: 'route' };
+function proefZaad() { if (typeof S === 'undefined' || !S) return 1; if (!S.zaad) S.zaad = 1 + Math.floor(Math.random() * 2147483646); return S.zaad; }
+function proefArm(ld, vorm) { return (hashTekst(proefZaad() + '|' + vorm + '|' + ld) & 1) ? 'n' : 'o'; }
+function vraagAan(id) { const q = VRAGEN[id], p = q && PROEF_VORM[q.t]; return !p || proefArm(q.ld, p) === 'n'; }
+// welke proef loopt er in dit leerdoel, en in welke arm zit het kind (voor het item-event)
+const PROEF_LD = {};
+function proefVan(ld) { const p = PROEF_LD[ld]; return p ? { pf: p, arm: proefArm(ld, p) } : null; }
+const losseVraag = id => !VRAGEN[id].bij && VRAGEN[id].t !== 'film' && vraagAan(id); // voor toetsen en examens
 function bouwVragen() {
   for (const ld of LEERDOELEN) {
     ld.items = []; LD[ld.id] = ld;
@@ -133,7 +144,7 @@ function bouwVragen() {
     lijst.push(...filmVragen(ld));
     lijst.push(...bordVragen(ld));
     if (ld.voorrang) lijst.push(...maakVoorrangVragen(Object.assign({ zaad: hashTekst(ld.id), ld: ld.id, prefix: ld.id + '-v' }, ld.voorrang)));
-    for (const q of lijst) { if (VRAGEN[q.id]) throw new Error('dubbele vraag ' + q.id); if (q.t === 'mm') q.v = mmVraag(q); const h = houdbaarVan(q.id, ld.id); if (h) q.houdbaar = h.datum; if (!q.beeld && typeof BIJBEELD !== 'undefined' && BIJBEELD[q.id]) q.beeld = BIJBEELD[q.id]; if (q.beelden && typeof PL_ALT !== 'undefined' && PL_ALT[q.id]) q.beelden.forEach((b, i) => { b.alt = PL_ALT[q.id][i]; }); VRAGEN[q.id] = q; ld.items.push(q.id); }
+    for (const q of lijst) { if (VRAGEN[q.id]) throw new Error('dubbele vraag ' + q.id); if (q.t === 'mm') q.v = mmVraag(q); const h = houdbaarVan(q.id, ld.id); if (h) q.houdbaar = h.datum; if (!q.beeld && typeof BIJBEELD !== 'undefined' && BIJBEELD[q.id]) q.beeld = BIJBEELD[q.id]; if (q.beelden && typeof PL_ALT !== 'undefined' && PL_ALT[q.id]) q.beelden.forEach((b, i) => { b.alt = PL_ALT[q.id][i]; }); VRAGEN[q.id] = q; ld.items.push(q.id); if (PROEF_VORM[q.t]) PROEF_LD[ld.id] = PROEF_VORM[q.t]; }
   }
 }
 bouwVragen();
@@ -167,7 +178,7 @@ function noteer(id, goed) {
 }
 function toetsGoed(id) { gezinEvent({ t: 'toets', id, goed: true }); const x = wst(id); x.g++; x.r = Math.max(x.r, 2); x.b = true; x.k = x.k || Date.now(); x.h = Math.max(x.h || 0, 1); x.due = Date.now() + HERHAAL[1] * DAG; }
 function isDue(id) { const x = S.w[id]; return !!(x && x.k && x.due && Date.now() >= x.due); }
-function telling(ids) { const t = [0, 0, 0, 0]; for (const id of ids) t[stap(id)]++; t.n = ids.length; return t; }
+function telling(ids) { const t = [0, 0, 0, 0]; let n = 0; for (const id of ids) if (vraagAan(id)) { t[stap(id)]++; n++; } t.n = n; return t; }   // een vraag die in de proef uit staat, telt niet mee
 function pctGekend(ids) { const t = telling(ids); return t.n ? Math.round(100 * (t[2] + t[3]) / t.n) : 0; }
 function pctGevuld(ids) { const t = telling(ids); return t.n ? Math.round(100 * (t[3] + t[2] * 0.75 + t[1] * 0.25) / t.n) : 0; }
 function balk(ids) { const t = telling(ids), n = t.n || 1; return '<div class="balk"><i class="s3" style="width:' + (100 * t[3] / n) + '%"></i><i class="s2" style="width:' + (100 * t[2] / n) + '%"></i><i class="s1" style="width:' + (100 * t[1] / n) + '%"></i></div>'; }
@@ -224,7 +235,7 @@ function gewicht(id) { const s = stap(id); if (s === 0) return 3; if (s === 1) r
 function kiesRonde(ids, n) {
   // hooguit 10 vragen die nog bezig of nieuw zijn; elke vraag hooguit 1 keer in een ronde (Sander 12-12: dezelfde vraag steeds
   // opnieuw voelt als herhaling). Zijn er te weinig vragen, dan wordt de ronde korter.
-  ids = ids.filter(id => !VRAGEN[id].bij);
+  ids = ids.filter(id => !VRAGEN[id].bij && vraagAan(id));
   const bezig = ids.filter(id => stap(id) === 1).length;
   const nieuw = ids.filter(id => stap(id) === 0); const ruimte = Math.max(4, 10 - bezig);
   const toegestaan = new Set(ids.filter(id => stap(id) !== 0).concat(schud(nieuw).slice(0, ruimte)));
