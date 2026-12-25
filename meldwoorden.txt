@@ -789,7 +789,6 @@ arnoud
 arnout
 aron
 arriën
-art
 arthur
 arto
 artur
@@ -9734,6 +9733,7 @@ aria-valuenow
 arm
 arm-omhoog
 armen-uit
+art
 asfalt
 aside
 audio
@@ -9741,6 +9741,7 @@ auto
 auto-start-reverse
 autocapitalize
 autocomplete
+autodeur
 automobilist
 autorijbewijs
 autosnelweg
@@ -9751,6 +9752,7 @@ b-erf
 b-max
 b-voorrang-geven
 ba
+baasje
 background
 baden
 bagagedrager
@@ -9971,6 +9973,7 @@ dichtst
 dichtzetten
 die
 dienstregeling
+dier
 digit
 dingen
 direct
@@ -10066,12 +10069,14 @@ erger
 erin
 erlangs
 ermee
+ernaast
 ernstige
 eromheen
 eronder
 erop
 erover
 error
+ertussen
 eruit
 ervan
 ervoor
@@ -10123,9 +10128,20 @@ fill
 film
 film-dode-hoek
 film-dode-hoek-n
+film-gevaar-bal
+film-gevaar-donker
+film-gevaar-donker-n
+film-gevaar-inhalen
+film-gevaar-portier
+film-gevaar-telefoon
+film-gevaar-telefoon-n
+film-gevaar-uitrit
+film-gevaar-uitrit-n
+film-gevaar-uitstappen
+film-gevaar-zebrapad
 film-haaientanden-n
 film-linksaf-hand-n
-film-zebrapad-n
+film-zebrapad
 filmkaart
 filmlaag
 filmopen
@@ -10203,6 +10219,7 @@ gemist
 genoeg
 genomen
 geoefend
+geparkeerd
 geparkeerde
 geprobeerd
 gereden
@@ -10215,6 +10232,16 @@ gesprek
 getal
 getallen
 gevaar
+gevaar-bal
+gevaar-bus
+gevaar-donker
+gevaar-hond
+gevaar-inhalen
+gevaar-portier
+gevaar-telefoon
+gevaar-uitrit
+gevaar-uitstappen
+gevaar-zebrapad
 gevaarherkenning
 gevaarlijk
 gevaarlijke
@@ -10284,6 +10311,7 @@ halve
 halverwege
 hand
 handen
+handrem
 hard
 harde
 harder
@@ -10477,6 +10505,7 @@ knipper
 knipperen
 knipperende
 knipperlicht
+knipperlichten
 knippert
 knop
 knopje
@@ -10557,6 +10586,7 @@ lees
 leessteun
 leest
 left
+leg
 lege
 leidt
 lekke
@@ -10584,6 +10614,7 @@ licht
 licht-rechts
 lichte
 lichten
+lid
 liefst
 liever
 lift
@@ -10591,6 +10622,7 @@ liggen
 ligt
 lijken
 lijn
+lijnbus
 linker
 linkerhand
 linkerkant
@@ -10696,6 +10728,7 @@ naartoe
 naast
 nacht
 nadruk
+nagekeken
 name
 namen
 nat
@@ -10790,6 +10823,7 @@ openbaar
 openbare
 opendoet
 openen
+opengaan
 opengaat
 opent
 openzwaaien
@@ -10863,6 +10897,7 @@ pad
 padding
 paden
 pageshow
+pak
 pakken
 pakt
 park
@@ -10913,6 +10948,8 @@ politie
 politieagent
 politieauto
 poppetje
+portier
+portieren
 portrait
 position
 poster
@@ -10985,6 +11022,8 @@ rekening
 rekent
 rel
 rem
+remhendel
+remhendels
 remklaar
 remmen
 remt
@@ -10996,6 +11035,7 @@ rest
 rgba
 richten
 richting
+richtingaanwijzer
 richtingen
 richtlijnen
 right
@@ -11043,6 +11083,7 @@ schade
 schatten
 schemerig
 schepen
+scherm
 scherp
 scherper
 schieten
@@ -11161,6 +11202,7 @@ steun
 stevig
 stil
 stilstaan
+stilstaande
 stilstaat
 stoelen
 stoeltje
@@ -11172,6 +11214,7 @@ stof
 stond
 stop
 stopbord
+stoplicht
 stoppen
 stopstreep
 stopt
@@ -11282,6 +11325,7 @@ txt
 typ
 type
 typen
+typt
 ufknop
 uit
 uitchecken
@@ -11413,6 +11457,7 @@ vierenveertig
 vierkant
 vierkante
 vinden
+vingers
 vinkje
 vinkt
 visibilitychange
@@ -11529,6 +11574,7 @@ weggaan
 weggebruiker
 weggebruikers
 weggereden
+wegrennen
 wegrijden
 wegrijdt
 wegverf
@@ -11623,6 +11669,7 @@ zondag
 zonder
 zonlicht
 zonnige
+zorgplicht
 zorgt
 zou
 zoveel
