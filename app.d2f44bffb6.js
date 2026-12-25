@@ -1,4 +1,4 @@
-const BOUW = 'd35a928a6f';
+const BOUW = 'd2f44bffb6';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -4827,12 +4827,12 @@ const meldKan = () => true;   // sinds 14-12 voor iedereen, ook zonder koppeling
 // Meldknop zonder koppeling (Sander 14-12-2026, thread 20): voor elk kind en elke ouder, ook in de demo. Gekoppeld gaat
 // de melding zoals altijd mee met de opslag; zonder koppeling anoniem naar de server. Geen tekstveld, geen account,
 // niets wat het kind intypt: alleen app, vraagcode, vaste reden en de vraag zoals de app hem toonde.
-function meldAnoniem(m, gegeven, gekoppeld) {
+function meldAnoniem(m, gegeven) {
   const basis = (typeof GEZIN !== 'undefined' && GEZIN && GEZIN.url) ? GEZIN.url.replace(/\/$/, '') : 'https://pgdnappzbdlukhtjpkhk.supabase.co';
   const d = { actie: 'melding', app: typeof GEZIN_APP !== 'undefined' ? GEZIN_APP : (typeof GEZIN !== 'undefined' && GEZIN && GEZIN.app) || 'onbekend' };
   ['vc', 'sj', 'ld', 'niv', 'reden', 'vraag', 'opties'].forEach(k => { if (m[k] != null && m[k] !== '') d[k] = String(m[k]); });
   // getypt antwoord alleen als apart argument dat al door de witte lijst kwam (nooit een veld uit het event zelf)
-  if (typeof gegeven === 'string' && gegeven && d.reden === 'meer') { d.gegeven = gegeven; if (gekoppeld) d.kg = 1; }   // kg: van een gekoppeld kind (telt mee voor het uitzetten), zonder te zeggen welk kind
+  if (typeof gegeven === 'string' && gegeven && d.reden === 'meer') d.gegeven = gegeven;   /* geen vlag kg: die koppelde meldingen aan elkaar (R5-01) */
   try { fetch(basis + '/functions/v1/teller', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d), keepalive: true }).catch(() => {}); } catch (e) {}
 }
 // Getypt antwoord bij een melding "Er zijn meer goede antwoorden" (Sander 25-12-2026; keuring 16 en privacy 19, ronde 3):
@@ -4907,7 +4907,7 @@ function meldVerstuur(e, getypt) {
   // getypt antwoord (Sander 25-12-2026, keuring 16 + 19): door de witte lijst; gaat het mee, dan alleen in een losse
   // melding zonder koppeling, en slaan we het gekoppelde meldevent over (MG-07)
   if (typeof getypt !== 'string' || !getypt.trim() || e.reden !== 'meer') return gewoon();
-  return meldLijst().then(w => { const g = meldGegeven(getypt, e.vraag, e.opties, w, false); if (g) meldAnoniem(e, g, gekoppeld); else gewoon(); });
+  return meldLijst().then(w => { const g = meldGegeven(getypt, e.vraag, e.opties, w, false); if (g) meldAnoniem(e, g); else gewoon(); });
 }
 function meldKnop(q) {
   const na = document.getElementById('na'); if (!na || !meldKan() || !q) return;

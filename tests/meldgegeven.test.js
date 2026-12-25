@@ -13,7 +13,7 @@ const verstuurd = [], events = []; let haalOk = true;
 const ctx = { console, S: null, GEZIN_APP: 'verkeer', gezinEvent: e => events.push(e), bewaar() {},
   fetch: async (u, o) => { if (u === 'meldwoorden.txt') { if (!haalOk) throw new Error('offline'); return { ok: true, text: async () => lijstTekst } } verstuurd.push(JSON.parse(o.body)); return { ok: true } } };
 vm.createContext(ctx);
-vm.runInContext(stuk('function meldAnoniem(m, gegeven, gekoppeld)', 'function meldKnop(q)') + '\nthis.meldGegeven=meldGegeven;this.meldLijstUitTekst=meldLijstUitTekst;this.meldVerstuur=meldVerstuur;this.reset=()=>{MELD_LIJST=null};', ctx);
+vm.runInContext(stuk('function meldAnoniem(m, gegeven)', 'function meldKnop(q)') + '\nthis.meldGegeven=meldGegeven;this.meldLijstUitTekst=meldLijstUitTekst;this.meldVerstuur=meldVerstuur;this.reset=()=>{MELD_LIJST=null};', ctx);
 const W = ctx.meldLijstUitTekst(lijstTekst);
 const invoer = fs.readFileSync(root + '/tools/meldwoorden/invoer-r5.tsv', 'utf8').split('\n').filter(r => r && r[0] !== '#').map(r => r.split('\t'))
   .filter(([vak]) => vak === 'alle' || vak === 'verkeer').map(([vak, g, v]) => [JSON.parse(g), v]);
@@ -30,7 +30,7 @@ const wacht = () => new Promise(r => setTimeout(r, 20));
   ok(verstuurd.length === 1 && !('gegeven' in verstuurd[0]), 'andere reden: geen getypt antwoord');
   verstuurd.length = 0; vm.runInContext('S={gezin:"g1"}', ctx);
   ctx.meldVerstuur(Object.assign({}, e), 'lampjes'); await wacht();
-  ok(events.length === 0 && verstuurd.length === 1 && verstuurd[0].gegeven === 'lampjes' && verstuurd[0].kg === 1 && !('gezin' in verstuurd[0]), 'met koppeling: alleen de losse melding zonder koppeling (met vlag kg, zonder welk kind), geen gekoppeld meldevent');
+  ok(events.length === 0 && verstuurd.length === 1 && verstuurd[0].gegeven === 'lampjes' && !('kg' in verstuurd[0]) && !('gezin' in verstuurd[0]), 'met koppeling: alleen de losse melding zonder koppeling (geen vlag kg, R5-01), geen gekoppeld meldevent');
   verstuurd.length = 0; ctx.meldVerstuur(Object.assign({}, e), 'insta emma'); await wacht();
   ok(events.length === 1 && !('gegeven' in events[0]) && verstuurd.length === 0, 'met koppeling: zonder bruikbaar getypt antwoord gewoon het gekoppelde meldevent');
   events.length = 0; ctx.reset(); haalOk = false; ctx.meldVerstuur(Object.assign({}, e), 'lampje'); await wacht();
