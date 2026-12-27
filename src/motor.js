@@ -54,6 +54,7 @@ function maakVaria(ldId, x) {
   if (q.t === 'in' && !Array.isArray(q.a)) q.a = [String(q.a)];
   if (q.t === 'klik' && !q.o) { const b = q.beeld.weg || q.beeld.kruis; q.o = b.wie.filter(w => w.l).map(w => w.l).sort(); }
   if (q.t === 'klik' && typeof q.a === 'string') q.a = q.o.indexOf(q.a);
+  if (q.t === 'route') { q.o = q.plekken.map(p => p.id); q.a = [].concat(q.a).map(String); }
   return q;
 }
 // Meerkeuzevragen met een kort, eenduidig antwoord die het kind beter zelf typt (standaardroutine vraagvormen).
@@ -63,7 +64,7 @@ const INVUL = {
   '2F1-c': { a: ['twee', '2'] },
   '2F1-f': { a: ['rechts', 'aan de rechterkant', 'rechterkant'] },
   '3F1-a': { a: ['links', 'aan de linkerkant', 'linkerkant'] },
-  '5B1-b': { a: ['stapvoets', '15'], sub: 'Typ een woord of een getal.' },
+  '5B1-b': { a: ['stapvoets'], sub: 'Typ één woord.' },
   '5S2-e': { a: ['18'], eenheid: 'jaar', getal: true },
   '6M1-b': { a: ['geel'] },
   '6M1-f': { a: ['15,5', '15.5', 'vijftien en een half'], eenheid: 'jaar', getal: true },
@@ -103,8 +104,8 @@ function filmVragen(ld) {
     if (!F.volgorde && !F.gevaar && !r) throw new Error('filmpje ' + fid + ': geen eenduidige volgorde');
     const goed = F.goed || (F.volgorde ? F.volgorde[0] : r.volgorde[0].l);
     const TL = filmTijdlijn(F, z => (typeof STEMDUUR !== 'undefined' && STEMDUUR[z] || {}).duur || 0);
-    const na = F.na.map((x, i) => Object.assign(maakVaria(ld.id, Object.assign({}, x, { k: 'film-' + fid + '-n' + (i + 1) })), { bij: fid }));
-    uit.push({ id: ld.id + '-film-' + fid, ld: ld.id, t: 'film', film: fid, bron: FILMMAP + fid + '.mp4', bronStaand: FILMMAP + fid + '-staand.mp4', poster: FILMMAP + fid + '.jpg', posterStaand: FILMMAP + fid + '-staand.jpg', v: F.vraag, o: F.opties.map(o => o[1]),
+    const na = F.na.map((x, i) => Object.assign(maakVaria(ld.id, Object.assign({}, x, { k: 'film-' + fid + '-n' + (i + 1) })), { bij: fid }, F.proef ? { proef: F.proef } : {}));
+    uit.push({ id: ld.id + '-film-' + fid, ld: ld.id, t: 'film', film: fid, proef: F.proef || undefined, bron: FILMMAP + fid + '.mp4', bronStaand: FILMMAP + fid + '-staand.mp4', poster: FILMMAP + fid + '.jpg', posterStaand: FILMMAP + fid + '-staand.jpg', v: F.vraag, o: F.opties.map(o => o[1]),
       a: F.opties.findIndex(o => o[0] === goed), u: F.regel.join(' '), stop: TL.stop, door: TL.door, tot: TL.tot, na: na.map(q => q.id) }, ...na);
   }
   return uit;
@@ -121,7 +122,19 @@ const HOUDBAAR = {
   '6M1-e': { datum: '2027-06-01', reden: 'Noemt de speedpedelec (zie 5F1).' },
 };
 function houdbaarVan(id, ld) { return HOUDBAAR[id] || HOUDBAAR[ld] || null; }
-const losseVraag = id => !VRAGEN[id].bij && VRAGEN[id].t !== 'film'; // voor toetsen en examens
+// Proef met nieuwe werkvormen (advies 16 "interactieve werkvormen die bewezen werken", Sander akkoord 25-12): een nieuwe vorm
+// komt eerst bij de helft van de leerdoelen van elk kind. Per kind en leerdoel ligt vast of de vorm aan staat ('n') of niet ('o'),
+// met een willekeurig getal dat alleen op het apparaat (en in de opslag van het kind) staat. Zo vergelijken we na 2 en 7 dagen of
+// kinderen het leerdoel beter onthouden met de nieuwe vorm. Alleen groepsgetallen; niets over één kind.
+const PROEF_VORM = { route: 'route' };
+function proefZaad() { if (typeof S === 'undefined' || !S) return 1; if (!S.zaad) S.zaad = 1 + Math.floor(Math.random() * 2147483646); return S.zaad; }
+function proefArm(ld, vorm) { return (hashTekst(proefZaad() + '|' + vorm + '|' + ld) & 1) ? 'n' : 'o'; }
+const proefVanVraag = q => q && (q.proef || PROEF_VORM[q.t]);   // q.proef: een vraag (of filmpje met zijn vragen) in een proef
+function vraagAan(id) { const q = VRAGEN[id], p = proefVanVraag(q); return !p || proefArm(q.ld, p) === 'n'; }
+// welke proeven lopen er in dit leerdoel, en in welke arm zit het kind (voor het item-event): { route: 'n', voorspel: 'o' }
+const PROEF_LD = {};
+function proefVan(ld) { const p = PROEF_LD[ld]; if (!p) return null; const uit = {}; for (const pf of p) uit[pf] = proefArm(ld, pf); return uit; }
+const losseVraag = id => !VRAGEN[id].bij && VRAGEN[id].t !== 'film' && vraagAan(id); // voor toetsen en examens
 function bouwVragen() {
   for (const ld of LEERDOELEN) {
     ld.items = []; LD[ld.id] = ld;
@@ -132,7 +145,7 @@ function bouwVragen() {
     lijst.push(...filmVragen(ld));
     lijst.push(...bordVragen(ld));
     if (ld.voorrang) lijst.push(...maakVoorrangVragen(Object.assign({ zaad: hashTekst(ld.id), ld: ld.id, prefix: ld.id + '-v' }, ld.voorrang)));
-    for (const q of lijst) { if (VRAGEN[q.id]) throw new Error('dubbele vraag ' + q.id); if (q.t === 'mm') q.v = mmVraag(q); const h = houdbaarVan(q.id, ld.id); if (h) q.houdbaar = h.datum; if (!q.beeld && typeof BIJBEELD !== 'undefined' && BIJBEELD[q.id]) q.beeld = BIJBEELD[q.id]; if (q.beelden && typeof PL_ALT !== 'undefined' && PL_ALT[q.id]) q.beelden.forEach((b, i) => { b.alt = PL_ALT[q.id][i]; }); VRAGEN[q.id] = q; ld.items.push(q.id); }
+    for (const q of lijst) { if (VRAGEN[q.id]) throw new Error('dubbele vraag ' + q.id); if (q.t === 'mm') q.v = mmVraag(q); const h = houdbaarVan(q.id, ld.id); if (h) q.houdbaar = h.datum; if (!q.beeld && typeof BIJBEELD !== 'undefined' && BIJBEELD[q.id]) q.beeld = BIJBEELD[q.id]; if (q.beelden && typeof PL_ALT !== 'undefined' && PL_ALT[q.id]) q.beelden.forEach((b, i) => { b.alt = PL_ALT[q.id][i]; }); VRAGEN[q.id] = q; ld.items.push(q.id); const pf = proefVanVraag(q); if (pf) (PROEF_LD[ld.id] || (PROEF_LD[ld.id] = new Set())).add(pf); }
   }
 }
 bouwVragen();
@@ -166,7 +179,7 @@ function noteer(id, goed) {
 }
 function toetsGoed(id) { gezinEvent({ t: 'toets', id, goed: true }); const x = wst(id); x.g++; x.r = Math.max(x.r, 2); x.b = true; x.k = x.k || Date.now(); x.h = Math.max(x.h || 0, 1); x.due = Date.now() + HERHAAL[1] * DAG; }
 function isDue(id) { const x = S.w[id]; return !!(x && x.k && x.due && Date.now() >= x.due); }
-function telling(ids) { const t = [0, 0, 0, 0]; for (const id of ids) t[stap(id)]++; t.n = ids.length; return t; }
+function telling(ids) { const t = [0, 0, 0, 0]; let n = 0; for (const id of ids) if (vraagAan(id)) { t[stap(id)]++; n++; } t.n = n; return t; }   // een vraag die in de proef uit staat, telt niet mee
 function pctGekend(ids) { const t = telling(ids); return t.n ? Math.round(100 * (t[2] + t[3]) / t.n) : 0; }
 function pctGevuld(ids) { const t = telling(ids); return t.n ? Math.round(100 * (t[3] + t[2] * 0.75 + t[1] * 0.25) / t.n) : 0; }
 function balk(ids) { const t = telling(ids), n = t.n || 1; return '<div class="balk"><i class="s3" style="width:' + (100 * t[3] / n) + '%"></i><i class="s2" style="width:' + (100 * t[2] / n) + '%"></i><i class="s1" style="width:' + (100 * t[1] / n) + '%"></i></div>'; }
@@ -192,19 +205,19 @@ const TWEELINGEN = [
   ['3B1-f2', '3B1-f3', '3B1-b-erf', '3B1-w-erf'],   // zelfde straatje (fietsers uitgezonderd en woonerf); f3 noemt het woonerf
   ['2F1-f2', '2F1-fs1'],   // foto fietsstraat: auto's mogen er rijden
   ['3F1-b', '3F1-film-gevaar-inhalen'], ['4F2-z7', '4F2-film-gevaar-donker'], ['2F1-g1', '2F1-film-gevaar-portier'],   // gevaarclips (keuring 16, T1): film + na-vragen tegen de vraag over hetzelfde feit
-  ['2F1-f1', '2F1-y2'], ['2V2-f1', '2V2-film-haaientanden-n2'], ['3B1-f1', '3B1-x3', '3B1-b-voorrang-geven', '3B1-w-voorrang-geven'],   // fotovragen (keuring 16, R11)
+  ['2F1-f1', '2F1-y2'], ['2V2-f1', '2V2-film-haaientanden-n2', '2V2-r1'], ['3B1-f1', '3B1-x3', '3B1-b-voorrang-geven', '3B1-w-voorrang-geven'],   // fotovragen (keuring 16, R11)
   ['3F1-a', '3F1-x1', '3F1-y1'], ['1L1-a', '1L1-y1'], ['1L1-y2', '1L1-g6'], ['2B1-x1', '2B1-b-max30'],   // grote ronde 22-12: plaatjes- en typvragen naast hun meerkeuzevraag
   ['1L1-c', '1L1-x2'], ['4S1-d', '4S1-y4'], ['1L3-a', '1L3-film-zebrapad', '1L3-f1', '1L3-g6', '1L3-film-gevaar-zebrapad', '1L3-x1', '1L3-d'], ['1S2-c', '1S2-y1'], ['1F1-a', '1F1-x1'],
   ['1B1-x2', '1B1-s-waarschuwing'], ['2B1-x3', '2B1-s-verbod'],
   ['2F2-a', '2F2-y1', '2F2-film-linksaf-hand-n1'], ['2F2-d', '2F2-x3'],
-  ['3F1-c', '3F1-x2'], ['3S1-b', '3S1-film-dode-hoek-n3'], ['3S1-e', '3S1-film-dode-hoek-2-n3'],
+  ['3F1-c', '3F1-x2'], ['3S1-b', '3S1-film-dode-hoek-n3', '3S1-film-dode-hoek', '3S1-r1', '3S1-d'], ['3V2-film-rotonde-n2', '3V2-r1'], ['2F2-x1', '2F2-r1'], ['1L2-film-gevaar-knipper-n3', '1S1-film-gevaar-geparkeerd-n3', '1L1-film-gevaar-bal-n1', '1L1-film-gevaar-achteruit-n3', '1L3-film-gevaar-zebrapad-n3'], ['3S1-e', '3S1-film-dode-hoek-2-n3'],
   ['5S2-b', '5S2-y2'], ['5B1-a', '5B1-x1', '5B1-b-bebouwde-kom'], ['5B1-d', '5B1-x2'], ['5F1-x2', '5F1-es1'], ['5F1-b', '5F1-x3', '5F1-y1', '5F1-y3'],
   ['6M1-a', '6M1-x1'], ['6M1-c', '6S1-y3'], ['6M1-x2', '6M2-d'], ['6M2-e', '6M2-x1'], ['6M2-f', '6M2-x2'],
   ['6S1-a', '6S1-x1'], ['6M3-a', '6M3-x2', '6M3-x4'], ['6M3-b', '6M3-x1'],
   ['2F1-c', '2F1-x2', '2S1-y3'], ['2S1-x2', '2S1-y2'], ['3F1-d', '3F1-y3'], ['5F1-x1', '5F1-y2', '5F1-a', '5F1-d', '5F1-e', '5F1-x4'],
   ['5S2-e', '5S2-x2'], ['6M1-f', '6M1-x3'],
-  ['1L1-b', '1L1-e', '1L1-x1'], ['1L2-c', '1L2-x2', '1L2-x4'], ['1S2-b', '1S2-x2'], ['1S2-a', '1S2-x1'], ['1F1-c', '1F1-x2'], ['1F1-d', '1F1-x3'],
-  ['2F2-c', '2F2-y3', '2F2-x2', '2F2-film-linksaf-hand-n2'], ['1L3-g1', '1L3-g4'], ['4F2-y1', '4F2-z6'], ['4F2-z4', '4F2-x2'], ['3S2-a', '3S2-e', '3S2-x1', '3S2-y1', '4V1-z5'], ['3F1-x3', '3F1-y2'], ['3S1-c', '3S1-x2'], ['3L1-a', '3L1-x1', '1S2-g2', '1S2-film-gevaar-uitstappen'],
+  ['1L1-b', '1L1-e', '1L1-x1'], ['1L2-c', '1L2-x2', '1L2-x4', '1L2-r1'], ['1S2-b', '1S2-x2'], ['1S2-a', '1S2-x1'], ['1F1-c', '1F1-x2'], ['1F1-d', '1F1-x3'],
+  ['2F2-c', '2F2-y3', '2F2-x2', '2F2-film-linksaf-hand-n2'], ['1L3-g1', '1L3-g4'], ['4F2-y1', '4F2-z6'], ['4F2-z4', '4F2-x2'], ['3S2-a', '3S2-e', '3S2-x1', '3S2-y1', '4V1-z5'], ['3F1-x3', '3F1-y2'], ['3S1-c', '3S1-x2'], ['3L1-a', '3L1-x1', '1S2-g2', '1S2-film-gevaar-uitstappen', '1S2-r1'],
   ['1L1-g4', '1L1-d', '1L1-film-gevaar-bal'], ['1S1-y1', '1S1-a'], ['3L1-y3', '3L1-y4'], ['4S2-z4', '4S2-z5'], ['5S3-x2', '5S3-b', '5S3-y1', '5S3-y2'],
   ['6S1-c', '6S1-x3'], ['4S1-a', '4S1-x1', '4S1-y1', '4S1-film-gevaar-telefoon'], ['4S1-b', '4S1-z4', '4S1-film-gevaar-telefoon-n2'], ['4V1-g1', '4S1-g2'], ['3V2-g1', '3V2-film-gevaar-uitrit', '3V2-film-gevaar-uitrit-n1'], ['4F2-a', '4F2-x1', '4F2-z2', '4F2-film-gevaar-donker-n3'],
   ['5S1-c', '5S1-y5'], ['5S2-a', '5S2-x1'], ['5S4-d', '5S4-y4'], ['6M2-b', '6M2-x3'], ['6S1-b', '6S1-x2', '6M1-z3'], ['6M1-x4', '6S1-y2'],
@@ -223,7 +236,7 @@ function gewicht(id) { const s = stap(id); if (s === 0) return 3; if (s === 1) r
 function kiesRonde(ids, n) {
   // hooguit 10 vragen die nog bezig of nieuw zijn; elke vraag hooguit 1 keer in een ronde (Sander 12-12: dezelfde vraag steeds
   // opnieuw voelt als herhaling). Zijn er te weinig vragen, dan wordt de ronde korter.
-  ids = ids.filter(id => !VRAGEN[id].bij);
+  ids = ids.filter(id => !VRAGEN[id].bij && vraagAan(id));
   const bezig = ids.filter(id => stap(id) === 1).length;
   const nieuw = ids.filter(id => stap(id) === 0); const ruimte = Math.max(4, 10 - bezig);
   const toegestaan = new Set(ids.filter(id => stap(id) !== 0).concat(schud(nieuw).slice(0, ruimte)));
@@ -307,7 +320,7 @@ function kiesExamen(ex) {
 
 // ---------- vraagsoorten ----------
 // mk meerkeuze · wn waar/niet waar · mm meer goede antwoorden · in invullen · volg goede volgorde · klik tik op de tekening
-const SOORTUITLEG = { pl: 'Kies het goede plaatje.', mk: '', wn: 'Waar of niet waar?', mm: 'Er zijn meer goede antwoorden. Kies ze allemaal.', in: 'Typ het antwoord.', volg: 'Tik ze aan in de goede volgorde.', klik: 'Tik in de tekening.' };
+const SOORTUITLEG = { pl: 'Kies het goede plaatje.', mk: '', wn: 'Waar of niet waar?', mm: 'Er zijn meer goede antwoorden.', in: 'Typ het antwoord.', volg: 'Tik ze aan in de goede volgorde.', klik: 'Tik in de tekening.', route: 'Sleep het poppetje naar de goede plek.' };
 function normInvul(s) { return String(s).replace(/[’‘`´]/g, "'").toLowerCase().replace(/km\/u|\bkm\b|promille|jaar|meter|\bm\b|%/g, '').replace(/,/g, '.').replace(/\s+/g, ' ').trim(); }
 // 25-12 (Sander: "lampje" bij licht; voorstel en keuring 16): bij een woordvraag (geen getal) tellen enkelvoud, meervoud,
 // verkleinwoord en de vorm met -e als hetzelfde woord (lamp, lampen, lampje, lampjes; rood, rode), mag er "je" voor of "aan" achter
@@ -468,6 +481,7 @@ function controleer(q, keuze) {
   if (t === 'mm') return Array.isArray(keuze) && keuze.slice().sort().join() === q.a.slice().sort().join();
   if (t === 'in') return !verkeerdeEenheid(q, keuze) && (q.a.some(x => normInvul(x) === normInvul(keuze)) || invulGetal(q, keuze) || invulSoepel(q, keuze));
   if (t === 'volg') return Array.isArray(keuze) && keuze.join() === q.o.map((_, k) => k).join();
+  if (t === 'route') return Array.isArray(keuze) && keuze.map(String).join('|') === q.a.join('|');
   return keuze === q.a;
 }
 function goedeKeuze(q) { const t = q.t || 'mk'; return t === 'in' ? q.a[0] : t === 'volg' ? q.o.map((_, k) => k) : q.a; }
@@ -476,6 +490,7 @@ function fouteKeuze(q) {
   if (t === 'in') return 'weet ik niet';
   if (t === 'mm') return [q.o.findIndex((_, k) => !q.a.includes(k))];
   if (t === 'volg') return q.o.map((_, k) => k).reverse();
+  if (t === 'route') { const r = q.a.slice(); r[r.length - 1] = q.o.find(x => x !== q.a[q.a.length - 1] && x !== q.a[q.a.length - 2]); return r; }
   return (q.a + 1) % q.o.length;
 }
 // Keuzes die een plaatje zijn: 'bord:<id>' (een verkeersbord) of 'beeld:<nr>' (tekening nr uit q.beelden, vorm "kies het goede plaatje").
@@ -486,6 +501,7 @@ function antwTekst(q, keuze) {
   const t = q.t || 'mk', o = k => isPlaatje(q.o[k]) ? plaatjeSvg(q, q.o[k], true) : esc(q.o[k]);
   if (keuze == null) return '<i>geen antwoord</i>';
   if (t === 'in') return esc(keuze) + (q.eenheid ? ' ' + esc(q.eenheid) : '');
+  if (t === 'route') return keuze.length ? keuze.map(id => 'plek ' + esc(id)).join(' → ') : '<i>niets gekozen</i>';
   if (t === 'mm' || t === 'volg') return keuze.length ? keuze.map(o).join(t === 'volg' ? ' → ' : ', ') : '<i>niets gekozen</i>';
   return o(keuze);
 }
@@ -516,7 +532,7 @@ function tijdWoorden(h, m) {
 // zet een punt achter een stukje voorleestekst zonder leesteken, zodat de stem er een pauze houdt
 function zinEind(x) { x = String(x).trim(); return /[.!?]$/.test(x) ? x : x + '.'; }
 // de instructie bij een vraagsoort alleen voorlezen als de vraag zelf geen instructie heeft
-function soortZin(q, t) { return /\b(Typ|Kies|Zet|Tik)\b/.test((q.v || '') + ' ' + (q.sub || '')) ? '' : (SOORTUITLEG[t] || ''); }
+function soortZin(q, t) { return /\b(Typ|Kies|Zet|Tik|Sleep)\b/.test((q.v || '') + ' ' + (q.sub || '')) ? '' : (SOORTUITLEG[t] || ''); }
 function uitspraak(t) {
   return String(t)
     .replace(/\s*…(\.?)/g, ' puntje puntje puntje$1')

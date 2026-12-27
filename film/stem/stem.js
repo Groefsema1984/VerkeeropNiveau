@@ -907,5 +907,81 @@ const STEMDUUR = {
  "A: niets, een hond blijft altijd op de stoep. Of B: de hond rent het fietspad op.": {
   "bestand": "z226.mp3",
   "duur": 7.18
+ },
+ "Een auto rijdt achteruit.": {
+  "bestand": "z227.mp3",
+  "duur": 2.5
+ },
+ "Je loopt op de stoep.": {
+  "bestand": "z228.mp3",
+  "duur": 1.9
+ },
+ "A: de auto rijdt over de stoep. Of B: de auto blijft stilstaan.": {
+  "bestand": "z229.mp3",
+  "duur": 5.18
+ },
+ "De auto rijdt over de stoep.": {
+  "bestand": "z230.mp3",
+  "duur": 2.18
+ },
+ "Blijf staan bij een uitrit.": {
+  "bestand": "z231.mp3",
+  "duur": 1.85
+ },
+ "De bestuurder ziet jou slecht. Wacht tot de auto weg is.": {
+  "bestand": "z232.mp3",
+  "duur": 3.94
+ },
+ "De auto knippert.": {
+  "bestand": "z233.mp3",
+  "duur": 1.94
+ },
+ "Je wilt een straat oversteken.": {
+  "bestand": "z234.mp3",
+  "duur": 2.33
+ },
+ "A: de auto rijdt jouw straat in. Of B: de auto rijdt rechtdoor.": {
+  "bestand": "z235.mp3",
+  "duur": 5.42
+ },
+ "De auto rijdt jouw straat in.": {
+  "bestand": "z236.mp3",
+  "duur": 2.21
+ },
+ "Het knipperlicht zegt: ik ga afslaan.": {
+  "bestand": "z237.mp3",
+  "duur": 2.98
+ },
+ "Wacht tot de auto de straat in is.": {
+  "bestand": "z238.mp3",
+  "duur": 2.74
+ },
+ "Tussen geparkeerde auto's.": {
+  "bestand": "z239.mp3",
+  "duur": 2.14
+ },
+ "Je wilt oversteken.": {
+  "bestand": "z240.mp3",
+  "duur": 1.73
+ },
+ "Je staat tussen geparkeerde auto's.": {
+  "bestand": "z241.mp3",
+  "duur": 2.54
+ },
+ "A: de auto rijdt gewoon door. Of B: de auto stopt voor jou.": {
+  "bestand": "z242.mp3",
+  "duur": 5.86
+ },
+ "De auto rijdt gewoon door.": {
+  "bestand": "z243.mp3",
+  "duur": 1.97
+ },
+ "Hier ziet de bestuurder jou niet.": {
+  "bestand": "z244.mp3",
+  "duur": 2.57
+ },
+ "Zoek een plek waar je goed kunt kijken.": {
+  "bestand": "z245.mp3",
+  "duur": 2.38
  }
 };

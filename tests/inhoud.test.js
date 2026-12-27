@@ -4,7 +4,7 @@ const V = Object.values(A.VRAGEN); const soort = {};
 for (const q of V) {
   assert.ok(q.v && q.v.length > 5, q.id + ': geen vraag');
   const t = q.t || 'mk'; soort[t] = (soort[t] || 0) + 1;
-  assert.ok(['mk', 'pl', 'wn', 'mm', 'in', 'volg', 'klik', 'film'].includes(t), q.id + ': onbekende soort ' + t);
+  assert.ok(['mk', 'pl', 'wn', 'mm', 'in', 'volg', 'klik', 'film', 'route'].includes(t), q.id + ': onbekende soort ' + t);
   assert.ok(q.u && q.u.length > 15, q.id + ': geen uitleg');
   if (t === 'in') {
     assert.ok(Array.isArray(q.a) && q.a.length && q.a.every(x => typeof x === 'string' && A.normInvul(x)), q.id + ': invulantwoord');
@@ -16,8 +16,19 @@ for (const q of V) {
   if (t === 'mm') assert.ok(Array.isArray(q.a) && q.a.length >= 2 && q.a.length < q.o.length && q.a.every(k => k >= 0 && k < q.o.length), q.id + ': meer-goed-antwoorden');
   if (t === 'mm') assert.ok(A.noemtAantal(q.v, q.a.length), q.id + ': het aantal goede antwoorden (' + q.a.length + ') staat niet in de vraag: ' + q.v);   // vaste regel 21-12
   else if (t === 'volg') assert.ok(q.o.length >= 3 || q.beeld, q.id + ': volgorde te kort');
+  else if (t === 'route') { }   // eigen controle hieronder
   else assert.ok(q.a >= 0 && q.a < q.o.length, q.id + ': antwoord');
   if (t === 'wn') assert.strictEqual(q.o.join('|'), 'Waar|Niet waar', q.id + ': waar/niet waar');
+  if (t === 'route') {   // sleep het poppetje naar de goede plek (route.js)
+    assert.ok(q.beeld && (q.beeld.kruis || q.beeld.weg) && q.start && q.plekken && q.plekken.length >= 2, q.id + ': routevraag zonder tekening, start of plekken');
+    assert.strictEqual(new Set(q.o).size, q.o.length, q.id + ': dubbele plek');
+    assert.ok(q.a.length >= 1 && q.a.length <= 3 && q.a.every(id => q.o.includes(id)) && q.a.every((id, i) => id !== q.a[i - 1]), q.id + ': route klopt niet');
+    assert.ok(q.o.length > q.a.length, q.id + ': geen foute plek om te kiezen');
+    if (q.a.length > 1) assert.ok(q.a.join() !== q.o.slice().sort().slice(0, q.a.length).join(), q.id + ': de nummers verklappen de route (1, 2, 3)');
+    for (const k of Object.keys(q.fout || {})) assert.ok(q.o.includes(k) && !q.a.includes(k), q.id + ': uitleg bij een plek die niet fout is: ' + k);
+    A.beeldSvg(q.beeld); const pts = q.plekken.map(p => A.routePunt(p));
+    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) assert.ok(Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y) >= 25, q.id + ': plekken ' + q.o[i] + ' en ' + q.o[j] + ' liggen over elkaar');
+  }
   if (t === 'klik') { assert.ok(q.beeld, q.id + ': klikvraag zonder tekening'); const s = A.beeldSvg(q.beeld); for (const l of q.o) assert.ok(s.includes('data-wie="' + l + '"'), q.id + ': ' + l + ' niet aan te tikken'); }
   assert.ok(A.controleer(q, A.goedeKeuze(q)) && !A.controleer(q, A.fouteKeuze(q)), q.id + ': controle klopt niet');
   for (const o of q.o) { assert.ok(!/undefined|null/.test(o), q.id + ': rare optie ' + o); if (o.startsWith('bord:')) assert.ok(A.BORDEN[o.slice(5)], q.id + ': onbekend bord'); }
@@ -182,3 +193,22 @@ console.log('kerndoelen: ' + A.LEERDOELEN.length + ' leerdoelen gekoppeld');
   assert.strictEqual(A.getalWoord('honderdtwintig'), 120); assert.strictEqual(A.getalWoord('tweeëntwintig'), 22); assert.strictEqual(A.getalWoord('vijfhonderd'), 500);
   console.log('getalvragen: getallen in woorden en eenheden tellen goed, andere getallen fout');
 }
+
+// proef nieuwe werkvorm (advies 16, 25-12): per kind en leerdoel staat de routevraag aan of uit, ongeveer de helft aan,
+// vast voor hetzelfde kind; staat hij uit, dan komt de routevraag nergens voor (oefenen, toets, examen, instaptoets)
+{
+  const lds = Object.keys(A.PROEF_LD); assert.ok(lds.length >= 5, 'leerdoelen met routevraag in de proef');
+  let aan = 0, tot = 0;
+  for (let z = 1; z <= 200; z++) { A.S.zaad = z; for (const ld of lds) { tot++; const arm = A.proefArm(ld, 'route'); if (arm === 'n') aan++; assert.strictEqual(arm, A.proefArm(ld, 'route'), 'arm ligt vast');
+    for (const id of A.LD[ld].items) if (A.VRAGEN[id].t === 'route') { assert.strictEqual(A.losseVraag(id), arm === 'n'); assert.strictEqual(A.vraagAan(id), arm === 'n'); } } }
+  assert.ok(aan / tot > 0.4 && aan / tot < 0.6, 'ongeveer de helft aan: ' + aan + '/' + tot);
+  A.S.zaad = 7; const ld = lds.find(l => A.proefArm(l, 'route') === 'o');
+  for (let i = 0; i < 30; i++) assert.ok(!A.kiesRonde(A.LD[ld].items, 10).some(id => A.VRAGEN[id].t === 'route'), 'arm uit: geen routevraag in de ronde');
+  // voorspel-filmpjes groep 3-4: filmpje en zijn drie vragen samen aan of uit
+  const vs = Object.values(A.VRAGEN).filter(q => q.proef === 'voorspel');
+  assert.ok(vs.filter(q => q.t === 'film').length >= 3, 'voorspel-filmpjes in de app (alle zinnen opgenomen)');
+  for (const q of vs.filter(q => q.t === 'film')) { assert.ok(/^1/.test(q.ld), 'voorspellen voor groep 3-4');
+    for (const n of q.na) assert.strictEqual(A.VRAGEN[n].proef, 'voorspel', 'vragen bij het filmpje horen bij de proef'); }
+  delete A.S.zaad;
+}
+console.log('proef werkvormen: helft aan, vast per kind');

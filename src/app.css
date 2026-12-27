@@ -339,6 +339,17 @@ body.filmopen{overflow:hidden}
 .opmenu a:hover,.opmenu a:focus-visible{background:rgba(255,255,255,.1);color:#fff}
 @media (max-width:900px){.topnav .rij1{flex-wrap:wrap}.opmenu{order:3;width:100%;margin-left:-14px}}
 @media (max-width:640px){.opmenu{margin-left:-9px}.opmenu a{padding:6px 8px;font-size:13.5px}}
+/* vraagsoort route: sleep jij naar de goede plek */
+.plek{cursor:pointer}
+.plek .rond{fill:#fff;stroke:#0C1D48;stroke-width:2.5}
+.plek text{font:800 14px Montserrat,Arial,sans-serif;fill:#0C1D48;pointer-events:none}
+.plek:hover .rond,.plek:focus .rond{fill:#FFE27A}
+.plek:focus{outline:none}.plek:focus .rond{stroke-width:3.5}
+.plek.gekozen .rond{fill:#F6C79E;stroke:#C8651A}
+.plek.isgoed .rond{fill:#D7F0DA;stroke:#1E7B34;stroke-width:3.5}
+.plek.isfout .rond{fill:#F8D5D2;stroke:#B3261E;stroke-width:3.5}
+.routejij{cursor:grab}.routejij.sleept{cursor:grabbing;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.routegoed{fill:none;stroke:#1E7B34;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
 /* filmpje als beeld: één tik speelt af (25-12) */
 .filmbeeld{margin:10px 0 4px}
 .filmvideo{width:100%;aspect-ratio:16/9;border-radius:10px;background:#0f1c3f;display:block}
@@ -346,3 +357,16 @@ body.filmopen{overflow:hidden}
 .filmtegel{cursor:default}
 .filmtegel .filmvideo{border-radius:0}
 .filmtegel span{padding:8px 10px}
+/* balk bovenin, in alle vakken gelijk (25-12): pilknoppen onder de kop, actief oranje */
+.topnav .rij2{position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.12)}
+body.metbalk #ouderknop{display:none}
+.topnav .rij2[hidden]{display:none}
+.topnav .menu{max-width:1280px;margin:0 auto;padding:8px max(16px,env(safe-area-inset-left));display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.topnav .menu::-webkit-scrollbar{display:none}
+.topnav .menu button{border:0;background:none;border-radius:999px;padding:8px 16px;font:600 15px Lexend,Arial,sans-serif;color:#fff;white-space:nowrap;cursor:pointer}
+.topnav .menu button:hover,.topnav .menu button:focus-visible{background:rgba(255,255,255,.12)}
+.topnav .menu button.aan{background:#F28C28;color:#0C1D48}
+
+@media (max-width:640px){.topnav .menu{padding:6px 10px}.topnav .menu button{padding:7px 12px;font-size:14px}}
+/* smal scherm: vervaging rechts zolang er nog knoppen buiten beeld staan (keuring 16, 25-12) */
+.topnav .menu.meer{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}

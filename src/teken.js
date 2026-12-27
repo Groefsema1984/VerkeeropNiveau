@@ -238,7 +238,7 @@ function wegSvg(w) { LBL_W = 400; LBL_H = 220; LBL_VERMIJD = [];
   if (fp) voeg('berm', 6, '#9FC98A');
   if (fp) voeg('fietspad', 22, '#B5543C');
   if (w.stoep !== false) voeg('stoep', 20, '#D9D5CC');
-  const L = Object.fromEntries(lagen.map(l => [l.naam, l]));
+  const L = Object.fromEntries(lagen.map(l => [l.naam, l])); WEG_L = L;
   const mid = L.rechts.y;
   s += w.middenstreep === 'doorgetrokken' ? `<path d="M0 ${mid} H400" stroke="#fff" stroke-width="3"/>` : `<path d="M0 ${mid} H400" stroke="#fff" stroke-width="3" stroke-dasharray="16 12"/>`;
   // zijwegen (onder = aan jouw rechterkant als je naar rechts rijdt) en uitritten; haai: haaientanden voor wie uit de zijweg komt
