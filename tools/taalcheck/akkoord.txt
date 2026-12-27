@@ -48,3 +48,4 @@ ZN | z'n | Je vrienden willen met z'n vieren naast elkaar fietsen. Wat kun je do
 ZN | z'n | Met z'n drieën naast elkaar fietsen
 ZN | z'n | Met z'n tweeën naast elkaar mag, als je anderen niet hindert. Komt er iemand aan? Ga dan achter elkaar.
 ZN | z'n | Met z'n tweeën naast elkaar mag, als je niemand hindert. Met drie naast elkaar mag nooit.
+ZN | z'n | met z'n tweeën

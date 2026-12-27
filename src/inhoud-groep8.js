@@ -45,7 +45,7 @@ const GROEP8 = {
   ],
   '4V1': [
     { k: 'z1', t: 'wn', v: 'Bij haaientanden geef je voorrang aan verkeer van links én van rechts.', a: true, u: 'Haaientanden betekenen: voorrang verlenen aan al het verkeer op de andere weg, van beide kanten.' },
-    { k: 'z2', t: 'in', v: 'Een kruispunt zonder borden, strepen of lichten. Van welke kant gaat het verkeer voor? Van …', a: ['rechts', 'rechts af', 'de rechterkant'], getal: false, u: 'Op een gelijkwaardig kruispunt gaat verkeer van rechts voor.' },
+    { k: 'z2', t: 'in', v: 'Een kruispunt zonder borden, strepen of lichten. Van welke kant gaat het verkeer voor? Van …', a: ['rechts', 'de rechterkant'], getal: false, u: 'Op een gelijkwaardig kruispunt gaat verkeer van rechts voor.' },
     { k: 'z3', t: 'mm', v: 'Jij komt van een uitrit. Wie moet je voor laten gaan? Kies alles wat klopt.', o: ['Voetgangers op de stoep', 'Fietsers op het fietspad', 'Auto\'s op de weg', 'Niemand, als jij van rechts komt'], a: [0, 1, 2], u: 'Wie van een uitrit komt, laat iedereen voorgaan. Ook als je van rechts komt.' },
     { k: 'z4', t: 'wn', v: 'Een agent die het verkeer regelt, gaat voor verkeerslichten en borden.', a: true, u: 'Wat een agent aangeeft, gaat voor alles. Daarna komen de verkeerslichten, dan de borden en dan de gewone regels.' },
     { k: 'z5', t: 'volg', v: 'Wat gaat voor? Zet in de goede volgorde, van belangrijkst naar minst belangrijk.', o: ['Wat een agent aangeeft', 'Verkeerslichten', 'Verkeersborden', 'De gewone verkeersregels'], u: 'Agent, lichten, borden, regels. Staat het licht op groen, maar geeft de agent stop? Dan stop je.' },

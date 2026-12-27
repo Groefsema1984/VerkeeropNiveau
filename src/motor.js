@@ -12,6 +12,14 @@ function mmVraag(q) {
 }
 const LD = {};     // id -> leerdoel (met .items = vraag-id's)
 function hashTekst(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+// Ronde 27-12 (keuring 16): op sommige borden staat een woord ("fietspad", "STOP"). Dan verklapt dat woord het antwoord,
+// tenzij de foute keuzes over hetzelfde gaan. BORD_LIJKT = vaste foute borden; BORD_DOEN = vraag wat je moet doen.
+const BORD_LIJKT = { 'onverplicht-fietspad': ['fietspad', 'fiets-bromfietspad'], stop: ['voorrang-geven', 'stopverbod'] };
+const BORD_W = { 'onverplicht-fietspad': 'Welk bord betekent: hier mag je fietsen, maar het hoeft niet?' };
+const BORD_DOEN = {
+  stop: ['Wat moet je doen bij dit bord?', ['Helemaal stoppen en dan voorrang verlenen', 'Alleen stoppen als er iemand aankomt', 'Even stoppen en dan als eerste doorrijden'],
+    'Bij dit bord stop je altijd helemaal, ook als er niemand aankomt. Daarna laat je het verkeer op de andere weg voorgaan.'],
+};
 function bordVragen(ld) {
   const uit = [], lijst = ld.borden || [];
   for (const b of lijst) {
@@ -19,13 +27,14 @@ function bordVragen(ld) {
     const [naam, soort] = BORDEN[b];
     const zelfde = lijst.filter(x => x !== b && BORDEN[x][1] === soort), rest = Object.keys(BORDEN).filter(x => x !== b && !zelfde.includes(x) && BORDEN[x][0] !== naam);
     const pak = (pool, n) => { pool = pool.slice(); const u = []; while (u.length < n && pool.length) u.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]); return u; };
-    let fout = pak(zelfde, 2); if (fout.length < 2) fout = fout.concat(pak(rest.filter(x => BORDEN[x][1] === soort), 2 - fout.length)); if (fout.length < 2) fout = fout.concat(pak(rest, 2 - fout.length));
+    let fout = BORD_LIJKT[b] ? BORD_LIJKT[b].slice() : pak(zelfde, 2); if (fout.length < 2) fout = fout.concat(pak(rest.filter(x => BORDEN[x][1] === soort), 2 - fout.length)); if (fout.length < 2) fout = fout.concat(pak(rest, 2 - fout.length));
     const kl = t => t.charAt(0).toLowerCase() + t.slice(1), extra = BORDEN[b][3] ? ' ' + BORDEN[b][3] : '', uitleg = 'Dit is een ' + BORDSOORT[soort].toLowerCase() + '. Het betekent: ' + kl(naam) + '.' + extra;
     // Kwaliteitsslag stap 3 (minder meerkeuze): bij de helft van de borden wordt "Wat betekent dit bord?" een waar/niet waar-vraag.
     // Bij "niet waar" staat de betekenis van een bord dat erop lijkt (zelfde soort) in de zin.
-    if (lijst.indexOf(b) % 4 === 1) { const echt = rnd() < .5; uit.push({ id: ld.id + '-b-' + b, ld: ld.id, t: 'wn', v: 'Dit bord betekent: ' + kl(echt ? naam : BORDEN[fout[0]][0]) + '.', beeld: { bord: b }, o: ['Waar', 'Niet waar'], a: echt ? 0 : 1, u: (echt ? '' : 'Niet waar. ') + uitleg, bordId: b }); }
+    if (BORD_DOEN[b]) { const D = BORD_DOEN[b]; uit.push({ id: ld.id + '-b-' + b, ld: ld.id, t: 'mk', v: D[0], beeld: { bord: b }, o: D[1], a: 0, u: D[2], bordId: b }); }
+    else if (lijst.indexOf(b) % 4 === 1) { const echt = rnd() < .5; uit.push({ id: ld.id + '-b-' + b, ld: ld.id, t: 'wn', v: 'Dit bord betekent: ' + kl(echt ? naam : BORDEN[fout[0]][0]) + '.', beeld: { bord: b }, o: ['Waar', 'Niet waar'], a: echt ? 0 : 1, u: (echt ? '' : 'Niet waar. ') + uitleg, bordId: b }); }
     else uit.push({ id: ld.id + '-b-' + b, ld: ld.id, t: 'mk', v: 'Wat betekent dit bord?', beeld: { bord: b }, o: [naam].concat(fout.map(x => BORDEN[x][0])), a: 0, u: uitleg, bordId: b });
-    uit.push({ id: ld.id + '-w-' + b, ld: ld.id, t: 'mk', v: 'Welk bord betekent: ' + naam.charAt(0).toLowerCase() + naam.slice(1) + '?', o: ['bord:' + b].concat(fout.map(x => 'bord:' + x)), a: 0, u: 'Dit is het goede bord. Het betekent: ' + naam.charAt(0).toLowerCase() + naam.slice(1) + '. Let op de vorm en de kleur.' + extra, bordId: b });
+    uit.push({ id: ld.id + '-w-' + b, ld: ld.id, t: 'mk', v: BORD_W[b] || 'Welk bord betekent: ' + naam.charAt(0).toLowerCase() + naam.slice(1) + '?', o: ['bord:' + b].concat(fout.map(x => 'bord:' + x)), a: 0, u: 'Dit is het goede bord. Het betekent: ' + naam.charAt(0).toLowerCase() + naam.slice(1) + '. Let op de vorm en de kleur.' + extra, bordId: b });
   }
   // soorten borden herkennen aan vorm en kleur: "Welke borden …? Kies ze allemaal." (meer goede antwoorden)
   // Alleen soorten met een duidelijke vorm en kleur; snelheids- en parkeerborden en het voetpadbord doen niet mee.
@@ -121,6 +130,29 @@ const HOUDBAAR = {
   '5F1-g3': { datum: '2027-06-01', reden: 'Fatbike op de stoep (zie 5F1).' },
   '6M1-e': { datum: '2027-06-01', reden: 'Noemt de speedpedelec (zie 5F1).' },
 };
+// Extra goede antwoorden uit de ronde van 27-12 (keuring 16): woorden die kinderen echt typen en die hetzelfde betekenen.
+const STOP_ALT = ['blijven staan', 'blijf staan', 'stil staan', 'afremmen', 'ik rem'];
+const EXTRA_ALT = {
+  '4S1-z2': ['afleiden', 'afgeleid worden'],
+  '1L1-y2': ['wandelaars', 'mensen die wandelen', 'lopende mensen'],
+  '3S2-b': STOP_ALT, '1L3-b': STOP_ALT, '2B2-a': STOP_ALT, '6M3-c': STOP_ALT.concat(['op de rem', 'op de remmen']),
+  '1S1-x1': ['koplamp', 'koplampen', 'zaklamp', 'autolicht', 'autolampen'], '4F2-z1': ['koplamp', 'zaklamp', 'autolicht', 'autolampen', 'lampen'],
+  '1F1-x3': ['oranje of geel'],
+  '4F1-z2': ['fietsverlichting', 'fietslicht', 'fietslampjes', 'voorlicht en achterlicht', 'koplamp en achterlicht', 'voorlamp en achterlamp', 'lampjes voor en achter'],
+  '1S1-y1': ['reflecterende kleding', 'reflecterend hesje', 'reflecterend vest', 'geel hesje', 'hesje', 'felle kleren', 'felle kleding', 'reflectorbandjes', 'hesje met reflectie', 'fluorescerende kleding'],
+  '3L1-y3': ['autogordel', 'gordel om', 'mijn gordel om', 'je gordel om'],
+  '2F2-d': ['over je schouder', 'over mijn schouder', 'naar achteren', 'achter me', 'achter mij', 'achteruit'], '3F1-b': ['over je schouder', 'over mijn schouder', 'naar achteren', 'achter me', 'achter mij', 'achteruit'],
+  '2B2-e': ['stoplijn'], '4S2-a': ['witte streep', 'gele streep', 'veiligheidslijn'],
+  '5B1-b': ['stapvoets rijden'],
+  '3S1-film-dode-hoek-n3': ['achter hem', 'achter de vrachtauto', 'achteraan', 'erachter wachten', 'achter de truck'], '4S3-y3': ['achter hem', 'achter de vrachtauto', 'achteraan', 'erachter wachten', 'achter de truck'],
+  '4S1-film-gevaar-telefoon-n3': ['smartphone', 'mobiele telefoon', 'telefoonscherm', 'gsm', 'zijn mobieltje', 'mobieltje'],
+  '4S2-film-gevaar-bus-n3': ['richting aanwijzer', 'richtingaanwijzers'],
+  '2F1-c': ["met z'n tweeën", 'met zijn tweeën', 'twee naast elkaar'],
+  '4F2-z3': ['laagje ijs', 'ijslaag', 'een ijslaag'],
+  '6M3-g': ['veel langer', 'langer dan normaal'],
+  '5F1-a': ['normale fiets', 'een normale fiets'],
+  '3V2-b': ['trams', 'de trams'],
+};
 function houdbaarVan(id, ld) { return HOUDBAAR[id] || HOUDBAAR[ld] || null; }
 // Proef met nieuwe werkvormen (advies 16 "interactieve werkvormen die bewezen werken", Sander akkoord 25-12): een nieuwe vorm
 // komt eerst bij de helft van de leerdoelen van elk kind. Per kind en leerdoel ligt vast of de vorm aan staat ('n') of niet ('o'),
@@ -145,7 +177,7 @@ function bouwVragen() {
     lijst.push(...filmVragen(ld));
     lijst.push(...bordVragen(ld));
     if (ld.voorrang) lijst.push(...maakVoorrangVragen(Object.assign({ zaad: hashTekst(ld.id), ld: ld.id, prefix: ld.id + '-v' }, ld.voorrang)));
-    for (const q of lijst) { if (VRAGEN[q.id]) throw new Error('dubbele vraag ' + q.id); if (q.t === 'mm') q.v = mmVraag(q); const h = houdbaarVan(q.id, ld.id); if (h) q.houdbaar = h.datum; if (!q.beeld && typeof BIJBEELD !== 'undefined' && BIJBEELD[q.id]) q.beeld = BIJBEELD[q.id]; if (q.beelden && typeof PL_ALT !== 'undefined' && PL_ALT[q.id]) q.beelden.forEach((b, i) => { b.alt = PL_ALT[q.id][i]; }); VRAGEN[q.id] = q; ld.items.push(q.id); const pf = proefVanVraag(q); if (pf) (PROEF_LD[ld.id] || (PROEF_LD[ld.id] = new Set())).add(pf); }
+    for (const q of lijst) { if (VRAGEN[q.id]) throw new Error('dubbele vraag ' + q.id); if (q.t === 'mm') q.v = mmVraag(q); if (q.t === 'in' && EXTRA_ALT[q.id]) q.a = q.a.concat(EXTRA_ALT[q.id].filter(x => !q.a.includes(x))); const h = houdbaarVan(q.id, ld.id); if (h) q.houdbaar = h.datum; if (!q.beeld && typeof BIJBEELD !== 'undefined' && BIJBEELD[q.id]) q.beeld = BIJBEELD[q.id]; if (q.beelden && typeof PL_ALT !== 'undefined' && PL_ALT[q.id]) q.beelden.forEach((b, i) => { b.alt = PL_ALT[q.id][i]; }); VRAGEN[q.id] = q; ld.items.push(q.id); const pf = proefVanVraag(q); if (pf) (PROEF_LD[ld.id] || (PROEF_LD[ld.id] = new Set())).add(pf); }
   }
 }
 bouwVragen();
@@ -218,7 +250,7 @@ const TWEELINGEN = [
   ['5S2-e', '5S2-x2'], ['6M1-f', '6M1-x3'],
   ['1L1-b', '1L1-e', '1L1-x1'], ['1L2-c', '1L2-x2', '1L2-x4', '1L2-r1'], ['1S2-b', '1S2-x2'], ['1S2-a', '1S2-x1'], ['1F1-c', '1F1-x2'], ['1F1-d', '1F1-x3'],
   ['2F2-c', '2F2-y3', '2F2-x2', '2F2-film-linksaf-hand-n2'], ['1L3-g1', '1L3-g4'], ['4F2-y1', '4F2-z6'], ['4F2-z4', '4F2-x2'], ['3S2-a', '3S2-e', '3S2-x1', '3S2-y1', '4V1-z5'], ['3F1-x3', '3F1-y2'], ['3S1-c', '3S1-x2'], ['3L1-a', '3L1-x1', '1S2-g2', '1S2-film-gevaar-uitstappen', '1S2-r1'],
-  ['1L1-g4', '1L1-d', '1L1-film-gevaar-bal'], ['1S1-y1', '1S1-a'], ['3L1-y3', '3L1-y4'], ['4S2-z4', '4S2-z5'], ['5S3-x2', '5S3-b', '5S3-y1', '5S3-y2'],
+  ['1L1-g4', '1L1-d', '1L1-film-gevaar-bal'], ['1S1-y1', '1S1-a', '1S1-c'], ['3B1-x1', '3B1-b-stop'], ['3L1-y3', '3L1-y4'], ['4S2-z4', '4S2-z5'], ['5S3-x2', '5S3-b', '5S3-y1', '5S3-y2'],
   ['6S1-c', '6S1-x3'], ['4S1-a', '4S1-x1', '4S1-y1', '4S1-film-gevaar-telefoon'], ['4S1-b', '4S1-z4', '4S1-film-gevaar-telefoon-n2'], ['4V1-g1', '4S1-g2'], ['3V2-g1', '3V2-film-gevaar-uitrit', '3V2-film-gevaar-uitrit-n1'], ['4F2-a', '4F2-x1', '4F2-z2', '4F2-film-gevaar-donker-n3'],
   ['5S1-c', '5S1-y5'], ['5S2-a', '5S2-x1'], ['5S4-d', '5S4-y4'], ['6M2-b', '6M2-x3'], ['6S1-b', '6S1-x2', '6M1-z3'], ['6M1-x4', '6S1-y2'],
 ];
@@ -414,6 +446,43 @@ function eenLetterAnders(a, b) {
   if (a.length === b.length) return a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
   return a.length > b.length ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
 }
+// Ronde 27-12 (keuring 16): een goed antwoord in andere woorden telt goed.
+// - "ik/mijn/zijn/haar/jouw" vooraan weg ("ik stop", "mijn linkerhand", "zijn scherm"), daarna ook een lidwoord
+// - een voorzetsel uit de vraag vooraan weg ("Voor wie …?" -> "voor voetgangers", "Verkeer van … gaat voor" -> "van rechts")
+// - woorden die al vóór het gat staan mogen erbij ("De dode …" -> "dode hoek", "de witte …" -> "witte streep")
+// - kant: linkerkant/aan de linkerkant = links, rechterkant = rechts, "linker hand" = linkerhand
+// - bij een kleurvraag mag "licht/lamp/lampje" achter de kleur ("rood licht", "rode lamp")
+const VNW_VOOR = /^(?:ik|mijn|zijn|haar|jouw|hij|ze|zij)$/, LIDW = /^(?:de|het|een|t)$/;
+const VZ_VOOR = ['voor', 'naar', 'van', 'bij', 'op', 'aan', 'in', 'met'];
+const KLEUR_BIJV = { rode: 'rood', witte: 'wit', gele: 'geel', groene: 'groen', oranje: 'oranje', blauwe: 'blauw' };
+function kantWoorden(w, alleenSamen) {
+  w = w.slice(); for (let i = 0; i + 1 < w.length; i++) if (/^(linker|rechter)$/.test(w[i])) { w.splice(i, 2, w[i] + w[i + 1]); }
+  if (alleenSamen) return w;
+  if (w.length === 2 && w[0] === 'naar' && /^(links|rechts|linkerkant|rechterkant)$/.test(w[1])) w = w.slice(1);   // "naar links" bij welke kant
+  if (w.length >= 2 && /^(aan|naar)$/.test(w[0]) && /kant$/.test(w[w.length - 1])) w = w.slice(1);
+  if (w.length >= 2 && LIDW.test(w[0]) && /kant$/.test(w[w.length - 1])) w = w.slice(1);
+  return w.map(x => x === 'linkerkant' ? 'links' : x === 'rechterkant' ? 'rechts' : x);
+}
+function invulRuim(q, w, wb) {
+  const vraag = invulWoorden(String(q.v || '').replace(/<[^>]+>/g, ' ').replace(/[^\p{L}\s…]+/gu, ' ').replace(/…/g, ' … '));
+  let n = 0;
+  while (w.length > 1 && n++ < 4) {
+    if (VNW_VOOR.test(w[0]) && !VNW_VOOR.test(wb[0])) { w = w.slice(1); continue; }
+    if (LIDW.test(w[0]) && !LIDW.test(wb[0])) { w = w.slice(1); continue; }
+    if (VZ_VOOR.includes(w[0]) && w[0] !== wb[0] && (vraag.some((x, i) => x === w[0] && /^(wie|wat|welke|waar|hoe)$/.test(vraag[i + 1] || '')) || vraag[vraag.indexOf('…') - 1] === w[0])) { w = w.slice(1); continue; }   // voorzetsel voor een vraagwoord ("Voor wie …?") of vlak voor het gat ("van …")
+    break;
+  }
+  const gat = vraag.indexOf('…');
+  if (gat > 0 && w.length > wb.length) {
+    for (let k = Math.min(3, gat, w.length - 1); k >= 1; k--) {
+      const voor = vraag.slice(gat - k, gat);
+      if (voor.every((x, i) => x === w[i] || nlZelfdeWoord(x, w[i]))) { w = w.slice(k); break; }
+    }
+  }
+  if (/\bkleur\b/i.test(String(q.v || '')) && /lamp|licht/i.test(String(q.v || '')) && w.length === 2 && /^(licht|lamp|lampje|lampen|lichtje)$/.test(w[1]) && !(wb.length === 2)) w = [KLEUR_BIJV[w[0]] || w[0]];
+  if (vraag.includes('…') && vraag[vraag.indexOf('…') - 1] === 'van' && w[0] === 'naar') return w;   // "naar rechts" is geen antwoord op "van …"
+  return /\bhand\b/i.test(String(q.v || '')) ? kantWoorden(w, true) : kantWoorden(w);   // bij "welke hand" is linkerkant geen hand
+}
 function invulSoepel(q, keuze) {
   if (q.streng || STRENG_IN.has(q.id) || /\d/.test(String(keuze))) return false;
   const wa = invulWoorden(keuze); if (!wa.length) return false;
@@ -421,10 +490,11 @@ function invulSoepel(q, keuze) {
     if (/\d/.test(x)) return false; const wb = invulWoorden(x); let w = wa.slice();
     if (w[0] === 'je' && wb[0] !== 'je') w = invulWoorden(w.slice(1).join(' '));
     if (w.length > 1 && w[w.length - 1] === 'aan' && wb[wb.length - 1] !== 'aan') w = w.slice(0, -1);
-    if (!w.length || w.length !== wb.length) return false;
+    w = invulRuim(q, w, wb); const wk = kantWoorden(wb);
+    if (!w.length || w.length !== wk.length) return false;
     let tik = 0;
     return w.every((y, i) => {
-      const z = wb[i]; if (y === z) return true;
+      const z = wk[i]; if (y === z) return true;
       if (RICHTING_WOORD.test(y) || RICHTING_WOORD.test(z)) return false;
       if (nlZelfdeWoord(y, z)) return true;
       if (tik === 0 && z.length >= 6 && y[0] === z[0] && eenLetterAnders(y, z) && !ECHTWOORDEN.has(y) && !alleInvul().has(y)) { tik++; return true; }

@@ -77,7 +77,7 @@ Object.assign(VRAGENLIJST, {
   ],
   '3V2': [
     ['a', 'Er komt een ambulance met blauw zwaailicht en sirene. Wat doe je?', ['Aan de kant gaan', 'Doorrijden, je hebt voorrang', 'Erachter aan fietsen'], 'Voertuigen met blauw zwaailicht en sirene laat je altijd voorgaan. Maak ruimte.'],
-    ['b', 'Er rijdt een tram over een gelijkwaardig kruispunt. Wie gaat voor?', ['De tram', 'Verkeer van rechts', 'Fietsers'], 'Een tram gaat voor, ook als hij van links komt.', { bord: 'let-op-tram' }],
+    ['b', 'Er rijdt een tram over een gelijkwaardig kruispunt. Wie gaat voor?', ['De tram', 'Verkeer van rechts', 'Fietsers'], 'Een tram gaat voor, ook als hij van links komt.'],
   ],
   '6V1': [
     ['a', 'Je rijdt achteruit de weg op vanuit een parkeervak. Wie heeft voorrang?', ['Al het andere verkeer', 'Jij, als je van rechts komt', 'Verkeer van links'], 'Achteruitrijden en wegrijden van een parkeerplaats zijn bijzondere bewegingen. Iedereen gaat voor.'],
