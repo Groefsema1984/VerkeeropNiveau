@@ -38,6 +38,7 @@
  "2B2-film-verkeerslicht-n3 | rood <- rode",
  "2B2-film-verkeerslicht-n3 | rood <- rood licht",
  "2F1-f | rechts <- de rechterkant",
+ "2F1-f | rechts <- naar rechts",
  "2F2-y1 | links <- de linkerhand",
  "2V1-x2 | rechts <- aan de rechterkant",
  "2V1-x2 | rechts <- de rechterkant",
@@ -74,7 +75,5 @@
  "6M1-b | geel <- gele",
  "6M3-c | remmen <- de rem",
  "6M3-c | remmen <- de remmen",
- "6M3-c | remmen <- ik stop",
- "6M3-c | remmen <- op de rem",
- "6M3-c | remmen <- op de remmen"
+ "6M3-c | remmen <- ik stop"
 ]

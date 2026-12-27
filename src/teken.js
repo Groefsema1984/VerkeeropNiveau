@@ -50,7 +50,7 @@ const BORDEN = {
   'max50': ['Maximumsnelheid 50 km per uur', 'snelheid', bordRond('<text x="50" y="66" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="46" fill="#111">50</text>')],
   'fietspad': ['Verplicht fietspad', 'gebod', bordBlauw(wit(PICTO.fiets()))],
   'fiets-bromfietspad': ['Verplicht fiets- en bromfietspad', 'gebod', bordBlauw(`<g transform="translate(20 4) scale(.6)">${wit(PICTO.fiets())}</g><g transform="translate(20 38) scale(.6)">${wit(PICTO.brommer())}</g>`)],
-  'onverplicht-fietspad': ['Onverplicht fietspad (hier mag je fietsen, maar het hoeft niet)', 'aanwijzing', `<rect x="2" y="26" width="96" height="48" rx="5" fill="#fff"/><rect x="5" y="29" width="90" height="42" rx="4" fill="#111"/><text x="50" y="57" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="19" fill="#fff">fietspad</text>`],
+  'onverplicht-fietspad': ['Onverplicht fietspad', 'aanwijzing', `<rect x="2" y="26" width="96" height="48" rx="5" fill="#fff"/><rect x="5" y="29" width="90" height="42" rx="4" fill="#111"/><text x="50" y="57" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="19" fill="#fff">fietspad</text>`, 'Hier mag je fietsen, maar het hoeft niet.'],
   'voetpad': ['Voetpad', 'gebod', bordBlauw(wit(PICTO.voetganger()))],
   'rechtdoor': ['Verplicht rechtdoor', 'gebod', bordBlauw(`<path d="M50 14 L72 40 L58 40 L58 84 L42 84 L42 40 L28 40 Z" fill="#fff"/>`)],
   'rechtsaf': ['Verplicht rechtsaf', 'gebod', bordBlauw(`<path d="M34 86 L34 54 Q34 40 48 40 L62 40 L62 26 L84 48 L62 70 L62 56 L50 56 L50 86 Z" fill="#fff"/>`)],

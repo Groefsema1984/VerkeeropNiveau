@@ -1,4 +1,4 @@
-const BOUW = 'bed89d0f77';
+const BOUW = '2abdbb543e';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -369,7 +369,7 @@ const BORDEN = {
   'max50': ['Maximumsnelheid 50 km per uur', 'snelheid', bordRond('<text x="50" y="66" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="46" fill="#111">50</text>')],
   'fietspad': ['Verplicht fietspad', 'gebod', bordBlauw(wit(PICTO.fiets()))],
   'fiets-bromfietspad': ['Verplicht fiets- en bromfietspad', 'gebod', bordBlauw(`<g transform="translate(20 4) scale(.6)">${wit(PICTO.fiets())}</g><g transform="translate(20 38) scale(.6)">${wit(PICTO.brommer())}</g>`)],
-  'onverplicht-fietspad': ['Onverplicht fietspad (hier mag je fietsen, maar het hoeft niet)', 'aanwijzing', `<rect x="2" y="26" width="96" height="48" rx="5" fill="#fff"/><rect x="5" y="29" width="90" height="42" rx="4" fill="#111"/><text x="50" y="57" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="19" fill="#fff">fietspad</text>`],
+  'onverplicht-fietspad': ['Onverplicht fietspad', 'aanwijzing', `<rect x="2" y="26" width="96" height="48" rx="5" fill="#fff"/><rect x="5" y="29" width="90" height="42" rx="4" fill="#111"/><text x="50" y="57" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="19" fill="#fff">fietspad</text>`, 'Hier mag je fietsen, maar het hoeft niet.'],
   'voetpad': ['Voetpad', 'gebod', bordBlauw(wit(PICTO.voetganger()))],
   'rechtdoor': ['Verplicht rechtdoor', 'gebod', bordBlauw(`<path d="M50 14 L72 40 L58 40 L58 84 L42 84 L42 40 L28 40 Z" fill="#fff"/>`)],
   'rechtsaf': ['Verplicht rechtsaf', 'gebod', bordBlauw(`<path d="M34 86 L34 54 Q34 40 48 40 L62 40 L62 26 L84 48 L62 70 L62 56 L50 56 L50 86 Z" fill="#fff"/>`)],
@@ -3402,7 +3402,7 @@ const GROEP8 = {
   ],
   '4V1': [
     { k: 'z1', t: 'wn', v: 'Bij haaientanden geef je voorrang aan verkeer van links én van rechts.', a: true, u: 'Haaientanden betekenen: voorrang verlenen aan al het verkeer op de andere weg, van beide kanten.' },
-    { k: 'z2', t: 'in', v: 'Een kruispunt zonder borden, strepen of lichten. Van welke kant gaat het verkeer voor? Van …', a: ['rechts', 'rechts af', 'de rechterkant'], getal: false, u: 'Op een gelijkwaardig kruispunt gaat verkeer van rechts voor.' },
+    { k: 'z2', t: 'in', v: 'Een kruispunt zonder borden, strepen of lichten. Van welke kant gaat het verkeer voor? Van …', a: ['rechts', 'de rechterkant'], getal: false, u: 'Op een gelijkwaardig kruispunt gaat verkeer van rechts voor.' },
     { k: 'z3', t: 'mm', v: 'Jij komt van een uitrit. Wie moet je voor laten gaan? Kies alles wat klopt.', o: ['Voetgangers op de stoep', 'Fietsers op het fietspad', 'Auto\'s op de weg', 'Niemand, als jij van rechts komt'], a: [0, 1, 2], u: 'Wie van een uitrit komt, laat iedereen voorgaan. Ook als je van rechts komt.' },
     { k: 'z4', t: 'wn', v: 'Een agent die het verkeer regelt, gaat voor verkeerslichten en borden.', a: true, u: 'Wat een agent aangeeft, gaat voor alles. Daarna komen de verkeerslichten, dan de borden en dan de gewone regels.' },
     { k: 'z5', t: 'volg', v: 'Wat gaat voor? Zet in de goede volgorde, van belangrijkst naar minst belangrijk.', o: ['Wat een agent aangeeft', 'Verkeerslichten', 'Verkeersborden', 'De gewone verkeersregels'], u: 'Agent, lichten, borden, regels. Staat het licht op groen, maar geeft de agent stop? Dan stop je.' },
@@ -3648,6 +3648,7 @@ function hashTekst(s) { let h = 2166136261; for (const c of s) { h ^= c.charCode
 // Ronde 27-12 (keuring 16): op sommige borden staat een woord ("fietspad", "STOP"). Dan verklapt dat woord het antwoord,
 // tenzij de foute keuzes over hetzelfde gaan. BORD_LIJKT = vaste foute borden; BORD_DOEN = vraag wat je moet doen.
 const BORD_LIJKT = { 'onverplicht-fietspad': ['fietspad', 'fiets-bromfietspad'], stop: ['voorrang-geven', 'stopverbod'] };
+const BORD_W = { 'onverplicht-fietspad': 'Welk bord betekent: hier mag je fietsen, maar het hoeft niet?' };
 const BORD_DOEN = {
   stop: ['Wat moet je doen bij dit bord?', ['Helemaal stoppen en dan voorrang verlenen', 'Alleen stoppen als er iemand aankomt', 'Even stoppen en dan als eerste doorrijden'],
     'Bij dit bord stop je altijd helemaal, ook als er niemand aankomt. Daarna laat je het verkeer op de andere weg voorgaan.'],
@@ -3666,7 +3667,7 @@ function bordVragen(ld) {
     if (BORD_DOEN[b]) { const D = BORD_DOEN[b]; uit.push({ id: ld.id + '-b-' + b, ld: ld.id, t: 'mk', v: D[0], beeld: { bord: b }, o: D[1], a: 0, u: D[2], bordId: b }); }
     else if (lijst.indexOf(b) % 4 === 1) { const echt = rnd() < .5; uit.push({ id: ld.id + '-b-' + b, ld: ld.id, t: 'wn', v: 'Dit bord betekent: ' + kl(echt ? naam : BORDEN[fout[0]][0]) + '.', beeld: { bord: b }, o: ['Waar', 'Niet waar'], a: echt ? 0 : 1, u: (echt ? '' : 'Niet waar. ') + uitleg, bordId: b }); }
     else uit.push({ id: ld.id + '-b-' + b, ld: ld.id, t: 'mk', v: 'Wat betekent dit bord?', beeld: { bord: b }, o: [naam].concat(fout.map(x => BORDEN[x][0])), a: 0, u: uitleg, bordId: b });
-    uit.push({ id: ld.id + '-w-' + b, ld: ld.id, t: 'mk', v: 'Welk bord betekent: ' + naam.charAt(0).toLowerCase() + naam.slice(1) + '?', o: ['bord:' + b].concat(fout.map(x => 'bord:' + x)), a: 0, u: 'Dit is het goede bord. Het betekent: ' + naam.charAt(0).toLowerCase() + naam.slice(1) + '. Let op de vorm en de kleur.' + extra, bordId: b });
+    uit.push({ id: ld.id + '-w-' + b, ld: ld.id, t: 'mk', v: BORD_W[b] || 'Welk bord betekent: ' + naam.charAt(0).toLowerCase() + naam.slice(1) + '?', o: ['bord:' + b].concat(fout.map(x => 'bord:' + x)), a: 0, u: 'Dit is het goede bord. Het betekent: ' + naam.charAt(0).toLowerCase() + naam.slice(1) + '. Let op de vorm en de kleur.' + extra, bordId: b });
   }
   // soorten borden herkennen aan vorm en kleur: "Welke borden …? Kies ze allemaal." (meer goede antwoorden)
   // Alleen soorten met een duidelijke vorm en kleur; snelheids- en parkeerborden en het voetpadbord doen niet mee.
@@ -3767,7 +3768,7 @@ const STOP_ALT = ['blijven staan', 'blijf staan', 'stil staan', 'afremmen', 'ik 
 const EXTRA_ALT = {
   '4S1-z2': ['afleiden', 'afgeleid worden'],
   '1L1-y2': ['wandelaars', 'mensen die wandelen', 'lopende mensen'],
-  '3S2-b': STOP_ALT, '1L3-b': STOP_ALT, '2B2-a': STOP_ALT, '6M3-c': STOP_ALT,
+  '3S2-b': STOP_ALT, '1L3-b': STOP_ALT, '2B2-a': STOP_ALT, '6M3-c': STOP_ALT.concat(['op de rem', 'op de remmen']),
   '1S1-x1': ['koplamp', 'koplampen', 'zaklamp', 'autolicht', 'autolampen'], '4F2-z1': ['koplamp', 'zaklamp', 'autolicht', 'autolampen', 'lampen'],
   '1F1-x3': ['oranje of geel'],
   '4F1-z2': ['fietsverlichting', 'fietslicht', 'fietslampjes', 'voorlicht en achterlicht', 'koplamp en achterlicht', 'voorlamp en achterlamp', 'lampjes voor en achter'],
@@ -3882,7 +3883,7 @@ const TWEELINGEN = [
   ['5S2-e', '5S2-x2'], ['6M1-f', '6M1-x3'],
   ['1L1-b', '1L1-e', '1L1-x1'], ['1L2-c', '1L2-x2', '1L2-x4', '1L2-r1'], ['1S2-b', '1S2-x2'], ['1S2-a', '1S2-x1'], ['1F1-c', '1F1-x2'], ['1F1-d', '1F1-x3'],
   ['2F2-c', '2F2-y3', '2F2-x2', '2F2-film-linksaf-hand-n2'], ['1L3-g1', '1L3-g4'], ['4F2-y1', '4F2-z6'], ['4F2-z4', '4F2-x2'], ['3S2-a', '3S2-e', '3S2-x1', '3S2-y1', '4V1-z5'], ['3F1-x3', '3F1-y2'], ['3S1-c', '3S1-x2'], ['3L1-a', '3L1-x1', '1S2-g2', '1S2-film-gevaar-uitstappen', '1S2-r1'],
-  ['1L1-g4', '1L1-d', '1L1-film-gevaar-bal'], ['1S1-y1', '1S1-a', '1S1-c'], ['3L1-y3', '3L1-y4'], ['4S2-z4', '4S2-z5'], ['5S3-x2', '5S3-b', '5S3-y1', '5S3-y2'],
+  ['1L1-g4', '1L1-d', '1L1-film-gevaar-bal'], ['1S1-y1', '1S1-a', '1S1-c'], ['3B1-x1', '3B1-b-stop'], ['3L1-y3', '3L1-y4'], ['4S2-z4', '4S2-z5'], ['5S3-x2', '5S3-b', '5S3-y1', '5S3-y2'],
   ['6S1-c', '6S1-x3'], ['4S1-a', '4S1-x1', '4S1-y1', '4S1-film-gevaar-telefoon'], ['4S1-b', '4S1-z4', '4S1-film-gevaar-telefoon-n2'], ['4V1-g1', '4S1-g2'], ['3V2-g1', '3V2-film-gevaar-uitrit', '3V2-film-gevaar-uitrit-n1'], ['4F2-a', '4F2-x1', '4F2-z2', '4F2-film-gevaar-donker-n3'],
   ['5S1-c', '5S1-y5'], ['5S2-a', '5S2-x1'], ['5S4-d', '5S4-y4'], ['6M2-b', '6M2-x3'], ['6S1-b', '6S1-x2', '6M1-z3'], ['6M1-x4', '6S1-y2'],
 ];
@@ -4090,6 +4091,7 @@ const KLEUR_BIJV = { rode: 'rood', witte: 'wit', gele: 'geel', groene: 'groen', 
 function kantWoorden(w, alleenSamen) {
   w = w.slice(); for (let i = 0; i + 1 < w.length; i++) if (/^(linker|rechter)$/.test(w[i])) { w.splice(i, 2, w[i] + w[i + 1]); }
   if (alleenSamen) return w;
+  if (w.length === 2 && w[0] === 'naar' && /^(links|rechts|linkerkant|rechterkant)$/.test(w[1])) w = w.slice(1);   // "naar links" bij welke kant
   if (w.length >= 2 && /^(aan|naar)$/.test(w[0]) && /kant$/.test(w[w.length - 1])) w = w.slice(1);
   if (w.length >= 2 && LIDW.test(w[0]) && /kant$/.test(w[w.length - 1])) w = w.slice(1);
   return w.map(x => x === 'linkerkant' ? 'links' : x === 'rechterkant' ? 'rechts' : x);
@@ -4100,7 +4102,7 @@ function invulRuim(q, w, wb) {
   while (w.length > 1 && n++ < 4) {
     if (VNW_VOOR.test(w[0]) && !VNW_VOOR.test(wb[0])) { w = w.slice(1); continue; }
     if (LIDW.test(w[0]) && !LIDW.test(wb[0])) { w = w.slice(1); continue; }
-    if (VZ_VOOR.includes(w[0]) && w[0] !== wb[0] && vraag.includes(w[0])) { w = w.slice(1); continue; }
+    if (VZ_VOOR.includes(w[0]) && w[0] !== wb[0] && (vraag.some((x, i) => x === w[0] && /^(wie|wat|welke|waar|hoe)$/.test(vraag[i + 1] || '')) || vraag[vraag.indexOf('…') - 1] === w[0])) { w = w.slice(1); continue; }   // voorzetsel voor een vraagwoord ("Voor wie …?") of vlak voor het gat ("van …")
     break;
   }
   const gat = vraag.indexOf('…');
@@ -4110,7 +4112,8 @@ function invulRuim(q, w, wb) {
       if (voor.every((x, i) => x === w[i] || nlZelfdeWoord(x, w[i]))) { w = w.slice(k); break; }
     }
   }
-  if (/\bkleur\b/i.test(String(q.v || '')) && w.length === 2 && /^(licht|lamp|lampje|lampen|lichtje)$/.test(w[1]) && !(wb.length === 2)) w = [KLEUR_BIJV[w[0]] || w[0]];
+  if (/\bkleur\b/i.test(String(q.v || '')) && /lamp|licht/i.test(String(q.v || '')) && w.length === 2 && /^(licht|lamp|lampje|lampen|lichtje)$/.test(w[1]) && !(wb.length === 2)) w = [KLEUR_BIJV[w[0]] || w[0]];
+  if (vraag.includes('…') && vraag[vraag.indexOf('…') - 1] === 'van' && w[0] === 'naar') return w;   // "naar rechts" is geen antwoord op "van …"
   return /\bhand\b/i.test(String(q.v || '')) ? kantWoorden(w, true) : kantWoorden(w);   // bij "welke hand" is linkerkant geen hand
 }
 function invulSoepel(q, keuze) {
