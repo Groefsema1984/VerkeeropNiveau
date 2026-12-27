@@ -370,3 +370,6 @@ body.metbalk #ouderknop{display:none}
 @media (max-width:640px){.topnav .menu{padding:6px 10px}.topnav .menu button{padding:7px 12px;font-size:14px}}
 /* smal scherm: vervaging rechts zolang er nog knoppen buiten beeld staan (keuring 16, 25-12) */
 .topnav .menu.meer{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+/* voortgangstabel ouderhoek op de telefoon niet breder dan het scherm (ronde 27-12) */
+td.balkcel{min-width:120px}
+@media (max-width:480px){table{font-size:14px}th,td{padding:6px 4px}td.balkcel,th.balkcel{display:none}}
