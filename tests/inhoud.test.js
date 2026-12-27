@@ -212,3 +212,10 @@ console.log('kerndoelen: ' + A.LEERDOELEN.length + ' leerdoelen gekoppeld');
   delete A.S.zaad;
 }
 console.log('proef werkvormen: helft aan, vast per kind');
+
+// Ronde 27-12 (keuring 16): versierplaatjes in ZONDER_BEELD blijven weg, ook als BIJBEELD er een heeft
+{
+  const terug = [...A.ZONDER_BEELD].filter(id => A.VRAGEN[id] && A.VRAGEN[id].beeld);
+  assert.deepStrictEqual(terug, [], 'plaatje terug bij ' + terug.join(', '));
+  console.log('✓ versierplaatjes blijven weg (' + A.ZONDER_BEELD.size + ')');
+}
