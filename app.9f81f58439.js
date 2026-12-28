@@ -1,4 +1,4 @@
-const BOUW = 'ebf2fae32c';
+const BOUW = '9f81f58439';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -5112,7 +5112,7 @@ const OPN_VAK = {
     return { n: OPN_SCHAAL[n] || 0, p: pctGekend(idsVanNiveau(n)), d, h: this.teHerhalen() };
   },
   teHerhalen() { return teHerhalen().length + foutenNu().length; },
-  slim() { const ld = aanbevolen(); if (ld) startRonde(ld, 'oef'); },
+  slim() { const ld = aanbevolen(); if (ld) { startRonde(ld, 'oef'); if (R) R.keuze = false; } },
   // Slimme Start-blok (Sander 25-12): na een ronde verder in dit vak. Na herhalen nieuwe stof, bij voorkeur in het onderdeel
   // dat het meest terugkwam; anders het volgende aanbevolen leerdoel. Nog klaarstaande herhaling gaat eerst.
   verder(vorig) {
@@ -5121,7 +5121,8 @@ const OPN_VAK = {
   },
   verderIn(vorig) {
     // zelf een les gekozen (bijvoorbeeld een lager niveau)? Dan blijf je daar: dezelfde les tot die af is, daarna de volgende
-    // les van dat niveau. Pas als dat niveau af is, gaat de vaste route verder (Sander 28-12).
+    // les van dat niveau. Pas als dat niveau af is, gaat de vaste route verder (Sander 28-12). Klaarstaande herhaling wacht zolang:
+    // die komt via "Herhalen" op het dashboard of na het niveau (bewust: anders raakt het kind zijn keuze kwijt).
     if (vorig && vorig.keuze && vorig.ld && !vorig.fouten) {
       const n = vorig.ld.n, klaar = l => ldDicht(l) || geparkeerd(l) || pctGekend(l.items) >= 80;
       const ld = !klaar(vorig.ld) ? vorig.ld : ldVanNiveau(n).find(l => !klaar(l));
@@ -5136,7 +5137,7 @@ const OPN_VAK = {
       if (dm) for (let n = start; n <= 6 && !ld; n++) ld = Object.values(LD).find(l => l.d === dm && l.n === n && !ldDicht(l) && !geparkeerd(l) && pctGekend(l.items) < 80) || null;
     }
     ld = ld || aanbevolen();
-    if (ld) startRonde(ld, 'oef'); else this.herhaal();
+    if (ld) { startRonde(ld, 'oef'); if (R) R.keuze = false; } else this.herhaal();   // vaste route: geen eigen keuze (keuring 16)
   },
   herhaal() { if (teHerhalen().length) startHerhaal(); else if (foutenNu().length) startFouten(foutenNu()); else this.slim(); },
   test: {

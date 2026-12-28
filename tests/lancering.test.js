@@ -135,10 +135,12 @@ const STAAT = { v: 1, naam: 'Test', niveau: 3, pt: 0, meter: 0, sterren: 0, w: {
       startRonde(laag, 'oef'); const keuze = R.keuze; OPN_VAK.verder(R); const zelfde = R.ld === laag && R.keuze;
       laag.items.forEach(id => { const x = wst(id); x.g = 2; x.r = 2; x.k = Date.now(); x.due = Date.now() + 9e9; });
       OPN_VAK.verder(R); const volgende = R.ld !== laag && R.ld.n === 2;
-      startRonde(aanbevolen(), 'oef'); const route = !R.keuze; return { keuze, zelfde, volgende, route }; });
+      startRonde(aanbevolen(), 'oef'); const route = !R.keuze;
+      R = { soort: 'oef', fouten: true, lijst: ldVanNiveau(4)[0].items.slice(0, 3), antw: [], i: 3 }; OPN_VAK.verder(R); const naFouten = !!R && !R.keuze;
+      return { keuze, zelfde, volgende, route: route && naFouten }; });
     ok(k.keuze && k.zelfde, 'zelf gekozen les: Slimme Start gaat verder met die les');
     ok(k.volgende, 'zelf gekozen les af: volgende les van datzelfde niveau');
-    ok(k.route, 'vaste route ("Hier ga je verder") telt niet als eigen keuze');
+    ok(k.route, 'vaste route ("Hier ga je verder", ook na de foutenbank) telt niet als eigen keuze');
   } finally { await b.close(); srv.kill(); }
   ok(!fouten.length, 'geen JavaScript-fouten' + (fouten.length ? ': ' + fouten.join(' | ') : ''));
   console.log('\nLancering Verkeer: ' + (fout ? fout + ' fout' : 'alles goed')); process.exit(fout ? 1 : 0);
