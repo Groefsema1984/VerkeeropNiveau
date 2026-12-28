@@ -182,6 +182,16 @@ console.log('kerndoelen: ' + A.LEERDOELEN.length + ' leerdoelen gekoppeld');
   assert.deepStrictEqual(fout, [], 'onbekende richting op een kruispunt: ' + fout.join(', '));
   console.log('tekeningen: alle kruispuntrichtingen bekend'); }
 
+// "het is X" / "ik denk X" telt als X (leerroute ronde 28-12, punt 7), maar "het is geen X" of alleen "het is" niet
+{
+  const V = A.VRAGEN;
+  for (const [id, xs] of [['5F1-a', ['het is fiets', 'Dat is een fiets.', 'ik denk dat het een fiets is'.replace(' het een fiets is', ' fiets'), 'ik denk fiets']], ['2B1-x1', ['het is 30', 'het is dertig', 'Dat is 30 km per uur.']], ['5F1-c', ['het is een brommer', 'het zijn brommers'.replace('brommers', 'brommer')]]])
+    for (const x of xs) assert.ok(A.controleer(V[id], x), id + ' rekent "' + x + '" fout');
+  for (const [id, xs] of [['5F1-a', ['het is geen fiets', 'het is', 'het is een brommer', 'ik denk niet fiets']], ['2B1-x1', ['het is 50', 'het is']]])
+    for (const x of xs) assert.ok(!A.controleer(V[id], x), id + ' rekent "' + x + '" goed');
+  assert.strictEqual(A.zonderInleiding({ a: ['het is rood'] }, 'het is rood'), 'het is rood');
+  console.log('inleiding: "het is X" en "ik denk X" tellen als X');
+}
 // getalvragen: getallen in woorden en eenheden zonder spatie (melding Sander 25-12, keuring/onterecht-fout-25-12.tsv)
 {
   const V = A.VRAGEN, goed = [['2B1-x1', ['dertig', '30km', '30 km per uur', '30 kilometer per uur', '30 km/h', '30 km/u', 'Dertig.']], ['4F1-z5', ['vierentwintig', '24 min.', '24 minuten']],
