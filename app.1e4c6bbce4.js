@@ -1,4 +1,4 @@
-const BOUW = '2ea51ca324';
+const BOUW = '1e4c6bbce4';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -3187,7 +3187,7 @@ const SITUATIE = {
   '1B1': [
     { k: 's1', t: 'in', v: 'Je fietst. Je ziet dit bord. Mag je hier fietsen?', sub: 'Typ ja of nee.', beeld: { bord: 'voetpad' }, a: ['nee'], getal: false, u: 'Dit bord zegt: voetpad. Hier loop je. Fietsen mag hier niet.' },
     { k: 's2', t: 'wn', v: 'Je loopt. Je ziet dit bord. Je mag hier lopen.', beeld: { bord: 'verboden-voetgangers' }, a: false, u: 'Dit bord zegt: lopen mag hier niet. Zoek een andere weg.' },
-    { k: 's3', t: 'wn', v: 'Een auto ziet dit bord. Dan rijdt hij rustig.', beeld: { bord: 'let-op-kinderen' }, a: true, u: 'Hier steken kinderen over. Een auto rijdt dan rustig.' },
+    { k: 's3', t: 'wn', v: 'Een auto ziet dit bord. Dan rijdt hij rustig.', beeld: { bord: 'let-op-kinderen' }, a: true, u: 'Hier kunnen kinderen de weg op komen. Een auto rijdt dan rustig.' },
     { k: 's4', t: 'wn', v: 'Je fietst. Je ziet dit bord. Je moet hier fietsen.', beeld: fietsBij('fietspad', 'fietspad'), a: true, u: 'Op dit blauwe bord staat een fiets. Hier fiets je.' },
     { k: 's5', t: 'in', v: 'Je ziet dit bord. Mag je hier op straat spelen?', sub: 'Typ ja of nee.', beeld: { bord: 'erf' }, a: ['ja'], getal: false, u: 'Dit is een woonerf. Daar mag je op straat spelen.' },
   ],
