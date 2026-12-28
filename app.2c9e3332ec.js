@@ -1,4 +1,4 @@
-const BOUW = '2c0dcc22d0';
+const BOUW = '2c9e3332ec';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -4557,7 +4557,7 @@ function startExamen(k) {
 // instaptoets; niet in het proefexamen (zoals het echte examen) en niet bij vragen in een filmpje (de film loopt door).
 // Zeker en fout komt vaker terug (Butler, Fazio & Marsh 2011); twijfel en goed telt pas als gekend na nog een keer zeker en goed.
 const ZK_KNOPPEN = '<button class="knop zekerknop" id="check" disabled title="Ik weet het zeker"><b>!</b> Zeker</button><button class="knop gokknop" id="twijfel" disabled title="Ik weet het niet zeker"><b>?</b> Twijfel</button>';
-function zkAan(t) { return !!R && R.soort !== 'examen' && t !== 'film'; }
+function zkAan(t) { return !!R && R.soort !== 'examen' && t !== 'film' && t !== 'klik'; }   // tik op het gevaar: geen Zeker/Twijfel (zoals een tik op de kaart in Topo)
 function plaatjeAlt(q, k) { const o = String(q.o[k]); const b = q.t === 'pl' && o.startsWith('beeld:') ? q.beelden[+o.slice(6)] : null; return b && b.alt ? ': ' + esc(b.alt) : ''; }
 function optieHtml(o, q) { return isPlaatje(o) ? plaatjeSvg(q, o) : esc(o); }
 function schSpel() {
@@ -4576,7 +4576,7 @@ function schSpel() {
   const metBeeld = !!q.beeld;
   const stappen = Array.from({ length: R.soort === 'instap' ? INSTAP_BLOK * INSTAP_BLOKKEN : R.lijst.length }, (_, k) => '<i class="' + (k < R.antw.length ? (R.soort === 'oef' ? (R.antw[k].goed ? 'ok' : 'x') : 'ok') : k === R.i ? 'nu' : '') + '"></i>').join('');
   let vak;
-  const zk = zkAan(t), een = zk && (t === 'mk' || t === 'wn' || t === 'klik' || t === 'route');   // één tik: eerst kiezen, dan Zeker of Twijfel
+  const zk = zkAan(t), een = zk && (t === 'mk' || t === 'wn' || t === 'route');   // één tik: eerst kiezen, dan Zeker of Twijfel
   if (t === 'in') vak = '<div class="invul"><input id="invul" inputmode="' + (q.getal === false ? 'text' : 'decimal') + '" autocomplete="off" aria-label="Jouw antwoord" placeholder="Jouw antwoord">' + (q.eenheid ? '<span class="eenheid">' + esc(q.eenheid) + '</span>' : '') + '</div><div class="rij">' + (zk ? ZK_KNOPPEN.replace(/ disabled/g, '') : '<button class="knop" id="check">Controleer</button>') + '</div>';
   else if (t === 'route') vak = routeVak(q);
   else if (t === 'klik') vak = /tik/i.test(q.v) ? '' : '<p class="zacht klein" style="margin:0">Tik op ' + (q.wat || 'de goede weggebruiker') + ' in de tekening.</p>';
@@ -4596,7 +4596,7 @@ function schSpel() {
   app().innerHTML = h;
   $('#stop').onclick = () => { R = null; go('home'); };
   // Voorleestekst: vraag, soortuitleg en antwoorden. Verkeersborden lezen we niet voor (dat is juist wat je moet herkennen).
-  const leesTekst = () => [...[q.v, q.sub || '', soortZin(q, q.t || t)].filter(Boolean).map(zinEind), t === 'in' || t === 'klik' || t === 'route' ? '' : volg.map(k => isPlaatje(q.o[k]) ? '' : q.o[k]).filter(Boolean).join('. '), zk && !beantwoord ? 'Weet je het niet zeker? Kies dan Twijfel.' : ''].filter(Boolean).join(' ');
+  const leesTekst = () => [...[q.v, q.sub || '', soortZin(q, q.t || t)].filter(Boolean).map(zinEind), t === 'in' || t === 'klik' || t === 'route' ? '' : volg.map(k => isPlaatje(q.o[k]) ? '' : q.o[k]).filter(Boolean).join('. '), zk && !beantwoord && R.i < 3 ? 'Weet je het niet zeker? Kies dan Twijfel.' : '' /* alleen de eerste 3 vragen van een ronde, zoals Rekenen */].filter(Boolean).join(' ');
   if ($('#lees')) $('#lees').onclick = () => { const was = S.stem; S.stem = true; zeg(leesTekst()); S.stem = was; };
   if (R.eind) { const tik = () => { const s = Math.max(0, Math.round((R.eind - Date.now()) / 1000)); const k = $('#klok'); if (k) k.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); if (!s) { clearInterval(R.klok); klaar(); } }; R.klok = setInterval(tik, 1000); tik(); }
   let beantwoord = false;
@@ -4680,10 +4680,8 @@ function schSpel() {
       // één-tik-vormen: je tik kiest het antwoord (opnieuw tikken kiest een ander), Zeker of Twijfel stuurt het in
       let keus = null;
       R.zkKies = k => { if (beantwoord) return; keus = k; c.disabled = tw.disabled = false;
-        knoppen().forEach(b => { b.classList.toggle('aan', +b.dataset.k === k); b.setAttribute('aria-pressed', +b.dataset.k === k); });
-        if (t === 'klik') document.querySelectorAll('#beeld [data-wie]').forEach(g => g.classList.toggle('gekozen', q.o.indexOf(g.dataset.wie) === k)); };
+        knoppen().forEach(b => { b.classList.toggle('aan', +b.dataset.k === k); b.setAttribute('aria-pressed', +b.dataset.k === k); }); };
       if (t === 'mk' || t === 'wn') knoppen().forEach(b => b.onclick = () => R.zkKies(+b.dataset.k));
-      if (t === 'klik') document.querySelectorAll('#beeld [data-wie]').forEach(g => { const k = q.o.indexOf(g.dataset.wie); if (k < 0) return; g.onclick = () => R.zkKies(k); g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); R.zkKies(k); } }; });
       const stuur = z => { if (keus == null) { toast('Kies eerst een antwoord.'); return; } R.zk = z; const k = keus;
         if (t === 'route' && R.routeReset) { kies(k); if (!beantwoord) { keus = null; c.disabled = tw.disabled = true; } return; }
         kies(k); if (!beantwoord) { keus = null; c.disabled = tw.disabled = true; knoppen().forEach(b => b.classList.remove('aan')); } };   // na een hint: opnieuw kiezen
@@ -5475,7 +5473,7 @@ function itemEvent(q, goed, keuze, sec, herh, zk) {
   const e = { t: 'item', vc: kwVraagCode(q), sj: q.ld + '|' + (q.t || 'mk'), ld: q.ld, vorm: q.t || 'mk', goed: !!goed, vt: kwKaal(q.v).slice(0, 120) };
   if (Number.isInteger(herh) && herh >= 0) { e.bron = 'onderhoud'; e.h = Math.min(herh, 4); }   // leereffect: onthouden na 2, 7, 14, 30, 60 dagen
   const p = typeof proefVan === 'function' ? proefVan(q.ld) : null; if (p) e.proef = p;   // proef nieuwe werkvorm per leerdoel: { route: 'n' (aan) | 'o' (uit) }
-  if (zk === true || zk === false) e.zk = zk ? 1 : 0;   // Zeker (1) of Twijfel (0), zoals Rekenen
+  if (zk === true || zk === false) e.zeker = zk;   // Zeker (true) of Twijfel (false), zelfde veld als de motorvakken
   if (Number.isFinite(sec)) e.sec = Math.min(90, Math.max(0, Math.round(sec)));   // denktijd: de server telt hiermee de minuten per week
   if (!goed && ['mk', 'pl', 'wn', 'klik'].includes(q.t || 'mk') && Array.isArray(q.o) && Number.isInteger(keuze) && q.o[keuze] !== undefined) e.kz = kwKaal(kwOptie(q.o[keuze])).slice(0, 80);
   gezinEvent(e);

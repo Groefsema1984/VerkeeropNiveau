@@ -15,7 +15,7 @@ function itemEvent(q, goed, keuze, sec, herh, zk) {
   const e = { t: 'item', vc: kwVraagCode(q), sj: q.ld + '|' + (q.t || 'mk'), ld: q.ld, vorm: q.t || 'mk', goed: !!goed, vt: kwKaal(q.v).slice(0, 120) };
   if (Number.isInteger(herh) && herh >= 0) { e.bron = 'onderhoud'; e.h = Math.min(herh, 4); }   // leereffect: onthouden na 2, 7, 14, 30, 60 dagen
   const p = typeof proefVan === 'function' ? proefVan(q.ld) : null; if (p) e.proef = p;   // proef nieuwe werkvorm per leerdoel: { route: 'n' (aan) | 'o' (uit) }
-  if (zk === true || zk === false) e.zk = zk ? 1 : 0;   // Zeker (1) of Twijfel (0), zoals Rekenen
+  if (zk === true || zk === false) e.zeker = zk;   // Zeker (true) of Twijfel (false), zelfde veld als de motorvakken
   if (Number.isFinite(sec)) e.sec = Math.min(90, Math.max(0, Math.round(sec)));   // denktijd: de server telt hiermee de minuten per week
   if (!goed && ['mk', 'pl', 'wn', 'klik'].includes(q.t || 'mk') && Array.isArray(q.o) && Number.isInteger(keuze) && q.o[keuze] !== undefined) e.kz = kwKaal(kwOptie(q.o[keuze])).slice(0, 80);
   gezinEvent(e);
