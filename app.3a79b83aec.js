@@ -1,4 +1,4 @@
-const BOUW = '812f55881f';
+const BOUW = '3a79b83aec';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -4273,8 +4273,17 @@ function invulGetal(q, keuze) {
   const k = getalDelen(keuze); if (k.n == null || !q.a.some(x => getalKern(x) === k.n)) return false;
   if (!k.soort.size) return true; const g = gevraagdeSoort(q); return [...k.soort].every(x => g.has(x));
 }
+// "het is X", "dat is X", "ik denk X" telt als X (leerroute ronde 28-12, punt 7; zoals zonderInleiding in de motorvakken).
+// Alleen als geen enkel goed antwoord zelf zo begint.
+const INLEIDING = /^\s*(ik denk dat|ik denk|het is|dat is|dit is|het zijn|dat zijn)\s+(?=\S)/i;
+function zonderInleiding(q, keuze) {
+  if (typeof keuze !== 'string' || !INLEIDING.test(keuze)) return keuze;
+  if ([].concat(q.a).some(x => INLEIDING.test(String(x)))) return keuze;
+  return keuze.replace(INLEIDING, '');
+}
 function controleer(q, keuze) {
   const t = q.t || 'mk';
+  if (t === 'in') keuze = zonderInleiding(q, keuze);
   if (t === 'mm') return Array.isArray(keuze) && keuze.slice().sort().join() === q.a.slice().sort().join();
   if (t === 'in') return !verkeerdeEenheid(q, keuze) && (q.a.some(x => normInvul(x) === normInvul(keuze)) || invulGetal(q, keuze) || invulSoepel(q, keuze));
   if (t === 'volg') return Array.isArray(keuze) && keuze.join() === q.o.map((_, k) => k).join();
