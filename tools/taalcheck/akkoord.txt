@@ -31,6 +31,7 @@ STRAAT_HL | voorrangsweg | Bij haaientanden: eerst het verkeer op de voorrangswe
 STRAAT_HL | voorrangsweg | De auto laat iedereen op de voorrangsweg voorgaan, ook van links.
 STRAAT_HL | voorrangsweg | De auto rijdt rechtdoor op de voorrangsweg.
 STRAAT_HL | voorrangsweg | De punten wijzen naar de auto. De auto laat iedereen op de voorrangsweg voorgaan, ook van links.
+STRAAT_HL | voorrangsweg | De voorrangsweg is voorbij. Zonder borden gaat verkeer van rechts voor.
 STRAAT_HL | voorrangsweg | De weg zonder haaientanden is de voorrangsweg. Wie daar rijdt, gaat voor. Ook als hij van links komt.
 STRAAT_HL | voorrangsweg | Einde voorrangsweg
 STRAAT_HL | voorrangsweg | Haaientanden en voorrangsweg
@@ -41,6 +42,7 @@ STRAAT_HL | voorrangsweg | Klopt. Met haaientanden laat je iedereen op de voorra
 STRAAT_HL | voorrangsweg | Klopt. Wie op de voorrangsweg rijdt, gaat voor op de zijweg. Rechtdoor of afslaand.
 STRAAT_HL | voorrangsweg | Linksaf op de voorrangsweg
 STRAAT_HL | voorrangsweg | Linksaf op de voorrangsweg.
+STRAAT_HL | voorrangsweg | Na het einde van de voorrangsweg gaat zonder borden verkeer van rechts voor.
 STRAAT_HL | voorrangsweg | Op de voorrangsweg mag je ook bij het afslaan voorgaan op verkeer van de zijweg.
 STRAAT_HL | voorrangsweg | Wie op de voorrangsweg rijdt, gaat voor. Bij haaientanden verleen je voorrang
 ZN | z'n | Je mag met z'n tweeën naast elkaar fietsen, als je anderen niet hindert. Met drie naast elkaar mag niet.

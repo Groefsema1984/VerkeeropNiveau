@@ -134,15 +134,18 @@ const HOUDBAAR = {
 // Plaatjes die alleen versieren of herhalen wat in de vraag staat (keuring 16, ronde 27-12, rij C). Blijven wel: het bord
 // bebouwde kom bij de snelheid (je herkent de kom aan dat bord) en de bus-situaties met jou erin (4S3-c/d).
 const ZONDER_BEELD = new Set(['3S1-a', '4V1-z4', '4V1-x1', '1L3-c', '1F1-e', '1F1-f', '3L1-a', '4S2-y3', '1L2-c', '3S2-b']);
+// Vragen met twee goede antwoorden: na een fout noemt de app ze allebei (ronde 28-12)
+const TOON_GOED = { '1F1-b': 'wit of geel', '4F2-y3': 'wit of geel', '4S2-y5': 'witte of gele', '1F1-x3': 'geel of oranje' };
 const STOP_ALT = ['blijven staan', 'blijf staan', 'stil staan', 'afremmen', 'ik rem'];
 const EXTRA_ALT = {
   '4S1-z2': ['afleiden', 'afgeleid worden'],
+  '2F1-film-gevaar-portier-n3': ['autoportier', 'het autoportier', 'de autodeur'],
   '1L1-y2': ['wandelaars', 'mensen die wandelen', 'lopende mensen'],
-  '3S2-b': STOP_ALT, '1L3-b': STOP_ALT, '2B2-a': STOP_ALT, '6M3-c': STOP_ALT.concat(['op de rem', 'op de remmen']),
+  '3S2-b': STOP_ALT.concat(['niet doorrijden', 'stoppen en wachten']), '1L3-b': STOP_ALT.concat(['niet oversteken', 'stoppen en wachten', 'blijven wachten']), '2B2-a': STOP_ALT.concat(['niet doorrijden', 'stoppen en wachten']), '6M3-c': STOP_ALT.concat(['op de rem', 'op de remmen']),
   '1S1-x1': ['koplamp', 'koplampen', 'zaklamp', 'autolicht', 'autolampen'], '4F2-z1': ['koplamp', 'zaklamp', 'autolicht', 'autolampen', 'lampen'],
   '1F1-x3': ['oranje of geel'],
   '4F1-z2': ['fietsverlichting', 'fietslicht', 'fietslampjes', 'voorlicht en achterlicht', 'koplamp en achterlicht', 'voorlamp en achterlamp', 'lampjes voor en achter'],
-  '1S1-y1': ['reflecterende kleding', 'reflecterend hesje', 'reflecterend vest', 'geel hesje', 'hesje', 'felle kleren', 'felle kleding', 'reflectorbandjes', 'hesje met reflectie', 'fluorescerende kleding'],
+  '1S1-y1': ['reflecterende kleding', 'reflecterend hesje', 'reflecterend vest', 'geel hesje', 'hesje', 'felle kleren', 'felle kleding', 'reflectorbandjes', 'hesje met reflectie', 'fluorescerende kleding', 'fluo hesje', 'reflectiehesje', 'reflectie hesje'],
   '3L1-y3': ['autogordel', 'gordel om', 'mijn gordel om', 'je gordel om'],
   '2F2-d': ['over je schouder', 'over mijn schouder', 'naar achteren', 'achter me', 'achter mij', 'achteruit'], '3F1-b': ['over je schouder', 'over mijn schouder', 'naar achteren', 'achter me', 'achter mij', 'achteruit'],
   '2B2-e': ['stoplijn'], '4S2-a': ['witte streep', 'gele streep', 'veiligheidslijn'],
@@ -180,7 +183,7 @@ function bouwVragen() {
     lijst.push(...filmVragen(ld));
     lijst.push(...bordVragen(ld));
     if (ld.voorrang) lijst.push(...maakVoorrangVragen(Object.assign({ zaad: hashTekst(ld.id), ld: ld.id, prefix: ld.id + '-v' }, ld.voorrang)));
-    for (const q of lijst) { if (VRAGEN[q.id]) throw new Error('dubbele vraag ' + q.id); if (q.t === 'mm') q.v = mmVraag(q); if (q.t === 'in' && EXTRA_ALT[q.id]) q.a = q.a.concat(EXTRA_ALT[q.id].filter(x => !q.a.includes(x))); const h = houdbaarVan(q.id, ld.id); if (h) q.houdbaar = h.datum; if (!q.beeld && typeof BIJBEELD !== 'undefined' && BIJBEELD[q.id]) q.beeld = BIJBEELD[q.id]; if (ZONDER_BEELD.has(q.id)) delete q.beeld; /* na BIJBEELD, anders komt het plaatje terug (keuring 16) */ if (q.beelden && typeof PL_ALT !== 'undefined' && PL_ALT[q.id]) q.beelden.forEach((b, i) => { b.alt = PL_ALT[q.id][i]; }); VRAGEN[q.id] = q; ld.items.push(q.id); const pf = proefVanVraag(q); if (pf) (PROEF_LD[ld.id] || (PROEF_LD[ld.id] = new Set())).add(pf); }
+    for (const q of lijst) { if (VRAGEN[q.id]) throw new Error('dubbele vraag ' + q.id); if (q.t === 'mm') q.v = mmVraag(q); if (q.t === 'in' && EXTRA_ALT[q.id]) q.a = q.a.concat(EXTRA_ALT[q.id].filter(x => !q.a.includes(x))); if (q.t === 'in' && TOON_GOED[q.id]) { q.toon = TOON_GOED[q.id]; if (!q.a.includes(q.toon)) q.a.push(q.toon); } const h = houdbaarVan(q.id, ld.id); if (h) q.houdbaar = h.datum; if (!q.beeld && typeof BIJBEELD !== 'undefined' && BIJBEELD[q.id]) q.beeld = BIJBEELD[q.id]; if (ZONDER_BEELD.has(q.id)) delete q.beeld; /* na BIJBEELD, anders komt het plaatje terug (keuring 16) */ if (q.beelden && typeof PL_ALT !== 'undefined' && PL_ALT[q.id]) q.beelden.forEach((b, i) => { b.alt = PL_ALT[q.id][i]; }); VRAGEN[q.id] = q; ld.items.push(q.id); const pf = proefVanVraag(q); if (pf) (PROEF_LD[ld.id] || (PROEF_LD[ld.id] = new Set())).add(pf); }
   }
 }
 bouwVragen();
@@ -237,6 +240,7 @@ function rondeKlaar() { const d = vandaag(); S.dag[d] = (S.dag[d] || 0) + 1; if 
 // dezelfde oefenronde, toets, examen of instaptoets: anders verklapt de ene vraag het antwoord van de andere.
 // tests/inhoud.test.js zoekt nieuwe tweelingen en eist dat ze hier staan.
 const TWEELINGEN = [
+  ['3S2-f1', '3S2-f2'],
   ['3B1-f2', '3B1-f3', '3B1-b-erf', '3B1-w-erf'],   // zelfde straatje (fietsers uitgezonderd en woonerf); f3 noemt het woonerf
   ['2F1-f2', '2F1-fs1'],   // foto fietsstraat: auto's mogen er rijden
   ['3F1-b', '3F1-film-gevaar-inhalen'], ['4F2-z7', '4F2-film-gevaar-donker'], ['2F1-g1', '2F1-film-gevaar-portier'],   // gevaarclips (keuring 16, T1): film + na-vragen tegen de vraag over hetzelfde feit
@@ -356,7 +360,7 @@ function kiesExamen(ex) {
 // ---------- vraagsoorten ----------
 // mk meerkeuze · wn waar/niet waar · mm meer goede antwoorden · in invullen · volg goede volgorde · klik tik op de tekening
 const SOORTUITLEG = { pl: 'Kies het goede plaatje.', mk: '', wn: 'Waar of niet waar?', mm: 'Er zijn meer goede antwoorden.', in: 'Typ het antwoord.', volg: 'Tik ze aan in de goede volgorde.', klik: 'Tik in de tekening.', route: 'Sleep het poppetje naar de goede plek.' };
-function normInvul(s) { return String(s).replace(/[’‘`´]/g, "'").toLowerCase().replace(/km\/u|\bkm\b|promille|jaar|meter|\bm\b|%/g, '').replace(/,/g, '.').replace(/\s+/g, ' ').trim(); }
+function normInvul(s) { return String(s).replace(/[’‘`´]/g, "'").replace(/\s*[.!?]+\s*$/, '').toLowerCase().replace(/km\/u|\bkm\b|promille|jaar|meter|\bm\b|%/g, '').replace(/,/g, '.').replace(/\s+/g, ' ').trim(); }
 // 25-12 (Sander: "lampje" bij licht; voorstel en keuring 16): bij een woordvraag (geen getal) tellen enkelvoud, meervoud,
 // verkleinwoord en de vorm met -e als hetzelfde woord (lamp, lampen, lampje, lampjes; rood, rode), mag er "je" voor of "aan" achter
 // staan ("je lampjes aan"), en mag één tikfout in een woord vanaf 6 letters (zelfde eerste letter), maar nooit als de tikfout een
@@ -557,7 +561,7 @@ function controleer(q, keuze) {
   if (t === 'route') return Array.isArray(keuze) && keuze.map(String).join('|') === q.a.join('|');
   return keuze === q.a;
 }
-function goedeKeuze(q) { const t = q.t || 'mk'; return t === 'in' ? q.a[0] : t === 'volg' ? q.o.map((_, k) => k) : q.a; }
+function goedeKeuze(q) { const t = q.t || 'mk'; return t === 'in' ? (q.toon || q.a[0]) : t === 'volg' ? q.o.map((_, k) => k) : q.a; }
 function fouteKeuze(q) {
   const t = q.t || 'mk';
   if (t === 'in') return 'weet ik niet';

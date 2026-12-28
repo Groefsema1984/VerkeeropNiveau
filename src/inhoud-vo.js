@@ -69,7 +69,7 @@ Object.assign(VRAGENLIJST, {
     ['g', 'Bij regen is je remweg …', ['langer', 'korter', 'even lang'], 'Op een natte weg hebben je banden minder grip. Houd meer afstand.'],
   ],
   '6S1': [
-    ['a', 'Hoeveel alcohol mag een beginnende bestuurder (eerste vijf jaar) in zijn bloed hebben?', ['Niet meer dan 0,2 promille', 'Niet meer dan 0,5 promille', 'Niet meer dan 1 promille'], 'Voor beginnende bestuurders geldt 0,2 promille. Dat is in de praktijk: niet drinken als je rijdt.'],
+    ['a', 'Hoeveel alcohol mag een beginnende bestuurder in zijn bloed hebben?', ['Niet meer dan 0,2 promille', 'Niet meer dan 0,5 promille', 'Niet meer dan 1 promille'], 'Voor beginnende bestuurders geldt 0,2 promille. Dat is in de praktijk: niet drinken als je rijdt.'],
     ['b', 'Mag je je snorfiets opvoeren?', ['Nee, dat is verboden', 'Ja, tot 30 km per uur', 'Ja, buiten de bebouwde kom'], 'Een opgevoerde snorfiets past niet meer bij zijn kenteken. Je bent strafbaar en de verzekering kan weigeren te betalen.'],
     ['c', 'Mag je iemand achterop meenemen op je brommer?', ['Alleen met zitplaats en voetsteunen', 'Altijd, als jullie een helm dragen', 'Nooit, het is altijd verboden'], 'Alleen met een duozitting en voetsteunen, en de passagier draagt ook een helm op een bromfiets.'],
     ['d', 'Je hebt geen rijbewijs AM, maar rijdt toch op een snorfiets. Wat is het gevolg?', ['Je bent strafbaar', 'Niets, een snorfiets is een fiets', 'Alleen een waarschuwing'], 'Zonder rijbewijs rijden is strafbaar. Bij een ongeluk kan het heel duur worden.'],

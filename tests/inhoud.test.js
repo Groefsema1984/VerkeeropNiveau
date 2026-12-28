@@ -155,7 +155,7 @@ console.log('kerndoelen: ' + A.LEERDOELEN.length + ' leerdoelen gekoppeld');
     assert.strictEqual(new Set(f).size, f.length, 'proefexamen met tweelingvragen'); }
   // verklappers: het antwoord van een invulvraag (getal, meer woorden of een lang woord) staat in de vraag of het
   // goede antwoord van een andere vraag in dezelfde les. Die twee moeten in TWEELINGEN staan, of hieronder als nagekeken.
-  const NAGEKEKEN = new Set(['1S1-y1 1S1-b', '1S1-y1 1S1-e', '1S1-y1 1S1-x1', '1S1-y1 1S1-x2', '2B1-x1 2B1-w-max30', '5B1-x1 5B1-w-bebouwde-kom', '5B1-x1 5B1-b-max30', '5B1-x1 5B1-w-max50']);
+  const NAGEKEKEN = new Set(['1S1-y1 1S1-b', '1S1-y1 1S1-e', '1S1-y1 1S1-x1', '1S1-y1 1S1-x2', '2B1-x1 2B1-w-max30', '5B1-x1 5B1-w-bebouwde-kom', '5B1-x1 5B1-b-max30', '5B1-x1 5B1-w-max50', '5F1-a 5F1-f6', '5F1-a 5F1-f7', '5F1-a 5F1-f11']);
   const V = Object.values(A.VRAGEN).filter(q => q.t !== 'film' && !/-v-\d+$/.test(q.id) && !/-film-/.test(q.id)), verklap = [];
   const esc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   for (const q of V) { if (q.t !== 'in') continue;
