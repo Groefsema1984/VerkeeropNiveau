@@ -1,4 +1,4 @@
-const BOUW = 'acca793c05';
+const BOUW = 'd175924afe';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -4573,7 +4573,8 @@ function schSpel() {
   }
   const allesBord = q.o && q.o.every(o => o.startsWith('bord:'));
   const metBeeld = !!q.beeld;
-  const stappen = Array.from({ length: R.soort === 'instap' ? INSTAP_BLOK * INSTAP_BLOKKEN : R.lijst.length }, (_, k) => '<i class="' + (k < R.antw.length ? (R.soort === 'oef' ? (R.antw[k].goed ? 'ok' : 'x') : 'ok') : k === R.i ? 'nu' : '') + '"></i>').join('');
+  const stappen = Array.from({ length: R.soort === 'instap' ? INSTAP_BLOK * INSTAP_BLOKKEN : R.lijst.length }, (_, k) => (R.soort === 'oef' ? '<i class="' + (k < R.antw.length ? (R.antw[k].goed ? 'ok' : 'x') : k === R.i ? 'nu' : '') + '"></i>'
+    : '<i class="' + (k < R.antw.length ? 'gemaakt' : k === R.i ? 'tnu' : '') + '"' + (k < R.antw.length ? ' title="gemaakt"' : '') + '></i>')).join('');   // toets, instaptoets, examen: blauw = gemaakt, goed of fout pas bij de uitslag (Sander 28-12)
   let vak;
   const zk = zkAan(t), een = zk && (t === 'mk' || t === 'wn' || t === 'route');   // één tik: eerst kiezen, dan Zeker of Twijfel
   if (t === 'in') vak = '<div class="invul"><input id="invul" inputmode="' + (q.getal === false ? 'text' : 'decimal') + '" autocomplete="off" aria-label="Jouw antwoord" placeholder="Jouw antwoord">' + (q.eenheid ? '<span class="eenheid">' + esc(q.eenheid) + '</span>' : '') + '</div><div class="rij">' + (zk ? ZK_KNOPPEN.replace(/ disabled/g, '') : '<button class="knop" id="check">Controleer</button>') + '</div>';
