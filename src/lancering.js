@@ -58,7 +58,20 @@ function instapBlok(n, al) {
   while (uit.length < INSTAP_BLOK && per.some(p => p.length)) { const p = per[i % per.length]; if (p.length) { const id = p.shift(); if (!heeftTweeling(id, eerder.concat(uit))) uit.push(id); } i++; }
   return spreidVormen(uit);
 }
+// Instaptoets opnieuw (Sander 28-12, gelijk in alle vakken): met een account (gezin of school) één keer per maand.
+// Ging het niveau de vorige keer omhoog, dan mag het meteen weer. Een ouder kan het eerder toestaan (S.instapVrij: tijd
+// van het toestaan, schrijft alleen de server). Zonder account (alleen dit apparaat, ook makerstoegang) altijd.
+const INSTAP_WACHT = 30 * 864e5;
+function instapMag() {
+  const p = S.instap;
+  if (!p || !p.t || !(S.gezin || S.school)) return { mag: true };
+  if (S.instapVrij && S.instapVrij > p.t) return { mag: true, ouder: true };
+  if (p.omhoog) return { mag: true };
+  const vanaf = p.t + INSTAP_WACHT; return { mag: Date.now() >= vanaf, vanaf };
+}
+const instapVanafTekst = m => new Date(m.vanaf).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long' });
 function startInstap() {
+  if (!instapMag().mag) { go('niveaus'); return; }
   const n = Math.min(6, Math.max(1, S.niveau || 1));
   R = { soort: 'instap', instap: { start: n, n, blok: 0, uitslag: [] }, lijst: instapBlok(n, new Set()), i: 0, antw: [], naam: 'Instaptoets' };
   go('spel');
@@ -81,7 +94,9 @@ function instapKlaar() {
   const d = DOMEINEN.map(([dm]) => { const a = R.antw.filter(x => VRAGEN[x.id].ld && LD[VRAGEN[x.id].ld].d === dm); return a.length ? Math.round(100 * a.filter(x => x.goed).length / a.length) : null; });
   // met een account (ouder of school) laat de instaptoets het niveau nooit zakken: alleen omhoog (keuring 16, 25-12)
   const vast = (S.gezin || S.school) && S.niveau ? S.niveau : 0;
+  const vorige = S.niveau, eerder = !!(S.instap && S.instap.t);
   S.instap = { n, d, t: Date.now() }; S.niveau = Math.max(n, vast); R.instapN = S.niveau;
+  S.instap.omhoog = eerder && S.niveau > (vorige || 0);   // dan mag de volgende instaptoets meteen (instapMag)
 }
 
 // ---------- startscherm van de Op Niveau-app (zie opnapp.js) ----------

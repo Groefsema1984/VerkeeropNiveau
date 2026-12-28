@@ -70,6 +70,8 @@ jobs:
           python3 -m http.server 8796 --bind 127.0.0.1 >/dev/null 2>&1 &
           sleep 1
           POORT=8796 node tools/soepeltest.js
+      - name: Instaptoets opnieuw (met account één keer per maand, meteen weer als het niveau omhoog ging)
+        run: POORT=8796 node tools/instapopnieuwtest.js
       - name: Lanceercheck (donkere telefoon, geen naamvraag, koppellink twee keer)
         run: |
           python3 -m http.server 8799 --bind 127.0.0.1 >/dev/null 2>&1 &
