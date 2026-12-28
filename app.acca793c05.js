@@ -1,4 +1,4 @@
-const BOUW = '2c9e3332ec';
+const BOUW = 'acca793c05';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -3931,10 +3931,9 @@ function noteer(id, goed, zk) {   // zk: true = zeker, false = twijfel, undefine
   if (!goed && x.k) x.tv = 1;   // terugval: al gekend, nu fout (school.js telt dit)
   if (goed && x.r >= 1) delete x.tv;
   if (!goed) { x.f++; x.r = 0; x.b = false; x.k = 0; x.h = 0; x.due = 0; if (zk === true) x.zf = 1; return; }   // zf: zeker en toch fout
-  if (zk === false) { x.g++; if (x.k && x.due && nu >= x.due) x.due = nu + DAG; return; }   // twijfel en goed: goed, maar nog niet gekend en de herhaling schuift niet op
   delete x.zf; x.g++; x.r++;
   if (x.r >= 2 && !x.k) { x.k = nu; x.h = 0; x.due = nu + HERHAAL[0] * DAG; }
-  else if (x.k && x.due && nu >= x.due) { x.h = (x.h || 0) + 1; x.b = true; x.due = nu + HERHAAL[Math.min(x.h, HERHAAL.length - 1)] * DAG; }
+  else if (x.k && x.due && nu >= x.due) { x.h = (x.h || 0) + 1; x.b = true; x.due = nu + HERHAAL[Math.min(zk === false ? x.h - 1 : x.h, HERHAAL.length - 1)] * DAG; }   // twijfel en goed telt als goed, maar de volgende herhaling komt een stap eerder (keuring 16)
 }
 function toetsGoed(id) { gezinEvent({ t: 'toets', id, goed: true }); const x = wst(id); x.g++; x.r = Math.max(x.r, 2); x.b = true; x.k = x.k || Date.now(); x.h = Math.max(x.h || 0, 1); x.due = Date.now() + HERHAAL[1] * DAG; }
 function isDue(id) { const x = S.w[id]; return !!(x && x.k && x.due && Date.now() >= x.due); }
@@ -4757,7 +4756,7 @@ function klaar() {
   const goed = R.antw.filter(a => a.goed).length, van = R.lijst.length;
   if (R.soort === 'instap') { for (const a of R.antw) if (!a.goed) noteer(a.id, false, a.zk); instapKlaar(); bewaar(); sync(); go('uitslag'); return; }
   if (R.soort !== 'oef') {
-    for (const a of R.antw) a.goed ? (a.zk === false ? noteer(a.id, true, false) : toetsGoed(a.id)) : noteer(a.id, false, a.zk);   // twijfel en goed: nog niet gekend
+    for (const a of R.antw) a.goed ? toetsGoed(a.id) : noteer(a.id, false, a.zk);
     const pct = goed / van; const naam = R.soort === 'examen' ? R.ex.naam : 'Toets ' + R.ld.naam;
     R.gehaald = R.soort === 'examen' ? goed >= R.ex.goed : pct >= 0.8;
     const sk = R.soort === 'examen' ? 'ex:' + R.exk : R.ld.id;
@@ -5080,7 +5079,7 @@ function startInstap() {
 // na elk blok van 4: het volgende blok kiezen. Geeft true als de ronde verder gaat.
 function instapVerder() {
   if (!R || R.soort !== 'instap' || (R.i + 1) % INSTAP_BLOK) return false;
-  const I = R.instap, blok = R.antw.slice(-INSTAP_BLOK), goed = blok.reduce((s, a) => s + (a.goed ? (a.zk === false ? 0.5 : 1) : 0), 0);   // twijfel en goed telt half (zoals Rekenen)
+  const I = R.instap, blok = R.antw.slice(-INSTAP_BLOK), goed = blok.reduce((s, a) => s + (a.goed ? (a.zk === false && ['mk', 'pl', 'wn', 'route'].includes(VRAGEN[a.id].t || 'mk') ? 0.5 : 1) : 0), 0);   // twijfel en goed telt half bij kiesvragen (raden kan), zoals Rekenen
   I.uitslag.push({ n: I.n, goed }); I.blok++;
   if (I.blok >= INSTAP_BLOKKEN) return false;
   const volgend = goed >= 3 ? Math.min(6, I.n + 1) : goed <= 1 ? Math.max(1, I.n - 1) : I.n;

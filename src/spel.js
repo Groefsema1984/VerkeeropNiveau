@@ -214,7 +214,7 @@ function klaar() {
   const goed = R.antw.filter(a => a.goed).length, van = R.lijst.length;
   if (R.soort === 'instap') { for (const a of R.antw) if (!a.goed) noteer(a.id, false, a.zk); instapKlaar(); bewaar(); sync(); go('uitslag'); return; }
   if (R.soort !== 'oef') {
-    for (const a of R.antw) a.goed ? (a.zk === false ? noteer(a.id, true, false) : toetsGoed(a.id)) : noteer(a.id, false, a.zk);   // twijfel en goed: nog niet gekend
+    for (const a of R.antw) a.goed ? toetsGoed(a.id) : noteer(a.id, false, a.zk);
     const pct = goed / van; const naam = R.soort === 'examen' ? R.ex.naam : 'Toets ' + R.ld.naam;
     R.gehaald = R.soort === 'examen' ? goed >= R.ex.goed : pct >= 0.8;
     const sk = R.soort === 'examen' ? 'ex:' + R.exk : R.ld.id;

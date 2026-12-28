@@ -211,10 +211,9 @@ function noteer(id, goed, zk) {   // zk: true = zeker, false = twijfel, undefine
   if (!goed && x.k) x.tv = 1;   // terugval: al gekend, nu fout (school.js telt dit)
   if (goed && x.r >= 1) delete x.tv;
   if (!goed) { x.f++; x.r = 0; x.b = false; x.k = 0; x.h = 0; x.due = 0; if (zk === true) x.zf = 1; return; }   // zf: zeker en toch fout
-  if (zk === false) { x.g++; if (x.k && x.due && nu >= x.due) x.due = nu + DAG; return; }   // twijfel en goed: goed, maar nog niet gekend en de herhaling schuift niet op
   delete x.zf; x.g++; x.r++;
   if (x.r >= 2 && !x.k) { x.k = nu; x.h = 0; x.due = nu + HERHAAL[0] * DAG; }
-  else if (x.k && x.due && nu >= x.due) { x.h = (x.h || 0) + 1; x.b = true; x.due = nu + HERHAAL[Math.min(x.h, HERHAAL.length - 1)] * DAG; }
+  else if (x.k && x.due && nu >= x.due) { x.h = (x.h || 0) + 1; x.b = true; x.due = nu + HERHAAL[Math.min(zk === false ? x.h - 1 : x.h, HERHAAL.length - 1)] * DAG; }   // twijfel en goed telt als goed, maar de volgende herhaling komt een stap eerder (keuring 16)
 }
 function toetsGoed(id) { gezinEvent({ t: 'toets', id, goed: true }); const x = wst(id); x.g++; x.r = Math.max(x.r, 2); x.b = true; x.k = x.k || Date.now(); x.h = Math.max(x.h || 0, 1); x.due = Date.now() + HERHAAL[1] * DAG; }
 function isDue(id) { const x = S.w[id]; return !!(x && x.k && x.due && Date.now() >= x.due); }

@@ -198,11 +198,12 @@ console.log('kerndoelen: ' + A.LEERDOELEN.length + ' leerdoelen gekoppeld');
   delete S.w[id]; delete S.w[id2];
   A.noteer(id, false, true); assert.ok(S.w[id].zf, 'zeker en fout wordt niet onthouden');
   assert.ok(A.gewicht(id) > 7, 'zeker en fout komt niet vaker terug');
-  A.noteer(id, true, false); A.noteer(id, true, false); assert.strictEqual(A.stap(id), 1, 'twijfel en goed telt al als gekend');
-  A.noteer(id, true, true); A.noteer(id, true, true); assert.strictEqual(A.stap(id), 2, 'zeker en goed telt niet als gekend'); assert.ok(!S.w[id].zf, 'zf blijft staan na zeker en goed');
+  A.noteer(id, true, false); A.noteer(id, true, false); assert.strictEqual(A.stap(id), 2, 'twijfel en goed telt niet als goed (keuring 16)'); assert.ok(!S.w[id].zf, 'zf blijft staan na goed');
+  S.w[id].due = Date.now() - 1; S.w[id].h = 2; A.noteer(id, true, false); const d1 = S.w[id].due;
+  S.w[id].due = Date.now() - 1; S.w[id].h = 2; A.noteer(id, true, true); assert.ok(d1 < S.w[id].due, 'twijfel en goed: volgende herhaling niet eerder');
   A.noteer(id2, false, false); assert.ok(!S.w[id2].zf, 'twijfel en fout telt als zeker en fout');
   delete S.w[id]; delete S.w[id2];
-  console.log('zeker en twijfel: zeker-fout komt vaker terug, twijfel-goed nog niet gekend');
+  console.log('zeker en twijfel: zeker-fout komt vaker terug, twijfel-goed telt goed met een eerdere herhaling');
 }
 // getalvragen: getallen in woorden en eenheden zonder spatie (melding Sander 25-12, keuring/onterecht-fout-25-12.tsv)
 {

@@ -66,7 +66,7 @@ function startInstap() {
 // na elk blok van 4: het volgende blok kiezen. Geeft true als de ronde verder gaat.
 function instapVerder() {
   if (!R || R.soort !== 'instap' || (R.i + 1) % INSTAP_BLOK) return false;
-  const I = R.instap, blok = R.antw.slice(-INSTAP_BLOK), goed = blok.reduce((s, a) => s + (a.goed ? (a.zk === false ? 0.5 : 1) : 0), 0);   // twijfel en goed telt half (zoals Rekenen)
+  const I = R.instap, blok = R.antw.slice(-INSTAP_BLOK), goed = blok.reduce((s, a) => s + (a.goed ? (a.zk === false && ['mk', 'pl', 'wn', 'route'].includes(VRAGEN[a.id].t || 'mk') ? 0.5 : 1) : 0), 0);   // twijfel en goed telt half bij kiesvragen (raden kan), zoals Rekenen
   I.uitslag.push({ n: I.n, goed }); I.blok++;
   if (I.blok >= INSTAP_BLOKKEN) return false;
   const volgend = goed >= 3 ? Math.min(6, I.n + 1) : goed <= 1 ? Math.max(1, I.n - 1) : I.n;
