@@ -33,7 +33,7 @@ function noodrem() {
 function foutenNu() { return Object.keys(S.w).filter(id => VRAGEN[id] && losseVraag(id) && S.w[id].f > 0 && stap(id) === 1 && S.w[id].r === 0 && !ldDicht(LD[VRAGEN[id].ld])); }
 function teHerhalen() { return Object.keys(S.w).filter(id => VRAGEN[id] && !VRAGEN[id].bij && isDue(id) && !ldDicht(LD[VRAGEN[id].ld])); }
 function startFouten(ids) {
-  ids = spreidVormen(zonderTweelingen(schud(ids.filter(id => VRAGEN[id] && losseVraag(id)))).slice(0, 10));
+  ids = spreidVormen(zonderTweelingen(schud(ids.filter(id => VRAGEN[id] && losseVraag(id))).sort((a, b) => (S.w[b] && S.w[b].zf ? 1 : 0) - (S.w[a] && S.w[a].zf ? 1 : 0))).slice(0, 10));   // zeker en fout eerst
   if (!ids.length) { toast('Er staan geen fouten klaar. Goed bezig!'); return; }
   R = { soort: 'oef', fouten: true, ld: null, lijst: ids, i: 0, antw: [], naam: 'Leer van je fouten' };
   if (typeof opnSlimVoorbij === 'function') opnSlimVoorbij(R);   /* ook herhalen stopt na de tijd van de Slimme Start (keuring 16) */
@@ -66,7 +66,7 @@ function startInstap() {
 // na elk blok van 4: het volgende blok kiezen. Geeft true als de ronde verder gaat.
 function instapVerder() {
   if (!R || R.soort !== 'instap' || (R.i + 1) % INSTAP_BLOK) return false;
-  const I = R.instap, blok = R.antw.slice(-INSTAP_BLOK), goed = blok.filter(a => a.goed).length;
+  const I = R.instap, blok = R.antw.slice(-INSTAP_BLOK), goed = blok.reduce((s, a) => s + (a.goed ? (a.zk === false ? 0.5 : 1) : 0), 0);   // twijfel en goed telt half (zoals Rekenen)
   I.uitslag.push({ n: I.n, goed }); I.blok++;
   if (I.blok >= INSTAP_BLOKKEN) return false;
   const volgend = goed >= 3 ? Math.min(6, I.n + 1) : goed <= 1 ? Math.max(1, I.n - 1) : I.n;

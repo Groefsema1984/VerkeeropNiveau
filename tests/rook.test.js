@@ -48,10 +48,11 @@ const foto = (p, naam, vol) => p.screenshot({ path: path.join(MAP, naam + '.png'
           assert.ok(await p.$$eval('.optie.aan', x => x.length) === n, 'mm: meer dan ' + n + ' keuzes aangetikt');
           await p.evaluate(() => go('spel')); await p.waitForTimeout(150);
           for (const k of [0, 1, 2]) await p.click('[data-k="' + k + '"]'); await p.click('#check'); }
-        if (soort === 'in') { await p.fill('#invul', '50 km/u'); await p.keyboard.press('Enter'); }
-        if (soort === 'klik') await p.click('[data-wie="A"]');
-        if (soort === 'wn') await p.click('[data-k="1"]');
+        if (soort === 'in') { await p.fill('#invul', '50 km/u'); await p.keyboard.press('Enter'); assert.ok(await p.evaluate(() => !R.antw.length), 'in: Enter stuurt in zonder Zeker of Twijfel'); await p.click('#check'); }
+        if (soort === 'klik') { await p.click('[data-wie="A"]'); await p.click('#check'); }
+        if (soort === 'wn') { assert.ok(await p.isDisabled('#twijfel'), 'wn: Twijfel werkt al zonder antwoord'); await p.click('[data-k="0"]'); await p.click('[data-k="1"]'); assert.ok(await p.evaluate(() => !R.antw.length), 'wn: één tik stuurt al in'); await p.click(id === '1L3-x1' ? '#twijfel' : '#check'); }
         assert.ok(await p.evaluate(() => R.antw.length === 1 && R.antw[0].goed), soort + ': goed antwoord wordt niet goed gerekend');
+        assert.strictEqual(await p.evaluate(() => R.antw[0].zk), soort !== 'wn', soort + ': Zeker of Twijfel wordt niet onthouden');   // Zeker en Twijfel (28-12)
         if (breed === 1280 || soort === 'klik') await foto(p, breed + '-soort-' + soort, true);
         await p.click('#verder'); await p.waitForTimeout(150);
         await p.evaluate(() => document.querySelectorAll('.feest').forEach(f => f.remove()));
