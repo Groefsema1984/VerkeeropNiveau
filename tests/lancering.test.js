@@ -130,6 +130,17 @@ const STAAT = { v: 1, naam: 'Test', niveau: 3, pt: 0, meter: 0, sterren: 0, w: {
     ok(await p.$('#opnTestKoppel') !== null, 'app ?test=1: daarna dicht met "Ik heb een koppelcode"');
     const u = JSON.parse(await p.evaluate(() => localStorage.getItem('opn-test-verkeer')));
     ok(u.n >= 1 && u.n <= 9 && u.delen.length >= 1, 'app ?test=1: uitslag op gezamenlijke schaal met onderdelen');
+    // Sander 28-12: wie zelf een les van een lager niveau kiest, blijft daar ook bij de extra minuten van de Slimme Start
+    const k = await p.evaluate(() => { S = nieuweToestand(); Object.assign(S, { naam: 'Test', niveau: 5 }); const laag = ldVanNiveau(2)[1];
+      startRonde(laag, 'oef'); const keuze = R.keuze; OPN_VAK.verder(R); const zelfde = R.ld === laag && R.keuze;
+      laag.items.forEach(id => { const x = wst(id); x.g = 2; x.r = 2; x.k = Date.now(); x.due = Date.now() + 9e9; });
+      OPN_VAK.verder(R); const volgende = R.ld !== laag && R.ld.n === 2;
+      startRonde(aanbevolen(), 'oef'); const route = !R.keuze;
+      R = { soort: 'oef', fouten: true, lijst: ldVanNiveau(4)[0].items.slice(0, 3), antw: [], i: 3 }; OPN_VAK.verder(R); const naFouten = !!R && !R.keuze;
+      return { keuze, zelfde, volgende, route: route && naFouten }; });
+    ok(k.keuze && k.zelfde, 'zelf gekozen les: Slimme Start gaat verder met die les');
+    ok(k.volgende, 'zelf gekozen les af: volgende les van datzelfde niveau');
+    ok(k.route, 'vaste route ("Hier ga je verder", ook na de foutenbank) telt niet als eigen keuze');
   } finally { await b.close(); srv.kill(); }
   ok(!fouten.length, 'geen JavaScript-fouten' + (fouten.length ? ': ' + fouten.join(' | ') : ''));
   console.log('\nLancering Verkeer: ' + (fout ? fout + ' fout' : 'alles goed')); process.exit(fout ? 1 : 0);

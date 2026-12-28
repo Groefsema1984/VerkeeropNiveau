@@ -1,7 +1,7 @@
 /* ===== Oefenen, toetsen, proefexamens, uitslag en ouderhoek ===== */
 function startRonde(ld, soort) {
   const lijst = soort === 'toets' ? kiesToets(ld) : kiesRonde(ld.items, 10);
-  R = { soort, ld, lijst, i: 0, antw: [], naam: (soort === 'toets' ? 'Toets: ' : '') + ld.naam };
+  R = { soort, ld, lijst, i: 0, antw: [], naam: (soort === 'toets' ? 'Toets: ' : '') + ld.naam, keuze: soort === 'oef' && ld !== aanbevolen() };   /* keuze: zelf een andere les gekozen dan de vaste route (Sander 28-12: daar blijf je op) */
   if (typeof opnSlimVoorbij === 'function') opnSlimVoorbij(R);   /* onthoudt of de ronde binnen de Slimme Start begon */
   go('spel');
 }
