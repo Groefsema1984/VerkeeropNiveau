@@ -1,4 +1,4 @@
-const BOUW = '39b904657d';
+const BOUW = 'fc0374f340';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -4958,7 +4958,7 @@ function schNiveaus() {
   let h = '<div class="wrap">';
   // met een account (ouder of school) één keer per maand opnieuw, meteen weer als het niveau omhoog ging (instapMag, Sander 28-12)
   const im = instapMag();
-  if (!im.mag) h += '<div class="kaart instapkaart" style="margin-bottom:18px"><span class="eyebrow">Jouw niveau</span><p style="margin:6px 0 0">' + 'Je kunt de instaptoets één keer per maand opnieuw maken. Dat kan weer vanaf <b>' + instapVanafTekst(im) + '</b>. Ging je niveau de vorige keer omhoog? Dan mag het meteen weer. ' + (S.school ? '' : 'Je ouder kan het ook eerder toestaan.') + '</p><p class="zacht klein" style="margin:6px 0 0">Haal je alle toetsen van je niveau? Dan ga je vanzelf omhoog.</p></div>';
+  if (!im.mag) h += '<div class="kaart instapkaart" style="margin-bottom:18px"><span class="eyebrow">Jouw niveau</span><p style="margin:6px 0 0">' + 'Je mag de toets één keer per maand doen. Dat kan weer vanaf <b>' + instapVanafTekst(im) + '</b>. Ging je niveau de vorige keer omhoog? Dan mag het meteen weer. ' + (S.school ? '' : 'Je ouder kan het ook eerder toestaan.') + '</p><p class="zacht klein" style="margin:6px 0 0">Haal je alle toetsen van je niveau? Dan ga je vanzelf omhoog.</p></div>';
   else h += '<div class="kaart instapkaart" style="margin-bottom:18px"><div class="rij"><div><span class="eyebrow">Instaptoets</span><h2 style="font-size:24px;margin-top:4px">' + (S.instap ? 'Doe de instaptoets opnieuw' : 'Doe de instaptoets') + '</h2><p class="zacht klein" style="margin:4px 0 0">12 vragen. Daarna weet je op welk niveau je kunt beginnen.</p></div><span class="sp"></span><button class="knop" id="instap">' + (S.instap ? 'Opnieuw' : 'Doe de test') + '</button></div></div>';
   h += niveausHtml() + '</div>';
   app().innerHTML = h; dashKnoppen();
