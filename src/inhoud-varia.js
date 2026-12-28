@@ -188,7 +188,7 @@ const VARIA = {
     { k: 'x4', t: 'wn', v: 'Rijd je twee keer zo hard, dan is je remweg ongeveer twee keer zo lang.', a: false, u: 'De remweg wordt ongeveer vier keer zo lang.' },
   ],
   '6S1': [
-    { k: 'x1', t: 'in', v: 'Hoeveel promille alcohol mag een beginnende bestuurder hoogstens in zijn bloed hebben?', eenheid: 'promille', a: ['0,2', '0.2'], u: 'De eerste vijf jaar na je rijbewijs is de grens 0,2 promille.' },
+    { k: 'x1', t: 'in', v: 'Hoeveel promille alcohol mag een beginnende bestuurder hoogstens in zijn bloed hebben?', eenheid: 'promille', a: ['0,2', '0.2'], u: 'Als beginnende bestuurder is de grens 0,2 promille. Haal je je rijbewijs vóór je 18e? Dan ben je 7 jaar beginner, anders 5 jaar.' },
     { k: 'x2', t: 'wn', v: 'Een opgevoerde snorfiets mag, als je er maar niet harder dan 25 mee rijdt.', a: false, u: 'Opvoeren is verboden. Je kenteken klopt dan niet meer en je bent niet goed verzekerd.' },
     { k: 'x3', t: 'mm', v: 'Wat moet je brommer hebben om iemand achterop mee te nemen?', o: ['Een zitplaats voor de passagier', 'Voetsteunen', 'Een extra spiegel', 'Een tweede kenteken'], a: [0, 1], u: 'Iemand achterop mag alleen met een zitplaats en voetsteunen.' },
   ],

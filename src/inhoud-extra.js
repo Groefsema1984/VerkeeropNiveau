@@ -160,4 +160,49 @@ EXTRA['5F1'] = (EXTRA['5F1'] || []).concat([
   { k: 'es1', t: 'mm', v: 'Je wilt op een elektrische step zonder trappen de weg op. Wat moet? Kies er drie.', o: ['Hij is goedgekeurd en heeft een kenteken', 'Je hebt een WA-verzekering', 'Je bent minstens 16 jaar', 'Je hebt rijbewijs B', 'Je rijdt op de stoep'], a: [0, 1, 2], u: 'Alleen een goedgekeurde e-step met kenteken mag de weg op. Je moet minstens 16 jaar zijn en een WA-verzekering hebben. Op de stoep mag je niet rijden.' },
   { k: 'es2', t: 'mk', v: 'Je e-step uit de winkel is niet goedgekeurd. Waar mag je ermee rijden?', o: ['Op privéterrein', 'Op het fietspad', 'Op de rijbaan'], a: 0, u: 'Een e-step die niet is goedgekeurd, mag alleen op privéterrein, als de eigenaar het goedvindt. Niet op de openbare weg. Je kunt een boete krijgen en de step kan in beslag worden genomen.' },
 ]);
+/* ===== Borden toepassen (ronde 28-12, panel Onderwijskwaliteit, akkoord Sander) =====
+   Niet alleen "Wat betekent dit bord?", maar: je bent in een situatie met dit bord, wat doe je of wat mag je? */
+const fietsBij = (bord, baan) => ({ weg: { fietspad: true, borden: [{ id: bord, x: 40 }], wie: [{ soort: 'fiets', x: 150, baan: baan || 'rechts', jij: true }] } });
+const SITUATIE = {
+  '1B1': [
+    { k: 's1', t: 'in', v: 'Je fietst. Je ziet dit bord. Mag je hier fietsen?', sub: 'Typ ja of nee.', beeld: { bord: 'voetpad' }, a: ['nee'], getal: false, u: 'Dit bord zegt: voetpad. Hier loop je. Fietsen mag hier niet.' },
+    { k: 's2', t: 'wn', v: 'Je loopt. Je ziet dit bord. Je mag hier lopen.', beeld: { bord: 'verboden-voetgangers' }, a: false, u: 'Dit bord zegt: lopen mag hier niet. Zoek een andere weg.' },
+    { k: 's3', t: 'wn', v: 'Een auto ziet dit bord. Dan rijdt hij rustig.', beeld: { bord: 'let-op-kinderen' }, a: true, u: 'Hier steken kinderen over. Een auto rijdt dan rustig.' },
+    { k: 's4', t: 'wn', v: 'Je fietst. Je ziet dit bord. Je moet hier fietsen.', beeld: fietsBij('fietspad', 'fietspad'), a: true, u: 'Op dit blauwe bord staat een fiets. Hier fiets je.' },
+    { k: 's5', t: 'in', v: 'Je ziet dit bord. Mag je hier op straat spelen?', sub: 'Typ ja of nee.', beeld: { bord: 'erf' }, a: ['ja'], getal: false, u: 'Dit is een woonerf. Daar mag je op straat spelen.' },
+  ],
+  '2B1': [
+    { k: 's1', t: 'wn', v: 'Je fietst. Aan het begin van een straat staat dit bord. Er staat geen bordje onder. Je mag de straat in fietsen.', beeld: { bord: 'inrijden-verboden' }, a: false, u: 'Inrijden verboden geldt ook voor fietsers. Alleen een bordje eronder kan fietsers toelaten.' },
+    { k: 's2', t: 'wn', v: 'Je fietst. Je ziet dit bord. Je mag hier fietsen.', beeld: { bord: 'verboden-brommers' }, a: true, u: 'Dit bord is alleen verboden voor bromfietsen. Fietsen mag wel.' },
+    { k: 's3', t: 'mk', v: 'Je fietst op de weg. Naast de weg is een pad met dit bord. Waar fiets je?', beeld: fietsBij('fiets-bromfietspad', 'rechts'), o: ['Op het pad met het bord', 'Gewoon op de rijbaan', 'Op de stoep ernaast'], a: 0, u: 'Een verplicht fiets- en bromfietspad. Als fietser moet je daar fietsen.' },
+    { k: 's4', t: 'in', v: 'Je fietst naar een kruispunt met dit bord. Welke kant mag je op?', sub: 'Typ links, rechts of rechtdoor.', beeld: { bord: 'rechtsaf' }, a: ['rechts', 'rechtsaf', 'naar rechts'], getal: false, u: 'Verplicht rechtsaf: je mag alleen naar rechts.' },
+    { k: 's5', t: 'wn', v: 'Bij dit bord mag je vader even stoppen, zodat jij kunt uitstappen.', beeld: { bord: 'parkeerverbod' }, a: true, u: 'Bij een parkeerverbod mag je even stoppen. Iemand mag dan in- of uitstappen. Parkeren mag niet.' },
+  ],
+  '3B1': [
+    { k: 's1', t: 'in', v: 'Je fietst op een weg met dit bord. Van rechts komt een auto uit de zijweg. Wie gaat voor?', sub: 'Typ jij of de auto.', beeld: { bord: 'zijweg' }, a: ['jij', 'ik'], getal: false, u: 'Dit bord zegt: jij rijdt op de weg met voorrang. De auto uit de zijweg moet wachten.' },
+    { k: 's2', t: 'in', v: 'Je fietst langs dit bord. Bij het volgende kruispunt staan geen borden. Er komt een fietser van rechts. Wie gaat voor?', sub: 'Typ jij of de fietser.', beeld: { bord: 'einde-voorrangsweg' }, a: ['de fietser', 'fietser', 'de fietser van rechts'], getal: false, u: 'De voorrangsweg is voorbij. Zonder borden gaat verkeer van rechts voor.' },
+    { k: 's3', t: 'wn', v: 'Je fietst een straat in met dit bord. Aan het eind kun je gewoon verder rijden.', beeld: { bord: 'doodlopend' }, a: false, u: 'Dit bord zegt: doodlopende weg. Aan het eind kun je niet verder.' },
+    { k: 's4', t: 'wn', v: 'Bij dit bord mag je moeder je even uit de auto laten.', beeld: { bord: 'stopverbod' }, a: false, u: 'Stopverbod: hier mag je niet eens even stilstaan. Ook niet om iemand uit te laten.' },
+    { k: 's5', t: 'mk', v: 'Je fietst vrij hard en ziet dit bord. Wat doe je?', beeld: { bord: 'let-op-drempel' }, o: ['Ik fiets rustiger', 'Ik fiets juist harder', 'Ik ga op de stoep'], a: 0, u: 'Er komt een drempel. Rem op tijd af, dan blijf je in balans.' },
+  ],
+  '4B1': [
+    { k: 's1', t: 'mk', v: 'Je fietst naar je nieuwe school. Naast de weg is een pad met dit bord. Waar fiets je?', beeld: fietsBij('fietspad', 'rechts'), o: ['Op het pad met het bord', 'Gewoon op de rijbaan', 'Op de stoep ernaast'], a: 0, u: 'Een verplicht fietspad. Als fietser moet je daar fietsen.' },
+    { k: 's2', t: 'wn', v: 'Je wilt een straat in met dit bord, tegen de pijl in. Er staat geen bordje onder. Op de fiets mag dat.', beeld: { bord: 'eenrichtingsweg' }, a: false, u: 'In een eenrichtingsweg mag je alleen met de pijl mee. Alleen een bordje met uitgezonderd fietsers maakt het anders.' },
+    { k: 's3', t: 'wn', v: 'Je fietst over tramrails. Je steekt ze zo recht mogelijk over.', beeld: { bord: 'let-op-tram' }, a: true, u: 'Rails zo recht mogelijk oversteken. Anders kan je wiel erin klem raken.' },
+    { k: 's4', t: 'in', v: 'Je fietst op een weg met dit bord. Een auto komt van rechts uit een zijstraat. Wie gaat voor?', sub: 'Typ jij of de auto.', beeld: { bord: 'voorrangsweg' }, a: ['jij', 'ik', 'ikzelf'], getal: false, u: 'Je rijdt op een voorrangsweg. Het verkeer uit de zijstraat moet jou voor laten gaan.' },
+    { k: 's5', t: 'mk', v: 'Je fietst en ziet dit bord. Even later ligt er een straat met haaientanden voor je. Wat doe je?', beeld: { bord: 'voorrang-geven' }, o: ['Ik laat het verkeer op de andere weg voorgaan', 'Ik ga eerst, want ik kom van rechts', 'Ik fiets snel door voor de auto'], a: 0, u: 'Bij dit bord en haaientanden geef je voorrang. Het verkeer op de andere weg gaat eerst.' },
+  ],
+  '5B1': [
+    { k: 's1', t: 'wn', v: 'Op een weg met dit bord mag je fietsen.', beeld: { bord: 'autoweg' }, a: false, u: 'Op een autoweg mogen alleen voertuigen die harder dan 60 kunnen en mogen. Fietsen mag er niet.' },
+    { k: 's2', t: 'wn', v: 'Je fietst een straat in met dit bord. Kinderen mogen hier op straat spelen.', beeld: { bord: 'erf' }, a: true, u: 'In een woonerf mogen kinderen op straat spelen. Daarom rijdt iedereen er heel langzaam.' },
+    { k: 's3', t: 'in', v: 'Je fietst langs dit bord het erf uit. Er komt een auto van rechts op de gewone weg. Wie gaat voor?', sub: 'Typ jij of de auto.', beeld: { bord: 'einde-erf' }, a: ['de auto', 'auto'], getal: false, u: 'Uit een woonerf komen is een bijzondere beweging. Je laat al het verkeer voorgaan.' },
+  ],
+  '6B1': [
+    { k: 's1', t: 'wn', v: 'Op een weg met dit bord mag je met je brommer rijden.', beeld: { bord: 'autoweg' }, a: false, u: 'Een brommer mag niet harder dan 45. Op een autoweg mag je dus niet.' },
+    { k: 's2', t: 'wn', v: 'Je rijdt op je brommer en ziet dit bord. Bij het kruispunt komt een auto van rechts. Die auto gaat voor.', beeld: { bord: 'kruispunt-voorrangsweg' }, a: false, u: 'Dit bord zegt: kruispunt met een voorrangsweg, jij hebt voorrang. De auto moet wachten.' },
+    { k: 's3', t: 'mk', v: 'Je rijdt op je brommer en ziet dit bord. Wat doe je?', beeld: { bord: 'let-op-versmalling' }, o: ['Snelheid minderen en ruimte maken', 'Harder gaan om eerst te zijn', 'Toeteren en doorrijden'], a: 0, u: 'De weg wordt smaller. Rij rustig en laat tegenliggers de ruimte.' },
+    { k: 's4', t: 'in', v: 'Je rijdt op je brommer langs dit bord. Bij het volgende kruispunt staan geen borden. Er komt een auto van rechts. Wie gaat voor?', sub: 'Typ jij of de auto.', beeld: { bord: 'einde-voorrangsweg' }, a: ['de auto', 'auto', 'de auto van rechts'], getal: false, u: 'Na het einde van de voorrangsweg gaat zonder borden verkeer van rechts voor.' },
+  ],
+};
+for (const [ld, lijst] of Object.entries(SITUATIE)) EXTRA[ld] = (EXTRA[ld] || []).concat(lijst);
 for (const [ld, lijst] of Object.entries(EXTRA)) VARIA[ld] = (VARIA[ld] || []).concat(lijst);
