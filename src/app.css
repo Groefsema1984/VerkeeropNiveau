@@ -135,7 +135,7 @@ body[data-scherm=spel] .onder{display:none}
 .melding.fout{border-color:var(--fout);background:#fbe6e2}
 .voortgang{display:flex;gap:3px;flex-wrap:wrap}
 .voortgang i{width:16px;height:7px;border-radius:4px;background:var(--lijn)}
-.voortgang i.ok{background:var(--goed)}.voortgang i.x{background:var(--fout)}.voortgang i.nu{background:var(--acc)}
+.voortgang i.ok{background:var(--goed)}.voortgang i.gemaakt{background:#18337F}.voortgang i.tnu{background:#9FB0DC}.voortgang i.x{background:var(--fout)}.voortgang i.nu{background:var(--acc)}
 .spellen{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .spel{background:var(--kaart);border:1px solid var(--lijn);border-radius:8px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:3px;min-height:92px}
 .spel:hover{border-color:var(--acc)}

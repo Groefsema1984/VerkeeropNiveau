@@ -73,6 +73,7 @@ let fouten = 0; const ok = (c, t) => { console.log((c ? '✓ ' : '✗ ') + t); i
     // 8. toets: geen hint, meteen verder
     await zet('1S2-r1', 'toets'); await p.click('.plek[data-plek="3"]'); await p.waitForTimeout(400);
     ok(await p.evaluate(() => R.antw[0] && R.antw[0].goed === false && R.i === 1), w + 'px: in een toets geen hint, meteen de volgende vraag');
+    ok(await p.evaluate(() => document.querySelectorAll('.voortgang i.gemaakt').length === 1 && !document.querySelector('.voortgang i.x, .voortgang i.ok')), w + 'px: toetsbalk: blauw streepje, geen rood of groen tijdens de toets (Sander 28-12)');
     // 9. Zeker en Twijfel (28-12): de route wordt pas nagekeken na Zeker of Twijfel
     await p.evaluate(() => { R = { soort: 'oef', ld: LD[VRAGEN['1S2-r1'].ld], lijst: ['1S2-r1'], i: 0, antw: [], naam: 'Test' }; go('spel'); });
     ok(await p.isDisabled('#twijfel'), w + 'px: Twijfel werkt pas na de route');
