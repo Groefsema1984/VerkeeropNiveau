@@ -240,6 +240,7 @@ function rondeKlaar() { const d = vandaag(); S.dag[d] = (S.dag[d] || 0) + 1; if 
 // dezelfde oefenronde, toets, examen of instaptoets: anders verklapt de ene vraag het antwoord van de andere.
 // tests/inhoud.test.js zoekt nieuwe tweelingen en eist dat ze hier staan.
 const TWEELINGEN = [
+  ['3S2-f1', '3S2-f2'],
   ['3B1-f2', '3B1-f3', '3B1-b-erf', '3B1-w-erf'],   // zelfde straatje (fietsers uitgezonderd en woonerf); f3 noemt het woonerf
   ['2F1-f2', '2F1-fs1'],   // foto fietsstraat: auto's mogen er rijden
   ['3F1-b', '3F1-film-gevaar-inhalen'], ['4F2-z7', '4F2-film-gevaar-donker'], ['2F1-g1', '2F1-film-gevaar-portier'],   // gevaarclips (keuring 16, T1): film + na-vragen tegen de vraag over hetzelfde feit
