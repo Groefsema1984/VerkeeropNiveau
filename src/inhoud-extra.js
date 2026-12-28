@@ -205,4 +205,45 @@ const SITUATIE = {
   ],
 };
 for (const [ld, lijst] of Object.entries(SITUATIE)) EXTRA[ld] = (EXTRA[ld] || []).concat(lijst);
+/* ===== Meer verschillende vragen in dunne lessen (Sander 28-12: "ik krijg iedere keer dezelfde vragen") =====
+   5F1 had 17 vragen maar 8 verschillende feiten (tweelingen tellen als één). Elke vraag hieronder gaat over een eigen feit. */
+const DUN = {
+  '5F1': [
+    { k: 'f1', t: 'wn', v: 'Op een gewone e-bike heb je een kenteken nodig.', a: false, u: 'Een e-bike die helpt tot 25 km per uur, is een fiets. Daar hoort geen kenteken bij.' },
+    { k: 'f2', t: 'mk', v: 'Waar rijd je met een speedpedelec binnen de bebouwde kom meestal?', o: ['Op de rijbaan', 'Op het fietspad', 'Op de stoep'], a: 0, u: 'Een speedpedelec is een bromfiets. Binnen de bebouwde kom rijd je meestal op de rijbaan. Staat er een bord fiets- en bromfietspad? Dan rijd je daar.' },
+    { k: 'f3', t: 'wn', v: 'De motor van een e-bike helpt alleen als je zelf trapt.', a: true, u: 'De motor helpt mee als jij trapt. Stop je met trappen, dan stopt de hulp ook.' },
+    { k: 'f4', t: 'mk', v: 'Een vriend heeft zijn fatbike opgevoerd. Hij gaat nu 40 km per uur. Wat kan de politie doen?', o: ['De fatbike afpakken en een boete geven', 'Niets, want het blijft een gewone fiets', 'Alleen zeggen dat hij voorzichtig moet zijn'], a: 0, u: 'Een opgevoerde fatbike mag niet op de weg. De politie kan een boete geven en de fiets in beslag nemen.' },
+    { k: 'f5', t: 'wn', v: 'Met een speedpedelec mag je ook op de autosnelweg rijden.', a: false, u: 'Een speedpedelec is een bromfiets. Op de autoweg en de autosnelweg mag je er niet rijden.' },
+    { k: 'f6', t: 'in', v: 'Hoe hard mag je met een speedpedelec hoogstens op een fiets- en bromfietspad binnen de bebouwde kom?', eenheid: 'km per uur', a: ['30'], u: 'Op een fiets- en bromfietspad binnen de bebouwde kom mag een bromfiets hoogstens 30. Ook een speedpedelec.' },
+    { k: 'f7', t: 'wn', v: 'Op een snelle e-bike is je remweg langer dan op een gewone fiets.', a: true, u: 'Je gaat harder en je fiets is zwaarder. Daardoor heb je meer meters nodig om te stoppen.' },
+    { k: 'f8', t: 'mk', v: 'Je bent 14 en wilt een fatbike. Welke mag je op de weg gebruiken?', o: ['Een die alleen helpt als je zelf trapt', 'Een met een gashendel, zodat je niet trapt', 'Een die je net zo hard helpt als een brommer'], a: 0, u: 'Alleen een fatbike die helpt als je zelf trapt, en niet te hard, is een fiets. Die mag je zonder rijbewijs gebruiken.' },
+    { k: 'f9', t: 'wn', v: 'Een speedpedelec moet verzekerd zijn.', a: true, u: 'Een speedpedelec is een bromfiets. Je moet hem verzekeren, net als een brommer.' },
+    { k: 'f10', t: 'wn', v: 'Voor een gewone e-bike heb je een rijbewijs nodig.', a: false, u: 'Voor een gewone e-bike heb je geen rijbewijs nodig. Hij is voor de wet een fiets.' },
+    { k: 'f11', t: 'mk', v: 'Je fietst op een fiets- en bromfietspad. Achter je komt een speedpedelec snel aan. Wat doe je?', o: ['Rechts houden en rustig doorfietsen', 'Midden op het pad gaan fietsen', 'Ineens remmen om hem te laten schrikken'], a: 0, u: 'Houd rechts, dan kan hij je veilig inhalen. Ineens remmen of slingeren is gevaarlijk.' },
+  ],
+  '5S2': [
+    { k: 'f1', t: 'in', v: 'Hoeveel uur duurt het ongeveer voordat je lichaam één glas alcohol heeft afgebroken?', eenheid: 'uur', a: ['1', 'een', 'één', '1,5', '1.5', 'anderhalf'], u: 'Ongeveer één glas per uur, soms langer. Je kunt dat niet sneller maken.' },
+    { k: 'f2', t: 'wn', v: 'Koffie drinken helpt om alcohol sneller uit je bloed te krijgen.', a: false, u: 'Koffie, water of een frisse neus helpen niet. Alleen tijd haalt alcohol uit je bloed.' },
+    { k: 'f3', t: 'mk', v: 'Wat doet wiet (cannabis) met je in het verkeer?', o: ['Je reageert trager', 'Je ziet alles scherper', 'Je schat afstand beter in'], a: 0, u: 'Wiet maakt je trager en je schat afstand en snelheid slechter in.' },
+  ],
+  '6M3': [
+    { k: 'f1', t: 'wn', v: 'In de mist rijd je langzamer en houd je meer afstand.', a: true, u: 'In de mist zie je minder ver. Rij langzamer, zodat je op tijd kunt stoppen.' },
+    { k: 'f2', t: 'in', v: 'Voordat je remt, moet je eerst schrikken en reageren. Hoe heet de afstand die je dan nog rijdt? De …', a: ['reactieafstand', 'reactie afstand', 'reactieweg'], getal: false, u: 'Dat is de reactieafstand. Daarna komt de remweg. Samen is dat je stopafstand.' },
+    { k: 'f3', t: 'mk', v: 'Wat helpt het meest om op tijd gevaar te zien?', o: ['Ver vooruit en om je heen kijken', 'Alleen vlak voor je wiel kijken', 'Je muziek wat harder zetten'], a: 0, u: 'Kijk ver vooruit en ook opzij en achter je. Dan zie je gevaar eerder.' },
+  ],
+  '6S1': [
+    { k: 'f1', t: 'mk', v: 'De politie houdt je aan op je brommer. Wat moet je laten zien?', o: ['Je rijbewijs', 'Je schoolpas', 'Je zwemdiploma'], a: 0, u: 'Je rijbewijs moet je altijd bij je hebben als je op je brommer rijdt.' },
+    { k: 'f2', t: 'mk', v: 'Je verkoopt je brommer. Wat moet er met het kenteken gebeuren?', o: ['Op naam van de koper zetten', 'Eraf halen en weggooien', 'Niets, de koper doet het later'], a: 0, u: 'Je laat het kenteken overschrijven op naam van de koper. Anders krijg jij zijn boetes.' },
+  ],
+  '3S2': [
+    { k: 'f1', t: 'in', v: 'Een agent staat met zijn zij naar jou toe. Zijn armen zijn gespreid. Mag je doorrijden?', sub: 'Typ ja of nee.', a: ['ja'], getal: false, u: 'Zie je de zijkant van de agent? Dan mag je door. Zie je zijn borst of rug? Dan stop je.' },
+    { k: 'f2', t: 'wn', v: 'Staat een agent met zijn borst of rug naar je toe? Dan moet je stoppen.', a: true, u: 'Borst of rug naar je toe: stoppen. Zijkant naar je toe: je mag door.' },
+  ],
+  '5S3': [
+    { k: 'f1', t: 'mk', v: 'Na een ongeluk zet een volwassene een rode driehoek op de weg. Waarvoor is die?', o: ['Om ander verkeer te waarschuwen', 'Om de gewonde op te leggen', 'Om de schade op te meten'], a: 0, u: 'Een gevarendriehoek waarschuwt ander verkeer. Zo rijdt niemand tegen het ongeluk aan.' },
+    { k: 'f2', t: 'wn', v: 'Bij een ongeluk met alleen schade vul je samen een schadeformulier in.', a: true, u: 'Met het schadeformulier regelen de verzekeringen later wie wat betaalt.' },
+  ],
+};
+for (const [ld, lijst] of Object.entries(DUN)) EXTRA[ld] = (EXTRA[ld] || []).concat(lijst);
+
 for (const [ld, lijst] of Object.entries(EXTRA)) VARIA[ld] = (VARIA[ld] || []).concat(lijst);
