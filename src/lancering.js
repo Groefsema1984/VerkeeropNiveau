@@ -106,6 +106,13 @@ const OPN_VAK = {
     try { this.verderIn(vorig); } finally { SPREID_STAART = null; }
   },
   verderIn(vorig) {
+    // zelf een les gekozen (bijvoorbeeld een lager niveau)? Dan blijf je daar: dezelfde les tot die af is, daarna de volgende
+    // les van dat niveau. Pas als dat niveau af is, gaat de vaste route verder (Sander 28-12).
+    if (vorig && vorig.keuze && vorig.ld && !vorig.fouten) {
+      const n = vorig.ld.n, klaar = l => ldDicht(l) || geparkeerd(l) || pctGekend(l.items) >= 80;
+      const ld = !klaar(vorig.ld) ? vorig.ld : ldVanNiveau(n).find(l => !klaar(l));
+      if (ld) { startRonde(ld, 'oef'); if (R) R.keuze = true; return; }
+    }
     const herh = !!(vorig && vorig.fouten);
     if (!herh && (teHerhalen().length || foutenNu().length)) { this.herhaal(); return; }
     let ld = null;

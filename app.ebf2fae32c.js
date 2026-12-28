@@ -1,4 +1,4 @@
-const BOUW = 'd175924afe';
+const BOUW = 'ebf2fae32c';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -4543,7 +4543,7 @@ function schLes(id) {
 /* ===== Oefenen, toetsen, proefexamens, uitslag en ouderhoek ===== */
 function startRonde(ld, soort) {
   const lijst = soort === 'toets' ? kiesToets(ld) : kiesRonde(ld.items, 10);
-  R = { soort, ld, lijst, i: 0, antw: [], naam: (soort === 'toets' ? 'Toets: ' : '') + ld.naam };
+  R = { soort, ld, lijst, i: 0, antw: [], naam: (soort === 'toets' ? 'Toets: ' : '') + ld.naam, keuze: soort === 'oef' && ld !== aanbevolen() };   /* keuze: zelf een andere les gekozen dan de vaste route (Sander 28-12: daar blijf je op) */
   if (typeof opnSlimVoorbij === 'function') opnSlimVoorbij(R);   /* onthoudt of de ronde binnen de Slimme Start begon */
   go('spel');
 }
@@ -5120,6 +5120,13 @@ const OPN_VAK = {
     try { this.verderIn(vorig); } finally { SPREID_STAART = null; }
   },
   verderIn(vorig) {
+    // zelf een les gekozen (bijvoorbeeld een lager niveau)? Dan blijf je daar: dezelfde les tot die af is, daarna de volgende
+    // les van dat niveau. Pas als dat niveau af is, gaat de vaste route verder (Sander 28-12).
+    if (vorig && vorig.keuze && vorig.ld && !vorig.fouten) {
+      const n = vorig.ld.n, klaar = l => ldDicht(l) || geparkeerd(l) || pctGekend(l.items) >= 80;
+      const ld = !klaar(vorig.ld) ? vorig.ld : ldVanNiveau(n).find(l => !klaar(l));
+      if (ld) { startRonde(ld, 'oef'); if (R) R.keuze = true; return; }
+    }
     const herh = !!(vorig && vorig.fouten);
     if (!herh && (teHerhalen().length || foutenNu().length)) { this.herhaal(); return; }
     let ld = null;
