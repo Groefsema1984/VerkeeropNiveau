@@ -10,6 +10,11 @@ function startExamen(k) {
   R = { soort: 'examen', ex, exk: k, lijst: kiesExamen(ex), i: 0, antw: [], naam: ex.naam, eind: ex.minuten ? Date.now() + ex.minuten * 60e3 * (leesSteun() ? 1.5 : 1) : 0 };   // dyslexiemodus: 50% extra tijd (CBR: 30 -> 45 min)
   go('spel');
 }
+// Zeker en Twijfel (Sander 28-12, gelijk aan Rekenen): kies een antwoord en tik dan Zeker of Twijfel. Bij oefenen, lestoets en
+// instaptoets; niet in het proefexamen (zoals het echte examen) en niet bij vragen in een filmpje (de film loopt door).
+// Zeker en fout komt vaker terug (Butler, Fazio & Marsh 2011); twijfel en goed telt pas als gekend na nog een keer zeker en goed.
+const ZK_KNOPPEN = '<button class="knop zekerknop" id="check" disabled title="Ik weet het zeker"><b>!</b> Zeker</button><button class="knop gokknop" id="twijfel" disabled title="Ik weet het niet zeker"><b>?</b> Twijfel</button>';
+function zkAan(t) { return !!R && R.soort !== 'examen' && t !== 'film' && t !== 'klik'; }   // tik op het gevaar: geen Zeker/Twijfel (zoals een tik op de kaart in Topo)
 function plaatjeAlt(q, k) { const o = String(q.o[k]); const b = q.t === 'pl' && o.startsWith('beeld:') ? q.beelden[+o.slice(6)] : null; return b && b.alt ? ': ' + esc(b.alt) : ''; }
 function optieHtml(o, q) { return isPlaatje(o) ? plaatjeSvg(q, o) : esc(o); }
 function schSpel() {
@@ -28,13 +33,16 @@ function schSpel() {
   const metBeeld = !!q.beeld;
   const stappen = Array.from({ length: R.soort === 'instap' ? INSTAP_BLOK * INSTAP_BLOKKEN : R.lijst.length }, (_, k) => '<i class="' + (k < R.antw.length ? (R.soort === 'oef' ? (R.antw[k].goed ? 'ok' : 'x') : 'ok') : k === R.i ? 'nu' : '') + '"></i>').join('');
   let vak;
-  if (t === 'in') vak = '<div class="invul"><input id="invul" inputmode="' + (q.getal === false ? 'text' : 'decimal') + '" autocomplete="off" aria-label="Jouw antwoord" placeholder="Jouw antwoord">' + (q.eenheid ? '<span class="eenheid">' + esc(q.eenheid) + '</span>' : '') + '</div><div class="rij"><button class="knop" id="check">Controleer</button></div>';
+  const zk = zkAan(t), een = zk && (t === 'mk' || t === 'wn' || t === 'route');   // één tik: eerst kiezen, dan Zeker of Twijfel
+  if (t === 'in') vak = '<div class="invul"><input id="invul" inputmode="' + (q.getal === false ? 'text' : 'decimal') + '" autocomplete="off" aria-label="Jouw antwoord" placeholder="Jouw antwoord">' + (q.eenheid ? '<span class="eenheid">' + esc(q.eenheid) + '</span>' : '') + '</div><div class="rij">' + (zk ? ZK_KNOPPEN.replace(/ disabled/g, '') : '<button class="knop" id="check">Controleer</button>') + '</div>';
   else if (t === 'route') vak = routeVak(q);
   else if (t === 'klik') vak = /tik/i.test(q.v) ? '' : '<p class="zacht klein" style="margin:0">Tik op ' + (q.wat || 'de goede weggebruiker') + ' in de tekening.</p>';
   else {
     vak = '<div class="opties' + (allesBord ? ' borden' : '') + (q.t === 'pl' ? ' plaatjes' : '') + (t === 'wn' ? ' wn' : '') + '">' + volg.map((k, nr) => '<button class="optie" data-k="' + k + '" aria-label="Antwoord ' + (nr + 1) + plaatjeAlt(q, k) + '"' + (t === 'mm' ? ' aria-pressed="false"' : '') + '>' + (t === 'mm' ? '<span class="vink" aria-hidden="true"></span>' : t === 'volg' ? '<span class="lt" aria-hidden="true"></span>' : '') + '<span>' + (t === 'film' ? '<b class="filmlt">' + FILMS[q.film].opties[k][0] + '</b> ' : '') + optieHtml(q.o[k], q) + '</span></button>').join('') + '</div>';
-    if (t === 'mm' || t === 'volg') vak += '<div class="rij">' + (t === 'volg' ? '<button class="knop zacht" id="opnieuw">Opnieuw</button>' : '') + '<button class="knop" id="check" disabled>Controleer</button></div>';
+    if (t === 'mm' || t === 'volg') vak += '<div class="rij">' + (t === 'volg' ? '<button class="knop zacht" id="opnieuw">Opnieuw</button>' : '') + (zk ? ZK_KNOPPEN : '<button class="knop" id="check" disabled>Controleer</button>') + '</div>';
   }
+  if (een) vak += '<div class="rij zkrij">' + ZK_KNOPPEN + '</div>';
+  if (zk && !S.zkUitleg) { S.zkUitleg = 1; vak += '<p class="zacht klein zkuitleg" style="margin:0">Weet je het niet zeker? Kies dan <b>? Twijfel</b>.</p>'; }
   if (t === 'film') vak = '<p class="soortuitleg" id="filmtip">Kijk goed. Het filmpje stopt bij de vraag. Daarna kies je.</p>' + vak.replace('<div class="opties', '<div class="opties wacht');
   const uitleg = q.t === 'pl' && !soortZin(q, 'pl') ? '' : q.t === 'pl' ? '<p class="soortuitleg">' + SOORTUITLEG.pl + '</p>' : SOORTUITLEG[t] && t !== 'klik' && t !== 'in' && t !== 'route' ? '<p class="soortuitleg">' + SOORTUITLEG[t] + '</p>' : '';
   let h = '<div class="wrap"><div class="spelkop"><button class="terug" id="stop">✕ Stoppen</button><div class="voortgang">' + stappen + '</div>' + (R.eind ? '<span class="klok" id="klok"></span>' : '<span class="zacht klein">' + (R.i + 1) + ' / ' + R.lijst.length + '</span>') + '</div>' +
@@ -45,12 +53,13 @@ function schSpel() {
   app().innerHTML = h;
   $('#stop').onclick = () => { R = null; go('home'); };
   // Voorleestekst: vraag, soortuitleg en antwoorden. Verkeersborden lezen we niet voor (dat is juist wat je moet herkennen).
-  const leesTekst = () => [...[q.v, q.sub || '', soortZin(q, q.t || t)].filter(Boolean).map(zinEind), t === 'in' || t === 'klik' || t === 'route' ? '' : volg.map(k => isPlaatje(q.o[k]) ? '' : q.o[k]).filter(Boolean).join('. ')].filter(Boolean).join(' ');
+  const leesTekst = () => [...[q.v, q.sub || '', soortZin(q, q.t || t)].filter(Boolean).map(zinEind), t === 'in' || t === 'klik' || t === 'route' ? '' : volg.map(k => isPlaatje(q.o[k]) ? '' : q.o[k]).filter(Boolean).join('. '), zk && !beantwoord && R.i < 3 ? 'Weet je het niet zeker? Kies dan Twijfel.' : '' /* alleen de eerste 3 vragen van een ronde, zoals Rekenen */].filter(Boolean).join(' ');
   if ($('#lees')) $('#lees').onclick = () => { const was = S.stem; S.stem = true; zeg(leesTekst()); S.stem = was; };
   if (R.eind) { const tik = () => { const s = Math.max(0, Math.round((R.eind - Date.now()) / 1000)); const k = $('#klok'); if (k) k.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); if (!s) { clearInterval(R.klok); klaar(); } }; R.klok = setInterval(tik, 1000); tik(); }
   let beantwoord = false;
   const herh = isDue(id) ? (S.w[id].h || 0) : -1;   // was dit een geplande herhaling? (vóór noteer, die de stand verandert)
   const knoppen = () => document.querySelectorAll('[data-k]');
+  const zkSync = () => { const tw = $('#twijfel'), c = $('#check'); if (tw && c) tw.disabled = c.disabled; };
   // Hint voor de uitleg (thread 16): bij oefenen krijg je na je eerste fout een hint en nog één kans. Daarna pas de uitleg.
   // Geen hint bij waar/niet waar, filmpjes, meerkeuze met twee antwoorden en buiten het oefenen (toets, examen, instaptoets).
   const geefHint = keuze => {
@@ -58,7 +67,7 @@ function schSpel() {
     const tekst = hintTekst(q, t, keuze);
     if (!tekst) return false;
     R.hint = R.hint || {}; R.hint[R.i] = true;
-    noteer(id, false); itemEvent(q, false, keuze, sec(), herh); bewaar();   // de eerste poging telt als fout, ook in het ouderoverzicht
+    noteer(id, false, R.zk); itemEvent(q, false, keuze, sec(), herh, R.zk); R.zk = undefined; bewaar();   // de eerste poging telt als fout, ook in het ouderoverzicht
     piep('fout');
     $('#na').innerHTML = '<div class="uitleg hint" role="status"><b>Probeer het nog een keer.</b><br>' + esc(tekst) + '</div>';
     if (leesSteun()) zeg('Probeer het nog een keer. ' + tekst);
@@ -69,16 +78,17 @@ function schSpel() {
     const goed = controleer(q, keuze), tweede = !!(R.hint && R.hint[R.i]);
     if (!goed && !tweede && geefHint(keuze)) { hintToon(q, t, keuze); return; }   // eerste fout bij oefenen: eerst een hint, dan nog een kans
     beantwoord = true;
-    R.antw.push(tweede ? { id, goed, keuze, hulp: true } : { id, goed, keuze });
+    const z = zk ? R.zk : undefined; R.zk = undefined;   // true = zeker, false = twijfel, undefined = niet gevraagd
+    R.antw.push(Object.assign(tweede ? { id, goed, keuze, hulp: true } : { id, goed, keuze }, z === undefined ? {} : { zk: z }));
     knoppen().forEach(b => { b.disabled = true; if (R.soort === 'oef') b.classList.remove('aan'); });
-    document.querySelectorAll('#check,#opnieuw,#invul').forEach(b => b.disabled = true);
+    document.querySelectorAll('#check,#twijfel,#opnieuw,#invul').forEach(b => b.disabled = true);
     document.querySelectorAll('[data-wie]').forEach(g => { g.classList.remove('klikbaar'); g.removeAttribute('tabindex'); g.onclick = null; });
     if (t === 'mk' || t === 'wn' || t === 'film') knoppen().forEach(b => { if (+b.dataset.k === keuze) b.classList.add('gekozen'); });
     if (t === 'film') filmVerder(q);
     if (t === 'klik') { const g = document.querySelector('[data-wie="' + q.o[keuze] + '"]'); if (g) g.classList.add('gekozen'); }
     if (t === 'route') document.querySelectorAll('.plek').forEach(g => { g.onclick = null; g.onkeydown = null; g.removeAttribute('tabindex'); });
     if (R.soort === 'oef') {
-      if (!tweede) { noteer(id, goed); itemEvent(q, goed, keuze, sec(), herh); } if (goed) punten(tweede ? 5 : 10);   // na een hint telt de vraag niet als gekend (al als fout genoteerd)
+      if (!tweede) { noteer(id, goed, z); itemEvent(q, goed, keuze, sec(), herh, z); } if (goed) punten(tweede ? 5 : 10);   // na een hint telt de vraag niet als gekend (al als fout genoteerd)
       if (t === 'mk' || t === 'wn' || t === 'film') knoppen().forEach(b => { if (+b.dataset.k === q.a) b.classList.add('goed'); else if (+b.dataset.k === keuze) b.classList.add('fout'); });
       if (t === 'mm') knoppen().forEach(b => { const k = +b.dataset.k, isGoed = q.a.includes(k), gekozen = keuze.includes(k); if (gekozen) b.classList.add('vinkt'); if (isGoed) b.classList.add(gekozen ? 'goed' : 'gemist'); else if (gekozen) b.classList.add('fout'); });
       if (t === 'volg') knoppen().forEach(b => { const k = +b.dataset.k; b.classList.add(keuze[k] === k ? 'goed' : 'fout'); b.querySelector('.lt').textContent = k + 1; });
@@ -97,14 +107,14 @@ function schSpel() {
   if (t === 'mk' || t === 'wn' || t === 'film') knoppen().forEach(b => b.onclick = () => kies(+b.dataset.k));
   if (t === 'mm') {
     const gekozen = new Set();
-    const zet = () => { knoppen().forEach(x => { const kk = +x.dataset.k; x.classList.toggle('aan', gekozen.has(kk)); x.setAttribute('aria-pressed', gekozen.has(kk)); }); $('#check').disabled = gekozen.size !== q.a.length; };
+    const zet = () => { knoppen().forEach(x => { const kk = +x.dataset.k; x.classList.toggle('aan', gekozen.has(kk)); x.setAttribute('aria-pressed', gekozen.has(kk)); }); $('#check').disabled = gekozen.size !== q.a.length; zkSync(); };
     // nooit meer keuzes dan goede antwoorden: een nieuwe keuze haalt de eerste weg; Controleer pas bij het goede aantal (vaste regel 21-12)
     knoppen().forEach(b => b.onclick = () => { const k = +b.dataset.k; if (gekozen.has(k)) gekozen.delete(k); else { if (gekozen.size >= q.a.length) gekozen.delete(gekozen.values().next().value); gekozen.add(k); } zet(); });
     $('#check').onclick = () => kies([...gekozen].sort());
   }
   if (t === 'volg') {
     let rij = [];
-    const toon = () => { knoppen().forEach(b => { const p = rij.indexOf(+b.dataset.k); b.classList.toggle('aan', p >= 0); b.querySelector('.lt').textContent = p >= 0 ? p + 1 : ''; }); $('#check').disabled = rij.length < q.o.length; };
+    const toon = () => { knoppen().forEach(b => { const p = rij.indexOf(+b.dataset.k); b.classList.toggle('aan', p >= 0); b.querySelector('.lt').textContent = p >= 0 ? p + 1 : ''; }); $('#check').disabled = rij.length < q.o.length; zkSync(); };
     knoppen().forEach(b => b.onclick = () => { const k = +b.dataset.k; if (rij.includes(k)) rij = rij.slice(0, rij.indexOf(k)); else rij.push(k); toon(); if (rij.length === q.o.length) $('#check').focus(); });
     $('#opnieuw').onclick = () => { rij = []; toon(); };
     $('#check').onclick = () => kies(rij.slice());
@@ -115,18 +125,36 @@ function schSpel() {
     $('#check').onclick = stuur; inv.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); stuur(); } };
     setTimeout(() => inv.focus(), 50);
   }
-  if (t === 'route') routeStart(q, kies, () => beantwoord);
+  if (t === 'route') routeStart(q, een ? k => R.zkKies(k) : kies, () => beantwoord);
   if (t === 'klik') document.querySelectorAll('#beeld [data-wie]').forEach(g => {
     const k = q.o.indexOf(g.dataset.wie); if (k < 0) return;
     g.classList.add('klikbaar'); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', 'Weggebruiker ' + g.dataset.wie);
     g.onclick = () => kies(k); g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); kies(k); } };
   });
+  if (zk) {
+    const c = $('#check'), tw = $('#twijfel');
+    if (een) {
+      // één-tik-vormen: je tik kiest het antwoord (opnieuw tikken kiest een ander), Zeker of Twijfel stuurt het in
+      let keus = null;
+      R.zkKies = k => { if (beantwoord) return; keus = k; c.disabled = tw.disabled = false;
+        knoppen().forEach(b => { b.classList.toggle('aan', +b.dataset.k === k); b.setAttribute('aria-pressed', +b.dataset.k === k); }); };
+      if (t === 'mk' || t === 'wn') knoppen().forEach(b => b.onclick = () => R.zkKies(+b.dataset.k));
+      const stuur = z => { if (keus == null) { toast('Kies eerst een antwoord.'); return; } R.zk = z; const k = keus;
+        if (t === 'route' && R.routeReset) { kies(k); if (!beantwoord) { keus = null; c.disabled = tw.disabled = true; } return; }
+        kies(k); if (!beantwoord) { keus = null; c.disabled = tw.disabled = true; knoppen().forEach(b => b.classList.remove('aan')); } };   // na een hint: opnieuw kiezen
+      c.onclick = () => stuur(true); tw.onclick = () => stuur(false);
+      if (t === 'route' && R.routeReset) { const reset = R.routeReset; R.routeReset = () => { keus = null; c.disabled = tw.disabled = true; reset(); }; const o = $('#opnieuw'); if (o) o.onclick = R.routeReset; }
+    } else {
+      const stuur = c.onclick; c.onclick = () => { R.zk = true; stuur(); }; tw.onclick = () => { R.zk = false; stuur(); };
+      if (t === 'in') $('#invul').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); toast('Kies Zeker of Twijfel.'); } };
+    }
+  }
   document.onkeydown = e => {
     if (SCHERM !== 'spel') return;
-    if (!beantwoord && (t === 'mk' || t === 'wn' || t === 'film') && !document.querySelector('.opties.wacht') && /^[1-4]$/.test(e.key) && volg[+e.key - 1] != null) { const b = document.querySelector('[data-k="' + volg[+e.key - 1] + '"]'); if (!b || !b.disabled) kies(volg[+e.key - 1]); }
-    else if (!beantwoord && t === 'wn' && /^[wWnN]$/.test(e.key)) kies(/w/i.test(e.key) ? 0 : 1);
+    if (!beantwoord && (t === 'mk' || t === 'wn' || t === 'film') && !document.querySelector('.opties.wacht') && /^[1-4]$/.test(e.key) && volg[+e.key - 1] != null) { const b = document.querySelector('[data-k="' + volg[+e.key - 1] + '"]'); if (!b || !b.disabled) (een ? R.zkKies : kies)(volg[+e.key - 1]); }
+    else if (!beantwoord && t === 'wn' && /^[wWnN]$/.test(e.key)) (een ? R.zkKies : kies)(/w/i.test(e.key) ? 0 : 1);
     else if (!beantwoord && t === 'route' && /^[1-9]$/.test(e.key) && R.routeToets) R.routeToets(e.key);
-    else if (!beantwoord && t === 'klik' && /^[a-dA-D]$/.test(e.key) && q.o.includes(e.key.toUpperCase())) kies(q.o.indexOf(e.key.toUpperCase()));
+    else if (!beantwoord && t === 'klik' && /^[a-dA-D]$/.test(e.key) && q.o.includes(e.key.toUpperCase())) (een ? R.zkKies : kies)(q.o.indexOf(e.key.toUpperCase()));
     else if (beantwoord && e.key === 'Enter' && $('#verder')) { e.preventDefault(); volgende(); }
   };
   if (leesSteun() && t !== 'film') zeg(leesTekst());   // dyslexiemodus: vanzelf voorlezen (het filmpje heeft een eigen stem)
@@ -184,9 +212,9 @@ function volgende() { if (!R) return; noodrem(); instapVerder(); R.i++;
 function klaar() {
   if (!R || R.klaar) return; R.klaar = true; if (R.klok) clearInterval(R.klok);
   const goed = R.antw.filter(a => a.goed).length, van = R.lijst.length;
-  if (R.soort === 'instap') { for (const a of R.antw) if (!a.goed) noteer(a.id, false); instapKlaar(); bewaar(); sync(); go('uitslag'); return; }
+  if (R.soort === 'instap') { for (const a of R.antw) if (!a.goed) noteer(a.id, false, a.zk); instapKlaar(); bewaar(); sync(); go('uitslag'); return; }
   if (R.soort !== 'oef') {
-    for (const a of R.antw) a.goed ? toetsGoed(a.id) : noteer(a.id, false);
+    for (const a of R.antw) a.goed ? toetsGoed(a.id) : noteer(a.id, false, a.zk);
     const pct = goed / van; const naam = R.soort === 'examen' ? R.ex.naam : 'Toets ' + R.ld.naam;
     R.gehaald = R.soort === 'examen' ? goed >= R.ex.goed : pct >= 0.8;
     const sk = R.soort === 'examen' ? 'ex:' + R.exk : R.ld.id;
@@ -212,7 +240,7 @@ function schUitslag() {
   else { kop = R.gehaald ? 'Toets gehaald!' : 'Toets nog niet gehaald'; tekst = goed + ' van de ' + van + ' goed. Met 80% goed haal je de stempel.' + (R.omhoog ? ' Alle toetsen van je niveau gehaald. Je gaat nu naar niveau ' + R.omhoog + ': ' + NIVEAUS[R.omhoog - 1].naam.toLowerCase() + '!' : ''); }
   let h = '<div class="wrap" style="max-width:980px"><div class="kaart" style="text-align:center"><span class="eyebrow">' + esc(R.naam) + '</span><h1 style="font-size:34px;margin:6px 0">' + kop + '</h1><p class="zacht" style="margin:0 0 14px">' + tekst + '</p><div class="rij" style="justify-content:center">' +
     (R.soort === 'instap' ? '' : R.ld ? '<button class="knop" id="nog">Nog een ronde</button><button class="knop zacht" id="les">Terug naar de les</button>' : R.exk ? '<button class="knop" id="nogex">Nog een keer</button>' : '') + (fout.length && R.soort !== 'oef' && (!gezinAan() || S.gezin) ? '<button class="knop" id="oeffout">Oefen je fouten</button>' : '') + '<button class="knop zacht" id="thuis">Naar het begin</button></div></div>';
-  if (fout.length && R.soort !== 'oef') h += '<div class="sectie">Dit ging fout</div><div class="fouten">' + fout.map(a => { const q = VRAGEN[a.id]; return '<div class="kaart"><div class="rij" style="align-items:flex-start;gap:16px">' + (q.beeld ? '<div style="flex:0 0 min(300px,100%)">' + beeldSvg(q.beeld) + '</div>' : '') + '<div style="flex:1;min-width:220px"><b>' + esc(q.v) + '</b>' + (q.sub ? '<p class="sub" style="font-size:15px">' + esc(q.sub) + '</p>' : '') + '<p class="klein" style="margin:8px 0 4px">Jouw antwoord: ' + antwTekst(q, a.keuze) + '</p><p class="klein" style="margin:0 0 8px">Goed antwoord: <b>' + goedTekst(q) + '</b></p><div class="uitleg fout" style="font-size:15px">' + esc(q.u || '') + '</div></div></div></div>'; }).join('') + '</div>';
+  if (fout.length && R.soort !== 'oef') h += '<div class="sectie">Dit ging fout</div><div class="fouten">' + fout.map(a => { const q = VRAGEN[a.id]; return '<div class="kaart"><div class="rij" style="align-items:flex-start;gap:16px">' + (q.beeld ? '<div style="flex:0 0 min(300px,100%)">' + beeldSvg(q.beeld) + '</div>' : '') + '<div style="flex:1;min-width:220px"><b>' + esc(q.v) + '</b>' + (q.sub ? '<p class="sub" style="font-size:15px">' + esc(q.sub) + '</p>' : '') + '<p class="klein" style="margin:8px 0 4px">Jouw antwoord: ' + antwTekst(q, a.keuze) + (a.zk === true ? ' (zeker)' : a.zk === false ? ' (twijfel)' : '') + '</p><p class="klein" style="margin:0 0 8px">Goed antwoord: <b>' + goedTekst(q) + '</b></p><div class="uitleg fout" style="font-size:15px">' + esc(q.u || '') + '</div></div></div></div>'; }).join('') + '</div>';
   h += '</div>';
   app().innerHTML = h;
   if (STERWACHT) { const n = STERWACHT; STERWACHT = 0; setTimeout(() => { piep('ster'); toast(n > 1 ? n + ' nieuwe sterren!' : 'Je hebt een nieuwe ster!'); }, 200); }

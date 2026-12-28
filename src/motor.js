@@ -204,16 +204,16 @@ function vandaag(t) { const d = t ? new Date(t) : new Date(); return d.getFullYe
 const HERHAAL = [2, 7, 14, 30, 60]; // dagen: 2d, 1w, 2w, 1m, 2m (zelfde schema als de andere Op Niveau-apps)
 function wst(id) { return S.w[id] || (S.w[id] = { g: 0, f: 0, r: 0 }); }
 function stap(id) { const x = S.w[id]; if (!x || (!x.g && !x.f)) return 0; if (x.b) return 3; if (x.r >= 2) return 2; return 1; }
-function noteer(id, goed) {
+function noteer(id, goed, zk) {   // zk: true = zeker, false = twijfel, undefined = niet gevraagd
   const x = wst(id), nu = Date.now(); x.t = nu;
   gezinEvent({ t: 'antw', id, goed: !!goed });
   if (!goed && S.school && VRAGEN[id]) { const q = VRAGEN[id], ld = LD[q.ld]; gezinEvent({ t: 'fout', niveau: ld ? ld.n : 0, domein: ld ? ld.d : '', leerdoel: q.ld, opgave: id, type: q.t }); }
   if (!goed && x.k) x.tv = 1;   // terugval: al gekend, nu fout (school.js telt dit)
   if (goed && x.r >= 1) delete x.tv;
-  if (!goed) { x.f++; x.r = 0; x.b = false; x.k = 0; x.h = 0; x.due = 0; return; }
-  x.g++; x.r++;
+  if (!goed) { x.f++; x.r = 0; x.b = false; x.k = 0; x.h = 0; x.due = 0; if (zk === true) x.zf = 1; return; }   // zf: zeker en toch fout
+  delete x.zf; x.g++; x.r++;
   if (x.r >= 2 && !x.k) { x.k = nu; x.h = 0; x.due = nu + HERHAAL[0] * DAG; }
-  else if (x.k && x.due && nu >= x.due) { x.h = (x.h || 0) + 1; x.b = true; x.due = nu + HERHAAL[Math.min(x.h, HERHAAL.length - 1)] * DAG; }
+  else if (x.k && x.due && nu >= x.due) { x.h = (x.h || 0) + 1; x.b = true; x.due = nu + HERHAAL[Math.min(zk === false ? x.h - 1 : x.h, HERHAAL.length - 1)] * DAG; }   // twijfel en goed telt als goed, maar de volgende herhaling komt een stap eerder (keuring 16)
 }
 function toetsGoed(id) { gezinEvent({ t: 'toets', id, goed: true }); const x = wst(id); x.g++; x.r = Math.max(x.r, 2); x.b = true; x.k = x.k || Date.now(); x.h = Math.max(x.h || 0, 1); x.due = Date.now() + HERHAAL[1] * DAG; }
 function isDue(id) { const x = S.w[id]; return !!(x && x.k && x.due && Date.now() >= x.due); }
@@ -271,7 +271,7 @@ function heeftTweeling(id, lijst) { const fam = new Set([].concat(...lijst.map(m
 function zonderTweelingen(ids) { const uit = []; for (const id of ids) if (!heeftTweeling(id, uit)) uit.push(id); return uit; }
 
 // ---------- adaptief kiezen ----------
-function gewicht(id) { const s = stap(id); if (s === 0) return 3; if (s === 1) return S.w[id].r === 0 && S.w[id].f ? 7 : 5; if (s === 2) return isDue(id) ? 5 : 1.2; return isDue(id) ? 4 : 0.4; }
+function gewicht(id) { const s = stap(id); if (s === 0) return 3; if (s === 1) return S.w[id].zf ? 10 : S.w[id].r === 0 && S.w[id].f ? 7 : 5; if (s === 2) return isDue(id) ? 5 : 1.2; return isDue(id) ? 4 : 0.4; }
 function kiesRonde(ids, n) {
   // hooguit 10 vragen die nog bezig of nieuw zijn; elke vraag hooguit 1 keer in een ronde (Sander 12-12: dezelfde vraag steeds
   // opnieuw voelt als herhaling). Zijn er te weinig vragen, dan wordt de ronde korter.

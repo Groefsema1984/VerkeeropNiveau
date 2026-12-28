@@ -192,6 +192,19 @@ console.log('kerndoelen: ' + A.LEERDOELEN.length + ' leerdoelen gekoppeld');
   assert.strictEqual(A.zonderInleiding({ a: ['het is rood'] }, 'het is rood'), 'het is rood');
   console.log('inleiding: "het is X" en "ik denk X" tellen als X');
 }
+// Zeker en Twijfel (Sander 28-12): zeker en fout komt vaker terug, twijfel en goed is nog niet gekend
+{
+  const S = A.S, id = '5F1-a', id2 = '5F1-c';
+  delete S.w[id]; delete S.w[id2];
+  A.noteer(id, false, true); assert.ok(S.w[id].zf, 'zeker en fout wordt niet onthouden');
+  assert.ok(A.gewicht(id) > 7, 'zeker en fout komt niet vaker terug');
+  A.noteer(id, true, false); A.noteer(id, true, false); assert.strictEqual(A.stap(id), 2, 'twijfel en goed telt niet als goed (keuring 16)'); assert.ok(!S.w[id].zf, 'zf blijft staan na goed');
+  S.w[id].due = Date.now() - 1; S.w[id].h = 2; A.noteer(id, true, false); const d1 = S.w[id].due;
+  S.w[id].due = Date.now() - 1; S.w[id].h = 2; A.noteer(id, true, true); assert.ok(d1 < S.w[id].due, 'twijfel en goed: volgende herhaling niet eerder');
+  A.noteer(id2, false, false); assert.ok(!S.w[id2].zf, 'twijfel en fout telt als zeker en fout');
+  delete S.w[id]; delete S.w[id2];
+  console.log('zeker en twijfel: zeker-fout komt vaker terug, twijfel-goed telt goed met een eerdere herhaling');
+}
 // getalvragen: getallen in woorden en eenheden zonder spatie (melding Sander 25-12, keuring/onterecht-fout-25-12.tsv)
 {
   const V = A.VRAGEN, goed = [['2B1-x1', ['dertig', '30km', '30 km per uur', '30 kilometer per uur', '30 km/h', '30 km/u', 'Dertig.']], ['4F1-z5', ['vierentwintig', '24 min.', '24 minuten']],

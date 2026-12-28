@@ -373,3 +373,6 @@ body.metbalk #ouderknop{display:none}
 /* voortgangstabel ouderhoek op de telefoon niet breder dan het scherm (ronde 27-12) */
 td.balkcel{min-width:120px}
 @media (max-width:480px){table{font-size:14px}th,td{padding:6px 4px}td.balkcel,th.balkcel{display:none}}
+
+/* Zeker en Twijfel (28-12, gelijk aan Rekenen) */
+.zekerknop b,.gokknop b{font:900 18px var(--kop);margin-right:4px}.gokknop{background:#fff;color:var(--navy,#0C1D48);border:2px solid var(--navy,#0C1D48)}.zkrij .knop:disabled,#check:disabled,#twijfel:disabled{opacity:.45}

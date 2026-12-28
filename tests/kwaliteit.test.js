@@ -22,5 +22,5 @@ assert.deepStrictEqual(ev[7].proef, { route: 'o', voorspel: 'n' }, 'proefarmen g
 for (const e of ev) assert.ok(!JSON.stringify(e).match(/naam|voornaam|email/i), 'geen persoonsgegevens');
 assert.strictEqual(ctx.meldKan(), true, 'meldknop ook zonder koppeling (sinds 14-12)');
 const spel = fs.readFileSync(path.join(__dirname, '..', 'src', 'spel.js'), 'utf8');
-assert.ok(/itemEvent\(q, goed, keuze, sec\(\), herh\)/.test(spel) && /itemEvent\(q, false, keuze, sec\(\), herh\)/.test(spel) && /meldKnop\(q\)/.test(spel), 'spel.js roept itemanalyse en meldknop aan');
+assert.ok(/itemEvent\(q, goed, keuze, sec\(\), herh, z\)/.test(spel) && /itemEvent\(q, false, keuze, sec\(\), herh, R\.zk\)/.test(spel) && /meldKnop\(q\)/.test(spel), 'spel.js roept itemanalyse en meldknop aan');
 console.log('kwaliteit: itemanalyse en meldknop in orde');

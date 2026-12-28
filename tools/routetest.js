@@ -14,7 +14,8 @@ let fouten = 0; const ok = (c, t) => { console.log((c ? '✓ ' : '✗ ') + t); i
     const p = await c.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.goto(`http://127.0.0.1:${POORT}/index.html`); await p.waitForTimeout(800);
     await p.evaluate(() => { S = nieuweToestand(); Object.assign(S, { naam: 'Test', niveau: 3 }); });
-    const zet = (id, soort) => p.evaluate(([id, soort]) => { R = { soort: soort || 'oef', ld: LD[VRAGEN[id].ld], lijst: [id, id], i: 0, antw: [], naam: 'Test' }; go('spel'); }, [id, soort]);
+    const zet = (id, soort) => p.evaluate(([id, soort]) => { R = { soort: soort || 'oef', ld: LD[VRAGEN[id].ld], lijst: [id, id], i: 0, antw: [], naam: 'Test' }; go('spel');
+      if (R.zkKies) { const o = R.zkKies; R.zkKies = k => { o(k); document.querySelector('#check').click(); }; } }, [id, soort]);   // Zeker meteen na de laatste plek (zoals vóór 28-12); 9. test Zeker/Twijfel zelf
     const ids = await p.evaluate(() => Object.keys(VRAGEN).filter(id => VRAGEN[id].t === 'route'));
     ok(ids.length >= 7, w + 'px: ' + ids.length + ' routevragen');
     // 1. tikken op de goede plekken: goed
@@ -72,6 +73,13 @@ let fouten = 0; const ok = (c, t) => { console.log((c ? '✓ ' : '✗ ') + t); i
     // 8. toets: geen hint, meteen verder
     await zet('1S2-r1', 'toets'); await p.click('.plek[data-plek="3"]'); await p.waitForTimeout(400);
     ok(await p.evaluate(() => R.antw[0] && R.antw[0].goed === false && R.i === 1), w + 'px: in een toets geen hint, meteen de volgende vraag');
+    // 9. Zeker en Twijfel (28-12): de route wordt pas nagekeken na Zeker of Twijfel
+    await p.evaluate(() => { R = { soort: 'oef', ld: LD[VRAGEN['1S2-r1'].ld], lijst: ['1S2-r1'], i: 0, antw: [], naam: 'Test' }; go('spel'); });
+    ok(await p.isDisabled('#twijfel'), w + 'px: Twijfel werkt pas na de route');
+    await p.click('.plek[data-plek="2"]');
+    ok(await p.evaluate(() => R.antw.length === 0) && !(await p.isDisabled('#twijfel')), w + 'px: route klaar: nog niet nagekeken, Zeker en Twijfel aan');
+    await p.click('#twijfel');
+    ok(await p.evaluate(() => R.antw[0] && R.antw[0].goed && R.antw[0].zk === false), w + 'px: Twijfel stuurt de route in en wordt onthouden');
     ok(errs.length === 0, w + 'px: geen fouten op de pagina' + (errs.length ? ': ' + errs.join(' | ') : ''));
     await c.close();
   }
