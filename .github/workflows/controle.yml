@@ -72,6 +72,8 @@ jobs:
           POORT=8796 node tools/soepeltest.js
       - name: Instaptoets opnieuw (met account één keer per maand, meteen weer als het niveau omhoog ging)
         run: POORT=8796 node tools/instapopnieuwtest.js
+      - name: Kijkvraag na een uitlegfilmpje en het filmpje als hulp in de herhaling
+        run: POORT=8796 node tools/kijkvraagtest.js
       - name: Lanceercheck (donkere telefoon, geen naamvraag, koppellink twee keer)
         run: |
           python3 -m http.server 8799 --bind 127.0.0.1 >/dev/null 2>&1 &
