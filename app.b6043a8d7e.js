@@ -1,4 +1,4 @@
-const BOUW = '7c2a5b987a';
+const BOUW = 'b6043a8d7e';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -2520,7 +2520,7 @@ const DOMNAAM = Object.fromEntries(DOMEINEN);
 // borden: verkeersborden waar automatisch vragen bij komen; voorrang: instellingen voor nagerekende kruispuntvragen.
 const LEERDOELEN = [
   // ---------- Niveau 1: groep 3 en 4 ----------
-  { id: '1L1', n: 1, d: 'L', naam: 'Stoep en straat', les: ['Lopen doe je op de stoep. De straat is voor auto\'s, fietsen en brommers.', 'Is er geen stoep? Loop dan aan de kant van de weg. Loop het liefst links. Dan zie je de auto\'s aankomen.', 'Speel liever niet op straat. Speel op het plein of in de speeltuin. Dat is veiliger. In een woonerf is dat heel gewoon.'] },
+  { id: '1L1', n: 1, d: 'L', naam: 'Stoep en straat', les: ['Lopen doe je op de stoep. De straat is voor auto\'s, fietsen en brommers.', 'Is er geen stoep? Loop dan aan de kant van de weg. Loop het liefst links. Dan zie je de auto\'s aankomen.', 'Speel liever niet op straat. Speel op het plein of in de speeltuin. Dat is veiliger. In een woonerf mag je op straat spelen.'] },
   { id: '1L2', n: 1, d: 'L', naam: 'Oversteken', les: ['Zoek een plek waar je goed kunt kijken. Dus niet tussen geparkeerde auto\'s. En niet vlak bij een bocht.', 'Stop bij de stoeprand. Kijk links, rechts en dan weer links. Luister ook goed.', 'Is de weg vrij? Steek dan recht over. Loop door, ren niet en blijf kijken.'] },
   { id: '1L3', n: 1, d: 'L', naam: 'Zebrapad en voetgangerslicht', les: ['Op een zebrapad moeten auto\'s en fietsers stoppen. Kijk wel eerst of ze echt stoppen.', 'Staat er een verkeerslicht voor voetgangers? Dan luister je naar het licht. Bij rood wacht je. Bij groen mag je oversteken.', 'Ook bij groen kijk je eerst goed. Een auto die afslaat, moet jou laten gaan. Let goed op of hij dat doet.'] },
   { id: '1S1', n: 1, d: 'S', naam: 'Zien en gezien worden', les: ['In het donker zien auto\'s jou slecht. Draag lichte kleren, een fel hesje en reflectoren.', 'Een hesje valt overdag goed op. Een lamp laat reflectoren oplichten in het donker.', 'Zelf kijken is net zo belangrijk. Kijk de bestuurder aan. Dan weet je of hij jou ziet.'] },
