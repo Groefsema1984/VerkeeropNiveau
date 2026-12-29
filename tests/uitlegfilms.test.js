@@ -24,5 +24,5 @@ ctx.R = { soort: 'oef' }; ctx.ufNaFout(q, vak); assert.strictEqual(ctx.ufNaFout(
 ctx.R = { soort: 'toets' }; assert.strictEqual(ctx.ufNaFout(A.VRAGEN[A.LD['2V1'].items[0]], vak), false, 'nooit in een toets');
 assert.ok(/^\{"a":\{"1L2":\d+\}\}$/.test(opslag['opn-films-verkeer']), 'alleen les en dag in localStorage');
 const build = fs.readFileSync(path.join(__dirname, '..', 'src', 'build.py'), 'utf8');
-assert.ok(/connect-src[^;]*op-niveau\.nl/.test(build) && /media-src[^;]*op-niveau\.nl/.test(build) && /img-src[^;]*op-niveau\.nl/.test(build), 'CSP staat op-niveau.nl toe');
+assert.ok(['connect-src', 'media-src', 'img-src'].every(s => new RegExp(s + '[^;]*https://media\.op-niveau\.nl').test(build)) && /UF_BASIS = 'https:\/\/media\.op-niveau\.nl\/uitleg\/films\/'/.test(bron), 'films van media.op-niveau.nl, CSP staat dat toe');
 console.log('uitlegfilmpjes: koppeling, kaartje na 2 fouten en CSP in orde');

@@ -1,11 +1,11 @@
 // ===== Uitlegfilmpjes (thread Uitlegfilmpjes, zelfde opzet als Rekenen PR 179) =====
-// De filmpjes staan op op-niveau.nl/uitleg/films (één plek voor alle vakken). films.json geeft {id,vak,groep,titel},
+// De filmpjes staan op media.op-niveau.nl/uitleg/films (sinds 29-12, eigen media-site; eerder op-niveau.nl) (één plek voor alle vakken). films.json geeft {id,vak,groep,titel},
 // koppeling.json per vak: film-id -> lijst les-id's. Lukt het laden niet (offline, nog geen films), dan verschijnt er niets.
 // Na 2 fouten in dezelfde les in één oefenronde: een kaartje met "Bekijk de uitleg" (nooit verplicht, hoogstens 1x per dag
 // per les). In de les staat een knop naar het filmpje, en er is een bibliotheek (scherm 'films').
 // Wat er aangeboden en bekeken is, blijft alleen op dit apparaat (localStorage), er gaat niets naar de server.
 // Let op: de pagina heeft een strenge CSP (geen onclick in HTML), dus alle knoppen krijgen een addEventListener.
-const UF_BASIS = 'https://op-niveau.nl/uitleg/films/', UF_VAK = 'verkeer', UF_SLEUTEL = 'opn-films-' + UF_VAK, UF_FOUTEN = 2;
+const UF_BASIS = 'https://media.op-niveau.nl/uitleg/films/', UF_VAK = 'verkeer', UF_SLEUTEL = 'opn-films-' + UF_VAK, UF_FOUTEN = 2;
 const UF_GROEP = { 1: 3, 2: 5, 3: 7, 4: 8, 5: 9, 6: 10 };   // niveau van Verkeer -> groep (9 = klas 1)
 let UF = null;   // null = nog niet geladen, false = niet beschikbaar, anders {lijst, perLd, perId}
 function ufLaden() {
