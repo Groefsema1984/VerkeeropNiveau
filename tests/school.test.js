@@ -12,7 +12,7 @@ let fout = 0; const ok = (v, t) => { if (v) console.log('✓ ' + t); else { fout
     const c = await b.newContext({ viewport: { width: 1100, height: 900 } });
     await c.addInitScript(() => { window.GEZIN_URL = 'https://pgdnappzbdlukhtjpkhk.supabase.co'; });
     const p = await c.newPage(); p.on('pageerror', e => fouten.push(e.message));
-    await p.route('https://op-niveau.nl/uitleg/films/**', r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '[]' }));
+    await p.route('https://media.op-niveau.nl/uitleg/films/**', r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '[]' }));
     await p.route('**/functions/v1/app**', r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"ok":false}' }));
     await p.route('**/functions/v1/school**', r => {
       const d = JSON.parse(r.request().postData() || '{}'); verzoeken.push({ url: r.request().url(), d });
@@ -80,7 +80,7 @@ let fout = 0; const ok = (v, t) => { if (v) console.log('✓ ' + t); else { fout
     // SCHOOL_AAN = false: geen knop
     const c2 = await b.newContext(); await c2.addInitScript(() => { window.GEZIN_URL = 'https://pgdnappzbdlukhtjpkhk.supabase.co'; window.SCHOOL_AAN = false; });
     const p2 = await c2.newPage(); await p2.route('**/functions/v1/**', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
-    await p2.route('https://op-niveau.nl/uitleg/films/**', r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '[]' }));
+    await p2.route('https://media.op-niveau.nl/uitleg/films/**', r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '[]' }));
     await p2.goto(URL); await p2.waitForTimeout(300);
     ok(await p2.$('#scWelkom') === null, 'school uitgezet: geen knop');
     ok(fouten.length === 0, 'geen fouten in de pagina' + (fouten.length ? ': ' + fouten.join(' | ') : ''));
