@@ -52,7 +52,7 @@ function schWelkomAccount() {
     (I ? '<p>Je deed de instaptoets. Jij zit op <b>niveau ' + I.n + '</b>: ' + esc(NIVEAUS[I.n - 1].naam) + ', ' + esc(NIVEAUS[I.n - 1].titel.toLowerCase()) + '.</p><p class="zacht">Wil je verder oefenen? Vraag je ouder of verzorger om Verkeer te koppelen.</p>'
       : '<p class="zacht">Heb je een koppelcode van je ouder? Of doe eerst de gratis instaptoets.</p>') +
     '<button class="knop groot" id="gzWelkom">Ik heb een koppelcode</button>' + (I ? '' : '<button class="knop zacht" id="instap" style="margin-top:10px">Gratis instaptoets</button>') + schoolKnopHtml() +
-    (OPN_APP ? '' : '<p class="klein zacht" style="margin-top:14px">Voor ouders: op <a href="https://op-niveau.nl/">op-niveau.nl</a> kunt u alle vakken 7 dagen gratis proberen.</p>') + '</div>' + uitlegHtml() + '</div>';
+    (I && typeof opnOuderRegel === 'function' ? opnOuderRegel() : OPN_APP ? '' : '<p class="klein zacht" style="margin-top:14px">Voor ouders: op <a href="https://op-niveau.nl/">op-niveau.nl</a> kunt u alle vakken 7 dagen gratis proberen.</p>') + '</div>'   /* na de instaptoets dezelfde ouderregel als in alle vakken (Sander 30-12) */ + uitlegHtml() + '</div>';
   $('#gzWelkom').onclick = () => go('gezinKoppel'); schoolKnopAan();
   const t = $('#instap'); if (t) t.onclick = () => OPN_VAK.test.start();
 }
