@@ -74,6 +74,8 @@ jobs:
         run: POORT=8796 node tools/instapopnieuwtest.js
       - name: Kijkvraag na een uitlegfilmpje en het filmpje als hulp in de herhaling
         run: POORT=8796 node tools/kijkvraagtest.js
+      - name: Nieuwjaarsactie (30 dagen gratis t/m 31 januari, daarna weer 7)
+        run: POORT=8796 node tools/actietest.js
       - name: Lanceercheck (donkere telefoon, geen naamvraag, koppellink twee keer)
         run: |
           python3 -m http.server 8799 --bind 127.0.0.1 >/dev/null 2>&1 &
