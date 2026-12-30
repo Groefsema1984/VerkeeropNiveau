@@ -14,7 +14,7 @@ const FILMS = [{ id: 'v-test', vak: 'verkeer', groep: 3, titel: 'Testfilm', vrag
   await p.goto(`http://127.0.0.1:${POORT}/index.html`); await p.waitForTimeout(800);
   let fout = 0; const ok = (v, t) => { console.log((v ? '✓ ' : '✗ ') + t); if (!v) fout++; };
   await p.evaluate(() => { S = nieuweToestand(); Object.assign(S, { naam: 'Test', niveau: 1 }); ufLaden(); });
-  await p.waitForFunction(() => UF && UF.perId['v-test']);
+  for (let i = 0; i < 50 && !(await p.evaluate(() => !!(UF && UF.perId['v-test']))); i++) await p.waitForTimeout(100);   // geen waitForFunction: die heeft eval nodig en de CSP verbiedt dat
   ok(await p.evaluate(() => ufKvVragen(UF.perId['v-test']).length === 1), 'kapotte vraag valt weg, goede blijft');
   await p.evaluate(() => go('les', '1L2')); await p.evaluate(() => schLes('1L2'));
   ok(await p.evaluate(() => !document.querySelector('.kijkvraag')), 'vóór het uitkijken nog geen kijkvraag');
