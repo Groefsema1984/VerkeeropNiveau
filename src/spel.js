@@ -1,6 +1,9 @@
 /* ===== Oefenen, toetsen, proefexamens, uitslag en ouderhoek ===== */
+// de laatste vragen van de vorige ronde: ook over de rondegrens nooit 3x meerkeuze op rij (kwaliteitscontrole 1-1)
+let VORIGE_RONDE = null;
 function startRonde(ld, soort) {
-  const lijst = soort === 'toets' ? kiesToets(ld) : kiesRonde(ld.items, 10);
+  const eigen = SPREID_STAART; if (!eigen && VORIGE_RONDE) SPREID_STAART = VORIGE_RONDE;
+  let lijst; try { lijst = soort === 'toets' ? kiesToets(ld) : kiesRonde(ld.items, 10); } finally { if (!eigen) SPREID_STAART = null; }
   R = { soort, ld, lijst, i: 0, antw: [], naam: (soort === 'toets' ? 'Toets: ' : '') + ld.naam, keuze: soort === 'oef' && ld !== aanbevolen() };   /* keuze: zelf een andere les gekozen dan de vaste route (Sander 28-12: daar blijf je op) */
   if (typeof opnSlimVoorbij === 'function') opnSlimVoorbij(R);   /* onthoudt of de ronde binnen de Slimme Start begon */
   go('spel');
@@ -52,11 +55,20 @@ function schSpel() {
     '<div style="display:flex;flex-direction:column;gap:14px"><div><div class="rij" style="margin-bottom:6px"><span class="eyebrow">' + esc(R.naam) + '</span><span class="sp"></span>' + (t === 'film' ? '' : '<button class="voorlees" id="lees">🔊</button>') + '</div><h2 class="vraag">' + esc(q.v) + '</h2>' + (q.sub ? '<p class="sub">' + esc(q.sub) + '</p>' : '') + uitleg + '</div>' +
     vak + '<div id="na"></div></div></div></div>';
   app().innerHTML = h;
-  $('#stop').onclick = () => { R = null; go('home'); };
+  // Stoppen (kwaliteitscontrole 1-1): eerst de klok stilzetten, anders eindigt een volgende ronde meteen met 0 goed.
+  // Bij een toets, instaptoets of proefexamen eerst vragen, want de antwoorden tellen dan niet.
+  const stopNu = () => { if (R && R.klok) clearInterval(R.klok); R = null; go('home'); };
+  $('#stop').onclick = () => {
+    if (R.soort !== 'toets' && R.soort !== 'instap' && R.soort !== 'examen') return stopNu();
+    if ($('#stopvraag')) return;
+    const d = document.createElement('div'); d.id = 'stopvraag'; d.className = 'stopvraag'; d.setAttribute('role', 'alertdialog'); d.setAttribute('aria-labelledby', 'stopvraagTekst');
+    d.innerHTML = '<p id="stopvraagTekst"><b>Wil je stoppen?</b> Je antwoorden tellen dan niet.</p><div class="rij"><button class="knop" id="stopVerder">Verder met de toets</button><button class="knop zacht" id="stopJa">Stoppen</button></div>';
+    $('.spelkop').after(d); $('#stopVerder').onclick = () => d.remove(); $('#stopJa').onclick = stopNu; $('#stopVerder').focus();
+  };
   // Voorleestekst: vraag, soortuitleg en antwoorden. Verkeersborden lezen we niet voor (dat is juist wat je moet herkennen).
   const leesTekst = () => [...[q.v, q.sub || '', soortZin(q, q.t || t)].filter(Boolean).map(zinEind), t === 'in' || t === 'klik' || t === 'route' ? '' : volg.map(k => isPlaatje(q.o[k]) ? '' : q.o[k]).filter(Boolean).join('. '), zk && !beantwoord && R.i < 3 ? 'Weet je het niet zeker? Kies dan Twijfel.' : '' /* alleen de eerste 3 vragen van een ronde, zoals Rekenen */].filter(Boolean).join(' ');
   if ($('#lees')) $('#lees').onclick = () => { const was = S.stem; S.stem = true; zeg(leesTekst()); S.stem = was; };
-  if (R.eind) { const tik = () => { const s = Math.max(0, Math.round((R.eind - Date.now()) / 1000)); const k = $('#klok'); if (k) k.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); if (!s) { clearInterval(R.klok); klaar(); } }; R.klok = setInterval(tik, 1000); tik(); }
+  if (R.eind) { const r = R; const tik = () => { if (R !== r) { clearInterval(r.klok); return; } const s = Math.max(0, Math.round((r.eind - Date.now()) / 1000)); const k = $('#klok'); if (k) k.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); if (!s) { clearInterval(R.klok); klaar(); } }; R.klok = setInterval(tik, 1000); tik(); }
   let beantwoord = false;
   const herh = isDue(id) ? (S.w[id].h || 0) : -1;   // was dit een geplande herhaling? (vóór noteer, die de stand verandert)
   const knoppen = () => document.querySelectorAll('[data-k]');
@@ -192,7 +204,7 @@ function hintTekst(q, t, keuze) {
   }
   if (t === 'volg') { const n = keuze.filter((k, i) => k === i).length; return (n === 0 ? 'Er staat er nog geen op de goede plek.' : n === 1 ? 'Eén staat al op de goede plek.' : n + ' staan al op de goede plek.') + ' Tik op Opnieuw en probeer het nog een keer.'; }
   if (t === 'route') { const id = (keuze || []).find((k, i) => k !== q.a[i]); return id && !q.a.includes(id) ? 'Plek ' + id + ' is niet goed. Die is nu rood.' : 'De plekken kloppen, maar de volgorde niet.'; }
-  if (t === 'klik') return LD[q.ld] && LD[q.ld].d === 'V' ? 'Kijk eerst wie er van rechts komt.' : 'Kijk nog eens goed naar de tekening.';
+  if (t === 'klik') return LD[q.ld] && LD[q.ld].d === 'V' ? voorrangHint(q.id) : 'Kijk nog eens goed naar de tekening.';
   return '';
 }
 // Na de hint: het foute antwoord zichtbaar fout maken en weer laten kiezen.
@@ -211,7 +223,7 @@ function volgende() { if (!R) return; noodrem(); instapVerder(); R.i++;
   if (R.soort === 'oef' && R.i < R.lijst.length && typeof opnSlimVoorbij === 'function' && opnSlimVoorbij(R)) R.lijst = R.lijst.slice(0, R.i);
   if (R.i >= R.lijst.length) klaar(); else go('spel'); }
 function klaar() {
-  if (!R || R.klaar) return; R.klaar = true; if (R.klok) clearInterval(R.klok);
+  if (!R || R.klaar) return; R.klaar = true; if (R.klok) clearInterval(R.klok); VORIGE_RONDE = R.lijst.slice(0, R.antw.length);
   const goed = R.antw.filter(a => a.goed).length, van = R.lijst.length;
   if (R.soort === 'instap') { for (const a of R.antw) if (!a.goed) noteer(a.id, false, a.zk); instapKlaar(); bewaar(); sync(); go('uitslag'); return; }
   if (R.soort !== 'oef') {

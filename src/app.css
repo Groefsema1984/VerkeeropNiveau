@@ -379,3 +379,4 @@ td.balkcel{min-width:120px}
 /* kijkvraag na een uitlegfilmpje en het filmpje als hulp in de herhaling (29-12) */
 .kijkvraag{margin-top:12px}.kijkvraag .kvvraag{font-weight:600;margin:4px 0 8px}.kvopties{display:flex;flex-direction:column;gap:6px}.kvoptie{text-align:left;justify-content:flex-start}.kvoptie:disabled{opacity:1}.kvoptie.kvgoed{outline:2px solid var(--goed)}.kvoptie.kvfout{outline:2px solid var(--fout)}.kvfb p{margin:8px 0 0}
 .filmhulp summary{list-style:none;cursor:pointer;display:inline-flex}.filmhulp summary::-webkit-details-marker{display:none}
+.stopvraag{margin:10px 0;padding:14px 16px;border-radius:14px;background:var(--kaart);border:2px solid var(--knop);box-shadow:0 6px 24px rgba(12,29,72,.12)}.stopvraag p{margin:0 0 10px}.stopvraag .rij{gap:10px;flex-wrap:wrap}

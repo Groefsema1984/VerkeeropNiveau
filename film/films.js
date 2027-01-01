@@ -317,7 +317,7 @@ const FILMS = {
     na: [
       { t: 'wn', v: 'De chauffeur van een vrachtwagen zit hoog. Een klein kind ziet hij daardoor slecht.', a: true, u: 'Ja. Naast en voor zijn wagen ziet hij weinig. Blijf daar uit de buurt.' },
       { t: 'mk', v: 'Hoe weet je dat de chauffeur jou ziet?', o: ['Hij kijkt je aan en staat stil', 'Je hoort de motor van zijn wagen', 'Je ziet de vrachtwagen van ver'], a: 0, u: 'Kijk de chauffeur aan. Staat hij echt stil? Dan pas loop je.' },
-      { t: 'volg', v: 'Een vrachtwagen bij het zebrapad. Zet in de goede volgorde.', o: ['Stop bij de stoeprand', 'Kijk de chauffeur aan', 'Wacht tot de vrachtwagen stilstaat', 'Steek recht over'], u: 'Eerst stoppen en de chauffeur aankijken. Staat hij stil? Steek dan recht over.' },
+      { t: 'volg', v: 'Een vrachtwagen bij het zebrapad. Zet in de goede volgorde.', o: ['Stop bij de stoeprand', 'Wacht tot hij stilstaat en je ziet', 'Steek recht over'], u: 'Eerst stop je. Wacht tot hij stilstaat en je ziet. Steek dan recht over.' },
     ],
   },
   'vrachtwagen-rechts': {
@@ -365,6 +365,7 @@ const FILMS = {
     ],
   },
   'dode-hoek': {
+    uit: true,   // 1-1-2027: de veilige fietser staat naast de laadbak; opnieuw maken (thread 17)
     ld: '3S1', les: 'De dode hoek', groep: 'Groep 7',
     titel: 'De dode hoek', ondertitel: 'Waar wacht je het veiligst?',
     kruis: { soort: 'gelijk', fietspaden: true },
@@ -388,6 +389,7 @@ const FILMS = {
     ],
   },
   'dode-hoek-2': {
+    uit: true,   // 1-1-2027: zie dode-hoek
     ld: '3S1', les: 'De dode hoek', groep: 'Groep 7',
     titel: 'Zie jij de chauffeur?', ondertitel: 'Welke fietser ziet de chauffeur niet?',
     kruis: { soort: 'gelijk', fietspaden: true },

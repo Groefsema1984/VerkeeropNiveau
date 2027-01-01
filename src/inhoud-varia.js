@@ -7,7 +7,7 @@ const VARIA = {
   // ---------- niveau 1 ----------
   '1L1': [
     { k: 'x1', t: 'in', v: 'Er is geen stoep. Aan welke kant loop je het liefst?', sub: 'Typ links of rechts.', a: ['links'], getal: false, u: 'Loop het liefst links. Dan zie je de auto\'s aankomen.' },
-    { k: 'x2', t: 'mm', v: 'Waar mag je spelen?', o: ['Op het schoolplein', 'In een woonerf', 'In de speeltuin', 'Op een drukke straat'], a: [0, 1, 2], u: 'Op een drukke straat speel je niet. In een woonerf mag het wel. Daar rijdt iedereen stapvoets.' },
+    { k: 'x2', t: 'mm', v: 'Waar mag je spelen?', o: ['Op het schoolplein', 'In een woonerf', 'In de speeltuin', 'Op een drukke straat'], a: [0, 1, 2], u: 'Op een drukke straat speel je niet. In een woonerf mag het wel. Daar rijdt iedereen heel langzaam.' },
     { k: 'x3', t: 'klik', v: 'Tik op het kind dat goed loopt.', wat: 'het goede kind', beeld: { weg: { wie: [{ l: 'A', soort: 'voetganger', x: 110, baan: 'stoep', richting: 'o' }, { l: 'B', soort: 'voetganger', x: 260, baan: 'rechts', richting: 'o' }, { soort: 'auto', x: 340, baan: 'links', richting: 'w' }] } }, a: 'A', u: 'A loopt op de stoep. B loopt midden op de straat. Daar rijden de auto\'s.' },
   ],
   '1L2': [
@@ -159,7 +159,7 @@ const VARIA = {
     { k: 'x1', t: 'in', v: 'Hoe hard mag een auto meestal binnen de bebouwde kom?', eenheid: 'km per uur', a: ['50'], u: 'Meestal 50, maar steeds vaker 30. Dat staat dan op een bord.' },
     { k: 'x2', t: 'in', v: 'Hoe hard mag een auto meestal buiten de bebouwde kom?', eenheid: 'km per uur', a: ['80'], u: 'Buiten de bebouwde kom is het meestal 80 km per uur.' },
     { k: 'x3', t: 'mm', v: 'Waar mogen fietsers en brommers NIET komen?', o: ['bord:autoweg', 'bord:autosnelweg', 'bord:erf', 'bord:max30'], a: [0, 1], u: 'Op een autoweg en een autosnelweg mogen geen fietsers en brommers.' },
-    { k: 'x4', t: 'volg', v: 'Zet van langzaam naar snel: hoe hard mag een auto hier meestal?', o: ['Woonerf', 'Zone 30', 'Binnen de bebouwde kom', 'Buiten de bebouwde kom', 'Autosnelweg'], u: 'Woonerf: stapvoets. Dan 30, 50, 80 en op de autosnelweg het hardst.' },
+    { k: 'x4', t: 'volg', v: 'Zet van langzaam naar snel: hoe hard mag een auto hier meestal?', o: ['Woonerf', 'Zone 30', 'Binnen de bebouwde kom', 'Buiten de bebouwde kom', 'Autosnelweg'], u: 'Woonerf: hooguit 15. Dan 30, 50, 80 en op de autosnelweg het hardst.' },
   ],
   // ---------- niveau 6 ----------
   '6M1': [

@@ -73,7 +73,7 @@ const INVUL = {
   '2F1-c': { a: ['twee', '2'] },
   '2F1-f': { a: ['rechts', 'aan de rechterkant', 'rechterkant'] },
   '3F1-a': { a: ['links', 'aan de linkerkant', 'linkerkant'] },
-  '5B1-b': { a: ['stapvoets'], sub: 'Typ één woord.' },
+  '5B1-b': { a: ['stapvoets', '15', '15 km per uur'], sub: 'Typ een woord of een getal.' },
   '5S2-e': { a: ['18'], eenheid: 'jaar', getal: true },
   '6M1-b': { a: ['geel'] },
   '6M1-f': { a: ['15,5', '15.5', 'vijftien en een half'], eenheid: 'jaar', getal: true },
@@ -106,7 +106,7 @@ const FILMMAP = 'media/film/';
 function filmVragen(ld) {
   const uit = [];
   for (const [fid, F] of Object.entries(typeof FILMS === 'undefined' ? {} : FILMS)) {
-    if (F.ld !== ld.id) continue;
+    if (F.ld !== ld.id || F.uit) continue;   // F.uit: filmpje tijdelijk uit (kwaliteitscontrole 1-1: dode hoek wordt opnieuw gemaakt)
     // een filmpje komt pas in de app als alle zinnen met Aoede zijn opgenomen (anders is er nog geen mp4)
     if (typeof STEMDUUR !== 'undefined' && Object.values(F.zeg || {}).some(l => l.some(z => !STEMDUUR[z]))) continue;
     const r = F.volgorde || F.gevaar ? null : voorrangVolgorde(Object.assign({}, F.kruis, { wie: F.wie.map(w => Object.assign({}, w)) }));
@@ -141,15 +141,24 @@ const EXTRA_ALT = {
   '4S1-z2': ['afleiden', 'afgeleid worden'],
   '2F1-film-gevaar-portier-n3': ['autoportier', 'het autoportier', 'de autodeur'],
   '1L1-y2': ['wandelaars', 'mensen die wandelen', 'lopende mensen'],
-  '3S2-b': STOP_ALT.concat(['niet doorrijden', 'stoppen en wachten']), '1L3-b': STOP_ALT.concat(['niet oversteken', 'stoppen en wachten', 'blijven wachten']), '2B2-a': STOP_ALT.concat(['niet doorrijden', 'stoppen en wachten']), '6M3-c': STOP_ALT.concat(['op de rem', 'op de remmen']),
+  '3S2-b': STOP_ALT.concat(['niet doorrijden', 'stoppen en wachten']), '1L3-b': STOP_ALT.concat(['niet oversteken', 'stoppen en wachten', 'blijven wachten', 'stil blijven staan']), '2B2-a': STOP_ALT.concat(['niet doorrijden', 'stoppen en wachten']), '6M3-c': STOP_ALT.concat(['op de rem', 'op de remmen']),
   '1S1-x1': ['koplamp', 'koplampen', 'zaklamp', 'autolicht', 'autolampen'], '4F2-z1': ['koplamp', 'zaklamp', 'autolicht', 'autolampen', 'lampen'],
   '1F1-x3': ['oranje of geel'],
+  // kwaliteitscontrole 1-1: goede antwoorden die fout telden
+  '1S2-film-gevaar-uitstappen-n3': ['op het zebrapad', 'bij een zebrapad', 'op een zebrapad', 'over het zebrapad'],
+  '1L1-film-gevaar-bal-n1': ['meteen stoppen', 'meteen stilstaan'],
+  '1L3-film-gevaar-zebrapad-n3': ['weer kijken', 'even kijken', 'eerst kijken'],
+  '1L1-film-gevaar-achteruit-n3': ['even kijken', 'weer kijken', 'stil blijven staan', 'even wachten'],
+  '1L2-film-gevaar-knipper-n3': ['niet oversteken', 'stil blijven staan', 'even wachten', 'blijven wachten'],
+  '5S2-f1': ['1 uur', 'een uur', 'één uur', '1,5 uur', 'anderhalf uur', 'ongeveer 1 uur', 'ongeveer een uur'],
+  '2V2-film-haaientanden-n2': ['voorrang geven', 'voorrang verlenen'], '3B1-x3': ['voorrang geven'],
+  '6M1-f': ['15 en een half', '15 1/2', 'vijftien en half'], '6M1-x3': ['15 1/2'],
   '4F1-z2': ['fietsverlichting', 'fietslicht', 'fietslampjes', 'voorlicht en achterlicht', 'koplamp en achterlicht', 'voorlamp en achterlamp', 'lampjes voor en achter'],
-  '1S1-y1': ['reflecterende kleding', 'reflecterend hesje', 'reflecterend vest', 'geel hesje', 'hesje', 'felle kleren', 'felle kleding', 'reflectorbandjes', 'hesje met reflectie', 'fluorescerende kleding', 'fluo hesje', 'reflectiehesje', 'reflectie hesje'],
+  '1S1-y1': ['lichte jas', 'witte jas', 'witte kleren', 'gele jas', 'felle jas', 'lampje', 'lampjes', 'reflecterende kleding', 'reflecterend hesje', 'reflecterend vest', 'geel hesje', 'hesje', 'felle kleren', 'felle kleding', 'reflectorbandjes', 'hesje met reflectie', 'fluorescerende kleding', 'fluo hesje', 'reflectiehesje', 'reflectie hesje'],
   '3L1-y3': ['autogordel', 'gordel om', 'mijn gordel om', 'je gordel om'],
   '2F2-d': ['over je schouder', 'over mijn schouder', 'naar achteren', 'achter me', 'achter mij', 'achteruit'], '3F1-b': ['over je schouder', 'over mijn schouder', 'naar achteren', 'achter me', 'achter mij', 'achteruit'],
   '2B2-e': ['stoplijn'], '4S2-a': ['witte streep', 'gele streep', 'veiligheidslijn'],
-  '5B1-b': ['stapvoets rijden'],
+  '5B1-b': ['stapvoets rijden', 'vijftien', 'vijftien km per uur', '15 kilometer per uur', 'hooguit 15', 'hooguit 15 km per uur', 'niet harder dan 15'],
   '3S1-film-dode-hoek-n3': ['achter hem', 'achter de vrachtauto', 'achteraan', 'erachter wachten', 'achter de truck'], '4S3-y3': ['achter hem', 'achter de vrachtauto', 'achteraan', 'erachter wachten', 'achter de truck'],
   '4S1-film-gevaar-telefoon-n3': ['smartphone', 'mobiele telefoon', 'telefoonscherm', 'gsm', 'zijn mobieltje', 'mobieltje'],
   '4S2-film-gevaar-bus-n3': ['richting aanwijzer', 'richtingaanwijzers'],
@@ -225,12 +234,18 @@ function foutType(q) {
   return 'Regel of feit';
 }
 const _foutMisc = {};
-function foutMisc(id) {
+function voorrangReden(id) {   // de regel die deze voorrangssituatie beslist (sleutel uit FOUT_MISC), of ''
   if (id in _foutMisc) return _foutMisc[id];
   let m = ''; try { const k = VRAGEN[id].beeld && VRAGEN[id].beeld.kruis; const r = k && k.wie && voorrangVolgorde(k);
-    if (r) { const redenen = new Set(r.paren.map(p => p[2])); const w = FOUT_MISC_VOLG.find(x => redenen.has(x)); if (w) m = FOUT_MISC[w]; } } catch (e) { }
+    if (r) { const redenen = new Set(r.paren.map(p => p[2])); m = FOUT_MISC_VOLG.find(x => redenen.has(x)) || ''; } } catch (e) { }
   return (_foutMisc[id] = m);
 }
+function foutMisc(id) { const w = voorrangReden(id); return w ? FOUT_MISC[w] : ''; }
+// Hint bij een tikvraag over voorrang (kwaliteitscontrole 1-1): passend bij de regel die hier beslist, niet altijd "van rechts".
+const VOORRANG_HINT = { hoofdweg: 'Kijk eerst: wie heeft haaientanden of een voorrangsbord?', rotonde: 'Kijk naar de haaientanden. Wie rijdt er al op de rotonde?',
+  'rotonde-rechts': 'Deze rotonde heeft geen haaientanden. Wie komt er van rechts?', uitrit: 'Komt er iemand uit een uitrit?', onverhard: 'Komt er iemand van een zandweg?',
+  tram: 'Kijk goed. Rijdt er een tram?', afslaan: 'Wie slaat er af? En wie gaat rechtdoor?', rechts: 'Kijk eerst wie er van rechts komt.' };
+function voorrangHint(id) { return VOORRANG_HINT[voorrangReden(id)] || 'Kijk nog eens goed naar de tekening.'; }
 function foutEvent(id, zk) {
   const q = VRAGEN[id], ld = LD[q.ld], e = { t: 'fout', niveau: ld ? ld.n : 0, domein: ld ? ld.d : '', leerdoel: q.ld, opgave: id, type: foutType(q) };
   const m = foutMisc(id); if (m) e.misc = m;
@@ -282,7 +297,7 @@ const TWEELINGEN = [
   ['1L1-c', '1L1-x2'], ['4S1-d', '4S1-y4'], ['1L3-a', '1L3-film-zebrapad', '1L3-f1', '1L3-g6', '1L3-film-gevaar-zebrapad', '1L3-x1', '1L3-d'], ['1S2-c', '1S2-y1'], ['1F1-a', '1F1-x1'],
   ['1B1-x2', '1B1-s-waarschuwing'], ['2B1-x3', '2B1-s-verbod'],
   ['2F2-a', '2F2-y1', '2F2-film-linksaf-hand-n1'], ['2F2-d', '2F2-x3'],
-  ['3F1-c', '3F1-x2'], ['3S1-b', '3S1-film-dode-hoek-n3', '3S1-film-dode-hoek', '3S1-r1', '3S1-d'], ['3V2-film-rotonde-n2', '3V2-r1'], ['2F2-x1', '2F2-r1'], ['1L2-film-gevaar-knipper-n3', '1S1-film-gevaar-geparkeerd-n3', '1L1-film-gevaar-bal-n1', '1L1-film-gevaar-achteruit-n3', '1L3-film-gevaar-zebrapad-n3'], ['3S1-e', '3S1-film-dode-hoek-2-n3'],
+  ['3F1-c', '3F1-x2'], ['3S1-b', '3S1-r1', '3S1-d'] /* dode-hoek-filmpjes staan uit (1-1): '3S1-film-dode-hoek-n3' en '3S1-film-dode-hoek' terugzetten als ze opnieuw gemaakt zijn */, ['3V2-film-rotonde-n2', '3V2-r1'], ['2F2-x1', '2F2-r1'], ['1L2-film-gevaar-knipper-n3', '1S1-film-gevaar-geparkeerd-n3', '1L1-film-gevaar-bal-n1', '1L1-film-gevaar-achteruit-n3', '1L3-film-gevaar-zebrapad-n3'],
   ['5S2-b', '5S2-y2'], ['5B1-a', '5B1-x1', '5B1-b-bebouwde-kom'], ['5B1-d', '5B1-x2'], ['5F1-x2', '5F1-es1'], ['5F1-b', '5F1-x3', '5F1-y1', '5F1-y3'],
   ['6M1-a', '6M1-x1'], ['6M1-c', '6S1-y3'], ['6M1-x2', '6M2-d'], ['6M2-e', '6M2-x1'], ['6M2-f', '6M2-x2'],
   ['6S1-a', '6S1-x1'], ['6M3-a', '6M3-x2', '6M3-x4'], ['6M3-b', '6M3-x1'],
@@ -319,7 +334,7 @@ function kiesRonde(ids, n) {
     if (!tot) break; let r = Math.random() * tot, k = 0; while (r > w[k] && k < pool.length - 1) { r -= w[k]; k++; }
     uit.push(pool[k]); vorige = pool[k];
   }
-  genoegAnders(uit, ids);
+  genoegAnders(uit, ids); staartAnders(uit, ids);
   return [].concat(...spreidVormen(uit).map(id => [id].concat(VRAGEN[id].na || [])));
 }
 // zet de gekozen vragen zo neer dat er nooit drie meerkeuzevragen achter elkaar komen en dezelfde vraag niet direct
@@ -361,6 +376,19 @@ function spreidVormen(uit) {
     const id = over.splice(k, 1)[0]; r.push(id); rij = isMk(id) ? rij + 1 : 0;
   }
   return r;
+}
+// Ook met de staart van de vorige ronde of het vorige blok (SPREID_STAART) nooit 3x meerkeuze op rij (kwaliteitscontrole 1-1):
+// lukt dat niet met deze vragen, ruil dan een meerkeuzevraag voor een andere vraag uit ids (zelfde onderdeel als het kan).
+function drieMkOpRij(l) { let n = 0; for (const id of l) { n = isMk(id) ? n + 1 : 0; if (n >= 3) return true; } return false; }
+function staartAnders(uit, ids) {
+  const staart = (SPREID_STAART || []).filter(id => VRAGEN[id]).slice(-2);
+  for (let poging = 0; poging < 6 && drieMkOpRij(staart.concat(spreidVormen(uit))); poging++) {
+    const reserve = ids.filter(id => VRAGEN[id] && !isMk(id) && !uit.includes(id) && !staart.includes(id) && !VRAGEN[id].bij && !VRAGEN[id].na && !heeftTweeling(id, uit.concat(staart)));
+    const w = uit.map(isMk).lastIndexOf(true); if (w < 0 || !reserve.length) break;
+    const d = (LD[VRAGEN[uit[w]].ld] || {}).d, zelfde = reserve.filter(id => (LD[VRAGEN[id].ld] || {}).d === d);
+    uit[w] = schud(zelfde.length ? zelfde : reserve)[0];
+  }
+  return uit;
 }
 // een toets van een les: 12 vragen, geen tweelingen, nooit 3x meerkeuze op rij
 function kiesToets(ld) { const los = ld.items.filter(losseVraag); return spreidVormen(genoegAnders(zonderTweelingen(schud(los)).slice(0, 12), los)); }
@@ -577,7 +605,7 @@ function gevraagdeSoort(q) {
   if (/hoe laat/.test(v)) s.add('uur');
   if (/hoeveel promille/.test(v)) s.add('promille');
   if (/\d+ meter of \d+ meter/.test(v)) s.add('m');
-  const h = v.match(/hoeveel (kilometers?|km|meters?|minuten|seconden|jaar)\b/); if (h) s.add(/^k/.test(h[1]) ? 'km' : /^me/.test(h[1]) ? 'm' : h[1] === 'minuten' ? 'min' : h[1] === 'seconden' ? 'sec' : 'jaar');
+  const h = v.match(/hoeveel (kilometers?|km|meters?|minuten|seconden|jaar|uur)\b/); if (h) s.add(/^k/.test(h[1]) ? 'km' : /^me/.test(h[1]) ? 'm' : h[1] === 'minuten' ? 'min' : h[1] === 'seconden' ? 'sec' : h[1] === 'uur' ? 'uur' : 'jaar');
   return s;
 }
 // een getal met een eenheid van een andere soort dan gevraagd is fout, ook als normInvul de eenheid weghaalt ("45 jaar" bij hoe hard)
@@ -588,7 +616,7 @@ function invulGetal(q, keuze) {
 }
 // "het is X", "dat is X", "ik denk X" telt als X (leerroute ronde 28-12, punt 7; zoals zonderInleiding in de motorvakken).
 // Alleen als geen enkel goed antwoord zelf zo begint.
-const INLEIDING = /^\s*(ik denk dat|ik denk|het is|dat is|dit is|het zijn|dat zijn)\s+(?=\S)/i;
+const INLEIDING = /^\s*(ik denk dat|ik denk|het antwoord is|het is|dat is|dit is|het zijn|dat zijn)\s+(?=\S)/i;
 function zonderInleiding(q, keuze) {
   if (typeof keuze !== 'string' || !INLEIDING.test(keuze)) return keuze;
   if ([].concat(q.a).some(x => INLEIDING.test(String(x)))) return keuze;
