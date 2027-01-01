@@ -1,4 +1,4 @@
-const BOUW = '40b7b3b890';
+const BOUW = '985b457fa5';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -3278,18 +3278,18 @@ for (const [ld, lijst] of Object.entries(DUN)) EXTRA[ld] = (EXTRA[ld] || []).con
 // Kwaliteitscontrole 1-1: lessen met te weinig andere vragen dan meerkeuze (3x meerkeuze over de rondegrens). Typ- of waar/niet waar-vragen erbij (6M2 twee: een derde was steeds een tweeling van een bestaande vraag).
 const DUN2 = {
   '3S1': [
-    { k: 'k1', t: 'wn', v: 'Achter een vrachtwagen wachten is veiliger dan ernaast.', a: true, u: 'Rechts naast de vrachtwagen sta je in de dode hoek. Daar ziet de chauffeur jou niet. Achter hem ben je veilig.' },
+    { k: 'k1', t: 'wn', v: 'Achter een vrachtwagen wachten is veiliger dan ernaast.', a: true, u: 'Rechts naast de vrachtwagen sta je in de dode hoek. Daar ziet de chauffeur jou niet. Wacht achter de vrachtwagen, met wat afstand.' },
     { k: 'k2', t: 'wn', v: 'Sta je vlak voor een hoge vrachtwagen, dan kan de chauffeur je altijd zien.', a: false, u: 'Vlak voor de cabine kijkt de chauffeur over jou heen. Ook daar is een dode hoek. Blijf dus op afstand.' },
     { k: 'k3', t: 'wn', v: 'Een bus heeft geen dode hoek.', a: false, u: 'Ook een bus heeft een dode hoek: rechts naast en vlak voor de bus.' },
   ],
   '5S1': [
-    { k: 'k1', t: 'wn', v: 'Een echte vriend wacht even met jou bij het rode licht.', a: true, u: 'Een echte vriend laat jou je eigen keuze maken. Even wachten bij rood is geen probleem.' },
+    { k: 'k1', t: 'wn', v: 'Fietsen je vrienden door rood, dan mag jij ook.', a: false, u: 'Rood is rood, ook als je vrienden doorfietsen. Jij wacht tot het groen is.' },
     { k: 'k2', t: 'wn', v: 'Met zijn drieën naast elkaar fietsen mag, als het fietspad breed is.', a: false, u: 'Je mag hooguit met twee naast elkaar fietsen. Ook op een breed fietspad.' },
     { k: 'k3', t: 'in', v: 'Je vrienden fietsen door rood. Jij wacht. Bij welke kleur mag jij gaan?', a: ['groen', 'bij groen', 'groen licht'], u: 'Bij groen mag je gaan. Kijk dan ook nog even of het veilig is.' },
   ],
   '6S1': [
-    { k: 'k1', t: 'wn', v: 'Haal je je rijbewijs AM op je 16e, dan ben je 5 jaar beginner.', a: false, u: 'Haal je je rijbewijs vóór je 18e? Dan ben je 7 jaar beginner.' },
-    { k: 'k2', t: 'in', v: 'Je haalt je rijbewijs AM op je 16e. Hoeveel jaar ben je dan beginnend bestuurder?', a: ['7', 'zeven', '7 jaar', 'zeven jaar'], u: 'Haal je je rijbewijs vóór je 18e, dan ben je 7 jaar beginner. Anders is het 5 jaar.' },
+    { k: 'k1', t: 'wn', v: 'Haal je je rijbewijs AM op je 16e, dan ben je 5 jaar beginner.', a: false, u: 'Haal je je brommerrijbewijs (AM) vóór je 18e? Dan ben je 7 jaar beginner. Vanaf 18 is het 5 jaar.' },
+    { k: 'k2', t: 'in', v: 'Je haalt je rijbewijs AM op je 16e. Hoeveel jaar ben je dan beginnend bestuurder?', a: ['7', 'zeven', '7 jaar', 'zeven jaar'], u: 'Haal je je brommerrijbewijs (AM) vóór je 18e? Dan ben je 7 jaar beginner. Vanaf 18 is het 5 jaar.' },
     { k: 'k3', t: 'wn', v: 'Na het opvoeren van je snorfiets klopt je kenteken niet meer.', a: true, u: 'Een opgevoerde snorfiets gaat harder dan mag. Dan klopt je kenteken niet meer en ben je niet goed verzekerd.' },
   ],
   '6M2': [
