@@ -315,7 +315,8 @@ function aanbevolen() {
 const PER_STER = 100;
 let STERWACHT = 0;
 function punten(n) { if (n <= 0) return; S.pt += n; S.meter += n; while (S.meter >= PER_STER) { S.meter -= PER_STER; S.sterren++; STERWACHT++; } bewaar(); }
-function rondeKlaar() { const d = vandaag(); S.dag[d] = (S.dag[d] || 0) + 1; if (S.dag[d] >= 3 && !S.missie[d]) { S.missie[d] = true; punten(30); setTimeout(() => toast('Dagmissie volbracht: +30 punten!'), 300); } bewaar(); sync(); }
+// strenge variant (kwaliteitscontrole 1-1, expert-verslaving; NIET LIVE tot Sander kiest): geen dagmissie die elke dag vervalt en meer rondes beloont
+function rondeKlaar() { const d = vandaag(); S.dag[d] = (S.dag[d] || 0) + 1; bewaar(); sync(); }
 
 // ---------- tweelingvragen ----------
 // Vragen die hetzelfde vragen in een andere vorm (open, meerkeuze, waar/niet waar). Er komt er hooguit één van in
