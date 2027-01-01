@@ -1,4 +1,4 @@
-const BOUW = '7e561be32c';
+const BOUW = '30979abc50';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -1186,11 +1186,10 @@ const FILMS = {
     ],
   },
   'dode-hoek': {
-    uit: true,   // 1-1-2027: de veilige fietser staat naast de laadbak; opnieuw maken (thread 17)
     ld: '3S1', les: 'De dode hoek', groep: 'Groep 7',
     titel: 'De dode hoek', ondertitel: 'Waar wacht je het veiligst?',
     kruis: { soort: 'gelijk', fietspaden: true },
-    wie: [{ l: 'V', soort: 'vrachtwagen', kleur: '#B73A3A', van: 'z', naar: 'r', stop: 234, geenLabel: true }, { l: 'A', soort: 'fiets', kleur: '#E0322F', van: 'z', naar: 'rd', stop: 206, x: 200 }, { l: 'B', soort: 'fiets', kleur: '#6544B8', van: 'z', naar: 'rd', stop: 272, x: 200 }],
+    wie: [{ l: 'V', soort: 'vrachtwagen', kleur: '#B73A3A', van: 'z', naar: 'r', stop: 222, schaal: .85, geenLabel: true }, { l: 'A', soort: 'fiets', kleur: '#E0322F', van: 'z', naar: 'rd', stop: 206, x: 200 }, { l: 'B', soort: 'fiets', kleur: '#6544B8', van: 'z', naar: 'rd', stop: 286, x: 200 }],
     volgorde: ['A', 'B', 'V'], goed: 'B', // fietsers rechtdoor gaan voor; de vrachtwagen slaat daarna af
     intro: ['De vrachtwagen slaat rechtsaf', 'Fietser A staat naast de cabine. Fietser B staat achter de vrachtwagen.'],
     vraag: 'Waar wacht je het veiligst?', opties: [['A', 'Naast de cabine'], ['B', 'Achter de vrachtwagen']],
@@ -1210,11 +1209,10 @@ const FILMS = {
     ],
   },
   'dode-hoek-2': {
-    uit: true,   // 1-1-2027: zie dode-hoek
     ld: '3S1', les: 'De dode hoek', groep: 'Groep 7',
     titel: 'Zie jij de chauffeur?', ondertitel: 'Welke fietser ziet de chauffeur niet?',
     kruis: { soort: 'gelijk', fietspaden: true },
-    wie: [{ l: 'V', soort: 'vrachtwagen', kleur: '#127F76', van: 'z', naar: 'r', stop: 234, geenLabel: true }, { l: 'B', soort: 'fiets', kleur: '#E0322F', van: 'z', naar: 'rd', stop: 206, x: 200 }, { l: 'A', soort: 'fiets', kleur: '#6544B8', van: 'z', naar: 'rd', stop: 272, x: 200 }],
+    wie: [{ l: 'V', soort: 'vrachtwagen', kleur: '#127F76', van: 'z', naar: 'r', stop: 222, schaal: .85, geenLabel: true }, { l: 'B', soort: 'fiets', kleur: '#E0322F', van: 'z', naar: 'rd', stop: 206, x: 200 }, { l: 'A', soort: 'fiets', kleur: '#6544B8', van: 'z', naar: 'rd', stop: 286, x: 200 }],
     volgorde: ['B', 'A', 'V'], goed: 'B',
     intro: ['De vrachtwagen slaat rechtsaf', 'Fietser A wacht erachter. Fietser B staat naast de cabine.'],
     vraag: 'Welke fietser ziet de chauffeur niet?', opties: [['A', 'Fietser A'], ['B', 'Fietser B']],
@@ -4019,7 +4017,7 @@ const TWEELINGEN = [
   ['1L1-c', '1L1-x2'], ['4S1-d', '4S1-y4'], ['1L3-a', '1L3-film-zebrapad', '1L3-f1', '1L3-g6', '1L3-film-gevaar-zebrapad', '1L3-x1', '1L3-d'], ['1S2-c', '1S2-y1'], ['1F1-a', '1F1-x1'],
   ['1B1-x2', '1B1-s-waarschuwing'], ['2B1-x3', '2B1-s-verbod'],
   ['2F2-a', '2F2-y1', '2F2-film-linksaf-hand-n1'], ['2F2-d', '2F2-x3'],
-  ['3F1-c', '3F1-x2'], ['3S1-b', '3S1-r1', '3S1-d'] /* dode-hoek-filmpjes staan uit (1-1): '3S1-film-dode-hoek-n3' en '3S1-film-dode-hoek' terugzetten als ze opnieuw gemaakt zijn */, ['3V2-film-rotonde-n2', '3V2-r1'], ['2F2-x1', '2F2-r1'], ['1L2-film-gevaar-knipper-n3', '1S1-film-gevaar-geparkeerd-n3', '1L1-film-gevaar-bal-n1', '1L1-film-gevaar-achteruit-n3', '1L3-film-gevaar-zebrapad-n3'],
+  ['3F1-c', '3F1-x2'], ['3S1-b', '3S1-film-dode-hoek-n3', '3S1-film-dode-hoek', '3S1-r1', '3S1-d'], ['3S1-e', '3S1-film-dode-hoek-2-n3'], ['3V2-film-rotonde-n2', '3V2-r1'], ['2F2-x1', '2F2-r1'], ['1L2-film-gevaar-knipper-n3', '1S1-film-gevaar-geparkeerd-n3', '1L1-film-gevaar-bal-n1', '1L1-film-gevaar-achteruit-n3', '1L3-film-gevaar-zebrapad-n3'],
   ['5S2-b', '5S2-y2'], ['5B1-a', '5B1-x1', '5B1-b-bebouwde-kom'], ['5B1-d', '5B1-x2'], ['5F1-x2', '5F1-es1'], ['5F1-b', '5F1-x3', '5F1-y1', '5F1-y3'],
   ['6M1-a', '6M1-x1'], ['6M1-c', '6S1-y3'], ['6M1-x2', '6M2-d'], ['6M2-e', '6M2-x1'], ['6M2-f', '6M2-x2'],
   ['6S1-a', '6S1-x1'], ['6M3-a', '6M3-x2', '6M3-x4'], ['6M3-b', '6M3-x1'],
@@ -4110,6 +4108,8 @@ function staartAnders(uit, ids) {
     const d = (LD[VRAGEN[uit[w]].ld] || {}).d, zelfde = reserve.filter(id => (LD[VRAGEN[id].ld] || {}).d === d);
     uit[w] = schud(zelfde.length ? zelfde : reserve)[0];
   }
+  // lukt het niet (te weinig andere vragen in de les), dan gaat binnen de ronde voor: de staart telt dan niet mee
+  if (staart.length && drieMkOpRij(staart.concat(spreidVormen(uit)))) { const s = SPREID_STAART; SPREID_STAART = null; const binnen = drieMkOpRij(spreidVormen(uit)); SPREID_STAART = binnen ? s : null; }
   return uit;
 }
 // een toets van een les: 12 vragen, geen tweelingen, nooit 3x meerkeuze op rij

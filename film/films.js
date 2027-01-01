@@ -365,7 +365,6 @@ const FILMS = {
     ],
   },
   'dode-hoek': {
-    uit: true,   // 1-1-2027: de veilige fietser staat naast de laadbak; opnieuw maken (thread 17)
     ld: '3S1', les: 'De dode hoek', groep: 'Groep 7',
     titel: 'De dode hoek', ondertitel: 'Waar wacht je het veiligst?',
     kruis: { soort: 'gelijk', fietspaden: true },
@@ -389,7 +388,6 @@ const FILMS = {
     ],
   },
   'dode-hoek-2': {
-    uit: true,   // 1-1-2027: zie dode-hoek
     ld: '3S1', les: 'De dode hoek', groep: 'Groep 7',
     titel: 'Zie jij de chauffeur?', ondertitel: 'Welke fietser ziet de chauffeur niet?',
     kruis: { soort: 'gelijk', fietspaden: true },
