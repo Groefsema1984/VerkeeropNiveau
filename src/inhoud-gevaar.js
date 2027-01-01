@@ -165,7 +165,7 @@ const GEVAAR = {
     { k: 'g1', v: 'Zie jij het gevaar? Jij fietst langs een parkeerplaats.', hint: 'Wie rijdt er achteruit uit een parkeervak?',
       beeld: { weg: { parkeren: true, wie: [{ soort: 'fiets', x: 50, baan: 'rechts', dy: 8, jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', x: 190, baan: 'parkeer', richting: 's', dy: 4, kleur: '#2F6FB3', pijl: 'achter' }, { l: 'B', soort: 'auto', x: 300, baan: 'parkeer', richting: 's', dy: 4, kleur: '#127F76' }, { l: 'C', soort: 'voetganger', x: 360, baan: 'stoep', richting: 'w' }] } },
       a: 'A', u: 'Auto A rijdt achteruit het parkeervak uit, de weg op. De bestuurder ziet jou slecht. Rem af en laat hem eerst gaan.' },
-    { k: 'g2', v: 'Zie jij het gevaar? Jij fietst door de stad.', hint: 'Wie gaat er de rotonde af, over het fietspad?',
+    { k: 'g2', v: 'Zie jij het gevaar? Jij fietst door de stad.', hint: 'Wie slaat er af, over jouw fietspad?',
       beeld: { weg: { fietspad: true, zijweg: [{ x: 280 }], wie: [{ soort: 'fiets', x: 170, baan: 'fietspad', jij: true, kleur: '#C8651A' }, { l: 'A', soort: 'auto', x: 210, baan: 'rechts', kleur: '#6544B8', knipper: 'r', pijl: 'r' }, { l: 'B', soort: 'fiets', x: 60, baan: 'fietspad', kleur: '#127F76' }, { l: 'C', soort: 'auto', x: 330, baan: 'links', richting: 'w', kleur: '#2F6FB3' }] } },
       a: 'A', u: 'Auto A slaat rechtsaf over jouw fietspad. Hij moet jou voor laten gaan. Maar kijk of de bestuurder jou ziet voordat je doorfietst.' },
   ],

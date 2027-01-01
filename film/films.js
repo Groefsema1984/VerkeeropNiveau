@@ -317,7 +317,7 @@ const FILMS = {
     na: [
       { t: 'wn', v: 'De chauffeur van een vrachtwagen zit hoog. Een klein kind ziet hij daardoor slecht.', a: true, u: 'Ja. Naast en voor zijn wagen ziet hij weinig. Blijf daar uit de buurt.' },
       { t: 'mk', v: 'Hoe weet je dat de chauffeur jou ziet?', o: ['Hij kijkt je aan en staat stil', 'Je hoort de motor van zijn wagen', 'Je ziet de vrachtwagen van ver'], a: 0, u: 'Kijk de chauffeur aan. Staat hij echt stil? Dan pas loop je.' },
-      { t: 'volg', v: 'Een vrachtwagen bij het zebrapad. Zet in de goede volgorde.', o: ['Stop bij de stoeprand', 'Kijk de chauffeur aan', 'Wacht tot de vrachtwagen stilstaat', 'Steek recht over'], u: 'Eerst stoppen en de chauffeur aankijken. Staat hij stil? Steek dan recht over.' },
+      { t: 'volg', v: 'Een vrachtwagen bij het zebrapad. Zet in de goede volgorde.', o: ['Stop bij de stoeprand', 'Wacht tot hij stilstaat en je ziet', 'Steek recht over'], u: 'Eerst stop je. Wacht tot hij stilstaat en je ziet. Steek dan recht over.' },
     ],
   },
   'vrachtwagen-rechts': {
@@ -368,7 +368,7 @@ const FILMS = {
     ld: '3S1', les: 'De dode hoek', groep: 'Groep 7',
     titel: 'De dode hoek', ondertitel: 'Waar wacht je het veiligst?',
     kruis: { soort: 'gelijk', fietspaden: true },
-    wie: [{ l: 'V', soort: 'vrachtwagen', kleur: '#B73A3A', van: 'z', naar: 'r', stop: 234, geenLabel: true }, { l: 'A', soort: 'fiets', kleur: '#E0322F', van: 'z', naar: 'rd', stop: 206, x: 200 }, { l: 'B', soort: 'fiets', kleur: '#6544B8', van: 'z', naar: 'rd', stop: 272, x: 200 }],
+    wie: [{ l: 'V', soort: 'vrachtwagen', kleur: '#B73A3A', van: 'z', naar: 'r', stop: 222, schaal: .85, geenLabel: true }, { l: 'A', soort: 'fiets', kleur: '#E0322F', van: 'z', naar: 'rd', stop: 206, x: 200 }, { l: 'B', soort: 'fiets', kleur: '#6544B8', van: 'z', naar: 'rd', stop: 286, x: 200 }],
     volgorde: ['A', 'B', 'V'], goed: 'B', // fietsers rechtdoor gaan voor; de vrachtwagen slaat daarna af
     intro: ['De vrachtwagen slaat rechtsaf', 'Fietser A staat naast de cabine. Fietser B staat achter de vrachtwagen.'],
     vraag: 'Waar wacht je het veiligst?', opties: [['A', 'Naast de cabine'], ['B', 'Achter de vrachtwagen']],
@@ -391,7 +391,7 @@ const FILMS = {
     ld: '3S1', les: 'De dode hoek', groep: 'Groep 7',
     titel: 'Zie jij de chauffeur?', ondertitel: 'Welke fietser ziet de chauffeur niet?',
     kruis: { soort: 'gelijk', fietspaden: true },
-    wie: [{ l: 'V', soort: 'vrachtwagen', kleur: '#127F76', van: 'z', naar: 'r', stop: 234, geenLabel: true }, { l: 'B', soort: 'fiets', kleur: '#E0322F', van: 'z', naar: 'rd', stop: 206, x: 200 }, { l: 'A', soort: 'fiets', kleur: '#6544B8', van: 'z', naar: 'rd', stop: 272, x: 200 }],
+    wie: [{ l: 'V', soort: 'vrachtwagen', kleur: '#127F76', van: 'z', naar: 'r', stop: 222, schaal: .85, geenLabel: true }, { l: 'B', soort: 'fiets', kleur: '#E0322F', van: 'z', naar: 'rd', stop: 206, x: 200 }, { l: 'A', soort: 'fiets', kleur: '#6544B8', van: 'z', naar: 'rd', stop: 286, x: 200 }],
     volgorde: ['B', 'A', 'V'], goed: 'B',
     intro: ['De vrachtwagen slaat rechtsaf', 'Fietser A wacht erachter. Fietser B staat naast de cabine.'],
     vraag: 'Welke fietser ziet de chauffeur niet?', opties: [['A', 'Fietser A'], ['B', 'Fietser B']],
