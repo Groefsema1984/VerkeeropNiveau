@@ -1,4 +1,4 @@
-const BOUW = 'b4ad3c4f04';
+const BOUW = 'd07fc868bc';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -176,7 +176,7 @@ if (typeof module !== 'undefined') module.exports = { aoedeUitspraak };
 // dan proberen we het nog een keer. Lukt het dan nog niet, dan stopt het voorlezen met een korte melding.
 // Vaste regel Sander (12-12): alleen Aoede, NOOIT de computerstem als terugval (aoedeApparaat wordt niet meer gebruikt).
 // Is de dagrem vol, dan blijven zinnen die al zijn opgenomen gewoon werken: de server geeft die eerst, vóór de dagrem (14-12).
-const AOEDE = { url: 'https://pgdnappzbdlukhtjpkhk.supabase.co/functions/v1/stem', uit: false, vol: false, urls: new Map(), el: null, beurt: 0, klaar: null, bezig: false };
+const AOEDE = { url: 'https://pgdnappzbdlukhtjpkhk.supabase.co/functions/v1/stem', uit: false, vol: false, urls: new Map(), reserve: new Map(), el: null, beurt: 0, klaar: null, bezig: false };
 function aoedeOntgrendel() {   // iPhone/iPad: geluid mag pas na een tik; tijdens de tik het audio-element even stil laten spelen
   try { if (AOEDE.el || typeof Audio === 'undefined') return; const a = new Audio(); AOEDE.el = a;
     a.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQQAAACAgICA'; const p = a.play(); if (p && p.catch) p.catch(() => {}); } catch (e) { }
@@ -187,8 +187,8 @@ function aoedeUrl(t, taal) {
   if (AOEDE.uit || !t || t.length > 300 || !/[A-Za-zÀ-ÿ0-9]/.test(t) || typeof fetch !== 'function') return Promise.resolve(null);
   const p = new Promise(ok => {
     const stop = typeof AbortController === 'function' ? new AbortController() : null; const tijd = setTimeout(() => { try { stop && stop.abort(); } catch (e) { } AOEDE.urls.delete(k); ok(null); }, 12000);
-    fetch(AOEDE.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ t, taal }), signal: stop ? stop.signal : undefined })
-      .then(r => r.json()).then(j => { clearTimeout(tijd); if (j && j.ok && j.url) return ok(j.url); if (j && j.fout === 'vol') AOEDE.vol = true; AOEDE.urls.delete(k); ok(null); })
+    fetch(AOEDE.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ t, taal, gh: 1 }),   /* gh: 1 = deze app speelt de reserve af als stem(2).op-niveau.nl niet laadt */ signal: stop ? stop.signal : undefined })
+      .then(r => r.json()).then(j => { clearTimeout(tijd); if (j && j.ok && j.url) { if (j.reserve) AOEDE.reserve.set(j.url, j.reserve); return ok(j.url); } if (j && j.fout === 'vol') AOEDE.vol = true; AOEDE.urls.delete(k); ok(null); })
       .catch(() => { clearTimeout(tijd); AOEDE.urls.delete(k); ok(null); });
   });
   AOEDE.urls.set(k, p); return p;
@@ -251,6 +251,9 @@ async function aoedeLees(stukken, o = {}) {
     aoedeBalkZin(z.length, !!url);
     if (url && await aoedeSpeel(url, o.aoedeTempo || 1)) { aoedeBalkZinKlaar(); continue; }
     if (url && beurt === AOEDE.beurt && await aoedeSpeel(url, o.aoedeTempo || 1)) { aoedeBalkZinKlaar(); continue; }   // afspelen geweigerd (bijv. nog geen tik gehad): nog één keer
+    // laadt stem.op-niveau.nl of stem2.op-niveau.nl niet (404, netwerk, CSP)? Dan dezelfde opname van Supabase (keuring 16, 1-1-2027)
+    const res = url && AOEDE.reserve.get(url);
+    if (res && beurt === AOEDE.beurt && await aoedeSpeel(res, o.aoedeTempo || 1)) { aoedeBalkZinKlaar(); continue; }
     if (beurt !== AOEDE.beurt) return;
     if (!url && !AOEDE.vol) { await new Promise(r => setTimeout(r, 1500)); if (beurt !== AOEDE.beurt) return; url = await aoedeUrl(z, taal);   // derde poging na een korte pauze
       if (url && await aoedeSpeel(url, o.aoedeTempo || 1)) { aoedeBalkZinKlaar(); continue; } }
@@ -4487,6 +4490,7 @@ function zeg(t, alleenApparaat) { if (!S.stem) return;
   if (!alleenApparaat && typeof aoedeLees === 'function') { aoedeLees([{ taal: 'nl', t }], { tempo: .92, aoedeTempo: 1, stem: () => STEM }); return; }
   try { aoedeStop(); } catch (e) { } try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'nl-NL'; if (STEM) u.voice = STEM; u.rate = .92; speechSynthesis.speak(u); } catch (e) { } }
 function piep(s) { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const t = AC.currentTime, n = s === 'goed' ? [660, 990] : s === 'ster' ? [523, 659, 784, 1047] : s === 'tik' ? [880] : [300, 220]; n.forEach((f, i) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = s === 'fout' ? 'triangle' : 'sine'; o.frequency.value = f; g.gain.setValueAtTime(.0001, t + i * .08); g.gain.exponentialRampToValueAtTime(.14, t + i * .08 + .02); g.gain.exponentialRampToValueAtTime(.0001, t + i * .08 + .2); o.connect(g); g.connect(AC.destination); o.start(t + i * .08); o.stop(t + i * .08 + .22); }); } catch (e) { } }
+function melding(t, ms) { const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), ms || 2400); }   // aoede.js: 'Voorlezen lukt nu even niet' (gelijk aan de motorvakken)
 function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2400); }
 const $ = s => document.querySelector(s);
 
@@ -4956,7 +4960,7 @@ function schUitslag() {
   else { kop = R.gehaald ? 'Toets gehaald!' : 'Toets nog niet gehaald'; tekst = goed + ' van de ' + van + ' goed. Met 80% goed haal je de stempel.' + (R.omhoog ? ' Alle toetsen van je niveau gehaald. Je gaat nu naar niveau ' + R.omhoog + ': ' + NIVEAUS[R.omhoog - 1].naam.toLowerCase() + '!' : ''); }
   let h = '<div class="wrap" style="max-width:980px"><div class="kaart" style="text-align:center"><span class="eyebrow">' + esc(R.naam) + '</span><h1 style="font-size:34px;margin:6px 0">' + kop + '</h1><p class="zacht" style="margin:0 0 14px">' + tekst + '</p><div class="rij" style="justify-content:center">' +
     (R.soort === 'instap' ? '' : R.ld ? '<button class="knop" id="nog">Nog een ronde</button><button class="knop zacht" id="les">Terug naar de les</button>' : R.exk ? '<button class="knop" id="nogex">Nog een keer</button>' : '') + (fout.length && R.soort !== 'oef' && (!gezinAan() || S.gezin) ? '<button class="knop" id="oeffout">Oefen je fouten</button>' : '') + '<button class="knop zacht" id="thuis">Naar het begin</button></div></div>';
-  if (fout.length && R.soort !== 'oef') h += '<div class="sectie">Dit ging fout</div><div class="fouten">' + fout.map(a => { const q = VRAGEN[a.id]; return '<div class="kaart"><div class="rij" style="align-items:flex-start;gap:16px">' + (q.beeld ? '<div style="flex:0 0 min(300px,100%)">' + beeldSvg(q.beeld) + '</div>' : '') + '<div style="flex:1;min-width:220px"><b>' + esc(q.v) + '</b>' + (q.sub ? '<p class="sub" style="font-size:15px">' + esc(q.sub) + '</p>' : '') + '<p class="klein" style="margin:8px 0 4px">Jouw antwoord: ' + antwTekst(q, a.keuze) + (a.zk === true ? ' (zeker)' : a.zk === false ? ' (twijfel)' : '') + '</p><p class="klein" style="margin:0 0 8px">Goed antwoord: <b>' + goedTekst(q) + '</b></p><div class="uitleg fout" style="font-size:15px">' + esc(q.u || '') + '</div></div></div></div>'; }).join('') + '</div>';
+  if (fout.length && R.soort !== 'oef') h += '<div class="sectie">Dit ging fout</div><div class="fouten">' + fout.map(a => { const q = VRAGEN[a.id]; return '<div class="kaart"><div class="rij" style="align-items:flex-start;gap:16px">' + (q.beeld ? '<div style="flex:0 0 min(300px,100%)">' + beeldSvg(q.beeld) + '</div>' : '') + '<div style="flex:1;min-width:220px"><b>' + esc(q.v) + '</b>' + (q.sub ? '<p class="sub" style="font-size:15px">' + esc(q.sub) + '</p>' : '') + '<p class="klein" style="margin:8px 0 4px">Jouw antwoord: <span class="vrij">' + antwTekst(q, a.keuze) + '</span>' + (a.zk === true ? ' (zeker)' : a.zk === false ? ' (twijfel)' : '') + '</p><p class="klein" style="margin:0 0 8px">Goed antwoord: <b>' + goedTekst(q) + '</b></p><div class="uitleg fout" style="font-size:15px">' + esc(q.u || '') + '</div></div></div></div>'; }).join('') + '</div>';
   h += '</div>';
   app().innerHTML = h;
   if (STERWACHT) { const n = STERWACHT; STERWACHT = 0; setTimeout(() => { piep('ster'); toast(n > 1 ? n + ' nieuwe sterren!' : 'Je hebt een nieuwe ster!'); }, 200); }

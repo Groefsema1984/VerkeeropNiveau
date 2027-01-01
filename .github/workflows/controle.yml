@@ -63,6 +63,13 @@ jobs:
         run: node tools/slimbloktest.js
       - name: Routevragen (sleep jij naar de goede plek) met muis, vinger en toetsenbord
         run: node tools/routetest.js
+      - name: Wat het kind typt gaat nooit naar de voorleesstem
+        run: node tools/vrijtekstest.js
+      - name: Voorlezen valt terug op dezelfde opname (nooit de computerstem)
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 1
+          POORT=8765 node tools/stemreservetest.js
       - name: Stoppen zet de klok stil, vraagt eerst bij een toets; nooit 3x meerkeuze over de grens
         run: node tools/stoptest.js
       - name: Herstel 1-1 deel 2 (terugknop, toets hervatten, uitslag met hulp, filmvraag op laptop, instap)
