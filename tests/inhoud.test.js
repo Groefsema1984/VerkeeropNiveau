@@ -242,3 +242,19 @@ console.log('proef werkvormen: helft aan, vast per kind');
   assert.deepStrictEqual(terug, [], 'plaatje terug bij ' + terug.join(', '));
   console.log('✓ versierplaatjes blijven weg (' + A.ZONDER_BEELD.size + ')');
 }
+// foutenanalyse (thread 13, 1-1-2027; datamin-regel 19): het fout-event heeft alleen vaste velden en vaste labels,
+// nooit tekst uit de vraag of het antwoord en nooit wat het kind gaf
+{
+  const MAG = ['t', 'niveau', 'domein', 'leerdoel', 'opgave', 'type', 'misc', 'zeker'], MISC = Object.values(A.FOUT_MISC), DOM = A.DOMEINEN.map(d => d[0]);
+  let n = 0;
+  for (const [id, q] of Object.entries(A.VRAGEN)) for (const zk of [true, false, undefined]) {
+    const e = A.foutEvent(id, zk); n++;
+    assert.ok(Object.keys(e).every(k => MAG.includes(k)), id + ': onbekend veld in fout-event');
+    assert.ok(e.t === 'fout' && DOM.includes(e.domein) && A.FOUT_TYPE.includes(e.type), id + ': domein of type niet uit de vaste lijst');
+    assert.ok(!('misc' in e) || MISC.includes(e.misc), id + ': misc niet uit de vaste lijst');
+    assert.ok(zk === undefined ? !('zeker' in e) : e.zeker === zk, id + ': zeker klopt niet');
+    assert.ok(!('gegeven' in e) && !('juist' in e) && !('kz' in e), id + ': antwoord in fout-event');
+    const tekst = JSON.stringify(e); for (const w of [q.v].concat(q.o || [], q.a || []).map(String).filter(x => x.length > 12)) assert.ok(!tekst.includes(w), id + ': vraagtekst in fout-event');
+  }
+  console.log('✓ fout-events: alleen vaste velden en labels (' + n + ' nagekeken, ' + A.FOUT_TYPE.length + ' types, ' + MISC.length + ' denkfouten)');
+}
