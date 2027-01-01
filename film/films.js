@@ -259,7 +259,7 @@ const FILMS = {
     volgorde: ['B', 'A'], goed: 'B', // op het zebrapad laat de auto de voetganger voorgaan
     intro: ['Een zebrapad', 'Auto A komt eraan. Kind B wil oversteken op het zebrapad.'],
     vraag: 'Wie mag als eerste?', opties: [['A', 'De auto'], ['B', 'Het kind']],
-    antwoord: 'Het kind gaat eerst', regel: ['Op het zebrapad gaat de voetganger voor.', 'De auto stopt. Maar kijk wel goed of de auto echt stopt.'],
+    antwoord: 'Het kind gaat eerst', regel: ['Op het zebrapad gaat de voetganger voor.', 'De auto stopt. Kijk wel goed: stopt de auto echt?'],
     hint: { soort: 'zebra', arm: 'z' },
     zeg: {
       titel: ['Het zebrapad.', 'Kijk goed. Wie mag als eerste?'],
@@ -317,7 +317,7 @@ const FILMS = {
     na: [
       { t: 'wn', v: 'De chauffeur van een vrachtwagen zit hoog. Een klein kind ziet hij daardoor slecht.', a: true, u: 'Ja. Naast en voor zijn wagen ziet hij weinig. Blijf daar uit de buurt.' },
       { t: 'mk', v: 'Hoe weet je dat de chauffeur jou ziet?', o: ['Hij kijkt je aan en staat stil', 'Je hoort de motor van zijn wagen', 'Je ziet de vrachtwagen van ver'], a: 0, u: 'Kijk de chauffeur aan. Staat hij echt stil? Dan pas loop je.' },
-      { t: 'volg', v: 'Een vrachtwagen bij het zebrapad. Zet in de goede volgorde.', o: ['Stop bij de stoeprand', 'Kijk de chauffeur aan', 'Wacht tot de vrachtwagen stilstaat', 'Steek recht over'], u: 'Eerst stoppen en de chauffeur aankijken. Staat hij stil? Steek dan recht over.' },
+      { t: 'volg', v: 'Een vrachtwagen bij het zebrapad. Zet in de goede volgorde.', o: ['Stop bij de stoeprand', 'Wacht tot hij stilstaat en je ziet', 'Steek recht over'], u: 'Eerst stop je. Wacht tot hij stilstaat en je ziet. Steek dan recht over.' },
     ],
   },
   'vrachtwagen-rechts': {
@@ -368,7 +368,7 @@ const FILMS = {
     ld: '3S1', les: 'De dode hoek', groep: 'Groep 7',
     titel: 'De dode hoek', ondertitel: 'Waar wacht je het veiligst?',
     kruis: { soort: 'gelijk', fietspaden: true },
-    wie: [{ l: 'V', soort: 'vrachtwagen', kleur: '#B73A3A', van: 'z', naar: 'r', stop: 234, geenLabel: true }, { l: 'A', soort: 'fiets', kleur: '#E0322F', van: 'z', naar: 'rd', stop: 206, x: 200 }, { l: 'B', soort: 'fiets', kleur: '#6544B8', van: 'z', naar: 'rd', stop: 272, x: 200 }],
+    wie: [{ l: 'V', soort: 'vrachtwagen', kleur: '#B73A3A', van: 'z', naar: 'r', stop: 222, schaal: .85, geenLabel: true }, { l: 'A', soort: 'fiets', kleur: '#E0322F', van: 'z', naar: 'rd', stop: 206, x: 200 }, { l: 'B', soort: 'fiets', kleur: '#6544B8', van: 'z', naar: 'rd', stop: 286, x: 200 }],
     volgorde: ['A', 'B', 'V'], goed: 'B', // fietsers rechtdoor gaan voor; de vrachtwagen slaat daarna af
     intro: ['De vrachtwagen slaat rechtsaf', 'Fietser A staat naast de cabine. Fietser B staat achter de vrachtwagen.'],
     vraag: 'Waar wacht je het veiligst?', opties: [['A', 'Naast de cabine'], ['B', 'Achter de vrachtwagen']],
@@ -391,7 +391,7 @@ const FILMS = {
     ld: '3S1', les: 'De dode hoek', groep: 'Groep 7',
     titel: 'Zie jij de chauffeur?', ondertitel: 'Welke fietser ziet de chauffeur niet?',
     kruis: { soort: 'gelijk', fietspaden: true },
-    wie: [{ l: 'V', soort: 'vrachtwagen', kleur: '#127F76', van: 'z', naar: 'r', stop: 234, geenLabel: true }, { l: 'B', soort: 'fiets', kleur: '#E0322F', van: 'z', naar: 'rd', stop: 206, x: 200 }, { l: 'A', soort: 'fiets', kleur: '#6544B8', van: 'z', naar: 'rd', stop: 272, x: 200 }],
+    wie: [{ l: 'V', soort: 'vrachtwagen', kleur: '#127F76', van: 'z', naar: 'r', stop: 222, schaal: .85, geenLabel: true }, { l: 'B', soort: 'fiets', kleur: '#E0322F', van: 'z', naar: 'rd', stop: 206, x: 200 }, { l: 'A', soort: 'fiets', kleur: '#6544B8', van: 'z', naar: 'rd', stop: 286, x: 200 }],
     volgorde: ['B', 'A', 'V'], goed: 'B',
     intro: ['De vrachtwagen slaat rechtsaf', 'Fietser A wacht erachter. Fietser B staat naast de cabine.'],
     vraag: 'Welke fietser ziet de chauffeur niet?', opties: [['A', 'Fietser A'], ['B', 'Fietser B']],
@@ -526,9 +526,9 @@ Object.assign(FILMS, {
       { soort: 'auto', baan: 'rechts', kleur: '#2F6FB3', x: [-160, 120, 520] }] },
     goed: 'A', vraag: 'Wat doe je nu?', opties: [['A', 'Wachten en kijken'], ['B', 'Meteen oversteken']],
     intro: ['Je wilt oversteken bij het zebrapad', 'Er komt een auto aan.'],
-    antwoord: 'Wachten en kijken', regel: ['Een auto moet stoppen. Deze doet het niet.', 'Kijk dus of de auto echt stopt.'],
+    antwoord: 'Wachten en kijken', regel: ['Een auto moet jou voor laten gaan. Deze doet het niet.', 'Kijk dus of de auto echt stopt.'],
     na: [
-      { t: 'wn', v: 'Bij een zebrapad stopt elke auto.', a: false, u: 'Een auto moet stoppen. Maar niet elke auto doet het. Kijk dus goed.' },
+      { t: 'wn', v: 'Bij een zebrapad stopt elke auto.', a: false, u: 'Een auto moet jou voor laten gaan. Maar niet elke auto doet het. Kijk dus goed.' },
       { t: 'mk', v: 'De auto stopt niet. Wat doe je?', o: ['Je wacht op de stoep', 'Je rent snel over', 'Je zwaait en loopt'], a: 0, u: 'Je wacht. Pas als het veilig is, steek je over.' },
       { t: 'in', v: 'De auto is weg. Wat doe je eerst?', sub: 'Typ één woord.', a: ['kijken', 'goed kijken', 'kijk', 'opnieuw kijken', 'nog een keer kijken', 'links en rechts kijken'], getal: false, u: 'Eerst nog een keer kijken. Is het veilig? Dan steek je over.' },
     ],
@@ -540,7 +540,7 @@ Object.assign(FILMS, {
       { soort: 'hond', baan: 'stoep', richting: 'w', x: [340, 236, 200], dy: [4, -8, -22] },
       { soort: 'fiets', baan: 'fietspad', jij: true, kleur: '#C8651A', x: [0, 120, 150] }] },
     goed: 'B', vraag: 'Wat kan er nu gebeuren?', opties: [['A', 'Niets, een hond blijft altijd op de stoep'], ['B', 'De hond rent het fietspad op']],
-    intro: ['Je fietst naar school', 'Op de stoep loopt een hond zonder lijn.'],
+    intro: ['Je fietst naar school', 'Naast het fietspad loopt een hond zonder lijn.'],
     antwoord: 'De hond rent het fietspad op', regel: ['Zie je een los dier? Rem af.', 'Een hond of een kind kan zomaar de weg op komen.'],
     na: [
       { t: 'mk', v: 'Je ziet een kind met een bal op de stoep. Wat doe je?', o: ['Afremmen en goed opletten', 'Harder fietsen om voorbij te zijn', 'Hard bellen en doorrijden'], a: 0, u: 'Een kind kan zomaar achter de bal aan rennen. Rem af en let goed op.' },

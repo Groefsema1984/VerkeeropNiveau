@@ -41,6 +41,7 @@ body[data-scherm=spel] .bandhero,body[data-scherm=spel] .golven{display:none}
 body[data-scherm=spel] .topnav .rij1{min-height:52px;padding-block:6px}
 body[data-scherm=spel] .wm{font-size:13px}
 .onder{background:var(--navy);color:#AEB8D6;font-size:14px;margin-top:40px}
+.onder a{color:#DCE3F5;text-decoration:underline}
 .onder .draad{display:block;width:100%;height:14px}
 .onder .in{max-width:1280px;margin:0 auto;display:flex;gap:1rem 2rem;flex-wrap:wrap;align-items:center;padding:16px max(16px,env(safe-area-inset-left)) 22px}
 .onder .wm{font-size:13px}
@@ -290,6 +291,7 @@ th{color:var(--zacht);font-weight:600}
 .luisterbalk.vast.aan{opacity:1}
 @media (prefers-reduced-motion:reduce){.luisterbalk{transition:none}}
 .filmvak.staand video{aspect-ratio:1080/1240;max-width:440px}
+@media (orientation:landscape) and (max-height:820px){.filmvak video{width:auto;max-width:100%;height:min(48vh,461px)}}
 
 /* vakkenlijst boven de voettekst (alle vakken van Op Niveau behalve Verkeer) */
 .vakkenlijst{max-width:1180px;margin:40px auto 0;padding:0 20px 8px}
@@ -379,3 +381,5 @@ td.balkcel{min-width:120px}
 /* kijkvraag na een uitlegfilmpje en het filmpje als hulp in de herhaling (29-12) */
 .kijkvraag{margin-top:12px}.kijkvraag .kvvraag{font-weight:600;margin:4px 0 8px}.kvopties{display:flex;flex-direction:column;gap:6px}.kvoptie{text-align:left;justify-content:flex-start}.kvoptie:disabled{opacity:1}.kvoptie.kvgoed{outline:2px solid var(--goed)}.kvoptie.kvfout{outline:2px solid var(--fout)}.kvfb p{margin:8px 0 0}
 .filmhulp summary{list-style:none;cursor:pointer;display:inline-flex}.filmhulp summary::-webkit-details-marker{display:none}
+.stopvraag{margin:10px 0;padding:14px 16px;border-radius:14px;background:var(--kaart);border:2px solid var(--knop);box-shadow:0 6px 24px rgba(12,29,72,.12)}.stopvraag p{margin:0 0 10px}.stopvraag .rij{gap:10px;flex-wrap:wrap}
+.hervat{border:2px solid var(--knop);margin-bottom:14px}.hervat .rij{display:flex;gap:10px;flex-wrap:wrap}

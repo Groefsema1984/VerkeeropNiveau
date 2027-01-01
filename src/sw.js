@@ -7,6 +7,6 @@ self.addEventListener('fetch', e => {
   const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin) return;
   if (u.pathname.includes('/media/film/')) return; // filmpjes niet in de offline-opslag (groot, en video vraagt stukjes op)
   if (u.pathname.includes('/uitleg/')) return; // uitlegpagina: gewone webpagina, niet in de app-opslag (en nooit als index.html bewaren)
-  if (e.request.mode === 'navigate') { e.respondWith(fetch(e.request).then(r => { const k = r.clone(); caches.open(CACHE).then(c => c.put('index.html', k)); return r; }).catch(() => caches.match('index.html'))); return; }
-  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request).then(n => { const k = n.clone(); caches.open(CACHE).then(c => c.put(e.request, k)); return n; })));
+  if (e.request.mode === 'navigate') { e.respondWith(fetch(e.request).then(r => { if (r.ok) { const k = r.clone(); caches.open(CACHE).then(c => c.put('index.html', k)); return r; } return caches.match('index.html').then(m => m || r); }).catch(() => caches.match('index.html'))); return; }
+  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request).then(n => { if (n.ok) { const k = n.clone(); caches.open(CACHE).then(c => c.put(e.request, k)); } return n; })));
 });

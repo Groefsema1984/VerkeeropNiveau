@@ -94,7 +94,8 @@ function opnTestStap(scherm) {
     if (scherm === T.uitslagScherm) return false;   // eerst de gewone uitslag van de toets laten zien
   }
   if (opnTestUitslag()) { opnTestDicht(); return true; }
-  if (!T.mag(scherm)) { setTimeout(() => T.start(), 0); return true; }
+  // In de winkel-app is er geen andere uitweg: Stoppen (of een ander scherm) gaat dan terug naar Alle vakken (kwaliteitscontrole 1-1, thread 12)
+  if (!T.mag(scherm)) { if (OPN_SCHIL) { location.href = opnStartUrl(); return true; } setTimeout(() => T.start(), 0); return true; }
   return false;
 }
 // Regel voor ouders onder de uitslag van de instaptoets. Alleen in de browser: in de winkel-app geen oproep of link naar

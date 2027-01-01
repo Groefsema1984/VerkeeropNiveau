@@ -87,7 +87,7 @@ const EXTRA = {
   '4S1': [
     { k: 'y1', t: 'wn', v: 'Op de fiets mag je je telefoon in je hand houden als je belt.', a: false, u: 'Sinds 2019 mag je op de fiets geen telefoon vasthouden. In een houder mag wel.' },
     { k: 'y2', t: 'mm', v: 'Wat leidt je af op de fiets? Kies alles wat klopt.', o: ['Een berichtje lezen', 'Harde muziek in beide oren', 'Druk praten en omkijken', 'Op de weg letten'], a: [0, 1, 2], u: 'Een telefoon, harde muziek en druk praten halen je aandacht van de weg.' },
-    { k: 'y3', t: 'mk', v: 'Je vriend zit op zijn telefoon terwijl jullie fietsen. Wat zeg je?', o: ['Doe dat straks, als je stilstaat', 'Laat mij ook even meekijken, leuk', 'Niets, het is zijn eigen keuze'], a: 0, u: 'Een vriend waarschuwen is goed vriendschap. Een berichtje kan wachten.' },
+    { k: 'y3', t: 'mk', v: 'Je vriend zit op zijn telefoon terwijl jullie fietsen. Wat zeg je?', o: ['Doe dat straks, als je stilstaat', 'Laat mij ook even meekijken, leuk', 'Niets, het is zijn eigen keuze'], a: 0, u: 'Een vriend waarschuwen is echte vriendschap. Een berichtje kan wachten.' },
     { k: 'y4', t: 'in', v: 'Je fietst 18 km per uur: 5 meter per seconde. Je kijkt 3 seconden naar je telefoon. Hoeveel meter fiets je blind?', eenheid: 'meter', a: ['15'], getal: true, u: '3 seconden keer 5 meter is 15 meter. Zonder naar de weg te kijken.' },
     { k: 'y5', t: 'wn', v: 'Met één oortje in hoor je het verkeer beter dan met twee.', a: true, u: 'Met één oor vrij hoor je bellen, toeters en sirenes beter. Zet het geluid ook zachter.' },
   ],
@@ -193,7 +193,7 @@ const SITUATIE = {
     { k: 's5', t: 'mk', v: 'Je fietst en ziet dit bord. Even later ligt er een straat met haaientanden voor je. Wat doe je?', beeld: { bord: 'voorrang-geven' }, o: ['Ik laat het verkeer op de andere weg voorgaan', 'Ik ga eerst, want ik kom van rechts', 'Ik fiets snel door voor de auto'], a: 0, u: 'Bij dit bord en haaientanden geef je voorrang. Het verkeer op de andere weg gaat eerst.' },
   ],
   '5B1': [
-    { k: 's1', t: 'wn', v: 'Op een weg met dit bord mag je fietsen.', beeld: { bord: 'autoweg' }, a: false, u: 'Op een autoweg mogen alleen voertuigen die harder dan 60 kunnen en mogen. Fietsen mag er niet.' },
+    { k: 's1', t: 'wn', v: 'Op een weg met dit bord mag je fietsen.', beeld: { bord: 'autoweg' }, a: false, u: 'Op een autoweg mogen alleen motorvoertuigen die harder dan 50 kunnen en mogen. Fietsen mag er niet.' },
     { k: 's2', t: 'wn', v: 'Je fietst een straat in met dit bord. Kinderen mogen hier op straat spelen.', beeld: { bord: 'erf' }, a: true, u: 'In een woonerf mogen kinderen op straat spelen. Daarom rijdt iedereen er heel langzaam.' },
     { k: 's3', t: 'in', v: 'Je fietst langs dit bord het erf uit. Er komt een auto van rechts op de gewone weg. Wie gaat voor?', sub: 'Typ jij of de auto.', beeld: { bord: 'einde-erf' }, a: ['de auto', 'auto'], getal: false, u: 'Uit een woonerf komen is een bijzondere beweging. Je laat al het verkeer voorgaan.' },
   ],
@@ -245,5 +245,28 @@ const DUN = {
   ],
 };
 for (const [ld, lijst] of Object.entries(DUN)) EXTRA[ld] = (EXTRA[ld] || []).concat(lijst);
+// Kwaliteitscontrole 1-1: lessen met te weinig andere vragen dan meerkeuze (3x meerkeuze over de rondegrens). Typ- of waar/niet waar-vragen erbij (6M2 twee: een derde was steeds een tweeling van een bestaande vraag).
+const DUN2 = {
+  '3S1': [
+    { k: 'k1', t: 'wn', v: 'Achter een vrachtwagen wachten is veiliger dan ernaast.', a: true, u: 'Rechts naast de vrachtwagen sta je in de dode hoek. Daar ziet de chauffeur jou niet. Wacht achter de vrachtwagen, met wat afstand.' },
+    { k: 'k2', t: 'wn', v: 'Sta je vlak voor een hoge vrachtwagen, dan kan de chauffeur je altijd zien.', a: false, u: 'Vlak voor de cabine kijkt de chauffeur over jou heen. Ook daar is een dode hoek. Blijf dus op afstand.' },
+    { k: 'k3', t: 'wn', v: 'Een bus heeft geen dode hoek.', a: false, u: 'Ook een bus heeft een dode hoek: rechts naast en vlak voor de bus.' },
+  ],
+  '5S1': [
+    { k: 'k1', t: 'wn', v: 'Fietsen je vrienden door rood, dan mag jij ook.', a: false, u: 'Rood is rood, ook als je vrienden doorfietsen. Jij wacht tot het groen is.' },
+    { k: 'k2', t: 'wn', v: 'Met zijn drieën naast elkaar fietsen mag, als het fietspad breed is.', a: false, u: 'Je mag hooguit met twee naast elkaar fietsen. Ook op een breed fietspad.' },
+    { k: 'k3', t: 'in', v: 'Je vrienden fietsen door rood. Jij wacht. Bij welke kleur mag jij gaan?', a: ['groen', 'bij groen', 'groen licht'], u: 'Bij groen mag je gaan. Kijk dan ook nog even of het veilig is.' },
+  ],
+  '6S1': [
+    { k: 'k1', t: 'wn', v: 'Haal je je rijbewijs AM op je 16e, dan ben je 5 jaar beginner.', a: false, u: 'Haal je je brommerrijbewijs (AM) vóór je 18e? Dan ben je 7 jaar beginner. Vanaf 18 is het 5 jaar.' },
+    { k: 'k2', t: 'in', v: 'Je haalt je rijbewijs AM op je 16e. Hoeveel jaar ben je dan beginnend bestuurder?', a: ['7', 'zeven', '7 jaar', 'zeven jaar'], u: 'Haal je je brommerrijbewijs (AM) vóór je 18e? Dan ben je 7 jaar beginner. Vanaf 18 is het 5 jaar.' },
+    { k: 'k3', t: 'wn', v: 'Na het opvoeren van je snorfiets klopt je kenteken niet meer.', a: true, u: 'Een opgevoerde snorfiets gaat harder dan mag. Dan klopt je kenteken niet meer en ben je niet goed verzekerd.' },
+  ],
+  '6M2': [
+    { k: 'k1', t: 'wn', v: 'Een bromfiets mag op elk fietspad rijden.', a: false, u: 'Op een gewoon fietspad mag een bromfiets niet. Alleen als er een bord voor een fiets- en bromfietspad staat.' },
+    { k: 'k3', t: 'wn', v: 'Een snorfiets mag hoogstens 25 km per uur.', a: true, u: 'Een snorfiets heeft een blauw kenteken en mag hoogstens 25 km per uur.' },
+  ],
+};
+for (const [ld, lijst] of Object.entries(DUN2)) EXTRA[ld] = (EXTRA[ld] || []).concat(lijst);
 
 for (const [ld, lijst] of Object.entries(EXTRA)) VARIA[ld] = (VARIA[ld] || []).concat(lijst);

@@ -56,6 +56,7 @@ function instapBlok(n, al) {
   const uit = []; let i = 0;
   const eerder = [...al];
   while (uit.length < INSTAP_BLOK && per.some(p => p.length)) { const p = per[i % per.length]; if (p.length) { const id = p.shift(); if (!heeftTweeling(id, eerder.concat(uit))) uit.push(id); } i++; }
+  staartAnders(uit, [].concat(...per).filter(id => !heeftTweeling(id, eerder)));   // nooit 3x meerkeuze op rij, ook niet binnen het blok
   return spreidVormen(uit);
 }
 // Instaptoets opnieuw (Sander 28-12, gelijk in alle vakken): met een account (gezin of school) één keer per maand.
@@ -83,14 +84,16 @@ function instapVerder() {
   I.uitslag.push({ n: I.n, goed }); I.blok++;
   if (I.blok >= INSTAP_BLOKKEN) return false;
   const volgend = goed >= 3 ? Math.min(6, I.n + 1) : goed <= 1 ? Math.max(1, I.n - 1) : I.n;
-  const al = new Set(R.lijst); let nieuw = instapBlok(volgend, al);
-  if (!nieuw.length) nieuw = instapBlok(I.n, al);
+  const al = new Set(R.lijst); SPREID_STAART = R.lijst.slice(-2);   // ook over de blokgrens nooit 3x meerkeuze op rij (kwaliteitscontrole 1-1)
+  let nieuw; try { nieuw = instapBlok(volgend, al); if (!nieuw.length) nieuw = instapBlok(I.n, al); } finally { SPREID_STAART = null; }
   I.n = volgend; R.lijst = R.lijst.concat(nieuw);
   return true;
 }
 function instapKlaar() {
   const I = R.instap, gehaald = I.uitslag.filter(b => b.goed >= 3).map(b => b.n);
-  const n = gehaald.length ? Math.max(...gehaald) : Math.max(1, I.start - 1);
+  // geen blok gehaald: het laagste gespeelde niveau, en één lager als ook dat blok 0 of 1 goed had (kwaliteitscontrole 1-1, speel-verkeer)
+  const laagste = I.uitslag.length ? I.uitslag.reduce((a, b) => b.n < a.n ? b : a) : null;
+  const n = gehaald.length ? Math.max(...gehaald) : laagste ? Math.max(1, laagste.n - (laagste.goed <= 1 ? 1 : 0)) : Math.max(1, I.start - 1);
   const d = DOMEINEN.map(([dm]) => { const a = R.antw.filter(x => VRAGEN[x.id].ld && LD[VRAGEN[x.id].ld].d === dm); return a.length ? Math.round(100 * a.filter(x => x.goed).length / a.length) : null; });
   // met een account (ouder of school) laat de instaptoets het niveau nooit zakken: alleen omhoog (keuring 16, 25-12)
   const vast = (S.gezin || S.school) && S.niveau ? S.niveau : 0;
