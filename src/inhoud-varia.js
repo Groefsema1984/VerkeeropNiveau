@@ -34,7 +34,7 @@ const VARIA = {
   '1F1': [
     { k: 'x1', t: 'mm', v: 'Wat moet er op je fiets zitten?', o: ['Een bel', 'Remmen die het goed doen', 'Een rode reflector achter', 'Een toeter'], a: [0, 1, 2], u: 'Een bel, goede remmen en reflectoren zijn verplicht. Een toeter hoeft niet.' },
     { k: 'x2', t: 'in', v: 'Welke kleur heeft je achterlamp?', a: ['rood'], getal: false, u: 'Achter zit een rode lamp. Voor zit een witte of gele lamp.' },
-    { k: 'x3', t: 'in', v: 'Welke kleur hebben de reflectoren op je trappers?', a: ['geel', 'oranje', 'oranjegeel', 'geel of oranje'], getal: false, u: 'Reflectoren op je trappers zijn geel of oranje. Ze vallen goed op.' },
+    { k: 'x3', t: 'in', v: 'Welke kleur hebben de reflectoren op je trappers?', a: ['geel', 'oranje', 'oranjegeel', 'geel of oranje', 'ambergeel', 'amber', 'oranje of geel'], getal: false, u: 'Reflectoren op je trappers zijn geel of oranje. Ze vallen goed op.' },
   ],
   '1B1': [
     { k: 'x1', t: 'wn', v: 'Een rond blauw bord zegt wat moet.', a: true, u: 'Rond en blauw: dat moet. Rond met een rode rand: dat mag niet.' },
