@@ -154,7 +154,7 @@ const EXTRA_ALT = {
   '2V2-film-haaientanden-n2': ['voorrang geven', 'voorrang verlenen'], '3B1-x3': ['voorrang geven'],
   '6M1-f': ['15 en een half', '15 1/2', 'vijftien en half'], '6M1-x3': ['15 1/2'],
   '4F1-z2': ['fietsverlichting', 'fietslicht', 'fietslampjes', 'voorlicht en achterlicht', 'koplamp en achterlicht', 'voorlamp en achterlamp', 'lampjes voor en achter'],
-  '1S1-y1': ['lichte jas', 'witte jas', 'witte kleren', 'gele jas', 'felle jas', 'lampje', 'lampjes', 'reflecterende kleding', 'reflecterend hesje', 'reflecterend vest', 'geel hesje', 'hesje', 'felle kleren', 'felle kleding', 'reflectorbandjes', 'hesje met reflectie', 'fluorescerende kleding', 'fluo hesje', 'reflectiehesje', 'reflectie hesje'],
+  '1S1-y1': ['lichte jas', 'witte jas', 'witte kleren', 'gele jas', 'felle jas', 'reflecterende kleding', 'reflecterend hesje', 'reflecterend vest', 'geel hesje', 'hesje', 'felle kleren', 'felle kleding', 'reflectorbandjes', 'hesje met reflectie', 'fluorescerende kleding', 'fluo hesje', 'reflectiehesje', 'reflectie hesje'],
   '3L1-y3': ['autogordel', 'gordel om', 'mijn gordel om', 'je gordel om'],
   '2F2-d': ['over je schouder', 'over mijn schouder', 'naar achteren', 'achter me', 'achter mij', 'achteruit'], '3F1-b': ['over je schouder', 'over mijn schouder', 'naar achteren', 'achter me', 'achter mij', 'achteruit'],
   '2B2-e': ['stoplijn'], '4S2-a': ['witte streep', 'gele streep', 'veiligheidslijn'],
