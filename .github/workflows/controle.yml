@@ -65,6 +65,8 @@ jobs:
         run: node tools/routetest.js
       - name: Stoppen zet de klok stil, vraagt eerst bij een toets; nooit 3x meerkeuze over de grens
         run: node tools/stoptest.js
+      - name: Herstel 1-1 deel 2 (terugknop, toets hervatten, uitslag met hulp, filmvraag op laptop, instap)
+        run: node tools/herstel2test.js
       - name: Niveau zoals Rekenen (met account niet zelf kiezen, omhoog via de toetsen)
         run: node tools/niveautest.js
       - name: Soepel nakijken (lampje = licht) en foute antwoorden blijven fout

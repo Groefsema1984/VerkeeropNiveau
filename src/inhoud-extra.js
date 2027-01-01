@@ -245,5 +245,28 @@ const DUN = {
   ],
 };
 for (const [ld, lijst] of Object.entries(DUN)) EXTRA[ld] = (EXTRA[ld] || []).concat(lijst);
+// Kwaliteitscontrole 1-1: lessen met te weinig andere vragen dan meerkeuze (3x meerkeuze over de rondegrens). Typ- of waar/niet waar-vragen erbij (6M2 twee: een derde was steeds een tweeling van een bestaande vraag).
+const DUN2 = {
+  '3S1': [
+    { k: 'k1', t: 'wn', v: 'Achter een vrachtwagen wachten is veiliger dan ernaast.', a: true, u: 'Rechts naast de vrachtwagen sta je in de dode hoek. Daar ziet de chauffeur jou niet. Wacht achter de vrachtwagen, met wat afstand.' },
+    { k: 'k2', t: 'wn', v: 'Sta je vlak voor een hoge vrachtwagen, dan kan de chauffeur je altijd zien.', a: false, u: 'Vlak voor de cabine kijkt de chauffeur over jou heen. Ook daar is een dode hoek. Blijf dus op afstand.' },
+    { k: 'k3', t: 'wn', v: 'Een bus heeft geen dode hoek.', a: false, u: 'Ook een bus heeft een dode hoek: rechts naast en vlak voor de bus.' },
+  ],
+  '5S1': [
+    { k: 'k1', t: 'wn', v: 'Fietsen je vrienden door rood, dan mag jij ook.', a: false, u: 'Rood is rood, ook als je vrienden doorfietsen. Jij wacht tot het groen is.' },
+    { k: 'k2', t: 'wn', v: 'Met zijn drieën naast elkaar fietsen mag, als het fietspad breed is.', a: false, u: 'Je mag hooguit met twee naast elkaar fietsen. Ook op een breed fietspad.' },
+    { k: 'k3', t: 'in', v: 'Je vrienden fietsen door rood. Jij wacht. Bij welke kleur mag jij gaan?', a: ['groen', 'bij groen', 'groen licht'], u: 'Bij groen mag je gaan. Kijk dan ook nog even of het veilig is.' },
+  ],
+  '6S1': [
+    { k: 'k1', t: 'wn', v: 'Haal je je rijbewijs AM op je 16e, dan ben je 5 jaar beginner.', a: false, u: 'Haal je je brommerrijbewijs (AM) vóór je 18e? Dan ben je 7 jaar beginner. Vanaf 18 is het 5 jaar.' },
+    { k: 'k2', t: 'in', v: 'Je haalt je rijbewijs AM op je 16e. Hoeveel jaar ben je dan beginnend bestuurder?', a: ['7', 'zeven', '7 jaar', 'zeven jaar'], u: 'Haal je je brommerrijbewijs (AM) vóór je 18e? Dan ben je 7 jaar beginner. Vanaf 18 is het 5 jaar.' },
+    { k: 'k3', t: 'wn', v: 'Na het opvoeren van je snorfiets klopt je kenteken niet meer.', a: true, u: 'Een opgevoerde snorfiets gaat harder dan mag. Dan klopt je kenteken niet meer en ben je niet goed verzekerd.' },
+  ],
+  '6M2': [
+    { k: 'k1', t: 'wn', v: 'Een bromfiets mag op elk fietspad rijden.', a: false, u: 'Op een gewoon fietspad mag een bromfiets niet. Alleen als er een bord voor een fiets- en bromfietspad staat.' },
+    { k: 'k3', t: 'wn', v: 'Een snorfiets mag hoogstens 25 km per uur.', a: true, u: 'Een snorfiets heeft een blauw kenteken en mag hoogstens 25 km per uur.' },
+  ],
+};
+for (const [ld, lijst] of Object.entries(DUN2)) EXTRA[ld] = (EXTRA[ld] || []).concat(lijst);
 
 for (const [ld, lijst] of Object.entries(EXTRA)) VARIA[ld] = (VARIA[ld] || []).concat(lijst);

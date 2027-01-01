@@ -202,7 +202,9 @@ function kruispuntSvg(k) { (k.wie || []).forEach(w => { if (w.naar != null && !K
       if (k.soort === 'rotonde') {
         const R = B + 6;
         d = w.naar === 'r' ? `M${x} ${ly} Q${x} ${150 + R * .55} ${Math.max(150 + R + 4, x + 30)} ${150 + 18}` : w.naar === 'rd' ? `M${x} ${ly} Q${150 + R} ${150 + R * .6} ${150 + R} 150 Q${150 + R} ${150 - R} ${150 + 18} ${150 - R - 10}` : `M${x} ${ly} Q${150 + R} ${150 + R * .6} ${150 + R} 150 A${R} ${R} 0 0 0 150 ${150 - R} A${R} ${R} 0 0 0 ${150 - R - 4} ${150 - 18}`;
-      } else if (w.naar === 'rd') d = `M${x} ${ly} L${x} ${150 - B - 16}`;
+      } else if (fietser && fp && w.naar === 'r') d = `M${x} ${ly} L${x} ${150 + B + 22} Q${x} ${150 + B + 10} ${x + 12} ${150 + B + 10} L${x + 40} ${150 + B + 10}`;   // fietser met fietspaden: blijft op het fietspad (kwaliteitscontrole 1-1)
+      else if (fietser && fp && w.naar === 'l') d = `M${x} ${ly} L${x} ${150 - B + 2} Q${x} ${150 - B - 10} ${x - 12} ${150 - B - 10} L${150 - B - 16} ${150 - B - 10}`;
+      else if (w.naar === 'rd') d = `M${x} ${ly} L${x} ${150 - B - 16}`;
       else if (w.naar === 'r') d = `M${x} ${ly} L${x} ${150 + 28} Q${x} ${150 + 18} ${x + 10} ${150 + 18} L${Math.max(150 + B + 14, x + 34)} ${150 + 18}`;
       else d = `M${x} ${ly} L${x} ${150 + 6} Q${x} ${150 - 18} ${150 - 8} ${150 - 18} L${150 - B - 16} ${150 - 18}`;
       const pk = /^#[0-9A-Fa-f]{6}$/.test(w.kleur || '') ? w.kleur : '#0C1D48'; pkleuren.add(pk);

@@ -1,6 +1,8 @@
 # Goedgekeurde taalcheck-meldingen: nagekeken, geen fout (bijv. eigennaam, vakterm of bewust foute zin in een oefening).
 # Elke regel: regel | gemarkeerd woord | tekst
+DUBBEL_WOORD | een een | een een twee
 DUBBEL_WOORD | puntje puntje | puntje puntje puntje$1
+DUBBEL_WOORD | één één | één één twee
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Een blauw bord met een fiets
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Je ziet een rond blauw bord met een witte fiets. Wat betekent het?
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Waar rijdt een bromfiets binnen de bebouwde kom als er alleen een fietspad is (rond blauw bord met alleen een fiets)?
@@ -24,6 +26,7 @@ NL_SIMPLE_REPLACE_JE_NIET | je NIET | Waar fiets je NIET? Kies alles wat klopt.
 NL_SIMPLE_REPLACE_JE_NIET | je NIET | Waar haal je NIET in?
 NL_SIMPLE_REPLACE_JE_NIET | je NIET | Waar steek je NIET over?
 NL_SIMPLE_REPLACE_JE_NIET | je NIET | Wanneer haal je NIET in?
+NL_SPACE_IN_COMPOUND_RECHTER_KANT | rechter kant | de rechter kant
 STRAAT_HL | fietsstraat | Er staat fietsstraat: auto te gast. Auto's mogen er rijden, maar ze zijn er te gast.
 STRAAT_HL | voorrangsweg | B rijdt op de voorrangsweg. A heeft haaientanden en wacht, ook al komt A van rechts.
 STRAAT_HL | voorrangsweg | Bij de auto in het goede plaatje liggen haaientanden. Hij moet voorrang geven. De andere auto rijdt op de voorrangsweg.
