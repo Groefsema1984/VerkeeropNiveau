@@ -1,4 +1,4 @@
-const BOUW = '1d85844add';
+const BOUW = '368184fc35';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -3930,8 +3930,8 @@ function stap(id) { const x = S.w[id]; if (!x || (!x.g && !x.f)) return 0; if (x
 // nagerekende voorrangssituatie: de regel die daar de doorslag geeft). Nooit tekst uit de vraag of het antwoord, nooit
 // wat het kind gaf. zeker: true/false als het kind Zeker/Twijfel koos. De server haalt alles nog door schoonEvent.
 const FOUT_TYPE = ['Verkeersbord', 'Voorrangssituatie', 'Gevaar herkennen', 'Filmpje', 'Route', 'Tik op de tekening', 'Volgorde', 'Regel of feit'];
-const FOUT_MISC = { hoofdweg: 'Rechts voor gaat niet voor bord', rotonde: 'Op de rotonde gaat voor', 'rotonde-rechts': 'Rotonde zonder haaientanden: rechts voor',
-  uitrit: 'Uitrit geeft altijd voorrang', onverhard: 'Onverharde weg geeft voorrang', tram: 'Tram gaat voor', afslaan: 'Afslaan laat rechtdoor voorgaan', rechts: 'Verkeer van rechts gaat voor' };
+const FOUT_MISC = { hoofdweg: 'Een voorrangsbord gaat voor verkeer van rechts', rotonde: 'Verkeer op de rotonde gaat voor', 'rotonde-rechts': 'Rotonde zonder haaientanden: rechts voor',
+  uitrit: 'Wie uit een uitrit komt, geeft voorrang', onverhard: 'Wie van een onverharde weg komt, geeft voorrang', tram: 'Tram gaat voor', afslaan: 'Wie afslaat, laat verkeer dat rechtdoor gaat voor', rechts: 'Verkeer van rechts gaat voor' };
 const FOUT_MISC_VOLG = ['uitrit', 'onverhard', 'rotonde', 'rotonde-rechts', 'hoofdweg', 'tram', 'afslaan', 'rechts'];   // de bijzondere regel eerst
 function foutType(q) {
   const k = q.beeld && q.beeld.kruis;
