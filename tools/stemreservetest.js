@@ -1,6 +1,6 @@
 // Voorlezen als stem.op-niveau.nl of stem2.op-niveau.nl niet laadt (keuring 16, 1-1-2027): dan dezelfde opname van Supabase
 // (veld reserve van de server). Lukt ook dat niet, dan stil met een melding. Nooit de computerstem (vaste regel Sander).
-// Gebruik: POORT=8796 node tools/stemreservetest.js (met de app op http://127.0.0.1:POORT/). Overgenomen uit Rekenen (thread 20).
+// Gebruik: POORT=8765 node tools/stemreservetest.js (met de app op http://127.0.0.1:POORT/). Overgenomen uit Rekenen (thread 20).
 const { chromium } = require('playwright');
 let fouten = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if (!c) fouten++; };
 function wav(ms = 200) { const n = Math.round(8000 * ms / 1000), b = Buffer.alloc(44 + n); b.write('RIFF', 0); b.writeUInt32LE(36 + n, 4); b.write('WAVE', 8);
@@ -13,6 +13,7 @@ const GELUID = wav(), RES = 'https://pgdnappzbdlukhtjpkhk.supabase.co/storage/v1
     const p = await b.newPage(), gevraagd = [], verstuurd = [];
     await p.route('**/functions/v1/stem', async r => { const d = JSON.parse(r.request().postData() || '{}'); verstuurd.push(d);
       if (d.actie) return r.fulfill({ json: { ok: true } });
+      if (d.gh !== 1) return r.fulfill({ json: { ok: true, url: RES + 'zonder-gh.mp3' } });   // zonder gh:1 nooit de stemsite
       if (d.vluchtig) return r.fulfill({ json: { ok: true, audio: 'data:audio/wav;base64,' + GELUID.toString('base64') } });
       const k = (d.t.length % 2 ? '1' : '9') + 'a'.repeat(31);
       r.fulfill({ json: { ok: true, url: 'https://stem' + (k[0] === '1' ? '' : '2') + '.op-niveau.nl/nl/' + k + '.mp3', reserve: RES + k + '.mp3' } }); });
@@ -33,6 +34,7 @@ const GELUID = wav(), RES = 'https://pgdnappzbdlukhtjpkhk.supabase.co/storage/v1
   }
   const a = await proef('reserve', { reserveWerkt: true });
   ok(a.klaar && a.gevraagd.includes('stem') && a.gevraagd.includes('reserve') && !a.melding && a.computerstem === 0, 'stemsite laadt niet: dezelfde opname van Supabase (reserve), geen computerstem');
+  ok(a.verstuurd.some(x => x.gh === 1), 'de app zegt de server dat hij de reserve aankan (gh: 1)');
   const c = await proef('niets', { reserveWerkt: false });
   ok(c.klaar && c.gevraagd.includes('reserve') && /lukt nu even niet/.test(c.melding) && c.computerstem === 0, 'stemsite en reserve laden niet: stil met een melding, geen computerstem');
   const v = await proef('vluchtig', { reserveWerkt: true, vluchtig: true });
