@@ -73,6 +73,10 @@ let OPN_TEST = OPN_SCHIL && (() => { try {
   if (/[?&]test=1/.test(location.search)) sessionStorage.setItem('opn-test', '1');
   return sessionStorage.getItem('opn-test') === '1';
 } catch (e) { return false; } })();
+// Liep de instaptoets al in DIT bezoek? Alleen dan gaat Stoppen of een ander scherm in de winkel-app terug naar Alle vakken.
+// Na sluiten of herladen begint de toets gewoon opnieuw, anders zit een kind er op dit apparaat nooit meer in
+// (kwaliteitscontrole 1-1 tweede ronde, zelfde regel als Typen en Topo). Ook toestellen die nu al vastzitten komen zo weer in de toets.
+let OPN_TEST_BEZIG = false;
 const opnTestSleutel = () => 'opn-test-' + (typeof OPN_VAK !== 'undefined' ? OPN_VAK.id : '');
 function opnTestUitslag() { try { return JSON.parse(localStorage.getItem(opnTestSleutel()) || 'null'); } catch (e) { return null; } }
 // true: dit scherm is overgenomen door de instaptoets (beginnen of het dichte vak)
@@ -85,7 +89,7 @@ function opnTestStap(scherm) {
   if (!OPN_SCHIL && ['voorpagina', 'welkom', 'inloggen', 'installeren', 'kopen'].includes(scherm)) return false;
   if (!T.isTest()) {
     if (!OPN_TEST) return false;
-    if (!opnTestUitslag()) { setTimeout(() => T.start(), 0); return true; }
+    if (!opnTestUitslag()) { OPN_TEST_BEZIG = true; setTimeout(() => T.start(), 0); return true; }
     opnTestDicht(); return true;                  // de test is op dit apparaat al gedaan
   }
   if (T.klaar() && !opnTestUitslag()) {
@@ -95,7 +99,8 @@ function opnTestStap(scherm) {
   }
   if (opnTestUitslag()) { opnTestDicht(); return true; }
   // In de winkel-app is er geen andere uitweg: Stoppen (of een ander scherm) gaat dan terug naar Alle vakken (kwaliteitscontrole 1-1, thread 12)
-  if (!T.mag(scherm)) { if (OPN_SCHIL) { location.href = opnStartUrl(); return true; } setTimeout(() => T.start(), 0); return true; }
+  if (!T.mag(scherm)) { if (OPN_SCHIL && OPN_TEST_BEZIG) { OPN_TEST_BEZIG = false; location.href = opnStartUrl(); return true; } OPN_TEST_BEZIG = true; setTimeout(() => T.start(), 0); return true; }
+  OPN_TEST_BEZIG = true;
   return false;
 }
 // Regel voor ouders onder de uitslag van de instaptoets. Alleen in de browser: in de winkel-app geen oproep of link naar
@@ -158,7 +163,9 @@ function opnStartUrl() {
   let u = OPN_APP ? OPN_START : 'https://op-niveau.nl/app/';
   if (location.hostname === 'raw.githack.com') u = 'https://raw.githack.com/Groefsema1984/doorsturen-op-niveau/claude/project-thread-jfgxyj/app/index.html';   // alleen de testlink
   try {
-    const v = typeof OPN_VAK !== 'undefined' && OPN_VAK.voortgang && OPN_VAK.voortgang();
+    // een instaptoets zonder uitslag geeft geen voortgang door (anders toont het startscherm "Bekijk je instaptoets" bij een toets die niet af is)
+    const T = typeof OPN_VAK !== 'undefined' && OPN_VAK.test, halfTest = !!(T && !T.heeftAccount() && T.isTest() && !opnTestUitslag());
+    const v = !halfTest && typeof OPN_VAK !== 'undefined' && OPN_VAK.voortgang && OPN_VAK.voortgang();
     if (v && v.d) u += (u.indexOf('?') > -1 ? '&' : '?') + 'vg=' + [OPN_VAK.id, v.n || 0, Math.round(v.p || 0), v.d.map(x => Math.max(0, Math.min(100, Math.round(x || 0)))).join('.'), Math.max(0, Math.min(999, Math.round(v.h || 0)))].join('~');
   } catch (e) { }
   try {   // nog tijd over in een blok van de Slimme Start? Dan onthoudt het startscherm die rest voor vandaag (Sander 25-12)
