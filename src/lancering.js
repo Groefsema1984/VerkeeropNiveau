@@ -91,7 +91,9 @@ function instapVerder() {
 }
 function instapKlaar() {
   const I = R.instap, gehaald = I.uitslag.filter(b => b.goed >= 3).map(b => b.n);
-  const n = gehaald.length ? Math.max(...gehaald) : Math.max(1, I.start - 1);
+  // geen blok gehaald: het laagste gespeelde niveau, en één lager als ook dat blok 0 of 1 goed had (kwaliteitscontrole 1-1, speel-verkeer)
+  const laagste = I.uitslag.length ? I.uitslag.reduce((a, b) => b.n < a.n ? b : a) : null;
+  const n = gehaald.length ? Math.max(...gehaald) : laagste ? Math.max(1, laagste.n - (laagste.goed <= 1 ? 1 : 0)) : Math.max(1, I.start - 1);
   const d = DOMEINEN.map(([dm]) => { const a = R.antw.filter(x => VRAGEN[x.id].ld && LD[VRAGEN[x.id].ld].d === dm); return a.length ? Math.round(100 * a.filter(x => x.goed).length / a.length) : null; });
   // met een account (ouder of school) laat de instaptoets het niveau nooit zakken: alleen omhoog (keuring 16, 25-12)
   const vast = (S.gezin || S.school) && S.niveau ? S.niveau : 0;

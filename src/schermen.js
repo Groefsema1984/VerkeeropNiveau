@@ -12,6 +12,7 @@ function go(s, a, b) {
     niveaus: schNiveaus, planning: schPlanning, fouten: schFoutenbank, oefentoets: schOefentoets, account: schAccount })[s](a, b);
   try { kopBalk(); } catch (e) { }
   try { opnKnop(s); } catch (e) { }
+  try { geschiedenis(s, a); } catch (e) { }
 }
 // vaste navigatie zoals op de andere vaksites, alleen voor bezoekers (niet in de app en niet als een kind oefent)
 const OPEN_MENU = () => '<a href="https://op-niveau.nl/#vakken">De vakken</a><a href="uitleg/">Zo werkt het</a><a href="https://op-niveau.nl/prijzen.html">Prijzen</a><a href="https://op-niveau.nl/scholen.html">Voor scholen</a>';
@@ -106,6 +107,7 @@ function dashKnoppen() {
   document.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => { piep('tik'); startExamen(b.dataset.ex); });
   const fo = $('#fouten'); if (fo) fo.onclick = () => { piep('tik'); OPN_VAK.herhaal(); };
   const ins = $('#instap'); if (ins) ins.onclick = () => { piep('tik'); startInstap(); };
+  try { hervatVraag(); } catch (e) { }   // een toets die nog open stond (hervat.js)
 }
 function schNiveau(n) {
   const N = NIVEAUS[n - 1]; if (S.dicht['n' + n]) { go('home'); return; }

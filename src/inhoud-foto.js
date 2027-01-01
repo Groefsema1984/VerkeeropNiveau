@@ -19,7 +19,7 @@ const FOTO_VRAGEN = {
     { k: 'f1', t: 'wn', v: 'Kijk naar de foto. Je wilt hier oversteken. De auto\'s moeten dan stoppen.', a: true, u: 'Dit is een zebrapad. Auto\'s moeten dan stoppen. Kijk wel eerst of ze echt stoppen.', beeld: { foto: 'zebrapad', alt: 'Een weg met witte strepen. Naast de weg staat een blauw bord.' } },
   ],
   '2F1': [
-    { k: 'f1', t: 'mk', v: 'Je fietst in deze straat. Waar fiets je?', o: ['Op de rode strook', 'Midden op de rijbaan', 'Op de stoep'], a: 0, u: 'De rode strook is een fietsstrook. Daar fiets je. De stoep is voor voetgangers.', beeld: { foto: 'fietsstrook', alt: 'Een straat met aan beide kanten een rode strook met een fiets erop. Er rijden auto\'s.' } },
+    { k: 'f1', t: 'mk', v: 'Je fietst in deze straat. Waar fiets je?', o: ['Op de rode strook', 'Midden op de rijbaan', 'Op de stoep'], a: 0, u: 'De rode strook is een fietsstrook. Daar fiets je. De stoep is voor voetgangers.', beeld: { foto: 'fietsstrook', alt: 'Een straat met auto\'s. Aan de kant ligt een gekleurde strook.' } },
     { k: 'f2', t: 'wn', v: 'Kijk naar de foto. In deze straat mag een auto niet rijden.', a: false, u: 'Er staat: auto te gast. Een auto mag hier dus wel rijden. Hij past zich aan de fietsers aan.', beeld: { foto: 'fietsstraat', alt: 'Een blauw vlak op een rode weg. Er staat een fietser en een auto op. Op de weg staan woorden, ook: auto te gast.' } },
   ],
   '2V2': [

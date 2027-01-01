@@ -259,7 +259,7 @@ const FILMS = {
     volgorde: ['B', 'A'], goed: 'B', // op het zebrapad laat de auto de voetganger voorgaan
     intro: ['Een zebrapad', 'Auto A komt eraan. Kind B wil oversteken op het zebrapad.'],
     vraag: 'Wie mag als eerste?', opties: [['A', 'De auto'], ['B', 'Het kind']],
-    antwoord: 'Het kind gaat eerst', regel: ['Op het zebrapad gaat de voetganger voor.', 'De auto stopt. Maar kijk wel goed of de auto echt stopt.'],
+    antwoord: 'Het kind gaat eerst', regel: ['Op het zebrapad gaat de voetganger voor.', 'De auto stopt. Kijk wel goed: stopt de auto echt?'],
     hint: { soort: 'zebra', arm: 'z' },
     zeg: {
       titel: ['Het zebrapad.', 'Kijk goed. Wie mag als eerste?'],
@@ -526,9 +526,9 @@ Object.assign(FILMS, {
       { soort: 'auto', baan: 'rechts', kleur: '#2F6FB3', x: [-160, 120, 520] }] },
     goed: 'A', vraag: 'Wat doe je nu?', opties: [['A', 'Wachten en kijken'], ['B', 'Meteen oversteken']],
     intro: ['Je wilt oversteken bij het zebrapad', 'Er komt een auto aan.'],
-    antwoord: 'Wachten en kijken', regel: ['Een auto moet stoppen. Deze doet het niet.', 'Kijk dus of de auto echt stopt.'],
+    antwoord: 'Wachten en kijken', regel: ['Een auto moet jou voor laten gaan. Deze doet het niet.', 'Kijk dus of de auto echt stopt.'],
     na: [
-      { t: 'wn', v: 'Bij een zebrapad stopt elke auto.', a: false, u: 'Een auto moet stoppen. Maar niet elke auto doet het. Kijk dus goed.' },
+      { t: 'wn', v: 'Bij een zebrapad stopt elke auto.', a: false, u: 'Een auto moet jou voor laten gaan. Maar niet elke auto doet het. Kijk dus goed.' },
       { t: 'mk', v: 'De auto stopt niet. Wat doe je?', o: ['Je wacht op de stoep', 'Je rent snel over', 'Je zwaait en loopt'], a: 0, u: 'Je wacht. Pas als het veilig is, steek je over.' },
       { t: 'in', v: 'De auto is weg. Wat doe je eerst?', sub: 'Typ één woord.', a: ['kijken', 'goed kijken', 'kijk', 'opnieuw kijken', 'nog een keer kijken', 'links en rechts kijken'], getal: false, u: 'Eerst nog een keer kijken. Is het veilig? Dan steek je over.' },
     ],
@@ -540,7 +540,7 @@ Object.assign(FILMS, {
       { soort: 'hond', baan: 'stoep', richting: 'w', x: [340, 236, 200], dy: [4, -8, -22] },
       { soort: 'fiets', baan: 'fietspad', jij: true, kleur: '#C8651A', x: [0, 120, 150] }] },
     goed: 'B', vraag: 'Wat kan er nu gebeuren?', opties: [['A', 'Niets, een hond blijft altijd op de stoep'], ['B', 'De hond rent het fietspad op']],
-    intro: ['Je fietst naar school', 'Op de stoep loopt een hond zonder lijn.'],
+    intro: ['Je fietst naar school', 'Naast het fietspad loopt een hond zonder lijn.'],
     antwoord: 'De hond rent het fietspad op', regel: ['Zie je een los dier? Rem af.', 'Een hond of een kind kan zomaar de weg op komen.'],
     na: [
       { t: 'mk', v: 'Je ziet een kind met een bal op de stoep. Wat doe je?', o: ['Afremmen en goed opletten', 'Harder fietsen om voorbij te zijn', 'Hard bellen en doorrijden'], a: 0, u: 'Een kind kan zomaar achter de bal aan rennen. Rem af en let goed op.' },

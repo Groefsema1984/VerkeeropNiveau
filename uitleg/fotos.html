@@ -19,6 +19,9 @@
   .blad{max-width:900px;margin:24px auto;background:#fff;border-radius:16px;padding:28px 32px;box-shadow:0 2px 12px rgba(12,29,72,.08)}
   h1{font-size:28px;margin:0 0 12px}
   table{width:100%;border-collapse:collapse;font-size:14.5px}
+  .schuif{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+  img{max-width:100%;height:auto}
+  @media (max-width:520px){th,td{padding:4px 5px;font-size:13px}td img{width:80px}a{overflow-wrap:anywhere}}
   th,td{border:1px solid #C9CFDB;padding:6px 8px;vertical-align:top;text-align:left}
   th{background:#EEF1F7}
   td img{border-radius:6px;display:block}
@@ -30,7 +33,7 @@
   <h1>Bronnen van de foto's</h1>
   <p>In de app staan echte foto's van situaties op straat. Ze komen van Wikimedia Commons en hebben een vrije licentie. Op de foto's staan geen herkenbare personen. Kentekens en gezichten hebben we onherkenbaar gemaakt. Reclame hebben we vaag gemaakt. Soms is een foto ook bijgesneden. Dan staat er bij Bewerkt: Ja.</p>
   <p>Een foto met de licentie CC BY-SA mag u ook zelf gebruiken, onder dezelfde licentie. Noem dan de maker.</p>
-  <table>
+  <div class="schuif"><table>
     <tr><th>Foto</th><th>Bron</th><th>Maker</th><th>Licentie</th><th>Bewerkt</th></tr>
     <tr><td><img src="../media/foto/fietsstraat.jpg" alt="" width="120" loading="lazy"></td><td><a href="https://commons.wikimedia.org/wiki/File:Fietsstraat_-_Auto_te_gast_sign%2C_Deventer_(2023)_02.jpg">Fietsstraat - Auto te gast sign, Deventer (2023) 02.jpg</a></td><td>Donald Trung Quoc Don</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a></td><td>Nee</td></tr>
     <tr><td><img src="../media/foto/zebrapad.jpg" alt="" width="120" loading="lazy"></td><td><a href="https://commons.wikimedia.org/wiki/File:Zebrapad_Heksenwiellaan_DSCF1015.jpg">Zebrapad Heksenwiellaan DSCF1015.jpg</a></td><td>G.Lanting</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a></td><td>Nee</td></tr>
@@ -40,7 +43,7 @@
     <tr><td><img src="../media/foto/fietsers-twee-kanten.jpg" alt="" width="120" loading="lazy"></td><td><a href="https://commons.wikimedia.org/wiki/File:Haaientanden_bicycle_crossing_sign%2C_Berkel_en_Rodenrijs_(2020)_02.jpg">Haaientanden bicycle crossing sign, Berkel en Rodenrijs (2020) 02.jpg</a></td><td>Donald Trung Quoc Don</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a></td><td>Ja</td></tr>
     <tr><td><img src="../media/foto/fietsers-uitgezonderd.jpg" alt="" width="120" loading="lazy"> <img src="../media/foto/uitgezonderd-bord.jpg" alt="" width="120" loading="lazy"></td><td><a href="https://commons.wikimedia.org/wiki/File:Pompsteeg%2C_Hoorn.jpg">Pompsteeg, Hoorn.jpg</a></td><td>Dqfn13</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a></td><td>Ja</td></tr>
     <tr><td><img src="../media/foto/tramrails.jpg" alt="" width="120" loading="lazy"></td><td><a href="https://commons.wikimedia.org/wiki/File:2024_Van_Aerssenlaan%2C_Rotterdam_gezien_vanaf_de_Stadhoudersweg.jpg">2024 Van Aerssenlaan, Rotterdam gezien vanaf de Stadhoudersweg.jpg</a></td><td>Marcel Douwe Dekker</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0/deed.nl">CC BY-SA 2.0</a></td><td>Ja</td></tr>
-  </table>
+  </table></div>
   <p><a href="./">Terug naar de uitleg</a></p>
 </main>
 </body>

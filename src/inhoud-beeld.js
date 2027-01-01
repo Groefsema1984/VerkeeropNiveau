@@ -15,7 +15,7 @@ const BIJBEELD = {
   '4V1-x1': { bord: 'voorrangsweg' },
   '4V1-z2': { kruis: { soort: 'gelijk', wie: [{ soort: 'fiets', van: 'z', naar: 'rd', jij: true, kleur: JIJ }] } },
   '4V1-z4': { agent: { houding: 'arm-omhoog', zicht: 'voor' } },
-  '4F1-y1': { kruis: { soort: 'rotonde', fietspaden: true, wie: [{ soort: 'fiets', van: 'z', naar: 'rd', jij: true, kleur: JIJ }] } },
+  '4F1-y1': { kruis: { soort: 'rotonde', fietspaden: true, wie: [] } },   // geen fietser meer op de rijbaan (kwaliteitscontrole 1-1): alleen de rotonde met het fietspad eromheen
   '4F1-d': { kruis: { soort: 'gelijk', wie: [{ soort: 'auto', van: 'n', naar: 'rd', kleur: '#2F6FB3' }, { soort: 'auto', van: 'o', naar: 'l', kleur: '#6544B8' }, { soort: 'auto', van: 'w', naar: 'rd', kleur: '#127F76' }, { soort: 'fiets', van: 'z', naar: 'rd', jij: true, kleur: JIJ }] } },
   // klas 1 en 2 (niveau 5)
   '5B1-a': { bord: 'bebouwde-kom' },

@@ -137,6 +137,15 @@ const ZONDER_BEELD = new Set(['3S1-a', '4V1-z4', '4V1-x1', '1L3-c', '1F1-e', '1F
 // Vragen met twee goede antwoorden: na een fout noemt de app ze allebei (ronde 28-12)
 const TOON_GOED = { '1F1-b': 'wit of geel', '4F2-y3': 'wit of geel', '4S2-y5': 'witte of gele', '1F1-x3': 'geel of oranje' };
 const STOP_ALT = ['blijven staan', 'blijf staan', 'stil staan', 'afremmen', 'ik rem'];
+// Drie voorrangsvragen waarin de banen elkaar niet raakten (uitrit/onverhard): dan kunnen ze in het echt tegelijk.
+// Eén richting aangepast zodat ze elkaar wel kruisen; de regel en het antwoord blijven (kwaliteitscontrole 1-1, blind-verkeer 11).
+const VOORRANG_FIX = { '3V2-v-9': { B: 'rd' }, '3V2-v-14': { A: 'l', B: 'rd' }, '6V1-v-2': { A: 'rd' } };
+function voorrangFix(q) {
+  const f = VOORRANG_FIX[q.id]; if (!f || !q.beeld || !q.beeld.kruis) return q;
+  for (const w of q.beeld.kruis.wie) if (f[w.l]) w.naar = f[w.l];
+  q.sub = q.beeld.kruis.wie.map(w => w.l + ' ' + (SOORTNAAM[w.soort] || w.soort).replace(/^de /, '') + (w.opRotonde ? ' rijdt al op de rotonde' : ' gaat ' + NAARNAAM[w.naar])).join(', ') + '.';
+  return q;
+}
 const EXTRA_ALT = {
   '4S1-z2': ['afleiden', 'afgeleid worden'],
   '2F1-film-gevaar-portier-n3': ['autoportier', 'het autoportier', 'de autodeur'],
@@ -168,6 +177,31 @@ const EXTRA_ALT = {
   '5F1-a': ['normale fiets', 'een normale fiets'],
   '3V2-b': ['trams', 'de trams'],
 };
+// Kwaliteitscontrole 1-1 deel 2: goede kindantwoorden die fout telden (speel-verkeer t3). Nagekeken per vraag; vaag of onjuist bewust niet (remmen bij "kan niet meteen", bellen, achterop, sneeuw, stopstreep).
+const ALT_1_1 = {
+  '1L1-y2': ['iedereen die loopt', 'mensen die lopen'], '1L1-g4': ['stoep rand', 'stoeprant', 'stoepranden'],
+  '1L1-film-gevaar-bal-n1': ['ineens stoppen', 'snel stoppen', 'stilhouden'], '1L1-film-gevaar-achteruit-n3': ['luisteren', 'kijken en luisteren'],
+  '1L2-g4': ['hoort'], '1L3-b': ['niet lopen', 'blijven staan'], '1L3-film-gevaar-zebrapad-n3': ['nog eens kijken', 'uitkijken', 'nog een keer goed kijken'],
+  '1S1-film-gevaar-geparkeerd-n3': ['niet oversteken'], '1S2-x2': ['135 cm', '135', '1 meter 35', '1m35', '1,35 meter', '1.35 meter', '135 centimeter'],
+  '1F1-b': ['geelwit', 'witgeel'], '1F1-x3': ['geel oranje', 'oranje geel', 'geeloranje', 'oranjegeel'], '1B1-x3': ['3 hoek', 'drie hoek', '3hoek'],
+  '1B1-s1': ['nee dat mag niet', 'nee hoor'], '1B1-s5': ['ja dat mag', 'ja hoor'], '3S2-f1': ['ja dat mag', 'ja hoor'],
+  '2F1-c': ['met twee', 'maximaal 2', 'maximaal twee', 'tweeen', 'hoogstens 2', 'hoogstens twee'], '2F1-f': ['rechter', 'de rechter kant', 'de rechterkant'],
+  '2F1-film-gevaar-portier-n3': ['de deur van de auto', 'deur van de auto'],
+  '2F2-d': ['achter', 'naar achter', 'over mijn linkerschouder', 'over je linkerschouder'], '3F1-b': ['achter', 'naar achter', 'over mijn linkerschouder', 'over je linkerschouder'],
+  '2B1-x1': ['30 kmh', '30 km/h', '30 km per uur', '30 kilometer per uur'], '2B2-a': ['langzaam stoppen', 'rustig stoppen', 'vast remmen'],
+  '2V2-film-haaientanden-n2': ['geven aan de fietser'], '3B1-s1': ['ikzelf', 'mij'], '4B1-s4': ['de fietser', 'fietser', 'mij'],
+  '3V2-b': ['tram gaat voor', 'de tram gaat voor', 'trem'], '3F1-a': ['via links', 'links langs'], '3F1-film-gevaar-inhalen-n3': ['weer rechts', 'weer naar rechts'],
+  '3L1-y3': ['riem', 'de riem', 'mijn riem'], '4F1-z2': ['voor en achterlicht', 'voorlicht en achterlicht'], '4F1-z6': ['8u05', 'acht uur vijf', '8.05u', '8 uur 5'],
+  '4F1-film-gevaar-hond-n3': ['handremmen'], '4F2-z3': ['glad ijs', 'een ijslaagje', 'ijslaagje'],
+  '4S1-film-gevaar-telefoon-n3': ['naar zijn telefoon', 'beeldscherm', 'berichtjes', 'zijn berichtjes'], '4S2-z6': ['1000 meter', 'duizend meter'],
+  '4S2-film-gevaar-bus-n3': ['knipper', 'pinker', 'zijn knipper'], '4V1-film-voorrangsweg-linksaf-n3': ['haaien tanden', 'haaietanden'],
+  '5F1-c': ['scooter', 'snorscooter', 'een scooter'], '5S2-e': ['18+', 'vanaf 18', '18 jaar'], '5S2-x1': ['een half', 'half', '0,5 promille', 'een halve promille', 'nul komma vijf'],
+  '5S2-f1': ['60 minuten'], '5S3-x2': ['1-1-2', '1 1 2'], '5S4-y4': ['0 doden', 'geen enkele', 'geen doden', 'nul doden'],
+  '5B1-s3': ['de auto van rechts'], '6M1-f': ['15,5 jaar', '15.5 jaar', '15½', '15 jaar en 6 maanden', 'vijftien en een half'], '6M1-y1': ['lichtblauw', 'licht blauw'],
+  '6M3-c': ['hard remmen', 'meteen remmen', 'noodstop', 'een noodstop'], '6M3-g': ['groter', 'langere', 'veel groter'], '6M3-x2': ['4x', '4 keer', 'vier keer'],
+  '6S1-x1': ['0,2 promille', '0.2 promille', 'nul komma twee'],
+};
+for (const [k, v] of Object.entries(ALT_1_1)) EXTRA_ALT[k] = (EXTRA_ALT[k] || []).concat(v);
 function houdbaarVan(id, ld) { return HOUDBAAR[id] || HOUDBAAR[ld] || null; }
 // Proef met nieuwe werkvormen (advies 16 "interactieve werkvormen die bewezen werken", Sander akkoord 25-12): een nieuwe vorm
 // komt eerst bij de helft van de leerdoelen van elk kind. Per kind en leerdoel ligt vast of de vorm aan staat ('n') of niet ('o'),
@@ -191,7 +225,7 @@ function bouwVragen() {
     for (const x of (VARIA[ld.id] || [])) lijst.push(maakVaria(ld.id, x));
     lijst.push(...filmVragen(ld));
     lijst.push(...bordVragen(ld));
-    if (ld.voorrang) lijst.push(...maakVoorrangVragen(Object.assign({ zaad: hashTekst(ld.id), ld: ld.id, prefix: ld.id + '-v' }, ld.voorrang)));
+    if (ld.voorrang) lijst.push(...maakVoorrangVragen(Object.assign({ zaad: hashTekst(ld.id), ld: ld.id, prefix: ld.id + '-v' }, ld.voorrang)).map(voorrangFix));
     for (const q of lijst) { if (VRAGEN[q.id]) throw new Error('dubbele vraag ' + q.id); if (q.t === 'mm') q.v = mmVraag(q); if (q.t === 'in' && EXTRA_ALT[q.id]) q.a = q.a.concat(EXTRA_ALT[q.id].filter(x => !q.a.includes(x))); if (q.t === 'in' && TOON_GOED[q.id]) { q.toon = TOON_GOED[q.id]; if (!q.a.includes(q.toon)) q.a.push(q.toon); } const h = houdbaarVan(q.id, ld.id); if (h) q.houdbaar = h.datum; if (!q.beeld && typeof BIJBEELD !== 'undefined' && BIJBEELD[q.id]) q.beeld = BIJBEELD[q.id]; if (ZONDER_BEELD.has(q.id)) delete q.beeld; /* na BIJBEELD, anders komt het plaatje terug (keuring 16) */ if (q.beelden && typeof PL_ALT !== 'undefined' && PL_ALT[q.id]) q.beelden.forEach((b, i) => { b.alt = PL_ALT[q.id][i]; }); VRAGEN[q.id] = q; ld.items.push(q.id); const pf = proefVanVraag(q); if (pf) (PROEF_LD[ld.id] || (PROEF_LD[ld.id] = new Set())).add(pf); }
   }
 }
@@ -599,8 +633,9 @@ function getalDelen(s) {
   return { n, soort };
 }
 function getalKern(s) { return getalDelen(s).n; }
-function gevraagdeSoort(q) {
-  const s = new Set(); q.a.forEach(x => getalDelen(x).soort.forEach(k => s.add(k)));
+function gevraagdeSoort(q, n) {
+  // met n: alleen eenheden van goede antwoorden met datzelfde getal ("1 km" bij 1000 maakt "1000 km" niet goed)
+  const s = new Set(); q.a.forEach(x => { const d = getalDelen(x); if (n == null || d.n === n) d.soort.forEach(k => s.add(k)); });
   const v = String(q.v || '').toLowerCase();
   if (/hoe hard|snelheid/.test(v)) s.add('km');
   if (/hoe oud|leeftijd/.test(v)) s.add('jaar');
@@ -611,10 +646,10 @@ function gevraagdeSoort(q) {
   return s;
 }
 // een getal met een eenheid van een andere soort dan gevraagd is fout, ook als normInvul de eenheid weghaalt ("45 jaar" bij hoe hard)
-function verkeerdeEenheid(q, keuze) { const k = getalDelen(keuze); if (k.n == null || !k.soort.size) return false; const g = gevraagdeSoort(q); return ![...k.soort].every(x => g.has(x)); }
+function verkeerdeEenheid(q, keuze) { const k = getalDelen(keuze); if (k.n == null || !k.soort.size) return false; const g = gevraagdeSoort(q, q.a.some(x => getalKern(x) === k.n) ? k.n : undefined); return ![...k.soort].every(x => g.has(x)); }
 function invulGetal(q, keuze) {
   const k = getalDelen(keuze); if (k.n == null || !q.a.some(x => getalKern(x) === k.n)) return false;
-  if (!k.soort.size) return true; const g = gevraagdeSoort(q); return [...k.soort].every(x => g.has(x));
+  if (!k.soort.size) return true; const g = gevraagdeSoort(q, k.n); return [...k.soort].every(x => g.has(x));
 }
 // "het is X", "dat is X", "ik denk X" telt als X (leerroute ronde 28-12, punt 7; zoals zonderInleiding in de motorvakken).
 // Alleen als geen enkel goed antwoord zelf zo begint.

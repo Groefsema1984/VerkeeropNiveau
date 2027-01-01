@@ -1,5 +1,13 @@
 // Aoede-opnames (stemserver Op Niveau): tekst -> bestand + duur in seconden
 const STEMDUUR = {
+ "Naast het fietspad loopt een hond zonder lijn.": {
+  "bestand": "z247.mp3",
+  "duur": 2.81
+ },
+ "Een auto moet jou voor laten gaan. Deze doet het niet.": {
+  "bestand": "z246.mp3",
+  "duur": 3.94
+ },
  "Oversteken.": {
   "bestand": "z87.mp3",
   "duur": 1.85
