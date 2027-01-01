@@ -204,10 +204,43 @@ function vandaag(t) { const d = t ? new Date(t) : new Date(); return d.getFullYe
 const HERHAAL = [2, 7, 14, 30, 60]; // dagen: 2d, 1w, 2w, 1m, 2m (zelfde schema als de andere Op Niveau-apps)
 function wst(id) { return S.w[id] || (S.w[id] = { g: 0, f: 0, r: 0 }); }
 function stap(id) { const x = S.w[id]; if (!x || (!x.g && !x.f)) return 0; if (x.b) return 3; if (x.r >= 2) return 2; return 1; }
+// ---------- foutenanalyse voor het ouderaccount en de school (thread 13, 1-1-2027) ----------
+// Bij elk fout antwoord een event met alleen vaste labels: domein (letter van DOMEINEN: L Lopen, F Fietsen, B Borden,
+// V Voorrang, S Veilig, M Brommer), type (soort vraag uit FOUT_TYPE) en misc (denkfout uit FOUT_MISC, alleen bij een
+// nagerekende voorrangssituatie: de regel die daar de doorslag geeft). Nooit tekst uit de vraag of het antwoord, nooit
+// wat het kind gaf. zeker: true/false als het kind Zeker/Twijfel koos. De server haalt alles nog door schoonEvent.
+const FOUT_TYPE = ['Verkeersbord', 'Voorrangssituatie', 'Gevaar herkennen', 'Filmpje', 'Route', 'Tik op de tekening', 'Volgorde', 'Regel of feit'];
+const FOUT_MISC = { hoofdweg: 'Een voorrangsbord gaat voor verkeer van rechts', rotonde: 'Verkeer op de rotonde gaat voor', 'rotonde-rechts': 'Rotonde zonder haaientanden: rechts voor',
+  uitrit: 'Wie uit een uitrit komt, geeft voorrang', onverhard: 'Wie van een onverharde weg komt, geeft voorrang', tram: 'Tram gaat voor', afslaan: 'Wie afslaat, laat verkeer dat rechtdoor gaat voor', rechts: 'Verkeer van rechts gaat voor' };
+const FOUT_MISC_VOLG = ['uitrit', 'onverhard', 'rotonde', 'rotonde-rechts', 'hoofdweg', 'tram', 'afslaan', 'rechts'];   // de bijzondere regel eerst
+function foutType(q) {
+  const k = q.beeld && q.beeld.kruis;
+  if (q.bordId) return 'Verkeersbord';
+  if (k && k.wie) return 'Voorrangssituatie';
+  if (q.gevaar) return 'Gevaar herkennen';
+  if (q.t === 'film' || q.bij) return 'Filmpje';
+  if (q.t === 'route') return 'Route';
+  if (q.t === 'klik') return 'Tik op de tekening';
+  if (q.t === 'volg') return 'Volgorde';
+  return 'Regel of feit';
+}
+const _foutMisc = {};
+function foutMisc(id) {
+  if (id in _foutMisc) return _foutMisc[id];
+  let m = ''; try { const k = VRAGEN[id].beeld && VRAGEN[id].beeld.kruis; const r = k && k.wie && voorrangVolgorde(k);
+    if (r) { const redenen = new Set(r.paren.map(p => p[2])); const w = FOUT_MISC_VOLG.find(x => redenen.has(x)); if (w) m = FOUT_MISC[w]; } } catch (e) { }
+  return (_foutMisc[id] = m);
+}
+function foutEvent(id, zk) {
+  const q = VRAGEN[id], ld = LD[q.ld], e = { t: 'fout', niveau: ld ? ld.n : 0, domein: ld ? ld.d : '', leerdoel: q.ld, opgave: id, type: foutType(q) };
+  const m = foutMisc(id); if (m) e.misc = m;
+  if (zk === true || zk === false) e.zeker = zk;
+  return e;
+}
 function noteer(id, goed, zk) {   // zk: true = zeker, false = twijfel, undefined = niet gevraagd
   const x = wst(id), nu = Date.now(); x.t = nu;
   gezinEvent({ t: 'antw', id, goed: !!goed });
-  if (!goed && S.school && VRAGEN[id]) { const q = VRAGEN[id], ld = LD[q.ld]; gezinEvent({ t: 'fout', niveau: ld ? ld.n : 0, domein: ld ? ld.d : '', leerdoel: q.ld, opgave: id, type: q.t }); }
+  if (!goed && VRAGEN[id]) gezinEvent(foutEvent(id, zk));
   if (!goed && x.k) x.tv = 1;   // terugval: al gekend, nu fout (school.js telt dit)
   if (goed && x.r >= 1) delete x.tv;
   if (!goed) { x.f++; x.r = 0; x.b = false; x.k = 0; x.h = 0; x.due = 0; if (zk === true) x.zf = 1; return; }   // zf: zeker en toch fout
