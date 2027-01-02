@@ -258,8 +258,8 @@ const DUN2 = {
     { k: 'k3', t: 'in', v: 'Je vrienden fietsen door rood. Jij wacht. Bij welke kleur mag jij gaan?', a: ['groen', 'bij groen', 'groen licht'], u: 'Bij groen mag je gaan. Kijk dan ook nog even of het veilig is.' },
   ],
   '6S1': [
-    { k: 'k1', t: 'wn', v: 'Haal je je rijbewijs AM op je 16e, dan ben je 5 jaar beginner.', a: false, u: 'Haal je je brommerrijbewijs (AM) vóór je 18e? Dan ben je 7 jaar beginner. Vanaf 18 is het 5 jaar.' },
-    { k: 'k2', t: 'in', v: 'Je haalt je rijbewijs AM op je 16e. Hoeveel jaar ben je dan beginnend bestuurder?', a: ['7', 'zeven', '7 jaar', 'zeven jaar'], u: 'Haal je je brommerrijbewijs (AM) vóór je 18e? Dan ben je 7 jaar beginner. Vanaf 18 is het 5 jaar.' },
+    { k: 'k1', t: 'wn', v: 'Haal je je rijbewijs AM op je 16e, dan ben je 5 jaar beginner.', a: false, u: 'Haal je je brommerrijbewijs (AM) op je 16e of 17e? Dan ben je 7 jaar beginner. Met rijbewijs B is het 5 jaar.' },
+    { k: 'k2', t: 'in', v: 'Je haalt je rijbewijs AM op je 16e. Hoeveel jaar ben je dan beginnend bestuurder?', a: ['7', 'zeven', '7 jaar', 'zeven jaar'], u: 'Haal je je brommerrijbewijs (AM) op je 16e of 17e? Dan ben je 7 jaar beginner. Met rijbewijs B is het 5 jaar.' },
     { k: 'k3', t: 'wn', v: 'Na het opvoeren van je snorfiets klopt je kenteken niet meer.', a: true, u: 'Een opgevoerde snorfiets gaat harder dan mag. Dan klopt je kenteken niet meer en ben je niet goed verzekerd.' },
   ],
   '6M2': [

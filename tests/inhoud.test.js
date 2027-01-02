@@ -262,7 +262,7 @@ console.log('proef werkvormen: helft aan, vast per kind');
 {
   const Q = A.VRAGEN, c = (id, x) => !!A.controleer(Q[id], x);
   const goed = [['1L1-g4', 'stoep rand'], ['4F1-z6', '8u05'], ['4F1-z6', 'acht uur vijf'], ['6M3-x2', '4x'], ['1S2-x2', '135 cm'], ['6M1-f', '15,5 jaar'], ['3V2-b', 'de tram gaat voor'], ['5S2-f1', '60 minuten'], ['2B2-a', 'rustig stoppen']];
-  const fout = [['4S2-z6', '1000 km'], ['4S2-z6', '1'], ['4S2-z6', 'een'], ['5S3-x2', 'twee'], ['4S2-z6', '100 meter'], ['1L1-film-gevaar-bal-n1', 'remmen'], ['3S1-film-dode-hoek-n3', 'achterop'], ['3V2-film-gevaar-uitrit-n3', 'bellen'], ['6M3-x2', '2x'], ['2F1-c', 'drie'], ['1B1-s1', 'ja dat mag'], ['4F2-z3', 'sneeuw']];
+  const fout = [['1L1-film-gevaar-bal-n1', 'remmen'], ['1L1-film-gevaar-bal-n1', 'afremmen'], ['4S2-z6', '1000 km'], ['4S2-z6', '1'], ['4S2-z6', 'een'], ['5S3-x2', 'twee'], ['4S2-z6', '100 meter'], ['3S1-film-dode-hoek-n3', 'achterop'], ['3V2-film-gevaar-uitrit-n3', 'bellen'], ['6M3-x2', '2x'], ['2F1-c', 'drie'], ['1B1-s1', 'ja dat mag'], ['4F2-z3', 'sneeuw']];
   for (const [id, x] of goed) assert.ok(c(id, x), id + ': "' + x + '" hoort goed');
   for (const [id, x] of fout) assert.ok(!c(id, x), id + ': "' + x + '" hoort fout');
   console.log('✓ anders geschreven goede antwoorden (' + goed.length + ' goed, ' + fout.length + ' fout)');
@@ -276,4 +276,27 @@ console.log('proef werkvormen: helft aan, vast per kind');
   }
   assert.ok(FILMS['dode-hoek-2'].goedIsGevaar, 'dode-hoek-2: de fietser in de dode hoek krijgt geen groene (veilig-)cirkel');
   console.log('✓ dode hoek: vrachtwagen slaat eerst af');
+}
+
+// Tweede controle 1-1 (tegen-5.tsv): goede antwoorden die fout telden, en minstens 200 foute antwoorden die fout blijven.
+{
+  const c = (id, x) => A.controleer(A.VRAGEN[id], x);
+  const goed = [['1S1-y1', 'lampje'], ['1S1-y1', 'een lampje'], ['1S1-y1', 'lichtjes'], ['1S1-y1', 'reflecterende jas'], ['1S1-y1', 'oranje hesje'], ['1S1-y1', 'witte trui'],
+    ['1S1-y1', 'lichtgevende kleding'], ['3B1-s2', 'de fiets'], ['1L1-film-gevaar-bal-n1', 'direct stoppen'], ['3V2-film-gevaar-uitrit-n3', 'ik ga remmen'],
+    ['3V2-film-gevaar-uitrit-n3', 'hard remmen'], ['3V2-film-gevaar-uitrit-n3', 'remmen en stoppen'], ['2B2-a', 'snel remmen'], ['6M3-c', 'hard remmen'], ['1S2-film-gevaar-uitstappen-n3', 'op de zebra'],
+    ['1S2-film-gevaar-uitstappen-n3', 'bij een oversteekplaats'], ['1S1-film-gevaar-geparkeerd-n3', 'even wachten'], ['1L2-film-gevaar-knipper-n3', 'op de stoep blijven'], ['4F1-z6', 'om 8.05'],
+    ['4F1-z6', 'om vijf over 8'], ['4F1-z6', 'vijf over 8'], ['3S1-film-dode-hoek-n3', 'er achter'], ['4S3-y3', 'achter de vrachtwagen wachten'], ['2S1-y3', "met z'n tweeën"],
+    ['6M1-x3', '15 jaar en 6 maanden'], ['6M3-x2', '4 keer zo lang'], ['5B1-b', 'maximaal 15'], ['5F1-x2', 'vanaf 16'], ['6S1-y3', '16 jaar'], ['4S2-y5', 'witte lijn']];
+  const ids = ['1S1-y1', '3B1-s2', '1L1-film-gevaar-bal-n1', '3V2-film-gevaar-uitrit-n3', '2B2-a', '6M3-c', '1S2-film-gevaar-uitstappen-n3', '1S1-film-gevaar-geparkeerd-n3',
+    '1L2-film-gevaar-knipper-n3', '3S1-film-dode-hoek-n3', '4S3-y3', '4S2-y5'];
+  const foutWoord = ['doorrijden', 'gas geven', 'harder', 'niets', 'rennen', 'oversteken', 'niet stoppen', 'niet remmen', 'even niet remmen', 'toeteren', 'bellen', 'zwaaien', 'sturen',
+    'zwarte jas', 'rode jas', 'blauwe jas', 'donkere jas', 'groene trui', 'jas', 'trui', 'muts', 'hard rijden', 'snel rijden', 'ik ga doorrijden', 'remmen en doorrijden', 'stoppen en oversteken',
+    'op de weg', 'tussen de auto\'s', 'er naast', 'ernaast', 'ervoor', 'voor', 'naast', 'rode lijn', 'blauwe lijn', 'jij', 'ik', 'de auto', 'wegrennen', 'snel oversteken'];
+  const fout = ids.flatMap(id => foutWoord.map(x => [id, x])).filter(([id, x]) => !(id === '3B1-s2' && x === 'jij') && !(id === '3B1-s2' && x === 'ik') && !(id === '6M3-c' && x === 'toeteren'))
+    .concat([['4F1-z6', 'om 8.30'], ['4F1-z6', 'om 8.15'], ['4F1-z6', 'om acht uur'], ['4F1-z6', 'vijf over 9'], ['5F1-x2', 'vanaf 15'], ['6S1-y3', 'maximaal 16'], ['5B1-b', 'maximaal 30'],
+      ['5B1-b', 'vanaf 15'], ['2S1-y3', "met z'n drieën"], ['2F1-x2', 'met zijn vieren'], ['6M3-x2', '2 keer zo lang'], ['6M1-x3', '16 jaar en 6 maanden'], ['6M1-x3', 'vanaf 16']]);
+  for (const [id, x] of goed) assert.ok(c(id, x), id + ': "' + x + '" hoort goed');
+  for (const [id, x] of fout) assert.ok(!c(id, x), id + ': "' + x + '" hoort fout');
+  assert.ok(fout.length >= 200, 'minstens 200 foute antwoorden (' + fout.length + ')');
+  console.log('✓ tweede controle: ' + goed.length + ' goed, ' + fout.length + ' fout');
 }
