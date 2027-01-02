@@ -274,5 +274,6 @@ console.log('proef werkvormen: helft aan, vast per kind');
     assert.ok(F.volgorde && F.volgorde[0] === vw, id + ': de vrachtwagen moet eerst afslaan, pas daarna rijden de fietsers');
     assert.ok((F.wegTussen || 2.4) >= 3.0, id + ': fietsers vertrekken pas als de vrachtwagen de bocht uit is');
   }
+  assert.ok(FILMS['dode-hoek-2'].goedIsGevaar, 'dode-hoek-2: de fietser in de dode hoek krijgt geen groene (veilig-)cirkel');
   console.log('✓ dode hoek: vrachtwagen slaat eerst af');
 }

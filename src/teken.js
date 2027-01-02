@@ -181,6 +181,8 @@ function kruispuntSvg(k) { (k.wie || []).forEach(w => { if (w.naar != null && !K
   if (k.uitrit) s += arm(k.uitrit, `<rect x="${150 - 22}" y="${150 + B}" width="44" height="${150 - B}" fill="#8C8F96"/><rect x="${150 - 30}" y="${150 + B}" width="60" height="12" fill="#D9D5CC"/><path d="M${150 - 22} ${150 + B + 12} V300 M${150 + 22} ${150 + B + 12} V300" stroke="#B4B0A6" stroke-width="2"/>`);
   // weggebruikers
   const dat = [];
+  // lichten: een letter mag het verkeerslicht niet bedekken (kwaliteitscontrole 2-1)
+  if (k.lichten) for (const a of armen) { const [lx0, ly0] = draai(150 + B + (fp ? F + 12 : 14), 150 + B + 8, RICHTING[a]); LBL_VERMIJD.push([lx0, ly0, 14]); }
   for (const w of (k.wie || [])) {
     if (w.opRotonde) { // rijdt al op de rotonde, net vóór de plek waar de ander de rotonde op wil
       const h0 = RICHTING[w.van], t = 128 * Math.PI / 180, R = B + 12;

@@ -991,5 +991,9 @@ const STEMDUUR = {
  "Zoek een plek waar je goed kunt kijken.": {
   "bestand": "z245.mp3",
   "duur": 2.38
+ },
+ "Gaat er een portier open? Kijk eerst achterom. Komt er iemand aan? Rem dan.": {
+  "bestand": "z317.mp3",
+  "duur": 5.38
  }
 };

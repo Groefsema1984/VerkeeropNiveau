@@ -100,7 +100,9 @@ function bochtPijl(w, o) {
 function wie(w, y, gloed, p) {
   const rot = RICHTING[w.van], [x, yy, hoek] = p > 0 || w.opRotonde ? pad(w, p) : [X0(w), y, 0];
   let s = `<g transform="rotate(${rot} 150 150)"><g transform="translate(${x} ${yy}) rotate(${hoek})">`;
-  if (gloed) s += `<circle r="${w.soort === 'fiets' ? 26 : 34}" fill="rgba(46,156,106,${.25 * gloed})" stroke="#2E9C6A" stroke-width="${2.5 * gloed}"/>`;
+  // gevaar: het goede antwoord is de fietser in gevaar (dode hoek 2), dan een rode cirkel in plaats van groen
+  const rood = F.goedIsGevaar, gc = rood ? '183,58,58' : '46,156,106', gs = rood ? '#B73A3A' : '#2E9C6A';
+  if (gloed) s += `<circle r="${w.soort === 'fiets' ? 26 : 34}" fill="rgba(${gc},${.25 * gloed})" stroke="${gs}" stroke-width="${2.5 * gloed}"/>`;
   // richting aangeven: arm uit naar links of rechts tot halverwege de bocht
   const d = w.arm === 'l' ? -1 : 1, arm = w.arm && p < .25 ? `<path d="M${d * 4} 1 L${d * 15} 0" stroke="#1b1f2a" stroke-width="4.6" stroke-linecap="round"/><path d="M${d * 4} 1 L${d * 15} 0" stroke="#f1c9a5" stroke-width="2.8" stroke-linecap="round"/>` : '';
   s += `<g filter="url(#schaduw)" transform="scale(${w.schaal || (w.soort === 'fiets' ? 1.5 : w.soort === 'voetganger' ? 2 : 1.1)})">${voertuig(w.soort, w.kleur)}${arm}</g></g></g>`;
