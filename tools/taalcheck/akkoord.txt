@@ -20,6 +20,8 @@ MORFOLOGIK_RULE_NL_NL | geoefendbeziggekendbeheerst | nog niet geoefendbeziggeke
 MORFOLOGIK_RULE_NL_NL | playsinline | " playsinline controls
 MORFOLOGIK_RULE_NL_NL | remklaar | Je hebt voorrang, maar weet niet zeker of hij jou ziet. Gas los en remklaar.
 MORFOLOGIK_RULE_NL_NL | sign | Fietsstraat - Auto te gast sign, Deventer (2023) 02.jpg
+MORFOLOGIK_RULE_NL_NL | tweeen | met z'n tweeen
+MORFOLOGIK_RULE_NL_NL | tweeen | met zijn tweeen
 MORFOLOGIK_RULE_NL_NL | wegverf | Bladeren, rails, putdeksels en wegverf worden spekglad als ze nat zijn.
 NL_SIMPLE_REPLACE_JE_NIET | je NIET | Iemand ligt gewond op straat. Wat doe je NIET als het niet nodig is?
 NL_SIMPLE_REPLACE_JE_NIET | je NIET | Waar fiets je NIET? Kies alles wat klopt.
@@ -53,4 +55,5 @@ ZN | z'n | Je vrienden willen met z'n vieren naast elkaar fietsen. Wat kun je do
 ZN | z'n | Met z'n drieën naast elkaar fietsen
 ZN | z'n | Met z'n tweeën naast elkaar mag, als je anderen niet hindert. Komt er iemand aan? Ga dan achter elkaar.
 ZN | z'n | Met z'n tweeën naast elkaar mag, als je niemand hindert. Met drie naast elkaar mag nooit.
+ZN | z'n | met z'n tweeen
 ZN | z'n | met z'n tweeën
