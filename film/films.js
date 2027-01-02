@@ -368,9 +368,9 @@ const FILMS = {
     ld: '3S1', les: 'De dode hoek', groep: 'Groep 7',
     titel: 'De dode hoek', ondertitel: 'Waar wacht je het veiligst?',
     kruis: { soort: 'gelijk', fietspaden: true },
-    wie: [{ l: 'V', soort: 'vrachtwagen', kleur: '#B73A3A', van: 'z', naar: 'r', stop: 222, schaal: .85, geenLabel: true }, { l: 'A', soort: 'fiets', kleur: '#E0322F', van: 'z', naar: 'rd', stop: 206, x: 200 }, { l: 'B', soort: 'fiets', kleur: '#6544B8', van: 'z', naar: 'rd', stop: 286, x: 200 }],
-    volgorde: ['V', 'A', 'B'], wegTussen: 3.4, goed: 'B', // veilig: de vrachtwagen slaat eerst af, de fietsers wachten en rijden daarna pas door
-    intro: ['De vrachtwagen slaat rechtsaf', 'Fietser A staat naast de cabine. Fietser B staat achter de vrachtwagen.'],
+    wie: [{ l: 'V', soort: 'vrachtwagen', kleur: '#B73A3A', van: 'z', naar: 'r', stop: 222, schaal: .85, geenLabel: true, halt: .1 }, { l: 'A', soort: 'fiets', kleur: '#E0322F', van: 'z', naar: 'rd', stop: 206, x: 200 }, { l: 'B', soort: 'fiets', kleur: '#6544B8', van: 'z', naar: 'rd', stop: 286, x: 200 }],
+    volgorde: ['V'], goed: 'B', gevaarLabel: { l: 'A', tekst: 'Hij ziet je niet!' }, // de vrachtwagen rijdt een stukje op en stopt vóór de bocht; de fietsers blijven staan (geen truck door een fietser heen)
+    intro: ['De vrachtwagen wil rechtsaf', 'Fietser A staat naast de cabine. Fietser B staat achter de vrachtwagen.'],
     vraag: 'Waar wacht je het veiligst?', opties: [['A', 'Naast de cabine'], ['B', 'Achter de vrachtwagen']],
     antwoord: 'Achter de vrachtwagen is het veiligst', regel: ['Blijf uit de dode hoek.', 'Naast de cabine ziet de chauffeur je niet. Wacht achter de vrachtwagen.'],
     hint: { soort: 'dodehoek' },
@@ -391,9 +391,9 @@ const FILMS = {
     ld: '3S1', les: 'De dode hoek', groep: 'Groep 7',
     titel: 'Zie jij de chauffeur?', ondertitel: 'Welke fietser ziet de chauffeur niet?',
     kruis: { soort: 'gelijk', fietspaden: true },
-    wie: [{ l: 'V', soort: 'vrachtwagen', kleur: '#127F76', van: 'z', naar: 'r', stop: 222, schaal: .85, geenLabel: true }, { l: 'B', soort: 'fiets', kleur: '#E0322F', van: 'z', naar: 'rd', stop: 206, x: 200 }, { l: 'A', soort: 'fiets', kleur: '#6544B8', van: 'z', naar: 'rd', stop: 286, x: 200 }],
-    volgorde: ['V', 'B', 'A'], wegTussen: 3.4, goed: 'B', goedIsGevaar: true, // veilig: de vrachtwagen slaat eerst af, de fietsers wachten; B staat in gevaar: rode cirkel
-    intro: ['De vrachtwagen slaat rechtsaf', 'Fietser A wacht erachter. Fietser B staat naast de cabine.'],
+    wie: [{ l: 'V', soort: 'vrachtwagen', kleur: '#127F76', van: 'z', naar: 'r', stop: 222, schaal: .85, geenLabel: true, halt: .1 }, { l: 'B', soort: 'fiets', kleur: '#E0322F', van: 'z', naar: 'rd', stop: 206, x: 200 }, { l: 'A', soort: 'fiets', kleur: '#6544B8', van: 'z', naar: 'rd', stop: 286, x: 200 }],
+    volgorde: ['V'], goed: 'B', goedIsGevaar: true, gevaarLabel: { l: 'B', tekst: 'Hij ziet je niet!' }, // vrachtwagen stopt vóór de bocht, fietsers blijven staan; B staat in gevaar: rode cirkel
+    intro: ['De vrachtwagen wil rechtsaf', 'Fietser A wacht erachter. Fietser B staat naast de cabine.'],
     vraag: 'Welke fietser ziet de chauffeur niet?', opties: [['A', 'Fietser A'], ['B', 'Fietser B']],
     antwoord: 'Fietser B ziet hij niet', regel: ['B staat in de dode hoek.', 'Zie je de chauffeur niet in zijn spiegel? Dan ziet hij jou ook niet.'],
     hint: { soort: 'dodehoek' },
@@ -674,7 +674,7 @@ function filmTijdlijn(F, duur) {
   const vraagEind = rij(zeg.vraag, T.nadert + 0.2);
   T.vraag = Math.max(T.nadert + 5.6, vraagEind + 3.0);
   const antwEind = rij(zeg.antwoord, T.vraag + 0.2);
-  const n = (F.wie || []).length;
+  const n = (F.volgorde || F.wie || []).length;
   T.antwoord = T.vraag + 4.6;
   T.rijden = Math.max(antwEind + 0.6, T.antwoord + 0.2 + (n - 1) * (F.wegTussen || 2.4) + 3.0 + 0.3);
   if (F.gevaar) { const w = Math.max(0, ...F.gevaar.wie.map(x => x.wacht || 0)); T.rijden = Math.max(antwEind + 0.6, T.vraag + 0.4 + w + (F.gevaar.gevaarWacht || 0) + (F.gevaar.duur || 3.2) + 0.8); }   // gevaar zien: wacht tot iedereen klaar is

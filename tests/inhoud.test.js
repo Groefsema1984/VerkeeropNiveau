@@ -267,15 +267,16 @@ console.log('proef werkvormen: helft aan, vast per kind');
   for (const [id, x] of fout) assert.ok(!c(id, x), id + ': "' + x + '" hoort fout');
   console.log('✓ anders geschreven goede antwoorden (' + goed.length + ' goed, ' + fout.length + ' fout)');
 }
-{ // Dode hoek (kwaliteitscontrole 31, ronde 2): de vrachtwagen slaat eerst af; geen fietser rijdt ernaast langs.
-  const { FILMS, filmTijdlijn } = require('../film/films.js');
+{ // Dode hoek (kwaliteitscontrole 31, ronde 2 + keuring 16): de vrachtwagen stopt vóór de bocht en geen fietser rijdt; de truck rijdt nooit door een fietser heen.
+  const { FILMS } = require('../film/films.js');
   for (const id of Object.keys(FILMS).filter(k => FILMS[k].wie && FILMS[k].wie.some(w => w.soort === 'vrachtwagen' && w.naar === 'r'))) {
-    const F = FILMS[id], vw = F.wie.find(w => w.soort === 'vrachtwagen').l;
-    assert.ok(F.volgorde && F.volgorde[0] === vw, id + ': de vrachtwagen moet eerst afslaan, pas daarna rijden de fietsers');
-    assert.ok((F.wegTussen || 2.4) >= 3.0, id + ': fietsers vertrekken pas als de vrachtwagen de bocht uit is');
+    const F = FILMS[id], vw = F.wie.find(w => w.soort === 'vrachtwagen');
+    assert.deepStrictEqual(F.volgorde, [vw.l], id + ': alleen de vrachtwagen beweegt; de fietsers blijven staan');
+    assert.ok(vw.halt && vw.halt <= .35, id + ': de vrachtwagen stopt vóór de bocht (halt), zodat hij niet over de fietser in de dode hoek draait');
+    assert.ok(F.gevaarLabel && F.wie.some(w => w.l === F.gevaarLabel.l && w.soort === 'fiets'), id + ': label "Hij ziet je niet!" bij de fietser in de dode hoek');
   }
   assert.ok(FILMS['dode-hoek-2'].goedIsGevaar, 'dode-hoek-2: de fietser in de dode hoek krijgt geen groene (veilig-)cirkel');
-  console.log('✓ dode hoek: vrachtwagen slaat eerst af');
+  console.log('✓ dode hoek: vrachtwagen stopt, niemand rijdt door een fietser');
 }
 
 // Tweede controle 1-1 (tegen-5.tsv): goede antwoorden die fout telden, en minstens 200 foute antwoorden die fout blijven.

@@ -127,7 +127,7 @@ function hint(o) {
 }
 function scene(t) {
   const aan = uitrol(tussen(t, 0.4, T.nadert));
-  const weg = l => { const i = volgorde.indexOf(l), b = T.antwoord + .2 + i * (F.wegTussen || 2.4); return ease(tussen(t, b, b + 3.0)); };
+  const weg = l => { const i = volgorde.indexOf(l); if (i < 0) return 0; const h = (F.wie.find(w => w.l === l) || {}).halt || 1, b = T.antwoord + .2 + i * (F.wegTussen || 2.4); return h * ease(tussen(t, b, b + 3.0)); };
   let s = `<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">${defs.replace('</defs>', '<filter id="schaduw" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="1.2" dy="1.8" stdDeviation="1.2" flood-color="#0C1D48" flood-opacity=".35"/></filter></defs>')}${grond}${decor}`;
   if (t > T.vraag && t < T.antwoord + 1.6) s += hint(Math.max(0, Math.min(1, tussen(t, T.vraag + .3, T.vraag + 1), tussen(T.antwoord + 1.6, T.antwoord + 1.1, T.antwoord + 1.6))));
   for (const w of F.wie.slice().reverse()) {
@@ -136,6 +136,9 @@ function scene(t) {
     s += bochtPijl(w, Math.min(1, tussen(t, T.nadert - 1.5, T.nadert - .5)) * (1 - Math.min(1, p * 4)));
     s += wie(w, y, g, p);
   }
+  // dode hoek: label bij de fietser die de chauffeur niet ziet (de vrachtwagen stopt, niemand rijdt door hem heen)
+  if (F.gevaarLabel && t > T.antwoord + .6) { const w = F.wie.find(x => x.l === F.gevaarLabel.l), o = Math.min(1, tussen(t, T.antwoord + .6, T.antwoord + 1.2)), [lx, ly] = draai(X0(w) + 36, w.stop + 30, RICHTING[w.van]), bw = 96;
+    s += `<g opacity="${o}"><rect x="${lx - bw / 2}" y="${ly - 10}" width="${bw}" height="20" rx="10" fill="#B73A3A"/><text x="${lx}" y="${ly + 4}" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="10.5" fill="#fff">${F.gevaarLabel.tekst}</text></g>`; }
   return s + '</svg>';
 }
 F.goed = F.goed || volgorde[0];
