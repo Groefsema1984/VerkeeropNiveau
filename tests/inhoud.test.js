@@ -267,3 +267,12 @@ console.log('proef werkvormen: helft aan, vast per kind');
   for (const [id, x] of fout) assert.ok(!c(id, x), id + ': "' + x + '" hoort fout');
   console.log('✓ anders geschreven goede antwoorden (' + goed.length + ' goed, ' + fout.length + ' fout)');
 }
+{ // Dode hoek (kwaliteitscontrole 31, ronde 2): de vrachtwagen slaat eerst af; geen fietser rijdt ernaast langs.
+  const { FILMS, filmTijdlijn } = require('../film/films.js');
+  for (const id of Object.keys(FILMS).filter(k => FILMS[k].wie && FILMS[k].wie.some(w => w.soort === 'vrachtwagen' && w.naar === 'r'))) {
+    const F = FILMS[id], vw = F.wie.find(w => w.soort === 'vrachtwagen').l;
+    assert.ok(F.volgorde && F.volgorde[0] === vw, id + ': de vrachtwagen moet eerst afslaan, pas daarna rijden de fietsers');
+    assert.ok((F.wegTussen || 2.4) >= 3.0, id + ': fietsers vertrekken pas als de vrachtwagen de bocht uit is');
+  }
+  console.log('✓ dode hoek: vrachtwagen slaat eerst af');
+}

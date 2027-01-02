@@ -125,7 +125,7 @@ function hint(o) {
 }
 function scene(t) {
   const aan = uitrol(tussen(t, 0.4, T.nadert));
-  const weg = l => { const i = volgorde.indexOf(l), b = T.antwoord + .2 + i * 2.4; return ease(tussen(t, b, b + 3.0)); };
+  const weg = l => { const i = volgorde.indexOf(l), b = T.antwoord + .2 + i * (F.wegTussen || 2.4); return ease(tussen(t, b, b + 3.0)); };
   let s = `<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">${defs.replace('</defs>', '<filter id="schaduw" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="1.2" dy="1.8" stdDeviation="1.2" flood-color="#0C1D48" flood-opacity=".35"/></filter></defs>')}${grond}${decor}`;
   if (t > T.vraag && t < T.antwoord + 1.6) s += hint(Math.max(0, Math.min(1, tussen(t, T.vraag + .3, T.vraag + 1), tussen(T.antwoord + 1.6, T.antwoord + 1.1, T.antwoord + 1.6))));
   for (const w of F.wie.slice().reverse()) {
