@@ -1,4 +1,4 @@
-const BOUW = '9c10b1b6e0';
+const BOUW = 'cfe080b8e1';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -503,6 +503,8 @@ function kruispuntSvg(k) { (k.wie || []).forEach(w => { if (w.naar != null && !K
   if (k.uitrit) s += arm(k.uitrit, `<rect x="${150 - 22}" y="${150 + B}" width="44" height="${150 - B}" fill="#8C8F96"/><rect x="${150 - 30}" y="${150 + B}" width="60" height="12" fill="#D9D5CC"/><path d="M${150 - 22} ${150 + B + 12} V300 M${150 + 22} ${150 + B + 12} V300" stroke="#B4B0A6" stroke-width="2"/>`);
   // weggebruikers
   const dat = [];
+  // lichten: een letter mag het verkeerslicht niet bedekken (kwaliteitscontrole 2-1)
+  if (k.lichten) for (const a of armen) { const [lx0, ly0] = draai(150 + B + (fp ? F + 12 : 14), 150 + B + 8, RICHTING[a]); LBL_VERMIJD.push([lx0, ly0, 14]); }
   for (const w of (k.wie || [])) {
     if (w.opRotonde) { // rijdt al op de rotonde, net vóór de plek waar de ander de rotonde op wil
       const h0 = RICHTING[w.van], t = 128 * Math.PI / 180, R = B + 12;
@@ -1194,9 +1196,9 @@ const FILMS = {
     ld: '3S1', les: 'De dode hoek', groep: 'Groep 7',
     titel: 'De dode hoek', ondertitel: 'Waar wacht je het veiligst?',
     kruis: { soort: 'gelijk', fietspaden: true },
-    wie: [{ l: 'V', soort: 'vrachtwagen', kleur: '#B73A3A', van: 'z', naar: 'r', stop: 222, schaal: .85, geenLabel: true }, { l: 'A', soort: 'fiets', kleur: '#E0322F', van: 'z', naar: 'rd', stop: 206, x: 200 }, { l: 'B', soort: 'fiets', kleur: '#6544B8', van: 'z', naar: 'rd', stop: 286, x: 200 }],
-    volgorde: ['A', 'B', 'V'], goed: 'B', // fietsers rechtdoor gaan voor; de vrachtwagen slaat daarna af
-    intro: ['De vrachtwagen slaat rechtsaf', 'Fietser A staat naast de cabine. Fietser B staat achter de vrachtwagen.'],
+    wie: [{ l: 'V', soort: 'vrachtwagen', kleur: '#B73A3A', van: 'z', naar: 'r', stop: 222, schaal: .85, geenLabel: true, halt: .1 }, { l: 'A', soort: 'fiets', kleur: '#E0322F', van: 'z', naar: 'rd', stop: 206, x: 200 }, { l: 'B', soort: 'fiets', kleur: '#6544B8', van: 'z', naar: 'rd', stop: 286, x: 200 }],
+    volgorde: ['V'], goed: 'B', gevaarLabel: { l: 'A', tekst: 'Hij ziet je niet!' }, // de vrachtwagen rijdt een stukje op en stopt vóór de bocht; de fietsers blijven staan (geen truck door een fietser heen)
+    intro: ['De vrachtwagen wil rechtsaf', 'Fietser A staat naast de cabine. Fietser B staat achter de vrachtwagen.'],
     vraag: 'Waar wacht je het veiligst?', opties: [['A', 'Naast de cabine'], ['B', 'Achter de vrachtwagen']],
     antwoord: 'Achter de vrachtwagen is het veiligst', regel: ['Blijf uit de dode hoek.', 'Naast de cabine ziet de chauffeur je niet. Wacht achter de vrachtwagen.'],
     hint: { soort: 'dodehoek' },
@@ -1217,9 +1219,9 @@ const FILMS = {
     ld: '3S1', les: 'De dode hoek', groep: 'Groep 7',
     titel: 'Zie jij de chauffeur?', ondertitel: 'Welke fietser ziet de chauffeur niet?',
     kruis: { soort: 'gelijk', fietspaden: true },
-    wie: [{ l: 'V', soort: 'vrachtwagen', kleur: '#127F76', van: 'z', naar: 'r', stop: 222, schaal: .85, geenLabel: true }, { l: 'B', soort: 'fiets', kleur: '#E0322F', van: 'z', naar: 'rd', stop: 206, x: 200 }, { l: 'A', soort: 'fiets', kleur: '#6544B8', van: 'z', naar: 'rd', stop: 286, x: 200 }],
-    volgorde: ['B', 'A', 'V'], goed: 'B',
-    intro: ['De vrachtwagen slaat rechtsaf', 'Fietser A wacht erachter. Fietser B staat naast de cabine.'],
+    wie: [{ l: 'V', soort: 'vrachtwagen', kleur: '#127F76', van: 'z', naar: 'r', stop: 222, schaal: .85, geenLabel: true, halt: .1 }, { l: 'B', soort: 'fiets', kleur: '#E0322F', van: 'z', naar: 'rd', stop: 206, x: 200 }, { l: 'A', soort: 'fiets', kleur: '#6544B8', van: 'z', naar: 'rd', stop: 286, x: 200 }],
+    volgorde: ['V'], goed: 'B', goedIsGevaar: true, gevaarLabel: { l: 'B', tekst: 'Hij ziet je niet!' }, // vrachtwagen stopt vóór de bocht, fietsers blijven staan; B staat in gevaar: rode cirkel
+    intro: ['De vrachtwagen wil rechtsaf', 'Fietser A wacht erachter. Fietser B staat naast de cabine.'],
     vraag: 'Welke fietser ziet de chauffeur niet?', opties: [['A', 'Fietser A'], ['B', 'Fietser B']],
     antwoord: 'Fietser B ziet hij niet', regel: ['B staat in de dode hoek.', 'Zie je de chauffeur niet in zijn spiegel? Dan ziet hij jou ook niet.'],
     hint: { soort: 'dodehoek' },
@@ -1288,14 +1290,14 @@ const ZEG_EIND = ['Nu jij! Drie vragen over dit filmpje.'];
 Object.assign(FILMS, {
   'gevaar-portier': {
     bron: 'zorgplicht: art. 5 WVW 1994 (nagekeken 24-12-2026)', ld: '2F1', les: 'Waar fiets je?', groep: 'Groep 5 – 6', titel: 'Pas op: een portier', ondertitel: 'Wat doe je nu?',
-    gevaar: { weg: { parkeren: true }, portierY: 132, gevaarPlek: [236, 122], wie: [
+    gevaar: { weg: { parkeren: true }, portierY: 132, portierLang: 20, portierDik: 7, gevaarPlek: [236, 122], gevaarOnder: true, wie: [   // grotere deur (kwaliteitscontrole 2-1)
       { soort: 'auto', baan: 'parkeer', x: [150, 150, 150], kleur: '#6544B8' },
       { soort: 'auto', baan: 'parkeer', x: [250, 250, 250], kleur: '#2F6FB3', deurOpen: 'stop' },
       { soort: 'auto', baan: 'parkeer', x: [352, 352, 352], kleur: '#127F76' },
-      { soort: 'fiets', baan: 'rechts', jij: true, kleur: '#C8651A', x: [20, 196, 214, 300, 380], dy: [13, 13, -34, -34, -12], wacht: 1.5 }] },
+      { soort: 'fiets', baan: 'rechts', jij: true, kleur: '#C8651A', x: [20, 196, 214, 300, 380], dy: [13, 13, -15, -15, -6], wacht: 1.5 }] },
     goed: 'A', vraag: 'Wat doe je nu?', opties: [['A', 'Remmen en ruim om de deur heen'], ['B', 'Gewoon doorfietsen langs de deur']],
     intro: ['Je fietst langs geparkeerde auto\'s', 'Kijk goed naar de blauwe auto.'],
-    antwoord: 'Remmen en ruim om de deur heen', regel: ['Houd afstand van geparkeerde auto\'s.', 'Een portier kan zomaar opengaan. Fiets niet vlak langs de auto\'s.'],
+    antwoord: 'Remmen en ruim om de deur heen', regel: ['Houd afstand van geparkeerde auto\'s.', 'Gaat er een portier open? Kijk eerst achterom. Komt er iemand aan? Rem dan.'],
     na: [
       { t: 'mk', v: 'Hoe fiets je langs geparkeerde auto\'s?', o: ['Met ruimte ertussen', 'Zo dicht mogelijk erlangs', 'Over de stoep ernaast'], a: 0, u: 'Houd ruimte tussen jou en de auto\'s. De stoep is voor voetgangers.' },
       { t: 'wn', v: 'Wie uitstapt, kijkt altijd eerst naar fietsers.', a: false, u: 'Vaak wel, maar niet altijd. Reken er dus niet op.' },
@@ -1347,7 +1349,7 @@ Object.assign(FILMS, {
   },
   'gevaar-zebrapad': {
     bron: 'RVV 1990 art. 49 lid 2 (nagekeken 24-12-2026)', ld: '1L3', les: 'Zebrapad', groep: 'Groep 3 – 4', titel: 'Stopt de auto?', ondertitel: 'Wat doe je nu?',
-    gevaar: { weg: { zebra: 200 }, gevaarPlek: [150, 104], gevaarWeg: 0.45, duur: 3.0, wie: [
+    gevaar: { weg: { zebra: 200 }, gevaarPlek: [150, 104], gevaarWeg: 0.45, gevaarWacht: 2, duur: 3.0, wie: [   // teken 2 s eerder in beeld (kwaliteitscontrole 2-1)
       { soort: 'voetganger', baan: 'stoep', jij: true, kleur: '#C8651A', richting: 'n', x: [200, 200, 200], dy: [0, 0, -100], wacht: 2.6 },
       { soort: 'auto', baan: 'rechts', kleur: '#2F6FB3', x: [-160, 120, 520] }] },
     goed: 'A', vraag: 'Wat doe je nu?', opties: [['A', 'Wachten en kijken'], ['B', 'Meteen oversteken']],
@@ -1361,9 +1363,9 @@ Object.assign(FILMS, {
   },
   'gevaar-hond': {
     ld: '4F1', les: 'Je nieuwe schoolroute', groep: 'Groep 8', titel: 'Een losse hond', ondertitel: 'Wat kan er gebeuren?',
-    gevaar: { weg: { fietspad: true }, gevaarPlek: [200, 148], duur: 3.2, wie: [
+    gevaar: { weg: { fietspad: true }, gevaarPlek: [200, 148], gevaarWacht: 2, duur: 3.2, wie: [   // teken 2 s eerder in beeld (kwaliteitscontrole 2-1)
       { soort: 'voetganger', baan: 'stoep', kleur: '#6544B8', richting: 'w', x: [380, 350, 340] },
-      { soort: 'hond', baan: 'stoep', richting: 'w', x: [340, 236, 200], dy: [4, -8, -22] },
+      { soort: 'hond', baan: 'stoep', richting: 'w', kleur: '#F2D9A2', x: [340, 236, 200], dy: [4, -8, -22] },   // lichte hond: valt op tegen het rode fietspad
       { soort: 'fiets', baan: 'fietspad', jij: true, kleur: '#C8651A', x: [0, 120, 150] }] },
     goed: 'B', vraag: 'Wat kan er nu gebeuren?', opties: [['A', 'Niets, een hond blijft altijd op de stoep'], ['B', 'De hond rent het fietspad op']],
     intro: ['Je fietst naar school', 'Naast het fietspad loopt een hond zonder lijn.'],
@@ -1376,7 +1378,7 @@ Object.assign(FILMS, {
   },
   'gevaar-inhalen': {
     bron: 'RVV 1990 art. 3 en 11 (nagekeken 24-12-2026)', ld: '3F1', les: 'Inhalen', groep: 'Groep 7', titel: 'Inhalen', ondertitel: 'Wat doe je nu?',
-    gevaar: { weg: {}, gevaarPlek: [290, 60], gevaarWeg: 0.6, duur: 3.2, wie: [
+    gevaar: { weg: {}, gevaarPlek: [290, 60], gevaarWeg: 0.6, gevaarWacht: 2, duur: 3.2, wie: [   // teken 2 s eerder in beeld (kwaliteitscontrole 2-1)
       { soort: 'fiets', baan: 'rechts', kleur: '#6544B8', x: [150, 236, 244], dy: [8, 8, 8] },
       { soort: 'fiets', baan: 'rechts', jij: true, kleur: '#C8651A', x: [20, 196, 222, 278, 300], dy: [8, 8, -26, -26, 8], wacht: 2.4 },
       { soort: 'auto', baan: 'links', richting: 'w', kleur: '#2F6FB3', x: [520, 320, -80] }] },
@@ -1391,8 +1393,8 @@ Object.assign(FILMS, {
   },
   'gevaar-donker': {
     bron: 'RVV 1990 art. 35 (nagekeken 24-12-2026)', ld: '4F2', les: 'Donker, regen en gladheid', groep: 'Groep 8', titel: 'Fietsen in het donker', ondertitel: 'Waar zit het gevaar?',
-    gevaar: { weg: { nacht: true }, gevaarPlek: [230, 48], gevaarWeg: 0.5, duur: 3.2, wie: [
-      { l: 'B', soort: 'fiets', baan: 'links', richting: 'w', kleur: '#4A5262', x: [430, 230, 60], dy: [-17, -17, -17] },
+    gevaar: { weg: { nacht: true }, gevaarPlek: [230, 58], gevaarOnder: true, gevaarWeg: 0.5, gevaarWacht: 2, duur: 3.2, wie: [   // B rijdt op de rijbaan, niet op de stoep; teken 2 s in beeld voor iedereen rijdt (kwaliteitscontrole 2-1)
+      { l: 'B', soort: 'fiets', baan: 'links', richting: 'w', kleur: '#4A5262', x: [430, 230, 60], dy: [-5, -5, -5] },
       { l: 'A', soort: 'auto', baan: 'links', richting: 'w', kleur: '#2F6FB3', licht: true, x: [560, 316, -80], dy: [8, 8, 8], wacht: 0.4 },
       { soort: 'fiets', baan: 'rechts', jij: true, kleur: '#C8651A', licht: true, x: [20, 120, 290], dy: [8, 8, 8] }] },
     goed: 'B', vraag: 'Waar zit het gevaar?', opties: [['A', 'Auto A met licht'], ['B', 'Fietser B zonder licht']],
@@ -1500,10 +1502,10 @@ function filmTijdlijn(F, duur) {
   const vraagEind = rij(zeg.vraag, T.nadert + 0.2);
   T.vraag = Math.max(T.nadert + 5.6, vraagEind + 3.0);
   const antwEind = rij(zeg.antwoord, T.vraag + 0.2);
-  const n = (F.wie || []).length;
+  const n = (F.volgorde || F.wie || []).length;
   T.antwoord = T.vraag + 4.6;
-  T.rijden = Math.max(antwEind + 0.6, T.antwoord + 0.2 + (n - 1) * 2.4 + 3.0 + 0.3);
-  if (F.gevaar) { const w = Math.max(0, ...F.gevaar.wie.map(x => x.wacht || 0)); T.rijden = Math.max(antwEind + 0.6, T.vraag + 0.4 + w + (F.gevaar.duur || 3.2) + 0.8); }   // gevaar zien: wacht tot iedereen klaar is
+  T.rijden = Math.max(antwEind + 0.6, T.antwoord + 0.2 + (n - 1) * (F.wegTussen || 2.4) + 3.0 + 0.3);
+  if (F.gevaar) { const w = Math.max(0, ...F.gevaar.wie.map(x => x.wacht || 0)); T.rijden = Math.max(antwEind + 0.6, T.vraag + 0.4 + w + (F.gevaar.gevaarWacht || 0) + (F.gevaar.duur || 3.2) + 0.8); }   // gevaar zien: wacht tot iedereen klaar is
   T.eind = Math.max(T.rijden + 3.9, rij(zeg.eind, T.rijden + 0.4) + 1.3);
   for (const k in T) T[k] = +T[k].toFixed(2);
   // app: stop na de vraag, ga na het antwoord verder vlak voor het antwoorddeel, stop voor de eindkaart
@@ -2504,6 +2506,10 @@ const STEMDUUR = {
  "Zoek een plek waar je goed kunt kijken.": {
   "bestand": "z245.mp3",
   "duur": 2.38
+ },
+ "Gaat er een portier open? Kijk eerst achterom. Komt er iemand aan? Rem dan.": {
+  "bestand": "z317.mp3",
+  "duur": 5.38
  }
 };
 
