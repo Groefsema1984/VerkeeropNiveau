@@ -1,4 +1,4 @@
-const BOUW = 'edcf9e0b20';
+const BOUW = '9c10b1b6e0';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -1312,7 +1312,7 @@ Object.assign(FILMS, {
     intro: ['Je bal rolt de straat op', 'Er komt een auto aan.'],
     antwoord: 'Op de stoep blijven', regel: ['Eerst kijken, dan de bal.', 'Wacht tot de auto weg is.'],
     na: [
-      { t: 'in', v: 'Een auto rijdt hard. Wat kan hij niet meteen?', sub: 'Typ één woord.', a: ['stoppen', 'stilstaan', 'stil staan'], getal: false, u: 'Stoppen. Remmen kan wel, meteen stilstaan niet. Een auto rijdt eerst nog een stuk door.' },
+      { t: 'in', v: 'Een auto rijdt hard en remt. Wat kan hij niet meteen?', sub: 'Typ één woord.', a: ['stoppen', 'stilstaan', 'stil staan'], getal: false, u: 'Stoppen. Remmen kan wel, meteen stilstaan niet. Een auto rijdt eerst nog een stuk door.' },
       { t: 'mk', v: 'Je bal ligt op straat. Wat doe je eerst?', o: ['Eerst kijken', 'Meteen de straat op', 'Heel hard roepen'], a: 0, u: 'Eerst kijken. Is de straat vrij? Dan pak je de bal.' },
       { t: 'wn', v: 'Ligt je bal ver op straat? Vraag dan een grote mens om hulp.', a: true, u: 'Een grote mens helpt je. Zo blijf jij veilig op de stoep.' },
     ],
