@@ -202,6 +202,36 @@ const ALT_1_1 = {
   '6S1-x1': ['0,2 promille', '0.2 promille', 'nul komma twee'],
 };
 for (const [k, v] of Object.entries(ALT_1_1)) EXTRA_ALT[k] = (EXTRA_ALT[k] || []).concat(v);
+// Tweede controle 1-1 (ronde-2027-01b, tegen-5.tsv): goede antwoorden die fout telden. Alleen wat echt goed is.
+const ALT_2_1 = {
+  '1S1-y1': ['lampje', 'een lampje', 'lampjes', 'lichtje', 'lichtjes'].concat(
+    ['wit', 'witte', 'geel', 'gele', 'oranje', 'licht', 'lichte', 'fel', 'felle', 'lichtgevend', 'lichtgevende', 'reflecterend', 'reflecterende', 'fluorescerend', 'fluorescerende']
+      .flatMap(b => ['jas', 'trui', 'hesje', 'vest', 'kleren', 'kleding'].flatMap(k => [b + ' ' + k, 'een ' + b + ' ' + k]))),   // "zwarte jas" en "rode jas" blijven fout
+  '3B1-s2': ['fiets', 'de fiets'],   // onder het vak staat "Typ jij of de fietser"
+  '1L1-film-gevaar-bal-n1': ['remmen', 'afremmen', 'direct stoppen', 'opeens stoppen'],   // uitleg zegt: remmen kan wel, meteen stilstaan niet
+  '3V2-film-gevaar-uitrit-n3': ['stilstaan', 'stil staan'],
+  '1S2-film-gevaar-uitstappen-n3': ['op de zebra', 'bij de zebra', 'over de zebra', 'bij een oversteekplaats'],
+  '1S1-film-gevaar-geparkeerd-n3': ['even wachten', 'op de stoep blijven', 'wachten tot hij weg is'],
+  '1L2-film-gevaar-knipper-n3': ['op de stoep blijven', 'wachten tot hij weg is'],
+  '4F1-z6': ['vijf over 8', '5 over acht'],
+  '3S1-film-dode-hoek-n3': ['er achter', 'er achter wachten', 'achter de vrachtwagen wachten'], '4S3-y3': ['er achter', 'er achter wachten', 'achter de vrachtwagen wachten'],
+  '2S1-y3': ["met z'n tweeën", 'met zijn tweeën', "met z'n tweeen", 'met zijn tweeen'], '2F1-x2': ["met z'n tweeën", 'met zijn tweeën', "met z'n tweeen", 'met zijn tweeen'],
+  '6M1-x3': ['15 jaar en 6 maanden', '15,5 jaar', '15.5 jaar', 'vijftien en een half jaar'],
+  '6M3-x2': ['4 keer zo lang', 'vier keer zo lang'],
+  '5B1-b': ['maximaal 15', 'maximaal 15 km per uur'],   // "maximaal" alleen bij een snelheid
+  '5F1-x2': ['16 jaar', 'vanaf 16', 'vanaf 16 jaar'], '6S1-y3': ['16 jaar', 'vanaf 16', 'vanaf 16 jaar'],   // "vanaf" alleen bij een leeftijd
+  '4S2-y5': ['witte lijn', 'gele lijn', 'de witte lijn', 'de gele lijn'],
+};
+for (const [k, v] of Object.entries(ALT_2_1)) EXTRA_ALT[k] = (EXTRA_ALT[k] || []).concat(v);
+// "Wat doe je?" met remmen, stoppen of wachten: een woordje ervoor mag (ik ga, hard, snel, direct, meteen), en twee goede
+// woorden met "en" ook. "niet" of "even niet" nooit weglaten. Bij een tijd mag "om" ervoor.
+const VOORAF_DOEN = new Set(['3V2-film-gevaar-uitrit-n3', '2B2-a', '6M3-c']), VOORAF_OM = new Set(['4F1-z6']);
+function altVooraf(q) {
+  const los = q.a.filter(x => /^[a-z]+$/.test(x)), uit = [];
+  if (VOORAF_DOEN.has(q.id)) for (const b of los) { for (const v of ['ik ga', 'hard', 'snel', 'direct', 'meteen']) uit.push(v + ' ' + b); for (const c of los) if (c !== b) uit.push(b + ' en ' + c); }
+  if (VOORAF_OM.has(q.id)) for (const b of q.a) uit.push('om ' + b);
+  return uit;
+}
 function houdbaarVan(id, ld) { return HOUDBAAR[id] || HOUDBAAR[ld] || null; }
 // Proef met nieuwe werkvormen (advies 16 "interactieve werkvormen die bewezen werken", Sander akkoord 25-12): een nieuwe vorm
 // komt eerst bij de helft van de leerdoelen van elk kind. Per kind en leerdoel ligt vast of de vorm aan staat ('n') of niet ('o'),
@@ -226,7 +256,7 @@ function bouwVragen() {
     lijst.push(...filmVragen(ld));
     lijst.push(...bordVragen(ld));
     if (ld.voorrang) lijst.push(...maakVoorrangVragen(Object.assign({ zaad: hashTekst(ld.id), ld: ld.id, prefix: ld.id + '-v' }, ld.voorrang)).map(voorrangFix));
-    for (const q of lijst) { if (VRAGEN[q.id]) throw new Error('dubbele vraag ' + q.id); if (q.t === 'mm') q.v = mmVraag(q); if (q.t === 'in' && EXTRA_ALT[q.id]) q.a = q.a.concat(EXTRA_ALT[q.id].filter(x => !q.a.includes(x))); if (q.t === 'in' && TOON_GOED[q.id]) { q.toon = TOON_GOED[q.id]; if (!q.a.includes(q.toon)) q.a.push(q.toon); } const h = houdbaarVan(q.id, ld.id); if (h) q.houdbaar = h.datum; if (!q.beeld && typeof BIJBEELD !== 'undefined' && BIJBEELD[q.id]) q.beeld = BIJBEELD[q.id]; if (ZONDER_BEELD.has(q.id)) delete q.beeld; /* na BIJBEELD, anders komt het plaatje terug (keuring 16) */ if (q.beelden && typeof PL_ALT !== 'undefined' && PL_ALT[q.id]) q.beelden.forEach((b, i) => { b.alt = PL_ALT[q.id][i]; }); VRAGEN[q.id] = q; ld.items.push(q.id); const pf = proefVanVraag(q); if (pf) (PROEF_LD[ld.id] || (PROEF_LD[ld.id] = new Set())).add(pf); }
+    for (const q of lijst) { if (VRAGEN[q.id]) throw new Error('dubbele vraag ' + q.id); if (q.t === 'mm') q.v = mmVraag(q); if (q.t === 'in' && EXTRA_ALT[q.id]) q.a = q.a.concat(EXTRA_ALT[q.id].filter(x => !q.a.includes(x))); if (q.t === 'in' && (VOORAF_DOEN.has(q.id) || VOORAF_OM.has(q.id))) q.a = q.a.concat(altVooraf(q).filter(x => !q.a.includes(x))); if (q.t === 'in' && TOON_GOED[q.id]) { q.toon = TOON_GOED[q.id]; if (!q.a.includes(q.toon)) q.a.push(q.toon); } const h = houdbaarVan(q.id, ld.id); if (h) q.houdbaar = h.datum; if (!q.beeld && typeof BIJBEELD !== 'undefined' && BIJBEELD[q.id]) q.beeld = BIJBEELD[q.id]; if (ZONDER_BEELD.has(q.id)) delete q.beeld; /* na BIJBEELD, anders komt het plaatje terug (keuring 16) */ if (q.beelden && typeof PL_ALT !== 'undefined' && PL_ALT[q.id]) q.beelden.forEach((b, i) => { b.alt = PL_ALT[q.id][i]; }); VRAGEN[q.id] = q; ld.items.push(q.id); const pf = proefVanVraag(q); if (pf) (PROEF_LD[ld.id] || (PROEF_LD[ld.id] = new Set())).add(pf); }
   }
 }
 bouwVragen();

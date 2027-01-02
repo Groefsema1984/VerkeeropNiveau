@@ -156,6 +156,16 @@ const OPN_VAK = {
 };
 // groep of klas kiezen voor de instaptoets (zonder naam: de gratis test is anoniem)
 function schInstapKlas() {
+  // Een instaptoets die nog open stond (herladen of de app was dicht): eerst vragen of het kind verder wil (kwaliteitscontrole 1-1, tweede ronde)
+  const oud = (!R || R.klaar) && typeof hervatLees === 'function' ? hervatLees() : null;
+  if (oud && oud.soort === 'instap') {
+    band('Gratis instaptoets', 'Hoe goed ken jij het verkeer?', '');
+    app().innerHTML = '<div class="wrap"><div class="welkom kaart hervat" id="hervat"><span class="eyebrow">Instaptoets</span><h2>Je was al bezig.</h2><p>Je was bij vraag ' + (oud.i + 1) + '.</p>' +
+      '<div class="rij"><button class="knop groot" id="hervatJa">Verder met de toets</button><button class="knop zacht" id="hervatNee">Opnieuw beginnen</button></div></div></div>';
+    $('#hervatJa').onclick = () => hervatStart(oud);
+    $('#hervatNee').onclick = () => { hervatWeg(); schInstapKlas(); };
+    return;
+  }
   // Groep al gekozen in de app (OPN_GROEP 3-12): niet opnieuw vragen, meteen de instaptoets
   const vg = +globalThis.OPN_GROEP;
   if (vg >= 3 && vg <= 12) { S.niveau = KLASSEN[vg - 3][1]; S.groep = vg; bewaar(); startInstap(); return; }   // groep ook bewaren (voor het korte scherm na de toets, groep 3-4)

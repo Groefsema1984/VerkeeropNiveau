@@ -7,7 +7,7 @@ function hervatBewaar() {
   try {
     if (!R || R.klaar || !HERVAT_SOORTEN.includes(R.soort)) return;
     const o = { t: Date.now(), soort: R.soort, ld: R.ld ? R.ld.id : null, exk: R.exk || null, lijst: R.lijst, i: R.i, antw: R.antw, naam: R.naam,
-      instap: R.instap || null, rest: R.eind ? Math.max(0, R.eind - Date.now()) : 0, hint: R.hint || null, keuze: !!R.keuze };
+      instap: R.instap || null, gr: (typeof S !== 'undefined' && S && S.groep) || 0, niv: (typeof S !== 'undefined' && S && S.niveau) || 0, rest: R.eind ? Math.max(0, R.eind - Date.now()) : 0, hint: R.hint || null, keuze: !!R.keuze };
     localStorage.setItem(HERVAT_SLEUTEL, JSON.stringify(o));
   } catch (e) { }
 }
@@ -24,7 +24,7 @@ function hervatStart(o) {
   R = { soort: o.soort, lijst: o.lijst, i: o.i, antw: o.antw || [], naam: o.naam, keuze: o.keuze };
   if (o.soort === 'toets') R.ld = LD[o.ld];
   if (o.soort === 'examen') { R.ex = EXAMENS[o.exk]; R.exk = o.exk; R.eind = o.rest ? Date.now() + o.rest : 0; }
-  if (o.soort === 'instap') R.instap = o.instap;
+  if (o.soort === 'instap') { R.instap = o.instap; if (S && o.gr && !S.groep) S.groep = o.gr; if (S && o.niv && !S.niveau) S.niveau = o.niv; }
   if (o.hint) R.hint = o.hint;
   go('spel');
 }

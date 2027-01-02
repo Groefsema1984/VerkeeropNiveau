@@ -109,7 +109,7 @@ const VARIA = {
   '4F1': [
     { k: 'x1', t: 'wn', v: 'De snelste route naar school is altijd de veiligste.', a: false, u: 'Een iets langere route over fietspaden en rustige wegen is vaak veiliger.' },
     { k: 'x2', t: 'mm', v: 'Wat maakt een schoolroute veiliger?', o: ['Fietspaden', 'Kruispunten met verkeerslichten', 'Rustige wegen', 'Zo kort mogelijk, ook door drukke straten'], a: [0, 1, 2], u: 'Fietspaden, lichten en rustige wegen maken je route veiliger.' },
-    { k: 'x3', t: 'volg', v: 'Je bereidt je nieuwe schoolroute voor. Zet in de goede volgorde.', o: ['De route uitzoeken op de kaart', 'De route samen met je ouder fietsen', 'De lastige punten bespreken', 'Op de eerste schooldag op tijd weggaan'], u: 'Uitzoeken, oefenen, bespreken. En op tijd weg, want wie haast heeft, neemt meer risico.' },
+    { k: 'x3', t: 'volg', v: 'Je bereidt je nieuwe schoolroute voor. Zet in de goede volgorde.', o: ['De route uitzoeken op de kaart', 'De route samen met je ouder fietsen', 'Na het fietsen praten over wat lastig was', 'Op de eerste schooldag op tijd weggaan'], u: 'Uitzoeken, samen fietsen, napraten. En op tijd weg, want wie haast heeft, neemt meer risico.' },
   ],
   '4F2': [
     { k: 'x1', t: 'mk', v: 'Hoe moeten je fietslampen branden?', o: ['Gewoon aan, niet knipperen', 'Knipperend, dat valt op', 'Alleen het achterlicht aan'], a: 0, u: 'Fietslampen mogen niet knipperen. Ze moeten gewoon branden, voor wit of geel en achter rood.' },
@@ -188,7 +188,7 @@ const VARIA = {
     { k: 'x4', t: 'wn', v: 'Rijd je twee keer zo hard, dan is je remweg ongeveer twee keer zo lang.', a: false, u: 'De remweg wordt ongeveer vier keer zo lang.' },
   ],
   '6S1': [
-    { k: 'x1', t: 'in', v: 'Hoeveel promille alcohol mag een beginnende bestuurder hoogstens in zijn bloed hebben?', eenheid: 'promille', a: ['0,2', '0.2'], u: 'Als beginnende bestuurder is de grens 0,2 promille. Haal je je rijbewijs vóór je 18e? Dan ben je 7 jaar beginner, anders 5 jaar.' },
+    { k: 'x1', t: 'in', v: 'Hoeveel promille alcohol mag een beginnende bestuurder hoogstens in zijn bloed hebben?', eenheid: 'promille', a: ['0,2', '0.2'], u: 'Als beginnende bestuurder is de grens 0,2 promille. Haal je je brommerrijbewijs (AM) op je 16e of 17e? Dan ben je 7 jaar beginner. Met rijbewijs B is het 5 jaar.' },
     { k: 'x2', t: 'wn', v: 'Een opgevoerde snorfiets mag, als je er maar niet harder dan 25 mee rijdt.', a: false, u: 'Opvoeren is verboden. Je kenteken klopt dan niet meer en je bent niet goed verzekerd.' },
     { k: 'x3', t: 'mm', v: 'Wat moet je brommer hebben om iemand achterop mee te nemen?', o: ['Een zitplaats voor de passagier', 'Voetsteunen', 'Een extra spiegel', 'Een tweede kenteken'], a: [0, 1], u: 'Iemand achterop mag alleen met een zitplaats en voetsteunen.' },
   ],
