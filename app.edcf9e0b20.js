@@ -1,4 +1,4 @@
-const BOUW = '7b64e25e7c';
+const BOUW = 'edcf9e0b20';
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -3964,7 +3964,7 @@ const ALT_2_1 = {
     ['wit', 'witte', 'geel', 'gele', 'oranje', 'licht', 'lichte', 'fel', 'felle', 'lichtgevend', 'lichtgevende', 'reflecterend', 'reflecterende', 'fluorescerend', 'fluorescerende']
       .flatMap(b => ['jas', 'trui', 'hesje', 'vest', 'kleren', 'kleding'].flatMap(k => [b + ' ' + k, 'een ' + b + ' ' + k]))),   // "zwarte jas" en "rode jas" blijven fout
   '3B1-s2': ['fiets', 'de fiets'],   // onder het vak staat "Typ jij of de fietser"
-  '1L1-film-gevaar-bal-n1': ['remmen', 'afremmen', 'direct stoppen', 'opeens stoppen'],   // uitleg zegt: remmen kan wel, meteen stilstaan niet
+  '1L1-film-gevaar-bal-n1': ['direct stoppen', 'opeens stoppen'],   // remmen blijft fout: remmen kan wel meteen, stilstaan niet (keuring 16)
   '3V2-film-gevaar-uitrit-n3': ['stilstaan', 'stil staan'],
   '1S2-film-gevaar-uitstappen-n3': ['op de zebra', 'bij de zebra', 'over de zebra', 'bij een oversteekplaats'],
   '1S1-film-gevaar-geparkeerd-n3': ['even wachten', 'op de stoep blijven', 'wachten tot hij weg is'],

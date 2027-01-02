@@ -262,7 +262,7 @@ console.log('proef werkvormen: helft aan, vast per kind');
 {
   const Q = A.VRAGEN, c = (id, x) => !!A.controleer(Q[id], x);
   const goed = [['1L1-g4', 'stoep rand'], ['4F1-z6', '8u05'], ['4F1-z6', 'acht uur vijf'], ['6M3-x2', '4x'], ['1S2-x2', '135 cm'], ['6M1-f', '15,5 jaar'], ['3V2-b', 'de tram gaat voor'], ['5S2-f1', '60 minuten'], ['2B2-a', 'rustig stoppen']];
-  const fout = [['4S2-z6', '1000 km'], ['4S2-z6', '1'], ['4S2-z6', 'een'], ['5S3-x2', 'twee'], ['4S2-z6', '100 meter'], ['3S1-film-dode-hoek-n3', 'achterop'], ['3V2-film-gevaar-uitrit-n3', 'bellen'], ['6M3-x2', '2x'], ['2F1-c', 'drie'], ['1B1-s1', 'ja dat mag'], ['4F2-z3', 'sneeuw']];
+  const fout = [['1L1-film-gevaar-bal-n1', 'remmen'], ['1L1-film-gevaar-bal-n1', 'afremmen'], ['4S2-z6', '1000 km'], ['4S2-z6', '1'], ['4S2-z6', 'een'], ['5S3-x2', 'twee'], ['4S2-z6', '100 meter'], ['3S1-film-dode-hoek-n3', 'achterop'], ['3V2-film-gevaar-uitrit-n3', 'bellen'], ['6M3-x2', '2x'], ['2F1-c', 'drie'], ['1B1-s1', 'ja dat mag'], ['4F2-z3', 'sneeuw']];
   for (const [id, x] of goed) assert.ok(c(id, x), id + ': "' + x + '" hoort goed');
   for (const [id, x] of fout) assert.ok(!c(id, x), id + ': "' + x + '" hoort fout');
   console.log('✓ anders geschreven goede antwoorden (' + goed.length + ' goed, ' + fout.length + ' fout)');
@@ -272,7 +272,7 @@ console.log('proef werkvormen: helft aan, vast per kind');
 {
   const c = (id, x) => A.controleer(A.VRAGEN[id], x);
   const goed = [['1S1-y1', 'lampje'], ['1S1-y1', 'een lampje'], ['1S1-y1', 'lichtjes'], ['1S1-y1', 'reflecterende jas'], ['1S1-y1', 'oranje hesje'], ['1S1-y1', 'witte trui'],
-    ['1S1-y1', 'lichtgevende kleding'], ['3B1-s2', 'de fiets'], ['1L1-film-gevaar-bal-n1', 'remmen'], ['1L1-film-gevaar-bal-n1', 'direct stoppen'], ['3V2-film-gevaar-uitrit-n3', 'ik ga remmen'],
+    ['1S1-y1', 'lichtgevende kleding'], ['3B1-s2', 'de fiets'], ['1L1-film-gevaar-bal-n1', 'direct stoppen'], ['3V2-film-gevaar-uitrit-n3', 'ik ga remmen'],
     ['3V2-film-gevaar-uitrit-n3', 'hard remmen'], ['3V2-film-gevaar-uitrit-n3', 'remmen en stoppen'], ['2B2-a', 'snel remmen'], ['6M3-c', 'hard remmen'], ['1S2-film-gevaar-uitstappen-n3', 'op de zebra'],
     ['1S2-film-gevaar-uitstappen-n3', 'bij een oversteekplaats'], ['1S1-film-gevaar-geparkeerd-n3', 'even wachten'], ['1L2-film-gevaar-knipper-n3', 'op de stoep blijven'], ['4F1-z6', 'om 8.05'],
     ['4F1-z6', 'om vijf over 8'], ['4F1-z6', 'vijf over 8'], ['3S1-film-dode-hoek-n3', 'er achter'], ['4S3-y3', 'achter de vrachtwagen wachten'], ['2S1-y3', "met z'n tweeën"],
